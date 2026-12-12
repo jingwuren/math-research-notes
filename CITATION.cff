@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use results, proofs, ideas, or verification code from this repository, please cite it as below."
+title: "Personal Public Repository of AI-Assisted Mathematical Research"
+type: dataset
+authors:
+  - family-names: "Zhao"
+    given-names: "Long"
+    orcid: "https://orcid.org/0009-0002-2784-9795"
+    affiliation: "Wuhan University"
+repository-code: "https://github.com/jingwuren/math-research-notes"
+license: CC-BY-4.0
+version: "v0.1.0"
+date-released: "2026-12-12"
+keywords:
+  - mathematics
+  - AI-assisted research
+  - formal verification
+#doi: "10.5281/zenodo.xxxxxxx"
