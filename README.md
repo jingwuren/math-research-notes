@@ -11,7 +11,7 @@
 
 | Date | Title / Main Result | Status | Folder / PDF | Release / DOI |
 | :--- | :--- | :--- | :--- | :--- |
-| 2026-12-12 | Sharp Entropy Bound Lemma | Human Verified + Python Check | [Folder](./results/2026-12-entropy-lemma/) · [PDF](./results/2026-12-entropy-lemma/main.pdf) | `v2026.12.1` |
+| 2026-12-12 | Sharp complete modified logarithmic Sobolev inequalities on spheres | Extended manuscript | [Folder](./results/2026-12-sharp-matrix-entropy-spheres/) · [PDF](./results/2026-12-sharp-matrix-entropy-spheres/sharp_matrix_entropy_spheres.pdf) | — |
 
 ---
 
