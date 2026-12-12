@@ -1,0 +1,1264 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[hmargin=0.95in,vmargin=0.98in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage[hypertexnames=false,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\hypersetup{
+  pdftitle={Sharp complete modified logarithmic Sobolev inequalities on spheres},
+  pdfauthor={Li Gao and Long Zhao},
+  pdfkeywords={complete modified logarithmic Sobolev inequality, matrix entropy dissipation, sphere, Ricci curvature, BKM Fisher information, nonlinear entropy-information inequality, Holevo information}
+}
+
+\numberwithin{equation}{section}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\Ent}{Ent}
+\DeclareMathOperator{\Ric}{Ric}
+\DeclareMathOperator{\Hess}{Hess}
+\DeclareMathOperator{\grad}{grad}
+\DeclareMathOperator{\Div}{div}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\Cov}{Cov}
+
+\newcommand{\sa}{\mathrm{sa}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\I}{\mathcal{I}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\dd}{\,\mathrm{d}\mu}
+
+\title[Sharp complete modified logarithmic Sobolev inequalities on spheres]{Sharp complete modified logarithmic Sobolev inequalities on spheres}
+
+\author{Li Gao}
+\address{School of Mathematics and Statistics, Wuhan University, Wuhan 430072, China}
+\address{Wuhan Institute of Quantum Technology, Wuhan 430075, China}
+\email{gao.li@whu.edu.cn}
+
+\author{Long Zhao}
+\address{School of Mathematics and Statistics, Wuhan University, Wuhan 430072, China}
+\email{zhaolong@whu.edu.cn}
+
+\date{\today}
+\subjclass[2020]{Primary 46L57, 47D07; Secondary 46L53, 58J65, 81P45}
+\keywords{complete modified logarithmic Sobolev inequality, sphere, Ricci curvature, matrix entropy, BKM Fisher information, Holevo information}
+
+\begin{document}
+
+\begin{abstract}
+For every $d\ge 1$, every matrix size $n\ge 1$, and every smooth $g:S^d\to M_n^{++}$ on the unit round sphere $S^d$ with entrywise mean $\Sigma=\E g=\int_{S^d}g\dd$, the heat semigroup $H_t=e^{-t\Delta}$ satisfies the sharp complete modified logarithmic Sobolev inequality $D(g\|\Sigma)\le\frac{1}{2d}\I(g)$, establishing $\alpha_c(\Delta_{S^d})=\alpha(\Delta_{S^d})=\lambda_1(\Delta_{S^d})=d$ with equality if and only if $g$ is constant. For $d\ge 2$, retaining a positive fourth-order remainder in the same Bochner proof yields the matrix-size-uniform nonlinear Fisher dissipation
+\[
+ -\frac{\mathrm{d}}{\mathrm{d}t}\I(H_t g)\ge 2d\,\I(H_t g)+\frac{b_d}{m}\I(H_t g)^2,
+ \qquad b_d=\frac{4d-1}{2(d+2)^2},
+\]
+with $m=\tr\Sigma$, and hence $D(g\|\Sigma)\le\frac{m}{b_d}\log\bigl(1+\frac{b_d\I(g)}{2dm}\bigr)$ with equality if and only if $g$ is constant.
+
+For $d\ge 2$, the proof pairs a matrix Bochner identity with two fourth-order estimates from joint convexity of the Bogoliubov--Kubo--Mori inner product (whereas $d=1$ uses a circle resolvent method that already fails on $S^2$): a trace-free tensor bound lifting $d-1$ to $d$, and a coupled Gaussian fourth-moment bound retaining the full scalar heat-flow coefficient $b_d$ uniformly in $n$. The lower dissipation estimates extend to jointly convex $C^4$ $\Phi$-entropies on closed $d$-manifolds with $\Ric\ge\rho>0$, giving the lower bound $\alpha_c(\Delta)\ge\Lambda:=d\rho/(d-1)$ (exponential decay rate $2\Lambda$), attained on round spheres. With $B_d=\frac{2(d+1)}{(d+2)(d+3)}$, we show $b_d\le b_d^*\le B_d$ ($b_d/B_d\to 1$ as $d\to\infty$), prove $B_d$ is sharp for scalar and commuting fields by a separate variational argument, and deduce the nonlinear Holevo decay $1-e^{-b_d\chi_t}\le e^{-2dt}(1-e^{-b_d\chi_0})$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and main results}\label{sec:intro}
+
+On the unit round sphere $S^d\subset\R^{d+1}$ with normalized surface measure $\mu$ and positive Laplace--Beltrami operator $\Delta=-\Div\grad$, Beckner~\cite{Beckner93} ($d\ge 2$) and Weissler~\cite{Weissler80} ($d=1$) proved the sharp scalar logarithmic Sobolev inequality, which in modified form reads
+\begin{equation}\label{eq:modified}
+ \int_{S^d} f\log f\dd-\left(\int_{S^d} f\dd\right)\log\!\left(\int_{S^d} f\dd\right)
+ \le\frac{1}{2d}\int_{S^d}(\Delta f)\log f\dd
+ =\frac{1}{2d}\int_{S^d}\frac{|\grad f|^2}{f}\dd
+\end{equation}
+for smooth $f:S^d\to(0,\infty)$. Tensorization of entropy decay for quantum Markov semigroups requires uniform matrix-valued extensions of~\eqref{eq:modified} over all $n\ge 1$~\cite{GJL20,GR22}. Let $M_n=M_n(\C)$, $(M_n)_{\sa}$ its Hermitian subspace, $M_n^+$ and $M_n^{++}$ the positive semidefinite and positive definite cones, $I_n$ the identity, and $\tr$ the standard trace. For smooth $g:S^d\to M_n^{++}$ with entrywise mean $\Sigma:=\E g=\int_{S^d}g\dd$ and trace mass $m:=\tr\Sigma$, let $H_t=e^{-t\Delta}$ act entrywise. The matrix relative entropy and Bogoliubov--Kubo--Mori (BKM) Fisher information are
+\begin{equation}\label{eq:intro-entropy-fisher}
+\begin{aligned}
+ D(g\|\Sigma)&:=\int_{S^d}\tr\bigl(g(\log g-\log\Sigma)\bigr)\dd,\\
+ \I(g)&:=\int_{S^d}\tr\bigl((\Delta g)\log g\bigr)\dd
+ =-\left.\frac{\mathrm{d}}{\mathrm{d}t}D(H_t g\|\Sigma)\right|_{t=0},
+\end{aligned}
+\end{equation}
+with $0\log 0=0$ (and $\log\Sigma$ understood on $\supp\Sigma$, which contains $\supp g(x)$ almost everywhere for singular inputs).
+
+Because $H_t\otimes\id_{M_n}$ acts only on $x\in S^d$, every constant matrix field is a fixed point and $H_t g(x)\to\Sigma=\E g$ uniformly as $t\to\infty$: diffusion erases spatial variation while preserving the matrix average. Although $H_t$ and $\E$ act entrywise, \eqref{eq:modified} cannot be applied entry by entry: $\log g(x)$ couples all entries nonlinearly through a spatially varying eigenbasis, and off-diagonal entries need not be positive or real. Stability under tensoring with arbitrary auxiliary systems requires a bound independent of $n$---the meaning of \emph{complete} in~\cite{GJL20,GR22} (and the common focus of~\cite{Zhao26} and \texttt{arXiv:2611.21704}). Since the matrix $L_2$-analogue using $\sqrt{g}$ fails uniformly already at $n=2$~\cite[Proposition~3.15]{GJLL25} (Remark~\ref{rem:sqrt}), one studies the optimal complete modified logarithmic Sobolev inequality (CMLSI) constant~\cite{GJL20}
+\begin{equation}\label{eq:intro-alpha}
+ \alpha_c(\Delta)
+ :=\inf_{n\ge 1}\ \inf_{\substack{g\in C^\infty(S^d;M_n^{++})\\ D(g\|\E g)>0}}
+   \frac{\I(g)}{2D(g\|\E g)},
+\end{equation}
+and its scalar restriction $\alpha(\Delta)$ at $n=1$; thus $2\alpha_c(\Delta)$ is the optimal exponential entropy-decay rate for $H_t\otimes\id_{M_n}$.
+
+On $S^d$ ($d\ge 2$), the complete Bakry--{\'E}mery Ricci criterion of Brannan, Gao, and Junge~\cite[Theorem~4.3]{BGJ22} (see also~\cite[Theorem~11.4]{CM20} and~\cite[Theorem~1.1]{LJL25}) gives $\alpha_c(\Delta_{S^d})\ge d-1$, while first spherical harmonics give $\alpha_c(\Delta_{S^d})\le\alpha(\Delta_{S^d})\le d$. Closing the gap
+\[
+ d-1\le\alpha_c(\Delta_{S^d})\le d
+\]
+requires retaining the finite-dimensional trace-free Hessian structure omitted by infinite-dimensional Ricci criteria. Matrix MLSI bounds were proved for the $SU(2)$ sub-Laplacian in~\cite{GG24} and compact H{\"o}rmander systems in~\cite{GJLL25}, where the subelliptic operators and sharp-constant questions differ from the elliptic spherical heat flow here. On the circle ($d=1$), Zhao~\cite{Zhao26} established $\alpha_c(\Delta_{S^1})=1$ (and sharp constants on quantum tori) via a matrix Wirtinger inequality and offset-wise resolvent dissipation, answering~\cite[Problem~6.5]{GJLL25}; Theorem~\ref{thm:main} verifies the equality $\alpha_c=\alpha$ asked for in~\cite[Problem~6.4]{GJLL25} for round spheres.
+
+\begin{theorem}[Sharp complete modified logarithmic Sobolev inequality on spheres]\label{thm:main}
+Let $S^d$ be the unit round sphere for $d\ge 1$. For every $n\ge 1$ and every smooth $g:S^d\to M_n^{++}$ with entrywise mean $\Sigma=\E g$,
+\begin{equation}\label{eq:main}
+ D(g\|\Sigma)\le\frac{1}{2d}\I(g),
+ \qquad
+ \alpha_c(\Delta_{S^d})=\alpha(\Delta_{S^d})=\lambda_1(\Delta_{S^d})=d.
+\end{equation}
+Equality in~\eqref{eq:main} holds if and only if $g$ is constant, and $d$ is sharp at every prescribed $\Sigma\in M_n^{++}$. Equivalently,
+\[
+ D(H_t g\|\Sigma)\le e^{-2dt}D(g\|\Sigma)\qquad\text{for all } t\ge 0,
+\]
+extending to every $g\in L_1(S^d;M_n^+)$ with $\Sigma\ne 0$.
+\end{theorem}
+
+The cases $d\ge 2$ are proved in Section~\ref{sec:bochner}, while $d=1$ is established in~\cite{Zhao26} (Section~\ref{subsec:upper-obstruction} reviews the circle mechanism, proves the equality characterization on $S^1$, and shows that the fixed-offset resolvent estimate already fails on $S^2$).
+
+The sharp scalar constant on the round sphere is therefore unchanged by matrix amplification. Our proof gives more than the linear inequality: a fourth-order term in the Bochner identity yields a quadratic remainder in the dissipation of Fisher information. The next theorem quantifies this remainder and gives a nonlinear entropy--information bound uniform in the matrix size.
+
+For $d\ge 2$, put
+\[
+ b_d:=\frac{4d-1}{2(d+2)^2},
+ \qquad
+ B_d:=\frac{2(d+1)}{(d+2)(d+3)},
+\]
+and let $b_d^*$ be the supremum of $b>0$ for which
+\[
+ D(g\|\E g)\le\frac{m}{b}\log\!\left(1+\frac{b\I(g)}{2dm}\right)
+\]
+holds for all $n\ge 1$ and smooth $g:S^d\to M_n^{++}$.
+
+\begin{theorem}[Nonlinear Fisher dissipation and the entropy--information bound]\label{thm:nonlinear}
+Let $S^d$ be the unit round sphere for $d\ge 2$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For every $n\ge 1$ and smooth $g:S^d\to M_n^{++}$ with mean $\Sigma=\E g$, mass $m=\tr\Sigma$, and heat flow $g_t=H_t g$,
+\begin{equation}\label{eq:riccati-main}
+\begin{aligned}
+ -\frac{\mathrm{d}}{\mathrm{d}t}\I(g_t)
+ &\ge 2d\,\I(g_t)+\frac{b_d}{m}\I(g_t)^2,\\
+ D(g\|\Sigma)
+ &\le\frac{m}{b_d}\log\!\left(1+\frac{b_d\I(g)}{2dm}\right),
+\end{aligned}
+\end{equation}
+with equality in the logarithmic bound if and only if $g$ is constant. In particular, $\I(g_t)\le e^{-2dt}\I(g)$ and the nonlinear contraction
+\begin{equation}\label{eq:nonlinear-decay}
+ 1-e^{-b_d D(g_t\|\Sigma)/m}
+ \le e^{-2dt}\bigl(1-e^{-b_d D(g\|\Sigma)/m}\bigr)
+\end{equation}
+holds for all $t\ge 0$ and extends to every $g\in L_1(S^d;M_n^+)$ with $\Sigma\ne 0$.
+\item Over all finite matrix sizes,
+\[
+ \frac{4d-1}{2(d+2)^2}=b_d\le b_d^*\le B_d=\frac{2(d+1)}{(d+2)(d+3)},
+ \qquad
+ \frac{b_d}{B_d}=\frac{(d+3)(4d-1)}{4(d+1)(d+2)}\to 1
+ \quad\text{as } d\to\infty.
+\]
+\item For every $n\ge 1$ and smooth $g:S^d\to M_n^{++}$ with pairwise commuting values $\{g(x):x\in S^d\}$ (in particular, for scalar densities),
+\begin{equation}\label{eq:scalar-endpoint}
+ D(g\|\Sigma)\le\frac{m}{B_d}\log\!\left(1+\frac{B_d\I(g)}{2dm}\right),
+\end{equation}
+with equality if and only if $g$ is constant; $B_d$ is sharp already for $n=1$.
+\end{enumerate}
+\end{theorem}
+
+Thus the linear CMLSI constant is completely settled for all $d\ge 1$, whereas the optimal noncommuting nonlinear coefficient $b_d^*\in[b_d,B_d]$ remains open for $d\ge 2$. For $d\ge 2$, the proof retains the full BKM inner product and combines a matrix Bochner identity (Proposition~\ref{prop:bochner}) with two fourth-order estimates from its joint convexity~\cite{Lieb73,CT14,CH16}: a trace-free tensor bound (Lemma~\ref{lem:tensor}) raising $d-1$ to $d$, and a coupled Gaussian fourth-moment bound (Lemma~\ref{lem:gaussian}) extracting $\frac{b_d}{m}\I(g_t)^2$. In the scalar case, Brigati, Dolbeault, and Simonov~\cite[Section~3.1, (3.1), (3.3), (3.4)]{BDS24} (see also~\cite{BDScorr24,DE20,DEL17}) obtained the same coefficient $b_d$ along the heat flow (see~\cite{WZ23} for gradient-based bounds in finite dimensions). Theorem~\ref{thm:nonlinear} preserves this full scalar heat-flow coefficient uniformly over arbitrary noncommuting matrices (with $b_d/B_d\to 1$) and sharpens the commuting global constant to $B_d$; writing $g=u^2$ ($\|u\|_2=1$) and taking $p>\max\{1,d/2\}$, \eqref{eq:scalar-endpoint} and Proposition~\ref{prop:coefficientbounds} characterize $\xi_p(dp/2)=dp/2$ precisely for $p\ge 1/B_d$ in~\cite[Lemma~12]{DEL14} without determining the full two-parameter transition curve.
+
+The lower dissipation estimates use only the dimension and a positive lower Ricci bound, and therefore extend to jointly convex $C^4$ $\Phi$-entropies~\cite{BE85,Chafai04,CT14,CH16} on closed Riemannian $d$-manifolds ($d\ge 2$) with $\Ric\ge\rho\,\langle\cdot,\cdot\rangle$ ($\rho>0$), giving the lower bound $\alpha_c(\Delta)\ge\Lambda:=\frac{d\rho}{d-1}$ (exponential decay rate $2\Lambda$) and the nonlinear bound with $b_d$ (Theorem~\ref{thm:curvature}). On the round sphere, first spherical harmonics identify the optimal linear constant. The sharp scalar nonlinear endpoint $B_d$ requires a separate argument, given in Appendix~\ref{app:scalar-endpoint}. As an application, consider a uniformly distributed direction $X_0$ on $S^d$ ($d\ge 2$) encoded in a finite-dimensional quantum memory $R$, while the direction diffuses with transition semigroup $e^{-t\Delta}$ and $R$ is left unchanged. Writing $\chi_t=I(X_t:R)$ for the Holevo information (cf.~\cite{CHT17}), Theorem~\ref{thm:holevo} yields
+\[
+ 1-e^{-b_d\chi_t}\le e^{-2dt}\bigl(1-e^{-b_d\chi_0}\bigr),
+\]
+strictly improving $e^{-2dt}\chi_0$ whenever $t>0$ and $\chi_0>0$, uniformly in memory dimension.
+
+This paper extends the authors' earlier sphere preprint (\texttt{arXiv:2611.21704}) by adding the positive-Ricci $\Phi$-entropy theorem, the direct nonlinear Fisher dissipation and Riccati remainder, the sharp commuting endpoint $B_d$, and nonlinear Holevo decay; the circle $S^1$ and quantum tori are treated via a Wirtinger--resolvent method in~\cite{Zhao26}. Section~\ref{sec:hessian} develops the matrix entropy calculus and fourth-order estimates; Section~\ref{sec:bochner} proves the Bochner identity, Theorem~\ref{thm:curvature}, and the higher-dimensional spherical bounds (Theorems~\ref{thm:main} and~\ref{thm:nonlinear}(i)--(ii)), then treats the circle $S^1$, the $S^2$ resolvent obstruction, and sphere products; Section~\ref{sec:domains-holevo} lifts the bounds to finite tracial and $L_1$ domains (including toric spheres), presents the Holevo decay theorem, spin-$\frac{1}{2}$ example, and matrix concentration remark, and states two open problems; Appendix~\ref{app:scalar-endpoint} proves Theorem~\ref{thm:nonlinear}(iii).
+
+\section{Matrix entropy calculus and fourth-order tensor estimates}\label{sec:hessian}
+
+We develop the Fr{\'e}chet differential calculus for matrix entropy and prove the two fourth-order tensor estimates driving Theorems~\ref{thm:main} and~\ref{thm:nonlinear}: the trace-free tensor estimate (Lemma~\ref{lem:tensor}) that lifts the linear rate from $d-1$ to $d$, and the coupled Gaussian fourth-moment bound (Lemma~\ref{lem:gaussian}) that extracts the full nonlinear term $b_d\I^2/m$. Throughout this section, fix $n\ge 1$ and write $I=I_n$.
+
+\subsection{Logarithmic derivatives and the BKM inner product}
+
+Define $\Phi(A):=\tr(A\log A)$ on $M_n^{++}\subset(M_n)_{\sa}$, and write $R_s=R_s(A):=(A+sI)^{-1}$ for $s\ge 0$. Recall the resolvent formula for the Fr{\'e}chet derivative of the matrix logarithm on $(M_n)_{\sa}$:
+\begin{equation}\label{eq:dlog}
+ (D\log)_A(X)
+ =\left.\frac{\mathrm{d}}{\mathrm{d}t}\log(A+tX)\right|_{t=0}
+ =\int_0^\infty R_s(A)XR_s(A)\,\mathrm{d}s,
+ \qquad X\in(M_n)_{\sa}.
+\end{equation}
+Denote the symmetric multilinear derivatives of $\Phi$ at $A\in M_n^{++}$ by
+\[
+ h_A:=D^2\Phi(A),\qquad T_A:=D^3\Phi(A),\qquad Q_A:=D^4\Phi(A).
+\]
+Since $D\Phi(A)[X]=\tr\bigl(X(\log A+I)\bigr)$, differentiating~\eqref{eq:dlog} via $DR_s(A)[Z]=-R_s Z R_s$ yields, for fixed $X,Y,Z,W\in(M_n)_{\sa}$,
+\begin{align}
+ h_A(X,Y)
+ &=\tr\bigl(X(D\log)_A(Y)\bigr)
+  =\int_0^\infty\tr(XR_sYR_s)\,\mathrm{d}s,
+  \label{eq:h-explicit}\\
+ T_A(X,Y,Z)
+ &=-\int_0^\infty\tr\bigl(XR_sYR_sZR_s+XR_sZR_sYR_s\bigr)\,\mathrm{d}s,
+  \label{eq:T-explicit}\\
+ Q_A(X,Y,Z,W)
+ &=\int_0^\infty\sum_{\pi\in S_3}
+   \tr\bigl(WR_sX_{\pi(1)}R_sX_{\pi(2)}R_sX_{\pi(3)}R_s\bigr)\,\mathrm{d}s,
+  \label{eq:Q-explicit}
+\end{align}
+where $(X_1,X_2,X_3)=(X,Y,Z)$. Trace cyclicity makes $h_A,T_A,Q_A$ completely symmetric and gives the base-point derivative rules (with $X,Y,Z,W$ fixed)
+\[
+ \left.\frac{\mathrm{d}}{\mathrm{d}t}h_{A+tZ}(X,Y)\right|_{t=0}=T_A(X,Y,Z),\qquad
+ \left.\frac{\mathrm{d}}{\mathrm{d}t}T_{A+tW}(X,Y,Z)\right|_{t=0}=Q_A(X,Y,Z,W).
+\]
+
+In a spectral decomposition $A=\sum_p\lambda_p P_p$, $(D\log)_A$ acts on spectral blocks by
+\[
+ (D\log)_A(X)=\sum_{p,q}\frac{1}{\ell(\lambda_p,\lambda_q)}P_p X P_q,
+ \qquad
+ \ell(s,t):=
+ \begin{cases}
+  \dfrac{s-t}{\log s-\log t}, & s\ne t,\\[6pt]
+  s, & s=t.
+ \end{cases}
+\]
+Thus $h_A$ is a positive definite real inner product on $(M_n)_{\sa}$, the BKM inner product, with norm $\|X\|_A^2:=h_A(X,X)$ and inverse~\cite{Lieb73}
+\[
+ (D\log)_A^{-1}(Z)=\int_0^1 A^u Z A^{1-u}\,\mathrm{d}u.
+\]
+
+This spectral formula highlights the analytical difference between commuting and noncommuting perturbations. If $[A,X]=0$, then $X$ is supported on the diagonal spectral blocks ($\lambda_p=\lambda_q$) where $\ell(\lambda_p,\lambda_p)=\lambda_p$, so
+\[
+ (D\log)_A(X)=A^{-1}X,
+ \qquad
+ h_A(X,X)=\tr(A^{-1}X^2);
+\]
+in the scalar case $n=1$ ($A=a>0$), the higher derivatives simplify to
+\[
+ h_a(x,y)=\frac{xy}{a},
+ \qquad
+ T_a(x,y,z)=-\frac{xyz}{a^2},
+ \qquad
+ Q_a(x,y,z,w)=\frac{2xyzw}{a^3}.
+\]
+When $[A,X]\ne 0$, however, each off-diagonal block $P_p X P_q$ ($\lambda_p\ne\lambda_q$) carries the logarithmic-mean weight $1/\ell(\lambda_p,\lambda_q)=\frac{\log\lambda_p-\log\lambda_q}{\lambda_p-\lambda_q}$, which depends on both eigenvalues and satisfies
+\[
+ \frac{2}{\lambda_p+\lambda_q}<\frac{1}{\ell(\lambda_p,\lambda_q)}<\frac{1}{\sqrt{\lambda_p\lambda_q}}.
+\]
+For a spatially varying matrix field $g:M\to M_n^{++}$, the spectral projections $P_p(x)$ generally rotate with $x\in M$, so the operator $(D\log)_g$ cannot be factored out of spatial derivatives as a scalar weight. Differentiating the Fisher energy density $\sum_i h_g(\partial_i g,\partial_i g)$ in space or along the heat flow therefore requires differentiating the base point $g$ of the inner product $h_g$ itself, which is precisely where the third- and fourth-order tensors $T_g$ and $Q_g$ arise in Section~\ref{sec:bochner}.
+
+The third derivative $T_A$ is uniquely represented by a symmetric bilinear map $c_A:(M_n)_{\sa}\times(M_n)_{\sa}\to(M_n)_{\sa}$ via
+\begin{equation}\label{eq:c}
+ h_A\bigl(c_A(X,Y),Z\bigr)=T_A(X,Y,Z)\qquad\text{for all } X,Y,Z\in(M_n)_{\sa}.
+\end{equation}
+Scaling $A\mapsto tA$ ($t>0$) gives $h_{tA}=t^{-1}h_A$; differentiating at $t=1$ and evaluating $(D\log)_A(A)=I$ yield the homogeneity identities
+\begin{equation}\label{eq:homogeneity}
+ h_A(A,A)=\tr A,\qquad
+ T_A(A,X,Y)=h_A\bigl(c_A(X,Y),A\bigr)=-h_A(X,Y).
+\end{equation}
+
+\subsection{Joint convexity and fourth-order tensor estimates}
+
+The operator-theoretic input is Lieb's joint convexity of the BKM quadratic form~\cite[Theorem~3]{Lieb73} (see also~\cite{CT14,CH16}).
+
+\begin{proposition}\label{prop:matrixconvex}
+The map $(A,X)\mapsto h_A(X,X)$ is jointly convex on $M_n^{++}\times(M_n)_{\sa}$.
+\end{proposition}
+
+\begin{proof}
+On $(M_n,\langle\cdot,\cdot\rangle_{\HS})$ with $\langle X,Y\rangle_{\HS}:=\tr(X^*Y)$, let $\mathsf{L}_A(X)=AX$, $\mathsf{R}_A(X)=XA$, and $M_\theta(A):=(1-\theta)\mathsf{L}_A+\theta\mathsf{R}_A$ ($\theta\in[0,1]$). Evaluating on spectral blocks $P_p M_n P_q$ yields
+\begin{equation}\label{eq:affineinverse}
+ (D\log)_A=\int_0^1 M_\theta(A)^{-1}\,\mathrm{d}\theta.
+\end{equation}
+For any positive invertible operator $B$ on a complex Hilbert space $\mathcal{H}$, completing the square gives
+\begin{equation}\label{eq:variational}
+ \langle X,B^{-1}X\rangle
+ =\sup_{Z\in\mathcal{H}}\bigl(2\operatorname{Re}\langle X,Z\rangle-\langle Z,BZ\rangle\bigr).
+\end{equation}
+Taking $B=M_\theta(A)$ makes the expression inside the supremum affine in $(A,X)$ for each fixed $Z$, so $(A,X)\mapsto\langle X,M_\theta(A)^{-1}X\rangle_{\HS}$ is jointly convex. Integrating over $\theta\in[0,1]$ in~\eqref{eq:affineinverse} proves the assertion.
+\end{proof}
+
+Joint convexity immediately implies the pairwise fourth-order bound~\cite[Theorem~3.3(e)]{CH16}.
+
+\begin{lemma}\label{lem:differential}
+Let $\Omega$ be an open convex subset of a finite-dimensional real inner-product space $\mathcal{V}$, and let $\Phi\in C^4(\Omega)$ have positive definite Hessian $h_A=D^2\Phi(A)$ such that $(A,X)\mapsto h_A(X,X)$ is jointly convex on $\Omega\times\mathcal{V}$. With $T_A=D^3\Phi(A)$, $Q_A=D^4\Phi(A)$, $\|X\|_A^2=h_A(X,X)$, and $c_A$ defined by $h_A(c_A(X,Y),Z)=T_A(X,Y,Z)$, every $A\in\Omega$ and $X,Y\in\mathcal{V}$ satisfy
+\begin{equation}\label{eq:fourth}
+ Q_A(X,X,Y,Y)\ge 2\|c_A(X,Y)\|_A^2\ge 0.
+\end{equation}
+In particular, \eqref{eq:fourth} holds for $\Phi(A)=\tr(A\log A)$ on $M_n^{++}$.
+\end{lemma}
+
+\begin{proof}
+Fix $A\in\Omega$, $X,Y\in\mathcal{V}$, and hold $Z:=c_A(X,Y)$ constant along $t\mapsto(A+tX,Y-tZ)$. Differentiating $\varphi(t):=h_{A+tX}(Y-tZ,Y-tZ)$ twice at $t=0$ and applying~\eqref{eq:c} gives
+\begin{align*}
+ 0\le\varphi''(0)
+ &=Q_A(X,X,Y,Y)-4T_A(X,Y,Z)+2h_A(Z,Z)\\
+ &=Q_A(X,X,Y,Y)-2\|c_A(X,Y)\|_A^2.\qedhere
+\end{align*}
+\end{proof}
+
+Combining~\eqref{eq:fourth} over $d$ spatial directions gives the trace-free tensor bound that upgrades the Ricci lower bound $\rho$ to $\frac{d\rho}{d-1}$.
+
+\begin{lemma}[Trace-free tensor estimate]\label{lem:tensor}
+Under the hypotheses of Lemma~\ref{lem:differential}, fix $A\in\Omega$, $d\ge 2$, and $X_1,\ldots,X_d\in\mathcal{V}$. Put
+\[
+ c_{ij}:=c_A(X_i,X_j),\qquad c_*:=\sum_{i=1}^d c_{ii},\qquad
+ c^0_{ij}:=c_{ij}-\frac{\delta_{ij}}{d}c_*.
+\]
+Then
+\begin{equation}\label{eq:tensor}
+ \sum_{i,j=1}^d\|c^0_{ij}\|_A^2
+ \le\frac{d-1}{2d}\sum_{i,j=1}^d Q_A(X_i,X_i,X_j,X_j).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Set $q_{ij}:=Q_A(X_i,X_i,X_j,X_j)$. Applying~\eqref{eq:fourth} to $(X_i+X_j,X_i-X_j)$ uses $c_A(X_i+X_j,X_i-X_j)=c_{ii}-c_{jj}$ and full symmetry of $Q_A$ to cancel odd cross-terms, giving
+\[
+ q_{ii}+q_{jj}-2q_{ij}\ge 2\|c_{ii}-c_{jj}\|_A^2.
+\]
+Summing over $1\le i<j\le d$ and using the identity
+\[
+ \sum_{1\le i<j\le d}\|c_{ii}-c_{jj}\|_A^2
+ =d\sum_{i=1}^d\|c_{ii}\|_A^2-\|c_*\|_A^2
+ =d\sum_{i=1}^d\|c^0_{ii}\|_A^2
+\]
+yields
+\[
+ 2d\sum_{i=1}^d\|c^0_{ii}\|_A^2
+ \le (d-1)\sum_{i=1}^d q_{ii}-2\sum_{1\le i<j\le d}q_{ij}.
+\]
+For $i\ne j$, Lemma~\ref{lem:differential} gives $2\|c_{ij}\|_A^2\le q_{ij}$, so adding $4d\sum_{i<j}\|c_{ij}\|_A^2\le 2d\sum_{i<j}q_{ij}$ gives
+\[
+ 2d\sum_{i,j=1}^d\|c^0_{ij}\|_A^2
+ \le(d-1)\left(\sum_{i=1}^d q_{ii}+2\sum_{1\le i<j\le d}q_{ij}\right)
+ =(d-1)\sum_{i,j=1}^d q_{ij}.
+\]
+Dividing by $2d$ proves~\eqref{eq:tensor}.
+\end{proof}
+
+For the logarithmic entropy $\Phi(A)=\tr(A\log A)$, averaging Lemma~\ref{lem:differential} against a standard Gaussian vector couples the trace-free tensor norm $\sum_{i,j}\|c^0_{ij}\|_A^2$ directly to the squared gradient energy $E^2/m_A$.
+
+\begin{lemma}[Coupled Gaussian fourth-moment bound]\label{lem:gaussian}
+Fix $A\in M_n^{++}$, $d\ge 1$, and $X_1,\ldots,X_d\in(M_n)_{\sa}$. Set
+\[
+\begin{gathered}
+ m_A:=\tr A,\qquad E:=\sum_{i=1}^d\|X_i\|_A^2,\\
+ c_{ij}:=c_A(X_i,X_j),\qquad c_*:=\sum_{i=1}^d c_{ii},\qquad
+ c^0_{ij}:=c_{ij}-\frac{\delta_{ij}}{d}c_*.
+\end{gathered}
+\]
+Then
+\begin{equation}\label{eq:gaussian}
+ 3\sum_{i,j=1}^d Q_A(X_i,X_i,X_j,X_j)
+ \ge 4\sum_{i,j=1}^d\|c^0_{ij}\|_A^2+\frac{2(d+2)}{d}\frac{E^2}{m_A}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $G=(G_1,\ldots,G_d)\sim\mathcal{N}(0,I_d)$ be a standard real Gaussian vector and set $F:=\sum_{i=1}^d G_i X_i$. Applying Lemma~\ref{lem:differential} pointwise to $(F,F)$ yields $Q_A(F,F,F,F)\ge 2\|c_A(F,F)\|_A^2$. Taking expectations over $G$, the fourth-moment identities $\E_G[G_i^4]=3$, $\E_G[G_i^2 G_j^2]=1$ ($i\ne j$), and complete symmetry of $Q_A$ give
+\[
+\begin{aligned}
+ \E_G\bigl[Q_A(F,F,F,F)\bigr]
+ &=3\sum_{i=1}^d Q_A(X_i,X_i,X_i,X_i)+3\sum_{i\ne j}Q_A(X_i,X_i,X_j,X_j)\\
+ &=3\sum_{i,j=1}^d Q_A(X_i,X_i,X_j,X_j).
+\end{aligned}
+\]
+On the right-hand side, expanding
+\[
+ c_A(F,F)=\sum_{i=1}^d G_i^2 c_{ii}+2\sum_{1\le i<j\le d}G_i G_j c_{ij}
+\]
+and computing expectations via $\E_G[G_i^4]=3$, $\E_G[G_i^2 G_j^2]=1$ ($i\ne j$), and vanishing of odd moments yields
+\begin{align*}
+ \E_G\bigl[\|c_A(F,F)\|_A^2\bigr]
+ &=3\sum_{i=1}^d\|c_{ii}\|_A^2+\sum_{i\ne j}h_A(c_{ii},c_{jj})+4\sum_{1\le i<j\le d}\|c_{ij}\|_A^2\\
+ &=2\sum_{i,j=1}^d\|c_{ij}\|_A^2+\|c_*\|_A^2
+  =2\sum_{i,j=1}^d\|c^0_{ij}\|_A^2+\frac{d+2}{d}\|c_*\|_A^2,
+\end{align*}
+where the last step uses the orthogonality $\sum_{i,j}\|c_{ij}\|_A^2=\sum_{i,j}\|c^0_{ij}\|_A^2+\frac{1}{d}\|c_*\|_A^2$. By homogeneity~\eqref{eq:homogeneity}, $h_A(c_*,A)=\sum_{i=1}^d T_A(A,X_i,X_i)=-E$ and $h_A(A,A)=m_A$, so Cauchy--Schwarz gives
+\[
+ \|c_*\|_A^2\ge\frac{h_A(c_*,A)^2}{h_A(A,A)}=\frac{E^2}{m_A}.
+\]
+Combining both sides yields~\eqref{eq:gaussian}.
+\end{proof}
+
+\begin{remark}\label{rem:sqrt}
+On $S^d$ ($d\ge 1$), $D(g\|\E g)$ cannot be bounded uniformly by any fixed multiple of the square-root Dirichlet integral $\int_{S^d}\sum_{i=1}^d\tr((\partial_i\sqrt{g})^2)\dd$, even at $n=2$. For $a,b>0$ with $a\ne b$, set
+\[
+ \Sigma=\begin{pmatrix}a & 0\\ 0 & b\end{pmatrix},\qquad
+ X=\begin{pmatrix}0 & 1\\ 1 & 0\end{pmatrix},\qquad
+ g_\varepsilon(x)=\Sigma+\varepsilon x_1 X\qquad (|\varepsilon|<\sqrt{ab}).
+\]
+Using $\E[x_1^2]=\frac{1}{d+1}$, $\E[|\grad x_1|^2]=\frac{d}{d+1}$, and $(D\sqrt{\,\cdot\,})_\Sigma(X)=X/(\sqrt{a}+\sqrt{b})$, second-order expansion gives
+\[
+ \lim_{\varepsilon\to 0}\frac{D(g_\varepsilon\|\Sigma)}{\int_{S^d}\sum_{i=1}^d\tr\bigl((\partial_i\sqrt{g_\varepsilon})^2\bigr)\dd}
+ =\frac{(\sqrt{a}+\sqrt{b})^2\log(a/b)}{2d(a-b)},
+\]
+which diverges like $\frac{1}{2d}\log(1/b)$ as $b\downarrow 0$ with $a=1$; cf.~\cite[Proposition~3.15]{GJLL25}.
+\end{remark}
+
+\section{Bochner identity, matrix Fisher dissipation, and sharp constants}\label{sec:bochner}
+
+We prove the Bochner identity and exact square completion once for closed Riemannian manifolds of dimension $d\ge 2$, deduce Theorem~\ref{thm:curvature} together with the higher-dimensional spherical bounds (Theorems~\ref{thm:main} for $d\ge 2$ and~\ref{thm:nonlinear}(i)--(ii)) and power-entropy corollaries, and then complete Theorem~\ref{thm:main} on the circle $S^1$ alongside the $S^2$ resolvent-offset obstruction and sphere-product corollary.
+
+\subsection{Bochner identity and exact square completion}\label{subsec:bochner-completion}
+
+Let $(M,\langle\cdot,\cdot\rangle)$ be a connected closed Riemannian manifold of dimension $d\ge 2$ with normalized volume measure $\mu$ and Levi--Civita connection $\nabla$; we follow standard conventions~\cite[Chapters~2, 4, 5, 7, 8]{Lee18}. In a local orthonormal frame $(e_i)_{i=1}^d$, write $\partial_i f:=e_i(f)$ (acting componentwise on vector- or matrix-valued fields) and
+\[
+ (\Hess f)_{ij}:=(\nabla\mathrm{d}f)(e_i,e_j)=\partial_i\partial_j f-(\nabla_{e_i}e_j)f,
+ \qquad
+ \Delta f:=-\Div(\grad f)=-\sum_{i=1}^d(\Hess f)_{ii},
+\]
+where $\Div X:=\sum_{i=1}^d\langle\nabla_{e_i}X,e_i\rangle$. On the closed manifold $M$, the divergence theorem~\cite[Problem~2-22(a)]{Lee18} gives
+\[
+ \int_M\sum_{i=1}^d(\nabla_i\alpha)_i\dd=0
+\]
+for every smooth real one-form $\alpha$, and contracting the Ricci commutation identity~\cite[Theorem~7.14]{Lee18} yields
+\begin{equation}\label{eq:ricci-comm}
+ \sum_{i=1}^d(\nabla_i\Hess f)_{ij}=-\partial_j\Delta f+\sum_{k=1}^d\Ric_{jk}\partial_k f,
+\end{equation}
+with $\Ric_{jk}=(d-1)\delta_{jk}$ on $S^d$~\cite[Theorem~8.34 and Proposition~8.36]{Lee18}.
+
+Let $\Omega\subset\mathcal{V}$ and $\Phi\in C^4(\Omega)$ satisfy the hypotheses of Lemma~\ref{lem:differential}, and let $f:M\to\Omega$ be smooth. For smooth $\mathcal{V}$-valued fields $A,B,C$ and a directional or time derivative $\partial$, the chain rule gives
+\begin{align}
+ \partial\bigl(h_f(A,B)\bigr)
+ &=T_f(\partial f,A,B)+h_f(\partial A,B)+h_f(A,\partial B),
+ \label{eq:prod-h}\\
+ \partial\bigl(T_f(A,B,C)\bigr)
+ &=Q_f(\partial f,A,B,C)+T_f(\partial A,B,C)+T_f(A,\partial B,C)+T_f(A,B,\partial C),
+ \label{eq:prod-T}
+\end{align}
+and similarly for covariant derivatives $\nabla_i$ on tensors. With $\E f:=\int_M f\dd$, define the $\Phi$-entropy, its Fisher information, and the frame-independent pointwise Hessian norm by
+\[
+\begin{gathered}
+ \Ent_\Phi(f):=\int_M\Phi(f)\dd-\Phi(\E f),
+ \qquad
+ \I_\Phi(f):=\int_M\sum_{i=1}^d\|\partial_i f\|_f^2\dd,\\
+ \|\Hess f\|_f^2:=\sum_{i,j=1}^d\|(\Hess f)_{ij}\|_f^2.
+\end{gathered}
+\]
+For $\Phi(A)=\tr(A\log A)$ and smooth $g:M\to M_n^{++}$, $\partial_i\log g=(D\log)_g(\partial_i g)$ and integration by parts give
+\begin{equation}\label{eq:Igradient}
+ \I(g)=\int_M\tr\bigl((\Delta g)\log g\bigr)\dd
+ =\int_M\sum_{i=1}^d\tr\bigl((\partial_i g)(\partial_i\log g)\bigr)\dd
+ =\int_M\sum_{i=1}^d\|\partial_i g\|_g^2\dd.
+\end{equation}
+
+Before deriving the matrix identity, it is helpful to recall how the dimensional factor $d/(d-1)$ arises in the classical scalar Bochner formula. With our positive Laplacian $\Delta=-\Div\grad$, any smooth scalar function $u:M\to\R$ satisfies the pointwise Bochner identity
+\[
+ -\frac{1}{2}\Delta|\grad u|^2
+ =|\Hess u|^2-\langle\grad u,\grad\Delta u\rangle+\Ric(\grad u,\grad u);
+\]
+integrating over the closed manifold $M$ yields
+\[
+ \int_M(\Delta u)^2\dd=\int_M|\Hess u|^2\dd+\int_M\Ric(\grad u,\grad u)\dd.
+\]
+Splitting the Hessian into its trace-free and trace parts via $\Hess u=\Hess^0 u-\frac{\Delta u}{d}\langle\cdot,\cdot\rangle$ gives $|\Hess u|^2=|\Hess^0 u|^2+\frac{1}{d}(\Delta u)^2$. Moving $\frac{1}{d}\int_M(\Delta u)^2\dd$ to the left-hand side leaves
+\[
+ \frac{d-1}{d}\int_M(\Delta u)^2\dd=\int_M|\Hess^0 u|^2\dd+\int_M\Ric(\grad u,\grad u)\dd,
+\]
+which produces the sharp Lichnerowicz factor $d/(d-1)$ (lifting $d-1$ to $d$ on $S^d$). In the nonlinear matrix entropy setting, the inner product $h_g$ in~\eqref{eq:Igradient} varies with the spatial point $x\in M$ through $g(x)$, so integrating by parts and differentiating along the heat flow generate additional cubic ($T_g$) and quartic ($Q_g$) contributions. Proposition~\ref{prop:bochner} and Theorem~\ref{thm:fisher-dissipation} show that the two mechanisms separate cleanly: the geometric rate $d\rho/(d-1)$ still originates from extracting the spatial trace $-\Delta f$ of $\Hess f$, while absorbing the noncommutative $T_f$ cross-term into a completed square against $\Hess^0 f$ leaves a fourth-order expression in $Q_f$ and $c^0$ controlled by Lemmas~\ref{lem:tensor} and~\ref{lem:gaussian}, which yields both positivity and the nonlinear remainder $b_d\I^2/m$.
+
+\begin{proposition}\label{prop:bochner}
+Let $M$ be a connected closed Riemannian manifold of dimension $d\ge 2$, and let $\Phi\in C^4(\Omega)$ have positive definite Hessian on an open convex set $\Omega\subset\mathcal{V}$. For every smooth $f:M\to\Omega$,
+\begin{equation}\label{eq:Tdiv}
+\begin{aligned}
+ \int_M\sum_{i=1}^d T_f(\Delta f,\partial_i f,\partial_i f)\dd
+ =\int_M\sum_{i,j=1}^d\Bigl(&2T_f\bigl((\Hess f)_{ij},\partial_i f,\partial_j f\bigr)\\
+  &+Q_f(\partial_i f,\partial_i f,\partial_j f,\partial_j f)\Bigr)\dd,
+\end{aligned}
+\end{equation}
+and
+\begin{equation}\label{eq:bochner}
+\begin{aligned}
+ \int_M\|\Delta f\|_f^2\dd
+ &=\int_M\sum_{j,k=1}^d\Ric_{jk}h_f(\partial_j f,\partial_k f)\dd
+  +\int_M\|\Hess f\|_f^2\dd\\
+ &\quad+\int_M\sum_{i,j=1}^d\Bigl(3T_f\bigl((\Hess f)_{ij},\partial_i f,\partial_j f\bigr)
+   +Q_f(\partial_i f,\partial_i f,\partial_j f,\partial_j f)\Bigr)\dd.
+\end{aligned}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Define the smooth real one-form
+\[
+ \eta(X):=\sum_{j=1}^d T_f\bigl(\mathrm{d}f(X),\partial_j f,\partial_j f\bigr),
+ \qquad
+ \eta_i=\sum_{j=1}^d T_f(\partial_i f,\partial_j f,\partial_j f).
+\]
+By~\eqref{eq:prod-T}, symmetry of $T_f$, and $\sum_{i=1}^d(\Hess f)_{ii}=-\Delta f$,
+\[
+\begin{aligned}
+ \Div(\eta^\sharp)=\sum_{i=1}^d(\nabla_i\eta)_i
+ &=\sum_{i,j=1}^d Q_f(\partial_i f,\partial_i f,\partial_j f,\partial_j f)
+   -\sum_{i=1}^d T_f(\Delta f,\partial_i f,\partial_i f)\\
+ &\quad+2\sum_{i,j=1}^d T_f\bigl((\Hess f)_{ij},\partial_i f,\partial_j f\bigr).
+\end{aligned}
+\]
+Integrating over $M$ yields~\eqref{eq:Tdiv}.
+
+Next define the smooth real one-forms
+\[
+ \zeta(X):=h_f\bigl(\Delta f,\mathrm{d}f(X)\bigr),\qquad
+ \xi(X):=\sum_{j=1}^d h_f\bigl(\partial_j f,(\Hess f)(X,e_j)\bigr).
+\]
+By~\eqref{eq:prod-h} and~\eqref{eq:ricci-comm},
+\begin{align}
+ \Div(\zeta^\sharp)
+ &=\sum_{i=1}^d T_f(\Delta f,\partial_i f,\partial_i f)
+   +\sum_{i=1}^d h_f(\partial_i\Delta f,\partial_i f)
+   -\|\Delta f\|_f^2,
+  \label{eq:div-zeta}\\
+ \Div(\xi^\sharp)
+ &=\sum_{i,j=1}^d T_f\bigl((\Hess f)_{ij},\partial_i f,\partial_j f\bigr)
+   +\|\Hess f\|_f^2\notag\\
+ &\quad-\sum_{j=1}^d h_f(\partial_j f,\partial_j\Delta f)
+   +\sum_{j,k=1}^d\Ric_{jk}h_f(\partial_j f,\partial_k f).\notag
+\end{align}
+Adding these two identities cancels $\pm\sum_{j=1}^d h_f(\partial_j f,\partial_j\Delta f)$; integrating over $M$ and substituting~\eqref{eq:Tdiv} proves~\eqref{eq:bochner}.
+\end{proof}
+
+We now separate the trace and trace-free parts in the tangent indices. Set
+\[
+ (\Hess^0 f)_{ij}:=(\Hess f)_{ij}+\frac{\delta_{ij}}{d}\Delta f,\qquad
+ c_{ij}:=c_f(\partial_i f,\partial_j f),\qquad
+ c^0_{ij}:=c_{ij}-\frac{\delta_{ij}}{d}\sum_{\ell=1}^d c_{\ell\ell},
+\]
+write $\|\Hess^0 f\|_f^2:=\sum_{i,j=1}^d\|(\Hess^0 f)_{ij}\|_f^2$, and define the dimensional constants
+\[
+ \beta_d:=\frac{2d+1}{2(d+2)},\qquad
+ \gamma_d:=\frac{4d-1}{8(d+2)^2}>0.
+\]
+Since $c(X,Y):=c_f\bigl(\mathrm{d}f(X),\mathrm{d}f(Y)\bigr)$ is a symmetric $\mathcal{V}$-valued covariant $2$-tensor, the trace-free tensors $\Hess^0 f$ and $c^0$ and their contractions are independent of the local orthonormal frame (cf.~\cite[Section~3]{DE20} in the scalar case).
+
+\begin{theorem}\label{thm:fisher-dissipation}
+Let $M$ be a connected closed Riemannian manifold of dimension $d\ge 2$, let $\Phi\in C^4(\Omega)$ satisfy the hypotheses of Lemma~\ref{lem:differential}, and let $f:M\to\Omega$ be smooth with heat evolution $f_t=H_t f$. Then, at $t=0^+$ (and hence at every $t\ge 0$ with $f$ replaced by $f_t$),
+\begin{equation}\label{eq:exactcompletion}
+\begin{aligned}
+ &-\left.\frac{1}{2}\frac{\mathrm{d}}{\mathrm{d}t}\I_\Phi(f_t)\right|_{t=0^+}
+  -\frac{d}{d-1}\int_M\sum_{j,k=1}^d\Ric_{jk}h_f(\partial_j f,\partial_k f)\dd\\
+ &\qquad=\frac{d}{d-1}\int_M\sum_{i,j=1}^d\bigl\|(\Hess^0 f)_{ij}+\beta_d c^0_{ij}\bigr\|_f^2\dd\\
+ &\qquad\quad+\frac{d}{2(d+2)}\int_M\sum_{i,j=1}^d Q_f(\partial_i f,\partial_i f,\partial_j f,\partial_j f)\dd
+  -\frac{d\beta_d^2}{d-1}\int_M\sum_{i,j=1}^d\|c^0_{ij}\|_f^2\dd.
+\end{aligned}
+\end{equation}
+Consequently,
+\begin{equation}\label{eq:bochnerlower}
+\begin{aligned}
+ &-\left.\frac{1}{2}\frac{\mathrm{d}}{\mathrm{d}t}\I_\Phi(f_t)\right|_{t=0^+}
+  -\frac{d}{d-1}\int_M\sum_{j,k=1}^d\Ric_{jk}h_f(\partial_j f,\partial_k f)\dd\\
+ &\qquad\ge\int_M\sum_{i,j=1}^d\left(
+   \frac{d}{d-1}\bigl\|(\Hess^0 f)_{ij}+\beta_d c^0_{ij}\bigr\|_f^2
+   +\gamma_d Q_f(\partial_i f,\partial_i f,\partial_j f,\partial_j f)\right)\dd\ge 0.
+\end{aligned}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Because $f_t$ is a heat-kernel average of $f$, $f_t(M)\subset\overline{\operatorname{conv}}(f(M))\subset\Omega$ for all $t\ge 0$, justifying differentiation under the integral in a time-independent local frame. For this proof, abbreviate
+\[
+ \mathcal{C}:=\int_M\sum_{i,j=1}^d T_f\bigl((\Hess f)_{ij},\partial_i f,\partial_j f\bigr)\dd,
+ \qquad
+ \mathcal{W}:=\int_M\sum_{i,j=1}^d Q_f(\partial_i f,\partial_i f,\partial_j f,\partial_j f)\dd.
+\]
+Using $\partial_t f_t=-\Delta f_t$, \eqref{eq:prod-h}, the integral of~\eqref{eq:div-zeta}, and~\eqref{eq:Tdiv} yields
+\begin{equation}\label{eq:J}
+\begin{aligned}
+ -\left.\frac{1}{2}\frac{\mathrm{d}}{\mathrm{d}t}\I_\Phi(f_t)\right|_{t=0^+}
+ &=\int_M\|\Delta f\|_f^2\dd-\frac{1}{2}\int_M\sum_{i=1}^d T_f(\Delta f,\partial_i f,\partial_i f)\dd\\
+ &=\int_M\|\Delta f\|_f^2\dd-\mathcal{C}-\frac{1}{2}\mathcal{W}.
+\end{aligned}
+\end{equation}
+
+Since $(\Hess f)_{ij}=(\Hess^0 f)_{ij}-\frac{\delta_{ij}}{d}\Delta f$ and $\sum_{i=1}^d(\Hess^0 f)_{ii}=0$, orthogonality of the trace and trace-free parts gives
+\begin{equation}\label{eq:Hessian-zero}
+ \int_M\|\Hess f\|_f^2\dd
+ =\int_M\|\Hess^0 f\|_f^2\dd+\frac{1}{d}\int_M\|\Delta f\|_f^2\dd.
+\end{equation}
+For the cross-term, $\sum_{i=1}^d(\Hess^0 f)_{ii}=0$ lets us replace $c^0_{ij}$ by $c_{ij}=c_f(\partial_i f,\partial_j f)$, so~\eqref{eq:c} and~\eqref{eq:Tdiv} give
+\begin{align}
+ \int_M\sum_{i,j=1}^d h_f\bigl((\Hess^0 f)_{ij},c^0_{ij}\bigr)\dd
+ &=\int_M\sum_{i,j=1}^d h_f\Bigl((\Hess f)_{ij}+\frac{\delta_{ij}}{d}\Delta f,c_{ij}\Bigr)\dd\notag\\
+ &=\mathcal{C}+\frac{1}{d}\int_M\sum_{i=1}^d T_f(\Delta f,\partial_i f,\partial_i f)\dd
+  =\frac{d+2}{d}\mathcal{C}+\frac{1}{d}\mathcal{W}.
+ \label{eq:interterm}
+\end{align}
+
+Substituting~\eqref{eq:Hessian-zero} into the Bochner identity~\eqref{eq:bochner} yields
+\[
+ \frac{d-1}{d}\int_M\|\Delta f\|_f^2\dd
+ =\int_M\sum_{j,k=1}^d\Ric_{jk}h_f(\partial_j f,\partial_k f)\dd
+  +\int_M\|\Hess^0 f\|_f^2\dd
+  +3\mathcal{C}+\mathcal{W}.
+\]
+Eliminating $\int_M\|\Delta f\|_f^2\dd$ from~\eqref{eq:J} gives
+\begin{align*}
+ -\left.\frac{1}{2}\frac{\mathrm{d}}{\mathrm{d}t}\I_\Phi(f_t)\right|_{t=0^+}
+ &-\frac{d}{d-1}\int_M\sum_{j,k=1}^d\Ric_{jk}h_f(\partial_j f,\partial_k f)\dd\\
+ &=\frac{d}{d-1}\int_M\|\Hess^0 f\|_f^2\dd
+  +\frac{2d+1}{d-1}\mathcal{C}
+  +\frac{d+1}{2(d-1)}\mathcal{W}.
+\end{align*}
+On the other hand, expanding the square and applying~\eqref{eq:interterm} yields
+\[
+ \int_M\sum_{i,j=1}^d\bigl\|(\Hess^0 f)_{ij}+\beta_d c^0_{ij}\bigr\|_f^2\dd
+ =\int_M\|\Hess^0 f\|_f^2\dd
+  +\beta_d^2\int_M\sum_{i,j=1}^d\|c^0_{ij}\|_f^2\dd
+  +2\beta_d\left(\frac{d+2}{d}\mathcal{C}+\frac{1}{d}\mathcal{W}\right).
+\]
+Since $\beta_d=\frac{2d+1}{2(d+2)}$ satisfies
+\[
+ \frac{2d+1}{d-1}-\frac{2\beta_d(d+2)}{d-1}=0,
+ \qquad
+ \frac{d+1}{2(d-1)}-\frac{2\beta_d}{d-1}=\frac{d}{2(d+2)},
+\]
+the $\mathcal{C}$ term cancels and yields~\eqref{eq:exactcompletion}. Finally, applying Lemma~\ref{lem:tensor} pointwise bounds
+\[
+ \int_M\sum_{i,j=1}^d\|c^0_{ij}\|_f^2\dd\le\frac{d-1}{2d}\mathcal{W},
+\]
+leaving the positive coefficient
+\[
+ \frac{d}{2(d+2)}-\frac{\beta_d^2}{2}=\frac{4d-1}{8(d+2)^2}=\gamma_d>0
+\]
+in front of $\mathcal{W}$ and proving~\eqref{eq:bochnerlower}.
+\end{proof}
+
+\subsection{Positive Ricci curvature and the sharp spherical bounds}\label{subsec:proofs-main}
+
+\begin{theorem}[Positive Ricci curvature and $\Phi$-entropies]\label{thm:curvature}
+Let $(M,\langle\cdot,\cdot\rangle)$ be a connected closed Riemannian manifold of dimension $d\ge 2$ satisfying $\Ric\ge\rho\,\langle\cdot,\cdot\rangle$ for some $\rho>0$, and set $\Lambda:=\frac{d\rho}{d-1}$ and $b_d:=\frac{4d-1}{2(d+2)^2}$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If $\Omega\subset\mathcal{V}$ and $\Phi\in C^4(\Omega)$ satisfy the hypotheses of Lemma~\ref{lem:differential}, then for every smooth $f:M\to\Omega$ and every $t\ge 0$,
+\begin{equation}\label{eq:general-phi}
+\begin{gathered}
+ 2\Lambda\,\Ent_\Phi(f)\le\I_\Phi(f),\\
+ \Ent_\Phi(H_t f)\le e^{-2\Lambda t}\Ent_\Phi(f),
+ \qquad
+ \I_\Phi(H_t f)\le e^{-2\Lambda t}\I_\Phi(f).
+\end{gathered}
+\end{equation}
+\item For $\Phi(A)=\tr(A\log A)$ on $M_n^{++}$, every $n\ge 1$, every smooth $g:M\to M_n^{++}$ with $m=\tr(\E g)$, and every $t\ge 0$,
+\begin{equation}\label{eq:general-log}
+\begin{aligned}
+ D(g\|\E g)&\le\frac{m}{b_d}\log\!\left(1+\frac{b_d\I(g)}{2\Lambda m}\right),\\
+ -\frac{\mathrm{d}}{\mathrm{d}t}\I(H_t g)
+ &\ge 2\Lambda\I(H_t g)+\frac{b_d}{m}\I(H_t g)^2.
+\end{aligned}
+\end{equation}
+In particular, $\alpha_c(\Delta)\ge d\rho/(d-1)$, and equality in the linear inequality $2\Lambda D(g\|\E g)\le\I(g)$ holds if and only if $g$ is constant.
+\end{enumerate}
+The dimensional factor $d/(d-1)$ in this lower bound is sharp over this class of manifolds, as witnessed by round spheres $S^d$ ($\rho=d-1$, $\Lambda=d$).
+\end{theorem}
+
+\begin{proof}
+For~(i), let $f_t=H_t f$. As $t\to\infty$, $f_t\to\E f$ smoothly, and differentiating gives $\frac{\mathrm{d}}{\mathrm{d}t}\Ent_\Phi(f_t)=-\I_\Phi(f_t)$ (cf.~\cite[Proposition~1]{Chafai04}). Because $\Ric\ge\rho\,\langle\cdot,\cdot\rangle$, Theorem~\ref{thm:fisher-dissipation} yields
+\[
+ -\frac{1}{2}\frac{\mathrm{d}}{\mathrm{d}t}\I_\Phi(f_t)\ge\Lambda\I_\Phi(f_t),
+\]
+so Gr{\"o}nwall's lemma gives $\I_\Phi(f_t)\le e^{-2\Lambda t}\I_\Phi(f)$. Integrating $-\frac{\mathrm{d}}{\mathrm{d}t}\Ent_\Phi(f_t)=\I_\Phi(f_t)$ over $[0,\infty)$ yields $2\Lambda\,\Ent_\Phi(f)\le\I_\Phi(f)$, and Gr{\"o}nwall's lemma gives $\Ent_\Phi(f_t)\le e^{-2\Lambda t}\Ent_\Phi(f)$, proving~\eqref{eq:general-phi}.
+
+For~(ii), set $\Phi(A)=\tr(A\log A)$, $g_t=H_t g$, $\I(t):=\I(g_t)$, and $E_t(x):=\sum_{i=1}^d\|\partial_i g_t(x)\|_{g_t(x)}^2$. Along $g_t$, abbreviate
+\[
+ \mathcal{W}_t:=\int_M\sum_{i,j=1}^d Q_{g_t}(\partial_i g_t,\partial_i g_t,\partial_j g_t,\partial_j g_t)\dd,
+ \qquad
+ \mathcal{N}_t:=\int_M\sum_{i,j=1}^d\|c^0_{ij}(g_t)\|_{g_t}^2\dd.
+\]
+Define the positive dimensional weights
+\[
+ u_d:=\frac{d(4d^2+4d+19)}{8(d+2)^3}>0,\qquad
+ v_d:=\frac{3d(4d-1)}{8(d+2)^3}>0.
+\]
+Direct algebraic verification gives
+\[
+ u_d+v_d=\frac{d}{2(d+2)},\qquad
+ \frac{2d}{d-1}u_d+\frac{4}{3}v_d=\frac{d\beta_d^2}{d-1},\qquad
+ \frac{2(d+2)}{3d}v_d=\frac{4d-1}{4(d+2)^2}=\frac{b_d}{2}.
+\]
+Consequently, the last two terms in~\eqref{eq:exactcompletion} split identically as
+\begin{equation}\label{eq:uv-split}
+\begin{aligned}
+ \frac{d}{2(d+2)}\mathcal{W}_t-\frac{d\beta_d^2}{d-1}\mathcal{N}_t
+ &=u_d\!\left(\mathcal{W}_t-\frac{2d}{d-1}\mathcal{N}_t\right)\\
+ &\quad+v_d\!\left(\mathcal{W}_t-\frac{4}{3}\mathcal{N}_t-\frac{2(d+2)}{3d}\int_M\frac{E_t(x)^2}{\tr g_t(x)}\dd\right)\\
+ &\quad+\frac{b_d}{2}\left(\int_M\frac{E_t(x)^2}{\tr g_t(x)}\dd-\frac{\I(t)^2}{m}\right)
+  +\frac{b_d}{2m}\I(t)^2.
+\end{aligned}
+\end{equation}
+The first three terms on the right-hand side of~\eqref{eq:uv-split} are nonnegative by Lemma~\ref{lem:tensor}, Lemma~\ref{lem:gaussian}, and Cauchy--Schwarz on $(M,\mu)$ (using~\eqref{eq:Igradient} and $\int_M\tr g_t\dd=m$), respectively. Substituting~\eqref{eq:uv-split} into~\eqref{eq:exactcompletion} and using $\Ric\ge\rho\,\langle\cdot,\cdot\rangle$ yields
+\begin{equation}\label{eq:riccati-exact}
+\begin{aligned}
+ -\frac{1}{2}\I'(t)-\Lambda\I(t)-\frac{b_d}{2m}\I(t)^2
+ &\ge\frac{d}{d-1}\int_M\sum_{i,j=1}^d\bigl\|(\Hess^0 g_t)_{ij}+\beta_d c^0_{ij}(g_t)\bigr\|_{g_t}^2\dd\\
+ &\quad+u_d\!\left(\mathcal{W}_t-\frac{2d}{d-1}\mathcal{N}_t\right)\\
+ &\quad+v_d\!\left(\mathcal{W}_t-\frac{4}{3}\mathcal{N}_t-\frac{2(d+2)}{3d}\int_M\frac{E_t^2}{\tr g_t}\dd\right)\\
+ &\quad+\frac{b_d}{2}\left(\int_M\frac{E_t^2}{\tr g_t}\dd-\frac{\I(t)^2}{m}\right)\ge 0,
+\end{aligned}
+\end{equation}
+establishing the Riccati inequality in~\eqref{eq:general-log}.
+
+Setting $K_\Lambda(s):=\frac{m}{b_d}\log\bigl(1+\frac{b_d s}{2\Lambda m}\bigr)$ and $\delta(t):=-\I'(t)-2\Lambda\I(t)-\frac{b_d}{m}\I(t)^2\ge 0$, we compute
+\[
+ -\frac{\mathrm{d}}{\mathrm{d}t}K_\Lambda(\I(t))
+ =\I(t)+\frac{\delta(t)}{2\Lambda+(b_d/m)\I(t)}.
+\]
+Integrating over $[0,\infty)$ (using $\I(t)\to 0$ and $D(g\|\E g)=\int_0^\infty\I(t)\,\mathrm{d}t$) yields
+\begin{equation}\label{eq:delta-integral}
+ \frac{m}{b_d}\log\!\left(1+\frac{b_d\I(g)}{2\Lambda m}\right)-D(g\|\E g)
+ =\int_0^\infty\frac{\delta(t)}{2\Lambda+(b_d/m)\I(t)}\,\mathrm{d}t\ge 0,
+\end{equation}
+proving~\eqref{eq:general-log}. Because $\log(1+x)<x$ for all $x>0$, equality in the linear inequality $2\Lambda D(g\|\E g)\le\I(g)$ forces $\I(g)=0$, hence $g$ is constant. Finally, putting $y(t):=\frac{1}{m}D(g_t\|\E g)$, exponentiating the entropy bound gives
+\[
+ y'(t)=-\frac{1}{m}\I(t)\le -\frac{2\Lambda}{b_d}\bigl(e^{b_d y(t)}-1\bigr);
+\]
+hence $z(t):=1-e^{-b_d y(t)}$ satisfies
+\begin{equation}\label{eq:z-ode}
+ z'(t)=b_d e^{-b_d y(t)}y'(t)\le -2\Lambda\bigl(1-e^{-b_d y(t)}\bigr)=-2\Lambda z(t),
+\end{equation}
+and Gr{\"o}nwall's lemma gives the nonlinear contraction
+\begin{equation}\label{eq:general-nonlinear-decay}
+ 1-e^{-b_d D(H_t g\|\E g)/m}\le e^{-2\Lambda t}\bigl(1-e^{-b_d D(g\|\E g)/m}\bigr)
+\end{equation}
+for all $t\ge 0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorems~\ref{thm:main} \textup{($d\ge 2$)} and~\ref{thm:nonlinear}\textup{(i)}]
+Specializing Theorem~\ref{thm:curvature} and~\eqref{eq:general-nonlinear-decay} to $M=S^d$ ($d\ge 2$, $\rho=d-1$, $\Lambda=d$) yields the lower bound $\alpha_c(\Delta_{S^d})\ge d$, the linear inequality~\eqref{eq:main} and exponential decay $D(H_t g\|\Sigma)\le e^{-2dt}D(g\|\Sigma)$ (using $\log(1+x)\le x$ and concavity of $u\mapsto 1-e^{-b_d u}$), together with~\eqref{eq:riccati-main}--\eqref{eq:nonlinear-decay} and $\I(g_t)\le e^{-2dt}\I(g)$ for smooth $g:S^d\to M_n^{++}$. For the matching upper bound at any prescribed $\Sigma\in M_n^{++}$, the first-harmonic perturbation $g_\varepsilon(x):=(1+\varepsilon x_1)\Sigma$ ($|\varepsilon|<1$) has $\E g_\varepsilon=\Sigma$, $\Delta x_1=dx_1$, $\E[x_1^2]=1/(d+1)$, and $H_t g_\varepsilon=g_{\varepsilon e^{-dt}}$; second-order expansion gives
+\[
+ D(g_\varepsilon\|\Sigma)=\frac{m\varepsilon^2}{2(d+1)}+O(\varepsilon^4),
+ \qquad
+ \I(g_\varepsilon)=\frac{dm\varepsilon^2}{d+1}+O(\varepsilon^4),
+\]
+establishing $\alpha_c(\Delta_{S^d})=\alpha(\Delta_{S^d})=\lambda_1(\Delta_{S^d})=d$ and optimality of the decay rate $2d$. The extension of~\eqref{eq:nonlinear-decay} (and hence of $D(H_t g\|\Sigma)\le e^{-2dt}D(g\|\Sigma)$) to $L_1(S^d;M_n^+)$ is proved in Proposition~\ref{prop:matrix-domain}.
+
+To prove the equality characterization in the logarithmic bound of~\eqref{eq:riccati-main} on $S^d$ ($d\ge 2$), suppose for contradiction that a nonconstant smooth $g:S^d\to M_n^{++}$ attains equality. By~\eqref{eq:delta-integral} and continuity of $\delta(t)$ on $[0,\infty)$, we have $\delta(t)=0$ for all $t\ge 0$. Hence every nonnegative term on the right-hand side of~\eqref{eq:riccati-exact} vanishes identically for all $t\ge 0$. In particular, for every $t\ge 0$:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $(\Hess^0 g_t)_{ij}+\beta_d c^0_{ij}(g_t)=0$ pointwise on $S^d$, so $\beta_d^2\mathcal{N}_t=\int_{S^d}\|\Hess^0 g_t\|_{g_t}^2\dd$;
+\item simultaneously,
+\[
+\begin{gathered}
+ \mathcal{W}_t=\frac{2d}{d-1}\mathcal{N}_t,
+ \qquad
+ \mathcal{W}_t=\frac{4}{3}\mathcal{N}_t+\frac{2(d+2)}{3d}\int_{S^d}\frac{E_t^2}{\tr g_t}\dd,\\
+ \int_{S^d}\frac{E_t^2}{\tr g_t}\dd=\frac{\I(t)^2}{m},
+\end{gathered}
+\]
+which eliminate $\mathcal{W}_t$ to give
+\begin{equation}\label{eq:rigid-N}
+ \mathcal{N}_t=\frac{d-1}{dm}\I(t)^2.
+\end{equation}
+\end{enumerate}
+Expand $g_t=H_t g$ in the spherical-harmonic decomposition $g_t=\Sigma+\sum_{k=1}^\infty e^{-\lambda_k t}\psi_k$, where $\Delta\psi_k=\lambda_k\psi_k$ with $\lambda_k=k(k+d-1)$, and let $k_0\ge 1$ be the smallest index with $\psi_{k_0}\not\equiv 0$. As $t\to\infty$, $g_t=\Sigma+e^{-\lambda_{k_0}t}\psi_{k_0}+O_{C^2}(e^{-\lambda_{k_0+1}t})$, so integrating by parts with the constant operator $(D\log)_\Sigma$ gives
+\[
+ D(g_t\|\Sigma)=\frac{1}{2}e^{-2\lambda_{k_0}t}\int_{S^d}\|\psi_{k_0}\|_\Sigma^2\dd+o(e^{-2\lambda_{k_0}t}),
+ \qquad
+ \I(t)=\lambda_{k_0}e^{-2\lambda_{k_0}t}\int_{S^d}\|\psi_{k_0}\|_\Sigma^2\dd+o(e^{-2\lambda_{k_0}t}).
+\]
+On the other hand, $\delta(s)=0$ for all $s\ge t$ integrates on $[t,\infty)$ to $D(g_t\|\Sigma)=\frac{m}{b_d}\log\bigl(1+\frac{b_d\I(t)}{2dm}\bigr)$, forcing $\I(t)/D(g_t\|\Sigma)\to 2d$ as $t\to\infty$, and therefore $\lambda_{k_0}=d$ and $k_0=1$. Since every first spherical harmonic $\psi_1$ is the restriction of a linear map on $\R^{d+1}$, its spherical Hessian satisfies $(\Hess\psi_1)_{ij}=-\delta_{ij}\psi_1$, so $\Hess^0\psi_1\equiv 0$. Consequently, $\|\Hess^0 g_t\|_{C^0}=O(e^{-\lambda_2 t})=O(e^{-2(d+1)t})$, and (a) gives $\mathcal{N}_t=O(e^{-4(d+1)t})=o(e^{-4dt})$. This contradicts~\eqref{eq:rigid-N}, whose right-hand side is $\frac{d-1}{dm}\I_0^2 e^{-4dt}+o(e^{-4dt})$ with $\I_0:=d\int_{S^d}\|\psi_1\|_\Sigma^2\dd>0$. Thus equality in~\eqref{eq:riccati-main}---and hence in~\eqref{eq:main}---holds if and only if $g$ is constant.
+\end{proof}
+
+We immediately test how close the nonlinear coefficient $b_d$ is to the optimal global constant $b_d^*$, proving Theorem~\ref{thm:nonlinear}(ii) and the $n=1$ upper bound for Theorem~\ref{thm:nonlinear}(iii).
+
+\begin{proposition}\label{prop:coefficientbounds}
+For every $d\ge 2$, $b_d\le b_d^*\le B_d=\frac{2(d+1)}{(d+2)(d+3)}$ with $b_d/B_d\to 1$ as $d\to\infty$. For every $b>B_d$, the logarithmic inequality with coefficient $b$ fails already for smooth scalar densities on $S^d$.
+\end{proposition}
+
+\begin{proof}
+The lower bound $b_d\le b_d^*$ is Theorem~\ref{thm:nonlinear}(i), and $b_d/B_d=\frac{(d+3)(4d-1)}{4(d+1)(d+2)}\to 1$ as $d\to\infty$. For the upper bound, set $k_0:=d+1$ and $z:=x_1$ on $S^d\subset\R^{k_0}$, and consider the mean-one scalar perturbation
+\[
+ g_\varepsilon(x):=1+\varepsilon z+\frac{k_0}{2(k_0+1)}\varepsilon^2\left(z^2-\frac{1}{k_0}\right),
+\]
+strictly positive for small $|\varepsilon|$. Using $\E[z^2]=\frac{1}{k_0}$, $\E[z^4]=\frac{3}{k_0(k_0+2)}$, and $|\grad z|^2=1-z^2$, expanding at $\varepsilon=0$ yields
+\begin{align*}
+ D(g_\varepsilon\|1)
+ &=\frac{\varepsilon^2}{2k_0}+\frac{k_0+3}{4k_0(k_0+2)(k_0+1)^2}\varepsilon^4+O(\varepsilon^6),\\
+ \I(g_\varepsilon)
+ &=\frac{d\varepsilon^2}{k_0}+\frac{d}{k_0(k_0+1)^2}\varepsilon^4+O(\varepsilon^6),
+\end{align*}
+so
+\[
+ \I(g_\varepsilon)-2dD(g_\varepsilon\|1)
+ =\frac{d}{2k_0(k_0+1)(k_0+2)}\varepsilon^4+O(\varepsilon^6).
+\]
+Exponentiating the logarithmic bound with coefficient $b$ gives $\I\ge 2dD+dbD^2+O(D^3)$; since $D(g_\varepsilon\|1)^2=\frac{\varepsilon^4}{4k_0^2}+O(\varepsilon^6)$, comparing $\varepsilon^4$ coefficients forces $b\le\frac{2k_0}{(k_0+1)(k_0+2)}=B_d$.
+\end{proof}
+
+Proposition~\ref{prop:coefficientbounds} shows that no coefficient $b>B_d$ can hold even for scalar densities. The complementary direction---that $b=B_d$ holds globally for scalar densities and hence, by simultaneous diagonalization, for pairwise commuting matrix fields (Theorem~\ref{thm:nonlinear}(iii))---cannot be deduced from Lemma~\ref{lem:gaussian} and is proved separately in Appendix~\ref{app:scalar-endpoint} via spherical rearrangement and an ODE rigidity argument.
+
+We conclude this subsection with complete power-entropy inequalities deduced from Theorem~\ref{thm:curvature}(i).
+
+\begin{corollary}\label{cor:powers}
+Let $1<p\le 2$ and let $(M,\mu)$ and $\Lambda=\frac{d\rho}{d-1}$ satisfy Theorem~\ref{thm:curvature}. For every $n\ge 1$ and smooth $g:M\to M_n^{++}$ with $\Sigma=\E g$, define the power entropy and its dissipation by
+\[
+ \Ent_p(g):=\frac{1}{p(p-1)}\left(\int_M\tr(g^p)\dd-\tr(\Sigma^p)\right),
+ \qquad
+ \I_p(g):=\frac{1}{p-1}\int_M\tr\bigl((\Delta g)g^{p-1}\bigr)\dd.
+\]
+Then
+\[
+ 2\Lambda\,\Ent_p(g)\le\I_p(g)
+ \qquad\text{and}\qquad
+ \Ent_p(H_t g)\le e^{-2\Lambda t}\Ent_p(g)\quad (t\ge 0),
+\]
+sharply on $S^d$ ($\Lambda=d$) at every prescribed $\Sigma\in M_n^{++}$.
+\end{corollary}
+
+\begin{proof}
+The functional $\Phi_p(A):=\tr(A^p)/[p(p-1)]$ has Hessian quadratic form
+\[
+ D^2\Phi_p(A)[X,X]=\int_0^1\langle X,M_\theta(A)^{p-2}X\rangle_{\HS}\,\mathrm{d}\theta,
+\]
+which equals $\tr(X^2)$ at $p=2$. For $1<p<2$ and $s:=2-p$, the Stieltjes integral representation
+\[
+ M_\theta(A)^{-s}
+ =\frac{\sin(\pi s)}{\pi}\int_0^\infty u^{-s}\bigl(M_\theta(A)+uI\bigr)^{-1}\,\mathrm{d}u
+\]
+and~\eqref{eq:variational} give joint convexity, so Theorem~\ref{thm:curvature}(i) applies; on $S^d$, $g_\varepsilon=(1+\varepsilon x_1)\Sigma$ gives sharpness.
+\end{proof}
+
+\begin{remark}\label{rem:extensions-brief}
+At $\Phi(A)=\frac{1}{2}|A|^2$, Theorem~\ref{thm:curvature}(i) recovers the Lichnerowicz spectral-gap inequality $\lambda_1(\Delta)\ge d\rho/(d-1)$. The same bound extends to $C^4$ functionals with positive semidefinite jointly convex Hessian via $\Phi(A)+\frac{\varepsilon}{2}|A|^2$ ($\varepsilon\downarrow 0$). By adding one auxiliary trace component for $\langle\grad V,\grad f\rangle$, the Bochner square completion also extends directly to weighted manifolds $(M,Z^{-1}e^{-V}\mathrm{d}\mathrm{vol})$ satisfying the Bakry--{\'E}mery condition $\Ric_{V,N}\ge\rho\,\langle\cdot,\cdot\rangle$ ($N>d$) with $\Lambda=\frac{N\rho}{N-1}$.
+\end{remark}
+
+\subsection{The circle \texorpdfstring{$S^1$}{S1} and the failure of fixed-offset dissipation on \texorpdfstring{$S^2$}{S2}}\label{subsec:upper-obstruction}
+
+We now complete Theorem~\ref{thm:main} in dimension $d=1$ from~\cite{Zhao26}, contrast the circle method with its failure on $S^2$, and deduce the sharp CMLSI constant for arbitrary products of round spheres and circles.
+
+\begin{proof}[Completion of Theorem~\ref{thm:main} on the circle $S^1$ \textup{($d=1$)}]
+In dimension $d=1$, Ricci curvature vanishes identically and the Bochner method of Section~\ref{subsec:bochner-completion} does not apply. Instead, Zhao~\cite{Zhao26} decomposes $\I(g)=\int_0^\infty E_s(g)\,\mathrm{d}s$ via~\eqref{eq:dlog}, where
+\[
+ E_s(g):=\int_{S^1}\tr\bigl(R_s g' R_s g'\bigr)\dd,
+ \qquad R_s:=(g+sI)^{-1}.
+\]
+Setting $u_s:=(g_t+sI)^{-1}g_t'$ along $g_t=H_t g$, differentiation and the total-derivative cancellation $\int_{S^1}\tr(u_s' u_s^2)\dd=\frac{1}{3}\int_{S^1}(\tr u_s^3)'\dd=0$ yield
+\[
+ -\frac{1}{2}\frac{\mathrm{d}}{\mathrm{d}t}E_s(g_t)
+ =\int_{S^1}\tr\bigl((u_s')^2+u_s' u_s^2\bigr)\dd
+ =\int_{S^1}\tr\bigl((u_s')^2\bigr)\dd.
+\]
+The logarithmic-mean matrix Wirtinger inequality of~\cite{Zhao26},
+\[
+ \int_{S^1}\tr\bigl((u_s')^2\bigr)\dd
+ \ge\int_{S^1}\tr(u_s^2)\dd=E_s(g_t),
+\]
+therefore yields $E_s(H_t g)\le e^{-2t}E_s(g)$ at every fixed offset $s\ge 0$. Integrating over $s\in(0,\infty)$ gives $\I(H_t g)\le e^{-2t}\I(g)$, and integrating in $t$ establishes~\eqref{eq:main} and $D(H_t g\|\Sigma)\le e^{-2t}D(g\|\Sigma)$ for $d=1$ (extending to $L_1(S^1;M_n^+)$ by the same heat-kernel and spectral-truncation approximation as in Propositions~\ref{prop:bounded-domain}--\ref{prop:matrix-domain}).
+
+For the equality characterization on $S^1$, if a nonconstant smooth $g:S^1\to M_n^{++}$ satisfies $D(g\|\Sigma)=\frac{1}{2}\I(g)$, then $D(g\|\Sigma)=\int_0^\infty\I(g_t)\,\mathrm{d}t$ and $\I(g_t)\le e^{-2t}\I(g)$ force $\I(g_t)=e^{-2t}\I(g)$ and hence $D(g_t\|\Sigma)=\frac{1}{2}\I(g_t)$ for all $t\ge 0$. Expanding $g_t=\Sigma+\sum_{k\ge 1}e^{-k^2 t}\psi_k$ with smallest nonzero mode $k_0\ge 1$, the asymptotics
+\[
+ D(g_t\|\Sigma)\sim\frac{1}{2}e^{-2k_0^2 t}\int_{S^1}\|\psi_{k_0}\|_\Sigma^2\dd,
+ \qquad
+ \frac{1}{2}\I(g_t)\sim\frac{k_0^2}{2}e^{-2k_0^2 t}\int_{S^1}\|\psi_{k_0}\|_\Sigma^2\dd
+\]
+force $k_0=1$, so $g_t=\Sigma+\eta\psi_1+O(\eta^4)$ where $\eta:=e^{-t}$ (since $\lambda_2=4$). Since $\psi_1(\theta+\pi)=-\psi_1(\theta)$ kills the $\eta^3$ integral and $\Delta g_t=\eta\psi_1+O(\eta^4)$, fourth-order expansion of $\Phi(\Sigma+\eta\psi_1)$ yields
+\[
+ \frac{1}{2}\I(g_t)-D(g_t\|\Sigma)
+ =\frac{\eta^4}{24}\int_{S^1}Q_\Sigma(\psi_1,\psi_1,\psi_1,\psi_1)\dd+O(\eta^5)>0
+\]
+for all sufficiently large $t$, since~\eqref{eq:Q-explicit} gives
+\[
+ Q_\Sigma(X,X,X,X)
+ =6\int_0^\infty\tr\bigl((R_s^{1/2}XR_s^{1/2})^4\bigr)\,\mathrm{d}s>0
+ \qquad\text{for } X\in(M_n)_{\sa}\setminus\{0\},
+\]
+a contradiction. Finally, $g_\varepsilon(\theta)=(1+\varepsilon\cos\theta)\Sigma$ witnesses sharpness at every prescribed $\Sigma\in M_n^{++}$, giving $\alpha_c(\Delta_{S^1})=\alpha(\Delta_{S^1})=\lambda_1(\Delta_{S^1})=1$.
+\end{proof}
+
+\begin{remark}\label{rem:resolvents}
+On a closed manifold $M$ of dimension $d\ge 2$ and smooth $g:M\to M_n^{++}$ with $R_s=(g+sI)^{-1}$, the resolvent integral~\eqref{eq:dlog} again gives $\I(g)=\int_0^\infty E_s(g)\,\mathrm{d}s$, where
+\[
+ E_s(g):=\int_M\sum_{i=1}^d\tr\bigl(R_s(\partial_i g)R_s(\partial_i g)\bigr)\dd.
+\]
+Along $g_t=H_t g$, setting $A_s:=g_t+sI$, $W_i:=A_s^{-1}\partial_i A_s$, $S:=\sum_i W_i^2$, and $U:=\Div W=-A_s^{-1}\Delta A_s-S$, direct differentiation gives
+\[
+ -\frac{1}{2}\frac{\mathrm{d}}{\mathrm{d}t}E_s(g_t)=\int_M\tr(U^2+US)\dd.
+\]
+Unlike on $S^1$, the cubic term $\int_M\tr(US)\dd$ need not vanish in higher dimensions, and the fixed-offset contraction already fails on $S^2$ for scalar functions: taking $g(x)=e^{\lambda x_1^2}$ at $s=0$ gives $U=2\lambda(1-3x_1^2)$ and $S=4\lambda^2 x_1^2(1-x_1^2)$, whence $E_0=\frac{8\lambda^2}{15}$, $\int_{S^2}U^2\dd=\frac{16\lambda^2}{5}$, $\int_{S^2}US\dd=-\frac{32\lambda^3}{105}$, and
+\[
+ -\frac{1}{2}\left.\frac{\mathrm{d}}{\mathrm{d}t}E_0(H_t g)\right|_{t=0}-2E_0(g)
+ =\frac{32\lambda^2(7-\lambda)}{105}<0
+ \qquad\text{for all }\lambda>7.
+\]
+By continuity, the failure persists for small $s>0$. Retaining the integrated BKM derivative in~\eqref{eq:exactcompletion} is therefore essential beyond $S^1$.
+\end{remark}
+
+With Theorem~\ref{thm:main} established in all dimensions $d\ge 1$, tensorization immediately yields the sharp constant on arbitrary products of round spheres and circles.
+
+\begin{corollary}\label{cor:products}
+For a product $M=\prod_{j=1}^k S_{R_j}^{d_j}$ of round spheres and circles ($d_j\ge 1$, $R_j>0$) with generator $\mathcal{L}=\sum_{j=1}^k a_j\Delta_{S_{R_j}^{d_j}}$ ($a_j>0$), one has
+\[
+ \alpha_c(\mathcal{L})=\alpha(\mathcal{L})=\min_{1\le j\le k}\frac{a_j d_j}{R_j^2}.
+\]
+\end{corollary}
+
+\begin{proof}
+Let $E_j$ average the $j$th factor and put $E_{\le\ell}:=E_1\cdots E_\ell$. Telescoping and joint convexity of relative entropy give
+\[
+ D(g\|\E g)=\sum_{j=1}^k D\bigl(E_{\le j-1}g\|E_{\le j-1}(E_j g)\bigr)\le\sum_{j=1}^k D(g\|E_j g).
+\]
+Applying Theorem~\ref{thm:main} (scaled to radius $R_j$) to each factor $S_{R_j}^{d_j}$ ($d_j\ge 1$) yields $\alpha_c(\mathcal{L})\ge\min_j a_j d_j/R_j^2$, while first harmonics on a minimizing factor give equality.
+\end{proof}
+
+\section{Domain extensions, nonlinear Holevo decay, and open problems}\label{sec:domains-holevo}
+
+We first extend Theorem~\ref{thm:curvature}(ii) to finite tracial von Neumann algebras and integrable positive matrix fields, and then turn to applications on spheres. The nonlinear estimate of Theorem~\ref{thm:nonlinear} controls the information retained by a quantum memory, whereas the linear inequality of Theorem~\ref{thm:main} yields a sharp matrix concentration bound. The same spin observable illustrates both conclusions. We conclude with two open problems.
+
+\subsection{Finite tracial coefficients and entropy-domain extensions}\label{subsec:tracial}
+
+Let $(\mathcal{A},\tau)$ be a finite von Neumann algebra equipped with a faithful normal finite trace $\tau$, and let $\mathcal{A}_{\sa}$ be its self-adjoint part.
+
+\begin{theorem}\label{thm:finite-tracial}
+Let $(M,\langle\cdot,\cdot\rangle)$ be a connected closed Riemannian manifold of dimension $d\ge 2$ with $\Ric\ge\rho\,\langle\cdot,\cdot\rangle$ ($\rho>0$), and put $\Lambda:=\frac{d\rho}{d-1}$ and $b_d:=\frac{4d-1}{2(d+2)^2}$. Let $g:M\to\mathcal{A}_{\sa}$ be smooth in operator norm and satisfy $\varepsilon 1\le g(x)\le K1$ for all $x\in M$ and some $0<\varepsilon\le K<\infty$. Put $\Sigma:=\int_M g\dd$, $m:=\tau(\Sigma)$, $g_t:=(H_t\otimes\id_{\mathcal{A}})g$, and
+\[
+ D_\tau(g\|\Sigma):=\int_M\tau(g\log g)\dd-\tau(\Sigma\log\Sigma),
+ \qquad
+ \I_\tau(g):=\int_M\tau\bigl((\Delta g)(\log g-\log\Sigma)\bigr)\dd.
+\]
+Then, for every $t\ge 0$,
+\begin{equation}\label{eq:tracial-nonlinear}
+\begin{aligned}
+ D_\tau(g\|\Sigma)&\le\frac{m}{b_d}\log\!\left(1+\frac{b_d\I_\tau(g)}{2\Lambda m}\right),\\
+ -\frac{\mathrm{d}}{\mathrm{d}t}\I_\tau(g_t)
+ &\ge 2\Lambda\I_\tau(g_t)+\frac{b_d}{m}\I_\tau(g_t)^2,
+\end{aligned}
+\end{equation}
+and consequently
+\begin{equation}\label{eq:tracial-decay}
+ 1-e^{-b_d D_\tau(g_t\|\Sigma)/m}
+ \le e^{-2\Lambda t}\bigl(1-e^{-b_d D_\tau(g\|\Sigma)/m}\bigr),
+ \qquad
+ \I_\tau(g_t)\le e^{-2\Lambda t}\I_\tau(g).
+\end{equation}
+All estimates persist at every finite matrix amplification $(\mathcal{A}\,\overline{\otimes}\,M_n,\tau\otimes\tr)$.
+\end{theorem}
+
+\begin{proof}
+Work on $L_2(\mathcal{A},\tau)$ with $\langle X,Y\rangle_2:=\tau(X^*Y)$. For $A\in\mathcal{A}_{\sa}$ with $\varepsilon 1\le A\le K1$, the commuting left and right multiplications $\mathsf{L}_A,\mathsf{R}_A$ have spectra in $[\varepsilon,K]$, so joint spectral calculus gives
+\[
+ (D\log)_A(X)=\int_0^\infty(A+s1)^{-1}X(A+s1)^{-1}\,\mathrm{d}s
+ =\int_0^1\bigl((1-\theta)\mathsf{L}_A+\theta\mathsf{R}_A\bigr)^{-1}(X)\,\mathrm{d}\theta,
+\]
+with inverse $(D\log)_A^{-1}(Z)=\int_0^1 A^u Z A^{1-u}\,\mathrm{d}u$ preserving $\mathcal{A}$ in operator norm. Defining $h_A,T_A,Q_A,c_A$ on $\mathcal{A}_{\sa}$ with $\tau$ replacing $\tr$, \eqref{eq:variational} on $L_2(\mathcal{A},\tau)$ yields joint convexity of $(A,X)\mapsto h_A(X,X)$ on $\{\varepsilon 1\le A\le K1\}\times\mathcal{A}_{\sa}$, so Lemmas~\ref{lem:differential}--\ref{lem:gaussian} hold verbatim with $m_A=\tau(A)$. Since the one-forms $\eta,\zeta,\xi$ of Proposition~\ref{prop:bochner} are smooth real one-forms on $M$ and~\eqref{eq:ricci-comm} holds against every continuous linear functional on $\mathcal{A}$, Proposition~\ref{prop:bochner}, Theorem~\ref{thm:fisher-dissipation}, and the integration steps of Theorem~\ref{thm:curvature}(ii) carry over verbatim, proving~\eqref{eq:tracial-nonlinear}--\eqref{eq:tracial-decay}. Replacing $(\mathcal{A},\tau)$ by $(\mathcal{A}\,\overline{\otimes}\,M_n,\tau\otimes\tr)$ yields every matrix amplification.
+\end{proof}
+
+\begin{proposition}\label{prop:bounded-domain}
+Under the hypotheses of Theorem~\ref{thm:finite-tracial}, let $\mathcal{N}:=L_\infty(M,\mu)\,\overline{\otimes}\,\mathcal{A}$, $\mathcal{E}:=\mu\otimes\id_{\mathcal{A}}$, and $T_t:=H_t\otimes\id_{\mathcal{A}}$. For every nonzero positive $g\in\mathcal{N}$ with $m:=\tau(\mathcal{E}g)>0$ and every $t\ge 0$,
+\begin{equation}\label{eq:bounded-decay}
+ 1-e^{-b_d D_\tau(T_t g\|\mathcal{E}g)/m}
+ \le e^{-2\Lambda t}\bigl(1-e^{-b_d D_\tau(g\|\mathcal{E}g)/m}\bigr),
+\end{equation}
+and hence $D_\tau(T_t g\|\mathcal{E}g)\le e^{-2\Lambda t}D_\tau(g\|\mathcal{E}g)$. The same holds at every finite matrix amplification.
+\end{proposition}
+
+\begin{proof}
+For $s,\delta>0$, heat-kernel smoothing makes $g_{s,\delta}:=T_s g+\delta 1$ smooth in operator norm with $\delta 1\le g_{s,\delta}\le(\|g\|_\infty+\delta)1$ and mass $m_\delta:=m+\delta\tau(1)>0$, so Theorem~\ref{thm:finite-tracial} gives~\eqref{eq:bounded-decay} for $g_{s,\delta}$. Letting $\delta\downarrow 0$ via uniform continuity of $u\mapsto u\log u$ on $[0,\|g\|_\infty+1]$, and then letting $s\downarrow 0$ via $L_2$-convergence $T_s g\to g$ and uniform polynomial approximation of $u\log u$ on $[0,\|g\|_\infty]$, proves~\eqref{eq:bounded-decay}. Concavity of $u\mapsto 1-e^{-b_d u}$ then gives $D_\tau(T_t g\|\mathcal{E}g)\le e^{-2\Lambda t}D_\tau(g\|\mathcal{E}g)$.
+\end{proof}
+
+One immediate operator-algebraic motivation for Theorem~\ref{thm:finite-tracial} and Proposition~\ref{prop:bounded-domain} is that, via the toric splitting embedding into $L_\infty(S^d)\,\overline{\otimes}\,\mathbb{T}^r_\theta$~\cite{CDV02,Li05}, both estimates transfer directly to noncommutative toric spheres $S^d_\theta$ ($d\ge 2$), giving $\alpha_c(\Delta_{S^d_\theta})=\alpha(\Delta_{S^d_\theta})=d$ together with the full nonlinear coefficient $b_d$.
+
+\begin{proposition}\label{prop:matrix-domain}
+Let $M$, $\Lambda=\frac{d\rho}{d-1}$, and $b_d=\frac{4d-1}{2(d+2)^2}$ satisfy Theorem~\ref{thm:curvature}. For every $n\ge 1$ and every $g\in L_1(M,\mu;M_n^+)$ with nonzero mean $\Sigma:=\E g$ and $m:=\tr\Sigma>0$,
+\begin{equation}\label{eq:finite-entropy-decay}
+ 1-e^{-b_d D(H_t g\|\Sigma)/m}
+ \le e^{-2\Lambda t}\bigl(1-e^{-b_d D(g\|\Sigma)/m}\bigr)
+ \qquad\text{for all } t\ge 0,
+\end{equation}
+with $e^{-\infty}=0$ when $\int_M\tr(g\log g)\dd=\infty$. In particular, for every $t>0$, the compression of $H_t g$ to $q:=\supp\Sigma$ is smooth and uniformly positive definite in $qM_n q$, and satisfies
+\begin{equation}\label{eq:universal-cap}
+ D(H_t g\|\Sigma)\le -\frac{m}{b_d}\log\bigl(1-e^{-2\Lambda t}\bigr).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Assume $t>0$. Since $g(x)=qg(x)q$ almost everywhere, compressing to $qM_n q$ makes $\Sigma$ faithful without altering relative entropy. For integers $R\ge 1$, the spectral truncations $g_R:=\min(g,RI_n)$ satisfy $0\le g_R\le g$, $g_R\to g$ in $L_1(M,\mu;M_n)$, and $m_R:=\tr(\E g_R)\to m>0$. At fixed $t>0$, smoothness and positivity of the heat kernel $k_t$ on $M\times M$ provide $0<c_t\le k_t(x,y)\le C_t<\infty$, so $c_t\Sigma\le H_t g(x)\le C_t\Sigma$ and $H_t g_R\to H_t g$ uniformly on $M$, giving $D(H_t g_R\|\Sigma_R)\to D(H_t g\|\Sigma)$. Splitting $u\log u=\max(u\log u,0)-\max(-u\log u,0)$ gives $D(g_R\|\Sigma_R)\to D(g\|\Sigma)\in[0,\infty]$ by monotone convergence. Applying Proposition~\ref{prop:bounded-domain} to $g_R$ and letting $R\to\infty$ proves~\eqref{eq:finite-entropy-decay}, and $1-e^{-b_d D(g\|\Sigma)/m}\le 1$ yields~\eqref{eq:universal-cap}.
+\end{proof}
+
+\subsection{Nonlinear decay of directional Holevo information}\label{subsec:holevo}
+
+Consider a uniformly distributed direction $X_0\sim\mu$ on $S^d$ ($d\ge 2$) encoded into a finite-dimensional quantum memory $R$ via a measurable state field $\rho:S^d\to M_n^+$ ($\tr\rho(x)=1$ almost everywhere). The direction subsequently diffuses with transition semigroup $H_t=e^{-t\Delta}$, while the memory $R$ is left unchanged. Write $\bar\rho:=\E\rho$, $\rho_t:=H_t\rho$, and $S(\sigma):=-\tr(\sigma\log\sigma)$. By stationarity and reversibility of the spherical heat kernel, the conditional state of $R$ given $X_t=x$ is $\rho_t(x)=\E[\rho(X_0)\mid X_t=x]$ with fixed marginal $\bar\rho$, and the Holevo information at time $t$ equals the matrix relative entropy
+\[
+ \chi_t:=I(X_t:R)=S(\bar\rho)-\E S(\rho_t)=D(\rho_t\|\bar\rho).
+\]
+This matrix-entropy description and its linear exponential decay $\chi_t\le e^{-2\alpha t}\chi_0$ under Markov semigroups were established by Cheng, Hsieh, and Tomamichel~\cite{CHT17}. While the mere existence of a memory-dimension-independent finite-time upper bound on $\chi_t$ already follows from data processing and heat-kernel boundedness on the compact sphere, feeding the fourth-order sphere remainder $b_d$ from Theorem~\ref{thm:nonlinear}(i) into $\chi_t'=-\I(\rho_t)$ strengthens linear decay to an explicit nonlinear law tracking the initial information $\chi_0$ uniformly in $n$.
+
+\begin{theorem}\label{thm:holevo}
+Let $d\ge 2$, $n\ge 1$, and let $\rho:S^d\to M_n^+$ be a measurable state field ($\tr\rho(x)=1$ almost everywhere) with $\bar\rho=\E\rho$, $\rho_t=H_t\rho$, and Holevo information $\chi_t=D(\rho_t\|\bar\rho)$. Put $b_d=\frac{4d-1}{2(d+2)^2}$. Then, for every $t\ge 0$,
+\begin{equation}\label{eq:holevo-nonlinear}
+ 1-e^{-b_d\chi_t}\le e^{-2dt}\bigl(1-e^{-b_d\chi_0}\bigr).
+\end{equation}
+Whenever $t>0$ and $\chi_0>0$, \eqref{eq:holevo-nonlinear} is strictly stronger than $\chi_t\le e^{-2dt}\chi_0$. Moreover, for every $t>0$ and every finite POVM $\{M_z\}$ on $R$ with measurement outcome $Z$,
+\begin{equation}\label{eq:holevo-cap}
+ I(X_t:Z)\le\chi_t\le -\frac{1}{b_d}\log\bigl(1-e^{-2dt}\bigr),
+\end{equation}
+independently of the memory dimension $n$ and the initial Holevo information $\chi_0$. If the states $\{\rho(x):x\in S^d\}$ commute pairwise almost everywhere, then~\eqref{eq:holevo-nonlinear}--\eqref{eq:holevo-cap} hold with $b_d$ sharpened to $B_d=\frac{2(d+1)}{(d+2)(d+3)}$.
+\end{theorem}
+
+\begin{proof}
+Since $0\le\rho(x)\le I_n$ and $\tr\rho(x)=1$ almost everywhere, $m=\tr\bar\rho=1$ and $\chi_0\le\log n<\infty$. Proposition~\ref{prop:bounded-domain} on $S^d$ ($\Lambda=d$, $m=1$) immediately gives~\eqref{eq:holevo-nonlinear}. Putting $\psi(u):=1-e^{-b_d u}$ on $[0,\infty)$, strict concavity of $\psi$ and $\psi(0)=0$ yield, for $\theta:=e^{-2dt}\in(0,1)$ and $\chi_0>0$,
+\[
+ \psi(\chi_t)\le\theta\psi(\chi_0)=\theta\psi(\chi_0)+(1-\theta)\psi(0)<\psi(\theta\chi_0),
+\]
+so strict monotonicity of $\psi$ gives $\chi_t<e^{-2dt}\chi_0$. Dropping $e^{-b_d\chi_0}>0$ in~\eqref{eq:holevo-nonlinear} and combining with Holevo's bound $I(X_t:Z)\le\chi_t$~\cite{Holevo73} yields~\eqref{eq:holevo-cap}; by the quantum Pinsker inequality~\cite[Theorem~3.1]{HOT81} and Cauchy--Schwarz, \eqref{eq:holevo-nonlinear} also implies
+\[
+ \int_{S^d}\|\rho_t(x)-\bar\rho\|_1\dd
+ \le\sqrt{2\chi_t}
+ \le\sqrt{-\frac{2}{b_d}\log\!\left(1-e^{-2dt}\bigl(1-e^{-b_d\chi_0}\bigr)\right)}.
+\]
+
+When $\{\rho(x)\}$ commute pairwise almost everywhere, they are simultaneously diagonalizable in one constant orthonormal basis of $\C^n$, which $H_t$ preserves for all $t\ge 0$. Applying Theorem~\ref{thm:nonlinear}(iii) to the smooth diagonal regularizations $(H_s\rho+\delta I_n)/(1+n\delta)$, integrating~\eqref{eq:z-ode} with $B_d$ in place of $b_d$, and letting $\delta,s\downarrow 0$ replaces $b_d$ by $B_d$ in~\eqref{eq:holevo-nonlinear}--\eqref{eq:holevo-cap}.
+\end{proof}
+
+\begin{example}[A spin-$\frac{1}{2}$ record of a direction]\label{ex:spin-half}
+Let $\sigma=(\sigma_1,\sigma_2,\sigma_3)$ be the Pauli matrices and encode a direction $x\in S^2$ into a single qubit by
+\[
+ \rho_r(x):=\frac{I+r\,x\cdot\sigma}{2},\qquad 0<r\le 1.
+\]
+The states associated with distinct directions generally do not commute, while their spherical mean is the maximally mixed state $\bar\rho=\E\rho_r=I/2$. Since each coordinate function satisfies $\Delta x_j=2x_j$ on $S^2$, the spherical heat flow simply shrinks the Bloch vector from length $r$ to $q:=re^{-2t}$, giving $H_t\rho_r(x)=\rho_q(x)$. For every $x\in S^2$, $\rho_q(x)$ has eigenvalues $(1\pm q)/2$, so
+\[
+ S(\rho_q(x))
+ =\log 2-\frac{1+q}{2}\log(1+q)-\frac{1-q}{2}\log(1-q),
+\]
+and hence
+\[
+ \chi_t=S(\bar\rho)-\E S(\rho_q)
+ =\frac{1+q}{2}\log(1+q)+\frac{1-q}{2}\log(1-q)
+ =\frac{r^2}{2}e^{-4t}+O(r^4 e^{-8t}).
+\]
+In particular, $\chi_t/\chi_0\to e^{-4t}$ as $r\downarrow 0$, so a single noncommuting qubit already witnesses the optimality of the linear decay rate $2d=4$ on $S^2$ (though not the sharpness of the nonlinear coefficient $b_2$). Moreover, at $r=1$ the initial encoding $\rho_1(x)=\frac{1}{2}(I+x\cdot\sigma)$ consists entirely of rank-one pure states on the boundary of $M_2^+$, illustrating why the extension in Proposition~\ref{prop:bounded-domain} from strictly positive definite to positive semidefinite inputs is needed in practice.
+\end{example}
+
+\begin{remark}[Matrix concentration]\label{rem:concentration}
+Theorem~\ref{thm:main} also yields a sharp shifted matrix Laplace bound. Let $F:S^d\to(M_n)_{\sa}$ be smooth and suppose that $\sum_{j=1}^d(\partial_j F)^2\preceq V$ pointwise on $S^d$ for a fixed positive semidefinite matrix $V\in M_n^+$. Then, for every Hermitian shift $B\in(M_n)_{\sa}$ and every $s\in\R$,
+\[
+ \E\tr e^{B+s(F-\E F)}\le\tr\exp\!\left(B+\frac{s^2}{2d}V\right),
+\]
+sharpening the curvature denominator $d-1$ of~\cite{HT21} to $d$. The same spin observable $F(x)=x\cdot\sigma$ on $S^2$ from Example~\ref{ex:spin-half} demonstrates that the denominator $d=2$ cannot be improved: it satisfies $F(x)^2=I$, $\E F=0$, and $\sum_{j=1}^2(\partial_j F)^2=2I$, so with $B=0$ and $V=2I$ the bound reduces to $\cosh s\le e^{s^2/2}$, whose quadratic terms agree at $s=0$. See the authors' earlier preprint \texttt{arXiv:2611.21704} for the prescribed-mean matrix Herbst proof and Clifford sharpness in every dimension $d\ge 2$.
+\end{remark}
+
+\subsection{Open problems}\label{subsec:open}
+
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item \emph{Global nonlinear matrix endpoint.} For $d\ge 2$, Theorem~\ref{thm:nonlinear} yields $b_d\le b_d^*\le B_d$ with $b_d/B_d\to 1$ as $d\to\infty$, and global equality at $B_d$ for scalar and pairwise commuting matrix fields. Does $b_d^*=B_d$ hold globally for arbitrary noncommuting matrix fields $g:S^d\to M_n^{++}$? The proof in Appendix~\ref{app:scalar-endpoint} relies on spherical decreasing rearrangement and a one-dimensional reflected moment comparison that do not preserve a general noncommuting matrix mean.
+\item \emph{Compact Lie groups and the circle.} Beyond round spheres $S^d$ (including $SU(2)\cong S^3$), determine the sharp CMLSI constant $\alpha_c(\Delta_G)$ for the canonical bi-invariant Laplacian on compact connected Lie groups and compact rank-one symmetric spaces; positive lower bounds follow from curvature and H{\"o}rmander criteria~\cite{BGJ22,GG24,GJLL25}, while exact constants remain open in general. On the circle $S^1$, where~\cite{Zhao26} proves $\alpha_c(\Delta_{S^1})=1$ and the Bochner remainder vanishes, it also remains open whether a nontrivial complete nonlinear logarithmic entropy--information inequality of the form~\eqref{eq:riccati-main} holds uniformly in matrix size $n$ (a positive scalar nonlinear coefficient is already known on $S^1$; cf.~\cite{DEL14}).
+\end{enumerate}
+
+\appendix
+
+\section{Proof of the sharp global scalar and commuting endpoint}\label{app:scalar-endpoint}
+
+We now prove Theorem~\ref{thm:nonlinear}(iii). Throughout this appendix, fix $d\ge 2$ and set
+\[
+ B_d:=\frac{2(d+1)}{(d+2)(d+3)},\qquad k:=d+2\ge 4,\qquad \rho(z):=1-z^2\quad (z\in[-1,1]).
+\]
+On zonal functions $u=u(z)$ ($z=x_1\in[-1,1]$), $\Delta u=-Lu$ with
+\[
+ Lu:=\rho u''-dzu',
+\]
+and the marginal law $\nu_d$ of $z=x_1$ under $\mu$ has density proportional to $\rho(z)^{d/2-1}\,\mathrm{d}z$ on $(-1,1)$. Unless another measure is indicated, all one-dimensional integrals are against $\nu_d$ on $[-1,1]$. For a smooth positive scalar density $g$ with $\int_{S^d}g\dd=1$, write
+\[
+ D(g):=D(g\|1),
+ \qquad
+ I(g):=\I(g)=\int_{S^d}\frac{|\grad g|^2}{g}\dd,
+\]
+and, with $g=u^2$ ($u\in H^1(S^d;\R)$, $\|u\|_2=1$) and $E(u):=\int_{S^d}|\grad u|^2\dd$ (so $I(u^2)=4E(u)$), set
+\begin{equation}\label{eq:H-functional}
+ \mathcal{H}(u):=\frac{1}{B_d}\log\!\left(1+\frac{2B_d}{d}E(u)\right)-D(u^2).
+\end{equation}
+
+\begin{lemma}\label{lem:scalar-reduction}
+Suppose that either $\inf\{\mathcal{H}(u):u\in H^1(S^d;\R),\,\|u\|_2=1\}<0$, or there exists a nonconstant smooth $u>0$ with $\|u\|_2=1$ and $\mathcal{H}(u)=0$. Then there exists a nonconstant zonal function $u\in C^\infty([-1,1])$ with $u>0$ on $[-1,1]$, $u'\ge 0$, $\int u^2\,\mathrm{d}\nu_d=1$, $E:=E(u)>0$, and $D:=D(u^2)>0$, solving
+\begin{equation}\label{eq:scalar-EL}
+\begin{gathered}
+ -Lu=\alpha u(\log u^2-D)+Eu,\\
+ \alpha:=\frac{d}{2}+B_d E,\qquad
+ c:=2\alpha-d=2B_d E=\frac{B_d}{2}I(u^2)>0.
+\end{gathered}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since $B_d<\frac{2}{d}$, choose $p>2$ strictly below the critical Sobolev exponent ($2<p<\frac{2d}{d-2}$ if $d\ge 3$, $2<p<\infty$ if $d=2$) with $\frac{p-2}{p}>B_d$. Jensen's inequality for $u^2\mu$ and Beckner's spherical Sobolev interpolation inequality~\cite{Beckner93} give
+\[
+ D(u^2)=\frac{2}{p-2}\int_{S^d}u^2\log(|u|^{p-2})\dd
+ \le\frac{p}{p-2}\log\|u\|_p^2
+ \le\frac{p}{p-2}\log\!\left(1+\frac{p-2}{d}E(u)\right),
+\]
+so $\mathcal{H}(u)\to+\infty$ as $E(u)\to\infty$. If $\inf\mathcal{H}<0$, a minimizing sequence is bounded in $H^1(S^d)$ and admits a subsequence converging weakly in $H^1(S^d)$ and strongly in $L_p(S^d)$; continuity of $D(u^2)$ (since $|s^2\log s^2|\le C(1+|s|^{2+\varepsilon})$ for $2+\varepsilon<p$) and weak lower semicontinuity of $E$ yield a nonconstant global minimizer $u\in H^1(S^d)$ on the $L_2$-unit sphere. In the alternative case where $\inf\mathcal{H}=0$ is attained by a nonconstant smooth $u>0$, that $u$ is already a global minimizer.
+
+Replacing $u$ by $|u|$ and applying spherical decreasing rearrangement about the north pole $e_1$~\cite{Baernstein19} preserves the value distribution without increasing $E(u)$, producing a nonconstant zonal global minimizer $u=u(z)\ge 0$ nondecreasing in $z=x_1$. Since $|s\log s^2|\le C_\varepsilon(1+|s|^{1+\varepsilon})$ for all $\varepsilon>0$, stationarity on the $L_2$-unit sphere yields~\eqref{eq:scalar-EL} weakly (testing with $u$ fixes the multiplier $E-\alpha D$). Subcritical $L_q$-bootstrapping gives boundedness of $u$, and local H{\"o}lder continuity of $s\mapsto s\log s^2$ then gives $u\in C^2(S^d)$ by Schauder estimates.
+
+To prove $u>0$ everywhere, measure polar angle $r\in[0,\pi]$ from the south pole $z=-1$, so $z=-\cos r$ and $u(r)$ is nondecreasing. If $u$ vanished somewhere, its zero set would be $[0,r_0]$ for some $r_0\in[0,\pi)$ with $u(r_0)=u_r(r_0)=0$ and $u(r)>0$ for $r>r_0$. On a short interval $(r_0,r_0+\delta)$ with $u<1$ ($r_0+\delta<\pi/2$ if $r_0=0$, or $r_0+\delta<\pi$ if $r_0>0$), multiplying $u_{rr}=-(d-1)\cot r\,u_r-\alpha u(\log u^2-D)-Eu$ by $2u_r\ge 0$ yields
+\[
+ (u_r^2)'\le Cu_r^2+Cu\bigl(1+|\log u|\bigr)u_r
+\]
+for a constant $C>0$ (dropping $-2(d-1)\cot r\,u_r^2\le 0$ when $r_0=0$, and bounding $|\cot r|$ when $r_0>0$). Integrating with the factor $e^{-C(r-r_0)}$ from $r_0$ to $r$ and using $\int_0^a t(1-\log t)\,\mathrm{d}t\le a^2(1+|\log a|)$ for $a\in(0,1)$ yields
+\[
+ u_r\le C'u\sqrt{1+|\log u|}\qquad\text{on }(r_0,r_0+\delta),
+\]
+contradicting $\int_0^\varepsilon\frac{\mathrm{d}t}{t\sqrt{1+|\log t|}}=\infty$ as $r\downarrow r_0$. Thus $u>0$ on $S^d$. Smoothness of $s\mapsto s\log s^2$ on $u(S^d)$ gives $u\in C^\infty(S^d)$, and the even radial expansion at $z=\pm 1$ implies $u\in C^\infty([-1,1])$.
+\end{proof}
+
+\begin{lemma}\label{lem:scalar-shape}
+Let $u\in C^\infty([-1,1])$ be a nonconstant positive monotone solution of~\eqref{eq:scalar-EL}, and put $g:=u^2$ and $q:=(\log g)'$. Then:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item the multiplier $c=2B_d E$ satisfies
+\begin{equation}\label{eq:c-bound}
+ 0<c<\frac{d(d+1)}{2d+3}<\frac{d}{2};
+\end{equation}
+\item $q>0$ on $[-1,1]$, $q'<0$ on $(-1,1)$, and $q(1)\ge c$;
+\item $v:=q''+qq'<0$ everywhere on $[-1,1]$; consequently $q^2+2q'$ is strictly decreasing and strictly positive on $[-1,1]$, and $g''=g(q^2+q')>0$ on $[-1,1]$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(i), put
+\[
+ M:=\int zu^2\,\mathrm{d}\nu_d=\Cov_{\nu_d}(z,u^2)>0,\qquad
+ K_1:=\int z\rho(u')^2\,\mathrm{d}\nu_d,\qquad
+ \psi:=\rho u'-\frac{d}{2}zu.
+\]
+The Jacobi integration-by-parts identity $\int\rho f'\,\mathrm{d}\nu_d=d\int zf\,\mathrm{d}\nu_d$ for $f\in C^1([-1,1])$ gives $\int 2u\psi\,\mathrm{d}\nu_d=0$, together with
+\begin{align*}
+ D'[\psi]&=\int\bigl(\rho(u^2)'-dzu^2\bigr)\log u^2\,\mathrm{d}\nu_d=-dM,\\
+ E'[\psi]&=2\int\rho u'\psi'\,\mathrm{d}\nu_d=(d+2)K_1-(d+4)K_1-\frac{d^2}{2}M=-2K_1-\frac{d^2}{2}M.
+\end{align*}
+Stationarity $E'[\psi]=\alpha D'[\psi]=-\frac{d(d+c)}{2}M$ gives $K_1=\frac{dc}{4}M$. Testing~\eqref{eq:scalar-EL} with $zu$ then yields
+\[
+ \alpha\Cov_{g\nu_d}(z,\log g)+EM=\int\rho u'(zu)'\,\mathrm{d}\nu_d=K_1+\frac{d}{2}M=\left(\frac{d}{2}+\frac{dc}{4}\right)M.
+\]
+Since $\Cov_{g\nu_d}(z,\log g)>0$, substituting $c=2B_d E$ gives $E(1-\frac{dB_d}{2})<\frac{d}{2}$ and hence
+\[
+ c<\frac{dB_d}{1-dB_d/2}=\frac{d(d+1)}{2d+3}<\frac{d}{2},
+\]
+proving~\eqref{eq:c-bound}.
+
+For~(ii), dividing~\eqref{eq:scalar-EL} by $u$, differentiating in $z$, and multiplying by $-2$ (with $2\alpha-d=c$ and $k=d+2$) yields
+\begin{equation}\label{eq:q-ode}
+ \rho q''+(\rho q-kz)q'+cq-zq^2=0.
+\end{equation}
+Since $q\ge 0$, any interior zero $z_0\in(-1,1)$ would satisfy $q(z_0)=q'(z_0)=0$, forcing $q\equiv 0$ by uniqueness for~\eqref{eq:q-ode}. At either pole $z=\pm 1$, measuring polar angle $r$ from that pole gives $q(\pm 1)=\mp 2u_{rr}(0)/u(0)$; if $q(\pm 1)=0$, then $\Delta u(0)=-du_{rr}(0)=0$, so the locally Lipschitz right-hand side $f(u):=-\alpha u(\log u^2-D)-Eu$ of $(\sin^{d-1}r\,u_r)'=\sin^{d-1}r\,f(u)$ vanishes at $u_0:=u(0)>0$. Integrating twice on $[0,r]$ yields $\sup_{[0,r]}|u-u_0|\le Cr^2\sup_{[0,r]}|u-u_0|$, forcing $u\equiv u_0$ near the pole and contradicting $q>0$ in $(-1,1)$. Hence $q>0$ on $[-1,1]$.
+
+Evaluating~\eqref{eq:q-ode} at $z=\pm 1$ gives
+\begin{equation}\label{eq:q-endpoints}
+ q'(-1)=-\frac{q(-1)\bigl(q(-1)+c\bigr)}{k}<0,\qquad
+ q'(1)=\frac{q(1)\bigl(c-q(1)\bigr)}{k}.
+\end{equation}
+If $q'$ had a leftmost zero $z_1\in(-1,1)$, then $q'(z_1)=0$ and $q''(z_1)\ge 0$ would force $z_1 q(z_1)\ge c$ by~\eqref{eq:q-ode}. Equality $z_1 q(z_1)=c$ would imply $q''(z_1)=0$ and, differentiating~\eqref{eq:q-ode}, $q'''(z_1)=q(z_1)^2/\rho(z_1)>0$, contradicting $q'<0$ on $(-1,z_1)$. Thus $z_1 q(z_1)>c$ and $q'$ becomes positive to the right of $z_1$. Any subsequent zero $z_2\in(z_1,1)$ would satisfy $z_2 q(z_2)>z_1 q(z_1)>c$ and hence $q''(z_2)>0$ by~\eqref{eq:q-ode}, impossible when reaching zero from positive values. Thus $q'>0$ on $(z_1,1)$, giving $q'(1)\ge 0$ and $q(1)>c$, contrary to~\eqref{eq:q-endpoints}. Therefore $q'<0$ on $(-1,1)$ and $q'(1)\le 0$, whence $q(1)\ge c$.
+
+For~(iii), rewriting~\eqref{eq:q-ode} in terms of $v=q''+qq'$ and differentiating gives
+\begin{equation}\label{eq:v-identities}
+ \rho v=kzq'+zq^2-cq,\qquad
+ \rho v'-(k+2)zv=q'(k-c-dzq)+q^2.
+\end{equation}
+At $z=0$, $v(0)=-cq(0)<0$. Whenever $z\ne 0$ and $\rho(z)v(z)=0$ (at $z=\pm 1$ or an interior zero of $v$), setting $\xi:=zq(z)$ gives $-q'/q^2=(1-c/\xi)/k$, turning the right-hand side of the second identity in~\eqref{eq:v-identities} into
+\[
+ q'(k-c-d\xi)+q^2=\frac{q^2}{k}\left(d\xi-(d-1)c+\frac{c(k-c)}{\xi}\right).
+\]
+For $z<0$, $\xi<0$ and $0<c<d/2<k$ make this negative, so $v(-1)<0$ and any zero in $(-1,0)$ would have $v'<0$, precluding a leftmost zero. For $z>0$, $q'\le 0$ forces $\xi\ge c$, making the expression positive; thus $v(1)<0$ and any zero in $(0,1)$ would have $v'>0$, precluding a rightmost zero. Hence $v<0$ on $[-1,1]$. In particular $(q^2+2q')'=2v<0$, and at $z=1$, $-q'(1)/q(1)^2=(1-c/q(1))/k<1/k\le 1/4<1/2$ gives $q(1)^2+2q'(1)>0$. Therefore $q^2+2q'>0$ and $g''=g(q^2+q')\ge g(q^2+2q')>0$ on $[-1,1]$.
+\end{proof}
+
+\begin{lemma}\label{lem:reflected-moment}
+Under the hypotheses of Lemma~\ref{lem:scalar-shape}, let $\mathsf{P}:=g\nu_d$, $\delta:=2/k\in(0,1/2]$, $W:=\rho q^2$, and $T:=\rho q g^{-\delta}$, and write $\mathsf{P}_T$ for $\mathsf{P}$ tilted by $T$ ($\mathrm{d}\mathsf{P}_T:=(\E_{\mathsf{P}}[T])^{-1}T\,\mathrm{d}\mathsf{P}$). Then
+\begin{equation}\label{eq:reflected-bound}
+ \E_{\mathsf{P}_T}[W]>K_0\,\E_{\mathsf{P}}[W],\qquad
+ K_0:=\frac{(d+1)(d+2)}{d(d+3)}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $\eta$ be the law of $r:=|z|\in[0,1]$ under $\mathsf{P}$, and define
+\begin{align*}
+ A(r)&:=\E_{\mathsf{P}}\bigl[q^2\mid |z|=r\bigr]
+  =\frac{g(r)q(r)^2+g(-r)q(-r)^2}{g(r)+g(-r)},\\
+ C(r)&:=\E_{\mathsf{P}}\bigl[qg^{-\delta}\mid |z|=r\bigr]
+  =\frac{g(r)^{1-\delta}q(r)+g(-r)^{1-\delta}q(-r)}{g(r)+g(-r)}.
+\end{align*}
+Let $y$ be $gq^2$ or $g^{1-\delta}q$. In both cases $y/g$ is decreasing and $y'/g'\le y/g$ is decreasing: for $y=gq^2$, $y'/g'=q^2+2q'$ has derivative $2v<0$; for $y=g^{1-\delta}q$, setting $\vartheta:=-q'/q^2\ge 0$ gives $y'/g'=g^{-\delta}q(1-\delta-\vartheta)$ and
+\[
+ \left(\frac{y'}{g'}\right)'
+ =g^{-\delta}\left(\frac{v}{q}-q^2\bigl((\vartheta-\delta)^2+\delta(1-2\delta)\bigr)\right)<0.
+\]
+Since $g''>0$ implies $g'(r)>g'(-r)>0$ for $r\in(0,1)$, monotonicity gives
+\[
+ \frac{y'(r)-y'(-r)}{g'(r)-g'(-r)}
+ \le\frac{y'(r)}{g'(r)}
+ \le\frac{y(r)}{g(r)}
+ \le\frac{y(r)+y(-r)}{g(r)+g(-r)},
+\]
+showing $\frac{\mathrm{d}}{\mathrm{d}r}\frac{y(r)+y(-r)}{g(r)+g(-r)}\le 0$. Thus $A$ and $C$ are decreasing on $(0,1)$.
+
+Because $q^2$ and $qg^{-\delta}$ decrease in $z$, conditioning on $|z|=r$ gives $\E_{\mathsf{P}}[TW\mid |z|=r]\ge\rho^2 C(r)A(r)$ and radial law $\eta_{\rho C}$ for $\mathsf{P}_T$. By nonnegative covariances of decreasing functions on $(0,1)$,
+\begin{equation}\label{eq:reflected-chain}
+ \E_{\mathsf{P}_T}[W]
+ \ge\E_{\eta_{\rho C}}[\rho A]
+ \ge\E_{\eta_\rho}[\rho A]
+ \ge\E_{\eta_\rho}[\rho]\,\E_{\eta_\rho}[A]
+ =\frac{\E_\eta[\rho^2]}{(\E_\eta[\rho])^2}\,\E_{\mathsf{P}}[W].
+\end{equation}
+
+Under $\nu_d$, $t=\rho=1-r^2$ follows $\mathrm{Beta}(a,1/2)$ with $a:=d/2$; under $\eta$, this density is tilted by
+\[
+ h_0(t):=\frac{1}{2}\Bigl(g\bigl(\sqrt{1-t}\bigr)+g\bigl(-\sqrt{1-t}\bigr)\Bigr),
+\]
+which is strictly decreasing on $(0,1]$ because $g''>0$. By the layer-cake identity $h_0(t)=h_0(1)+\int_t^1(-h_0'(R))\,\mathrm{d}R$, the law of $\rho$ under $\eta$ is a mixture over $R\in(0,1]$ of $\mathrm{Beta}(a,1/2)$ truncated to $(0,R]$, with positive weight on $(0,1)$. For each $R\in(0,1]$, set
+\[
+ M_j(R):=\int_0^R t^{a+j-1}(1-t)^{-1/2}\,\mathrm{d}t,\qquad
+ m_1:=\frac{M_1}{M_0},\qquad
+ m_2:=\frac{M_2}{M_0},\qquad
+ e:=\frac{R^a\sqrt{1-R}}{M_0}.
+\]
+Integration by parts gives
+\[
+ \left(a+\frac{1}{2}\right)m_1=a-e,
+ \qquad
+ \left(a+\frac{3}{2}\right)m_2=(a+1)m_1-Re.
+\]
+With $K_0=\frac{(a+1)(a+1/2)}{a(a+3/2)}$, elimination yields
+\[
+ \left(a+\frac{3}{2}\right)(m_2-K_0 m_1^2)=e\left(\frac{a+1}{a}m_1-R\right).
+\]
+On $(0,R)$, the strictly increasing tilt $(1-t)^{-1/2}$ strictly raises the mean of $t^{a-1}\,\mathrm{d}t$ above $\frac{a}{a+1}R$, so $m_2(R)\ge K_0 m_1(R)^2$ with strict inequality for $R\in(0,1)$. Integrating over the mixture and applying Jensen's inequality gives $\E_\eta[\rho^2]>K_0(\E_\eta[\rho])^2$, which together with~\eqref{eq:reflected-chain} proves~\eqref{eq:reflected-bound}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:nonlinear}\textup{(iii)}]
+In the scalar case ($n=1$, $m=1$), suppose for contradiction that either $\inf\mathcal{H}<0$ or a nonconstant smooth equality case exists, and let $u,g=u^2,q=(\log g)'$ be given by Lemma~\ref{lem:scalar-reduction}. Put $\phi:=q'+q^2/k$ and $\omega:=\rho^{k/2}g^{1-2/k}$. Differentiating and using~\eqref{eq:q-ode} yields
+\[
+ (\omega\phi)'=\frac{\omega q}{\rho}\left(\frac{d}{k^2}W-c\right).
+\]
+Since $k/2\ge 2$, $(\omega\phi)(\pm 1)=0$, while $\frac{\omega q}{\rho}\,\mathrm{d}z$ is a positive multiple of $\mathrm{d}\mathsf{P}_T$. Integrating over $[-1,1]$ and applying Lemma~\ref{lem:reflected-moment} yields
+\[
+ c=\frac{d}{k^2}\E_{\mathsf{P}_T}[W]
+ >\frac{d}{k^2}K_0\,\E_{\mathsf{P}}[W]
+ =\frac{B_d}{2}I(g),
+\]
+contradicting~\eqref{eq:scalar-EL}. Thus~\eqref{eq:scalar-endpoint} holds for every smooth positive scalar density (and by $1$-homogeneity for arbitrary mean $m>0$), with equality if and only if $g$ is constant.
+
+For a smooth $g:S^d\to M_n^{++}$ with pairwise commuting values, diagonalize $\{g(x)\}$ in a single constant orthonormal basis and write its diagonal entries as $m_j f_j$ ($m_j=\E g_j>0$, $\E f_j=1$, $m=\sum_j m_j$, $p_j=m_j/m$). Applying the exponentiated scalar inequality to each $f_j$ and Jensen's inequality to $s\mapsto e^{B_d s}-1$ yields
+\[
+ \frac{\I(g)}{m}=\sum_{j=1}^n p_j I(f_j)
+ \ge\sum_{j=1}^n p_j\frac{2d}{B_d}\bigl(e^{B_d D(f_j)}-1\bigr)
+ \ge\frac{2d}{B_d}\bigl(e^{B_d D(g\|\Sigma)/m}-1\bigr),
+\]
+proving~\eqref{eq:scalar-endpoint}, with equality if and only if every $f_j$ is constant. Sharpness of $B_d$ for $n=1$ was proved in Proposition~\ref{prop:coefficientbounds}.
+\end{proof}
+
+\subsection*{Acknowledgments}
+This work was partially supported by the National Natural Science Foundation of China (grant No.~12401163) and the Department of Science and Technology of Hubei Province (project Nos.~2025EHA041 and 2025AFA044).
+
+\subsection*{Statements and Declarations}
+\paragraph{Competing interests} The authors declare no competing interests.
+\paragraph{Data availability} No datasets were generated or analyzed in this study.
+\paragraph{Use of generative AI} The authors acknowledge the use of AI tools in exploratory calculations and in drafting and revising the exposition. The authors take full responsibility for the mathematical content, proofs, and final manuscript.
+
+\bibliographystyle{amsplain}
+\raggedbottom
+{\raggedright
+\bibliography{sharp_matrix_entropy_spheres_jfa}
+}
+
+\end{document}
