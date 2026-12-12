@@ -1,0 +1,15 @@
+Dual License Notice
+===================
+
+1. Mathematical Notes, Proofs, Manuscripts, Figures, and Documentation
+   (including .md, .tex, .pdf files and AI provenance logs):
+   Licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0).
+   You may share and adapt the material for any purpose, provided you give appropriate credit,
+   provide a link to the license, and indicate if changes were made.
+   Full text: https://creativecommons.org/licenses/by/4.0/legalcode.txt
+
+2. Source Code and Formalization Scripts
+   (including .py, .jl, .m, .nb, .lean files under verification/ or code/):
+   Licensed under the MIT License (see LICENSE-CODE).
+
+Copyright (c) 2026 <Long Zhao>
