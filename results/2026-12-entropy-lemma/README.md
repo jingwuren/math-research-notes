@@ -1,7 +1,7 @@
 # Sharp Entropy Bound Lemma
 
 - **Date First Claimed:** 2026-12-12
-- **Author:** Your Full Name
+- **Author:** Long Zhao
 - **Status:** `Human Verified` + `Numerical Check Passed`
 - **Files:** [LaTeX Source](./main.tex) | [Compiled PDF](./main.pdf) | [Verification Code](./verification/) | [AI Provenance](./ai-provenance/)
 
@@ -10,7 +10,7 @@
 **Theorem 1.** Let $(P_t)_{t \ge 0}$ be a semigroup satisfying ... Then for every state $\rho$,
 
 $$
-D(P_t \rho \,\|\, \sigma) \le e^{-2\alpha t} D(\rho \,\|\, \sigma).
+D(P_t \rho \| \sigma) \le e^{-2\alpha t} D(\rho \,\|\, \sigma).
 $$
 
 *(注：在 GitHub Markdown 中，如果行内公式包含下划线 `_` 或星号 `*` 导致渲染错乱，可改用反引号包裹语法：``$`a_i + b_j`$``。)*
