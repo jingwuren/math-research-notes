@@ -1,0 +1,224 @@
+\section{Introduction and main results}\label{sec:intro}
+
+On the unit sphere \(S^{2m+1}\subset\C^{m+1}\), the horizontal
+diffusion differentiates in the orthogonal complement of the Hopf
+direction \(Z(z)=iz\). Brackets of horizontal fields recover the
+missing direction, and the heat flow converges to the spatial mean.
+The sharp scalar logarithmic Sobolev inequality quantifies this
+convergence. With probability surface measure \(\sigma\) and
+horizontal gradient \(\nabla_H\), it reads
+\begin{equation}\label{eq:cr-scalar}
+ \int_{S^{2m+1}} u^2\log\frac{u^2}{\int_{S^{2m+1}}u^2\,d\sigma}\,d\sigma
+ \le \frac{1}{m}\int_{S^{2m+1}}|\nabla_H u|^2\,d\sigma .
+\end{equation}
+It follows from the logarithmic limit of the interpolation inequality
+of Frank and Lieb~\cite[Corollary~2.3]{FrankLieb2012}. A direct
+formulation appears in~\cite[Theorem~3.1]{Orsted13}. For \(g=u^2>0\),
+the entropy production under horizontal heat is
+\(4\int_{S^{2m+1}}|\nabla_H u|^2\,d\sigma\).
+
+A passive quantum reference replaces scalar densities by positive
+matrix fields whose values may fail to commute with their spatial
+mean. Complete modified logarithmic Sobolev inequalities control
+entropy decay uniformly over finite matrix sizes. Such uniform bounds
+are stable under products, since each factor evolves in the presence
+of the other factors as additional coefficients
+\cite[Section~7.1]{GaoJungeLaRacuente2020}. Gao and Rouz\'e
+develop the corresponding framework for quantum Markov chains
+\cite{GaoRouze2022}.
+
+The complete Ricci bound of Brannan, Gao, and Junge gives
+\(\alpha_c(-\Delta_{S^d})\ge d-1\) on the unit round sphere
+\cite[Theorem~4.5]{BrannanGaoJunge2022}. The scalar rate from
+Beckner's inequality~\cite{Beckner1993} is recovered on every
+matrix amplification by the sharp Fisher estimate for round
+heat~\cite{GaoZhao2026Sphere}. For horizontal heat on \(SU(2)\),
+Gao and Gordina obtained a positive complete
+constant~\cite[Corollary~1.2]{GaoGordina2024}, and positive complete
+constants on compact connected H\"ormander systems follow
+from~\cite[Theorem~1.2]{GaoJungeLaRacuenteLi2025}. This leaves the
+question of whether the scalar constant in \eqref{eq:cr-scalar}
+persists under amplification.
+
+For the unit round metric, let \(L=-\Delta_{S^{2m+1}}\), \(V=-Z^2\)
+and \(L_H=L-V\). Write \(P_t^H=e^{-tL_H}\).
+For a smooth positive definite field \(g:M\to M_q^{++}\) on a
+probability space with invariant measure \(\mu\), put
+\(\Sigma=\E g=\int_M g\,d\mu\). We use the ordinary matrix trace
+\(\tr\) and natural logarithms. For a positive Markov generator \(A\)
+with invariant measure \(\mu\), set
+\begin{equation}\label{eq:intro-def}
+ \begin{aligned}
+ D(g\|\Sigma)&=\int_M\tr(g\log g)\,d\mu-\tr(\Sigma\log\Sigma),\\
+ \cI_A(g)&=\int_M\tr\bigl((Ag)\log g\bigr)\,d\mu.
+ \end{aligned}
+\end{equation}
+The entropy is also \(\int_M\tr[g(\log g-\log\Sigma)]\,d\mu\);
+for semidefinite fields its definition uses \(0\log 0=0\).
+By invariance, \(\cI_A(g)\) is the negative entropy derivative along
+\(e^{-tA}\) at \(t=0\). The optimal complete modified logarithmic
+Sobolev constant \(\alpha_c(A)\) is the largest \(\alpha\) for which
+\begin{equation}\label{eq:intro-cmlsi}
+ \cI_A(g)\ge 2\alpha D(g\|\E g)
+\end{equation}
+at every finite size \(q\). The scalar constant \(\alpha(A)\) uses
+\(q=1\). For an ergodic generator \(A\) with discrete spectrum,
+\(\lambda_1(A)\) denotes its spectral gap, the first positive
+eigenvalue. Perturbing a constant field in the direction of a bounded
+first eigenfunction gives \(\alpha_c(A)\le\alpha(A)\le\lambda_1(A)\).
+The operators and semigroups on matrix fields act entrywise.
+
+\begin{theorem}\label{thm:cr-sphere}
+Let \(m\ge1\). For every \(q\ge1\) and every smooth
+\(g:S^{2m+1}\to M_q^{++}\) with mean \(\Sigma=\E g\),
+\begin{equation}\label{eq:intro-cr}
+ \int_{S^{2m+1}}\tr\bigl((L_Hg)\log g\bigr)\,d\sigma
+ \ge 4m\int_{S^{2m+1}}\tr\bigl[g(\log g-\log\Sigma)\bigr]\,d\sigma.
+\end{equation}
+For every positive semidefinite integrable matrix field \(g\) of finite
+entropy,
+\begin{equation}\label{eq:intro-cr-decay}
+ D(P_t^H g\|\E g)\le e^{-4mt}D(g\|\E g),\qquad t\ge0.
+\end{equation}
+The coefficient in \eqref{eq:intro-cr} and the contraction factor
+in \eqref{eq:intro-cr-decay} for every fixed \(t>0\) are sharp at each
+matrix size and each prescribed positive definite mean. In particular,
+\(\alpha_c(L_H)=\alpha(L_H)=\lambda_1(L_H)=2m\).
+\end{theorem}
+
+The horizontal calculation must account for the missing Hopf
+direction. In the mixed Bochner identity of
+Lemma~\ref{lem:cr-mixed-bochner}, the vertical term
+\(-4m\cI_V\) requires a bound from the horizontal derivatives.
+On the unitary quotient \(S(\C^{55})\), direct matrix amplification
+of the scalar Gross inequality fails on the projection field
+\(z\mapsto zz^*\) (Remark~\ref{rem:gross-failure}).
+We use an auxiliary heat flow to compare entropy production.
+For positive generators \(A\) and \(B\) preserving the same measure,
+set
+\begin{equation}\label{eq:intro-mixed}
+ J_{A|B}(g)=-\frac12\left.\frac{d}{dt}\right|_{t=0}\cI_A(e^{-tB}g).
+\end{equation}
+Theorem~\ref{thm:cr-sphere} follows by integrating
+\(J_{L_H|L}(g)\ge 2m\,\cI_L(g)\) along round heat. On \(S^3\), the
+matrix-valued Bochner calculation produces a term involving
+the Hopf derivative. Harmonic extension to the four-ball with the
+affine-invariant metric on \(M_q^{++}\) gives the boundary inequality
+that controls this term. Applying that inequality to a common
+resolvent shift of the field gives a sum of nonnegative terms in the
+mixed estimate. In higher dimensions, averaging the estimate over
+totally geodesic complex two-plane sections yields the constant \(2m\).
+
+\subsection{Unitary Casimir quotients and Berger spheres}
+
+The Hilbert--Schmidt metric \(\langle X,Y\rangle=-\tr(XY)\) on
+\(\mathfrak u(N)\) induces a second canonical diffusion on
+\(S(\C^N)=U(N)/U(N-1)\). Its positive generator is
+\(C_N=(L+V)/2\). The Berger family \(A_r=L_H+rV\) interpolates between
+horizontal heat (\(r=0\)), round heat (\(r=1\)), and the doubled
+unitary Casimir (\(r=2\)). For \(k=2m\ge4\), write
+\begin{equation}\label{eq:intro-Rk}
+ R_k=\frac{3k-1+\sqrt{4k^3+7k^2-6k+1}}{2k}.
+\end{equation}
+
+\Needspace{11\baselineskip}
+\begin{theorem}\label{thm:unitary-casimir}
+Let \(N\ge2\), \(m=N-1\), and \(g:S(\C^N)\to M_q^{++}\) be smooth for
+some \(q\ge1\). With \(\Sigma=\E g\),
+\begin{equation}\label{eq:intro-casimir}
+ \cI_{C_N}(g)\ge 2N D(g\|\Sigma),\qquad
+ D(e^{-tC_N}g\|\Sigma)\le e^{-2Nt}D(g\|\Sigma)\quad(t\ge0).
+\end{equation}
+Thus \(\alpha_c(C_N)=\alpha(C_N)=\lambda_1(C_N)=N\).
+For \(N\ge3\), equality in the entropy production bound holds
+precisely for constant fields.
+More generally,
+\begin{equation}\label{eq:intro-berger}
+ \cI_{A_r}(g)\ge 2(2m+r)D(g\|\Sigma),\qquad
+ \alpha_c(A_r)=\alpha(A_r)=\lambda_1(A_r)=2m+r
+\end{equation}
+for \(0\le r\le2\) if \(m=1\), and for \(0\le r\le R_{2m}\) if
+\(m\ge2\). The constants in this interval are sharp at every
+positive definite mean. At and beyond the right endpoints, one has
+\[
+ \alpha_c(A_r)\ge4 \quad(m=1,\ r\ge2),\qquad
+ \alpha_c(A_r)\ge2m+R_{2m} \quad(m\ge2,\ r\ge R_{2m}).
+\]
+\end{theorem}
+
+For \(N=2\), the Casimir comparison follows by averaging two
+horizontal generators on \(S^3\). In higher dimensions, a weighted
+Hopf identity and complex-structure tensor bounds control
+\(J_{A_r|B_s}\) with \(B_s=L_H+sV\). Choosing \(s\) as a function
+of \(r\) gives the interval in Theorem~\ref{thm:unitary-casimir}.
+Scalar perturbations locate the range where comparison with the
+first coordinate eigenvalue can hold.
+
+\subsection{Sharp mixtures and rotational noise}
+
+Entropy production is linear in the generator. Rotating the
+complex structure and taking positive mixtures yields a family of
+sharp diffusions. In full Clifford frames on \(S^3\) and \(S^7\),
+the resulting coefficient matrices \(Q\) are exactly those with
+\(\|Q-tI\|_1\le t\) for some \(t\ge0\), where \(\|\cdot\|_1\) is
+the trace norm. The complete constant is \(\tr Q\) for nonzero
+\(Q\) in this cone. In particular, positive definite nonscalar
+members on \(S^7\) give nonround metrics with sharp complete
+constants (Theorem~\ref{thm:mixtures-s7}).
+
+A second application concerns the entropy retained under coordinate
+projection. For a unitary-invariant random complex subspace
+\(W\subset\C^N\) of codimension \(\ell\), let \(P_W\) be conditional
+expectation onto functions of the projection to \(W^\perp\).
+The average fraction of the entropy retained is at most
+\(2\ell/(2N-1)\) (Theorem~\ref{thm:complex-coord-avg}). This fraction
+is the ratio of the real dimensions of the projected coordinate
+and the sphere.
+
+On the full unitary group, let \(\cL_N\) be the positive
+Laplace--Beltrami operator for the same Hilbert--Schmidt metric.
+Proposition~\ref{prop:full-un} gives
+\[
+ \frac{N(N^2-1)}{2(N^2-2)}
+ \le \alpha_c(\cL_N)\le \alpha(\cL_N)<N=\lambda_1(\cL_N)
+ \qquad(N\ge2).
+\]
+In particular, the full group and the quotient already have
+different ordinary constants.
+
+For a finite-dimensional unitary representation \(U\) of \(SU(2)\),
+write \(dU(X_a)=iH_a\) in a round orthonormal left-invariant frame
+\((X_1,X_2,X_3)\), with \(X_3\) tangent to Hopf fibers. Orbit
+transference induces the round and horizontal generators
+\[
+ \cL_{0,U}(x)=\sum_{a=1}^3[H_a,[H_a,x]],\qquad
+ \cL_{H,U}(x)=\sum_{a=1}^2[H_a,[H_a,x]].
+\]
+For a joint state \(\rho\) and any finite-dimensional reference \(R\),
+let \(\Sigma=(\cE_U\otimes\id_R)\rho\), where \(\cE_U\) is averaging
+over conjugations by \(U_g\) with normalized Haar measure. Then
+\[
+ \begin{aligned}
+ D((e^{-t\mathcal L_{0,U}}\otimes\id_R)\rho\|\Sigma)
+   &\le e^{-6t}D(\rho\|\Sigma),\\
+ D((e^{-t\mathcal L_{H,U}}\otimes\id_R)\rho\|\Sigma)
+   &\le e^{-4t}D(\rho\|\Sigma),\qquad t\ge0 .
+ \end{aligned}
+\]
+Both factors are sharp at every fixed time for \(1\oplus U_{1/2}\),
+where \(U_{1/2}\) denotes the defining two-dimensional spin
+representation. Off-diagonal perturbations between the trivial and
+spin-\(1/2\) summands give the sharpness tests
+(Theorem~\ref{thm:rotational-noise}).
+
+\paragraph{Organization of the paper.}
+Section~\ref{sec:prelim} develops matrix entropy calculus and the
+auxiliary-flow comparison. Section~\ref{sec:cr-spheres} proves
+Theorem~\ref{thm:cr-sphere}, with the harmonic extension argument in
+Appendix~\ref{app:boundary}. Section~\ref{sec:unitary-quotients}
+treats the Casimir and Berger generators.
+Sections~\ref{sec:mixtures} and~\ref{sec:quantum-noise} give
+applications to anisotropic metrics and rotational noise.
+Section~\ref{sec:open} records further questions.
+Appendix~\ref{app:domains} extends the spherical contraction
+estimates to positive semidefinite fields of finite entropy.

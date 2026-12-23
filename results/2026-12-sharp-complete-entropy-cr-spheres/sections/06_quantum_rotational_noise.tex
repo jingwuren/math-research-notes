@@ -1,0 +1,278 @@
+\section{Quantum rotational noise}\label{sec:quantum-noise}
+\label{sec:quantum-dynamics}
+
+The horizontal heat flow on \(S^3\) induces a quantum Markov
+semigroup in each unitary representation of \(\mathrm{SU}(2)\).
+A reference system enters the transference argument through the
+matrix size in the complete inequality. This gives a common entropy
+decay bound for all representations and all passive references.
+
+\subsection{Orbit transference}\label{subsec:orbit-transference}
+
+Let \(G\) be a compact group with normalized Haar measure \(\mu\).
+A weakly continuous convolution semigroup of inversion-invariant probability measures
+\((p_t)_{t\ge0}\) acts by right convolution,
+\[
+ P_t f(g)=\int_G f(gh)\,dp_t(h).
+\]
+Assume that \(P_t\) is ergodic, so its common fixed functions are
+constant. For a continuous unitary representation \(U\) of \(G\) on
+\(\C^n\), set
+\begin{equation}\label{qd:channels}
+ T_t(x)=\int_G U_hxU_h^*\,dp_t(h),\qquad
+ \cE_U(x)=\int_G U_gxU_g^*\,d\mu(g).
+\end{equation}
+The maps are completely positive, unital, and trace preserving.
+Inversion invariance makes \(T_t\) self-adjoint for the trace inner
+product, so \eqref{qd:channels} acts on states in the Schr\"odinger
+picture and on observables in the Heisenberg picture. Haar invariance
+identifies \(\cE_U\) with the trace-preserving conditional expectation
+onto the commutant \(U(G)'\).
+
+For density matrices we use the Umegaki relative entropy
+\(D(\rho\|\sigma)=\tr[\rho(\log\rho-\log\sigma)]\) on
+\(\supp\rho\subseteq\supp\sigma\), with the usual extension by
+\(+\infty\). For the positive generator \(\cL_U\) of \(T_t\), we
+denote the ordinary and complete modified logarithmic Sobolev constants
+by \(\alpha(\cL_U)\) and \(\alpha_c(\cL_U)\). The former is the best
+\(\kappa\) in \(\cI_{\cL_U}(\rho)\ge2\kappa D(\rho\|\cE_U\rho)\),
+where
+\[
+ \cI_{\cL_U}(\rho)
+ =\tr\!\left[\cL_U(\rho)(\log\rho-\log\cE_U\rho)\right]
+\]
+on faithful states. The complete constant requires the inequality for
+\(\cL_U\otimes\id_R\) and \(\cE_U\otimes\id_R\) at every finite reference
+dimension.
+
+\begin{proposition}\label{prop:orbit-transference}
+Suppose \(P_t\) satisfies the complete
+modified logarithmic Sobolev inequality with constant \(\kappa>0\).
+Then \(U(G)'\) is the fixed-point algebra of \(T_t\), and for every
+finite reference \(R\) and state \(\rho\) on \(\C^n\otimes R\), with
+\(\Sigma=(\cE_U\otimes\id_R)\rho\), one has
+\begin{equation}\label{qd:entropy-contraction}
+ D\!\left((T_t\otimes\id_R)\rho\middle\|\Sigma\right)
+ \le e^{-2\kappa t}D(\rho\|\Sigma),\qquad t\ge0.
+\end{equation}
+In particular, \(\alpha_c(\cL_U)\ge\kappa\).
+\end{proposition}
+
+\begin{proof}
+We use the orbit transference argument for quantum Markov
+semigroups~\cite{GaoGordina2024}. At reference dimension \(q\), define
+the \(*\)-homomorphism
+\[
+ \pi(x)(g)=(U_g\otimes I_R)x(U_g^*\otimes I_R).
+\]
+Then
+\[
+ (P_t\otimes\id_{M_{nq}})\pi(x)(g)
+ =\pi\!\left((T_t\otimes\id_R)x\right)(g).
+\]
+At \(q=1\), the orbit of a common fixed point is constant by
+ergodicity. Evaluating at the identity shows that the input commutes
+with the representation. Conversely every such matrix is a fixed
+point of each \(T_t\).
+
+The mean of \(\pi(\rho)\) is \(\Sigma\), which commutes with
+\(U_g\otimes I_R\) for all \(g\). Thus, for faithful \(\rho\), the
+relative entropy of \(\pi(\rho)\) to its matrix mean equals
+\(D(\rho\|\Sigma)\) by unitary invariance at every \(g\).
+Also \(T_t\) leaves the Haar average unchanged. Apply the complete
+entropy decay estimate to \(\pi(\rho)\) and use the intertwining
+identity to obtain \eqref{qd:entropy-contraction} for faithful inputs.
+For arbitrary inputs, \(\supp\rho\subseteq\supp\Sigma\) because the
+kernel projection of \(\Sigma\) belongs to the range of the
+conditional expectation and has zero trace against \(\rho\).
+Since \(\tr(\rho\log\Sigma)=\tr(\Sigma\log\Sigma)\) on this support,
+we have \(D(\rho\|\Sigma)=S(\Sigma)-S(\rho)\), where
+\(S(x)=-\tr(x\log x)\) is the von Neumann entropy. Mixing \(\rho\)
+with the normalized identity and taking the limit extends
+\eqref{qd:entropy-contraction} by continuity of \(S\). Differentiation
+at \(t=0\) for faithful inputs gives the claimed lower bound for
+\(\alpha_c(\cL_U)\).
+\end{proof}
+
+\subsection{Round and horizontal rotation generators}\label{subsec:su2-noise}
+
+Identify \(\mathrm{SU}(2)\) with the unit round \(S^3\) by taking the
+first column of the defining representation. Choose a left-invariant
+orthonormal frame \(X,Y,Z\) with \([X,Y]=2Z\) cyclically, with \(Z\)
+tangent to the Hopf fibers. In the defining representation one may take
+\(X,Y,Z\) at the identity to be \(-i\sigma_x,-i\sigma_y,-i\sigma_z\),
+where \(\sigma_x,\sigma_y,\sigma_z\) are the Pauli matrices. In this
+orientation \(Z(z)=-iz\), so \(Z^2\) is the vertical second derivative.
+Round and horizontal heat have respective
+positive generators \(-X^2-Y^2-Z^2\) and \(-X^2-Y^2\).
+Write \(dU(X_a)=iH_a\) for the self-adjoint generator matrices of
+\(U\), with \((X_1,X_2,X_3)=(X,Y,Z)\). The two transferred positive
+generators are
+\begin{equation}\label{qd:spin-generators}
+ \cL_{0,U}(x)=\sum_{a=1}^3[H_a,[H_a,x]],\qquad
+ \cL_{H,U}(x)=\sum_{a=1}^2[H_a,[H_a,x]].
+\end{equation}
+Indeed a left-invariant field differentiates along
+\(g\exp(sX_a)\); applying it to the orbit differentiates conjugation
+by \(U_{\exp(sX_a)}\). The operator \(-X_a^2\) thus transfers to
+\([H_a,[H_a,\cdot]]\). In a spin-\(j\) representation \(H_a=-2J_a\),
+where \([J_x,J_y]=iJ_z\) cyclically. Thus the generators in
+\eqref{qd:spin-generators} are four times the corresponding sums of
+double commutators with angular momentum matrices.
+
+\begin{theorem}\label{thm:rotational-noise}
+Let \(U\) be any finite-dimensional unitary representation of
+\(\mathrm{SU}(2)\). For every finite reference \(R\) and joint state
+\(\rho\), put \(\Sigma=(\cE_U\otimes\id_R)\rho\). Then, for \(t\ge0\),
+\begin{align}
+ D\!\left((e^{-t\cL_{0,U}}\otimes\id_R)\rho\middle\|\Sigma\right)
+ &\le e^{-6t}D(\rho\|\Sigma), \label{qd:round-rate}\\
+ D\!\left((e^{-t\cL_{H,U}}\otimes\id_R)\rho\middle\|\Sigma\right)
+ &\le e^{-4t}D(\rho\|\Sigma). \label{qd:horizontal-rate}
+\end{align}
+For the qutrit representation \(U=1\oplus U_{1/2}\), the ordinary
+and complete modified logarithmic Sobolev constants equal \(3\) for
+\(\cL_{0,U}\) and \(2\) for \(\cL_{H,U}\). At every finite reference
+dimension and fixed \(t\ge0\), the corresponding factor in
+\eqref{qd:round-rate} or \eqref{qd:horizontal-rate} equals
+\[
+ \sup_{\rho:\,D(\rho\|\Sigma)>0}
+ \frac{D((e^{-t\cL}\otimes\id_R)\rho\|\Sigma)}
+      {D(\rho\|\Sigma)}.
+\]
+\end{theorem}
+
+\begin{proof}
+Both heat semigroups act by right convolution because their
+generators are left invariant. They are symmetric and ergodic.
+For horizontal heat, a fixed smooth function is annihilated by
+\(X,Y\) by the energy identity, and hence by \(Z=[X,Y]/2\).
+The complete constants \(3\) for round heat
+\cite[Theorem~1]{GaoZhao2026Sphere} and \(2\) for horizontal heat
+(Theorem~\ref{thm:cr-sphere}) give \eqref{qd:round-rate} and
+\eqref{qd:horizontal-rate} by Proposition~\ref{prop:orbit-transference}.
+
+For \(U=1\oplus U_{1/2}\) the matrices in \eqref{qd:spin-generators}
+are \(H_a=0\oplus(-\sigma_a)\). For \(0\ne v\in\C^2\), take
+\[
+ F=\begin{pmatrix}0&v^*\\v&0\end{pmatrix}
+ \quad\text{on }\C\oplus\C^2.
+\]
+Each double commutator sends \(F\) to \(F\) because \(H_aFH_a=0\)
+and \(\sigma_a^2=I_2\). Moreover \(\cE_U F=0\) by Schur's lemma.
+Consequently \(\cL_{0,U}F=3F\) and \(\cL_{H,U}F=2F\).
+For small real \(\varepsilon\), the faithful state
+\(\rho_\varepsilon=(I_3+\varepsilon F)/3\) has Haar average
+\(\Sigma=I_3/3\). For \((\cL,\kappa)=(\cL_{0,U},3)\) or
+\((\cL_{H,U},2)\), the Taylor expansions of the two quantities are
+\[
+ D(\rho_\varepsilon\|\Sigma)
+ =\frac{\varepsilon^2}{6}\tr(F^2)+O(\varepsilon^3),
+ \qquad
+ \cI_{\cL}(\rho_\varepsilon)
+ =\frac{\kappa\varepsilon^2}{3}\tr(F^2)+O(\varepsilon^3).
+\]
+Thus the entropy production quotient tends to \(2\kappa\),
+giving the sharp ordinary constant and hence the complete constant.
+Tensoring \(\rho_\varepsilon\) with any faithful reference state
+leaves the two relative entropies in the fixed-time ratio unchanged.
+The evolution replaces \(\varepsilon\) by \(e^{-\kappa t}\varepsilon\),
+so that ratio tends to \(e^{-2\kappa t}\).
+\end{proof}
+
+The same calculation applies to \(a\cL_{0,U}+b\cL_{H,U}\) for
+\(a,b\ge0\) with \(a+b>0\). Entropy production is linear in the
+generator, giving the complete lower bound \(3a+2b\).
+The qutrit perturbation gives sharpness for this representation and
+for the bound uniform over all representations.
+
+\subsection{Information preserved by collective rotations}\label{subsec:preserved-info}
+
+For an irreducible representation, Schur's lemma gives
+\(\Sigma=(I_n/n)\otimes\rho_R\), where
+\(\rho_S=\tr_R\rho\) and \(\rho_R=\tr_S\rho\) are the marginals.
+Write \(S(S\mid R)_\rho=S(\rho)-S(\rho_R)\) for the conditional
+entropy and \(I(S{:}R)_\rho=S(\rho_S)+S(\rho_R)-S(\rho)\) for
+the mutual information. Then
+\begin{equation}\label{qd:conditional-deficit}
+ D\!\left(\rho\middle\|(I_n/n)\otimes\rho_R\right)
+ =\log n-S(S\mid R)_\rho
+ =D(\rho_S\|I_n/n)+I(S{:}R)_\rho.
+\end{equation}
+The entropy bound controls the sum of the local entropy deficit
+and the correlations with the reference. If \(\rho_S=I_n/n\)
+initially, unitality preserves this marginal and the bound gives
+decay of mutual information itself.
+
+For an arbitrary finite-dimensional representation, write
+\(\cH_S=\bigoplus_{\lambda}(V_\lambda\otimes\C^{m_\lambda})\),
+where the \(V_\lambda\) are pairwise inequivalent irreducible
+representations of dimensions \(d_\lambda\). Let \(P_\lambda\) be
+the projection onto the \(\lambda\)th summand. Schur's lemma gives
+\begin{align}
+ U(G)' &=\bigoplus_\lambda(I_{d_\lambda}\otimes M_{m_\lambda}),
+ \notag\\
+ \cE_U(\rho_S)
+ &=\bigoplus_\lambda\frac{I_{d_\lambda}}{d_\lambda}
+       \otimes\tr_{V_\lambda}
+                   (P_\lambda\rho_S P_\lambda).
+ \label{qd:collective-fixed}
+\end{align}
+The partial trace retains the multiplicity factor, and in the
+amplified formula it also retains \(R\). Each sector weight and
+the joint state of its multiplicity factor with \(R\) are preserved
+because every \(U_g\) acts as the identity on these factors.
+For spins in a common random rotation, the representation is
+\(U_g=V_g^{\otimes \ell}\) for \(\ell\) spins with a single-spin
+representation \(V\). The angular momentum operators are then
+\(\sum_{j=1}^\ell J_a^{(j)}\), with \(J_a^{(j)}\) acting on the
+\(j\)th spin. The double commutators use these sums, and
+\eqref{qd:round-rate}--\eqref{qd:horizontal-rate} apply with
+exponents independent of \(\ell\) and of the reference dimension.
+
+\begin{corollary}\label{cor:diamond-norm}
+Under the hypotheses of Proposition~\ref{prop:orbit-transference}, for a
+representation on \(\C^n\) one has
+\begin{equation}\label{qd:diamond}
+ \|T_t-\cE_U\|_\diamond
+ \le\min\left\{2,\,2\sqrt{\log n}\,e^{-\kappa t}\right\},
+ \qquad t\ge0.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+For every joint state \(\rho\), put
+\(\Sigma=(\cE_U\otimes\id_R)\rho\) and
+\(\omega=(I_n/n)\otimes\rho_R\). The conditional expectation identity
+\(D(\rho\|\omega)=D(\rho\|\Sigma)+D(\Sigma\|\omega)\) holds because
+\(\log\omega\) and \(\log\Sigma\) on their supports belong to the
+range of \(\cE_U\otimes\id_R\). Hence the Araki--Lieb inequality gives
+\[
+ D(\rho\|\Sigma)\le D(\rho\|\omega)
+   =\log n-S(S\mid R)_\rho\le2\log n.
+\]
+Pinsker's inequality and \eqref{qd:entropy-contraction} give
+\[
+ \|(T_t\otimes\id_R)\rho-\Sigma\|_1
+ \le e^{-\kappa t}\sqrt{2D(\rho\|\Sigma)}
+ \le 2\sqrt{\log n}\,e^{-\kappa t}.
+\]
+Taking the supremum over joint states gives the diamond norm for a
+difference of channels~\cite[Theorem~3.51]{Watrous2018}. The bound
+by \(2\) follows from the triangle inequality.
+\end{proof}
+
+\begin{remark}\label{rem:charge-dephasing}
+For a finite-dimensional representation of \(S^1\), write
+\(U_\theta=e^{i\theta Q}\) with \(Q\) self-adjoint and of integer
+spectrum, and let \(P_a\) be the charge projections. The circle heat
+semigroup transfers to the generator \(\cL_Q=[Q,[Q,\cdot]]\) with
+conditional expectation \(\cE_Q(x)=\sum_a P_axP_a\).
+The complete circle constant \(1\)~\cite[Theorem~1]{Zhao2026Tori}
+gives \(\alpha_c(\cL_Q)\ge1\). If two eigenvalues differ by \(1\),
+a nonzero Hermitian off-diagonal matrix between their eigenspaces
+is an eigenvector of \(\cL_Q\) with eigenvalue \(1\) and lies in
+the kernel of \(\cE_Q\). Perturbing the normalized identity in
+this direction as in Theorem~\ref{thm:rotational-noise} gives
+\(\alpha_c(\cL_Q)=\alpha(\cL_Q)=1\).
+\end{remark}

@@ -1,0 +1,94 @@
+\section{Finite entropy and singular means}\label{app:domains}
+
+Let $A$ be a nonnegative symmetric Markov generator on a round sphere
+whose semigroup $P_t^A=e^{-tA}$ commutes with round heat $Q_s=e^{-sL}$.
+These include $L_H$ and the other spherical diffusions considered here.
+We first describe the smooth positive domain and then extend entropy
+contraction to integrable fields of finite entropy.
+
+\subsection{Preservation of the smooth positive domain}
+
+A smooth positive definite field on the sphere satisfies
+$\varepsilon I\le g\le RI$ for some $\varepsilon,R>0$.
+Markov averaging preserves these bounds and the derivatives of the
+logarithm are uniformly bounded on this spectral interval.
+Commutation with round heat makes each round eigenspace invariant under
+$P_t^A$. Since $P_t^A$ contracts $L_2$, it contracts the Sobolev norms
+defined by $L$ and preserves smooth fields. For $A=L_H$, the
+commutation follows from invariance of $L$ under the Hopf flow.
+Each squared Killing field commutes with $L$. Thus a positive mixture of
+such generators preserves every round eigenspace and its semigroup
+commutes with round heat. The summands may fail to commute with one
+another. Round heat converges to the mean in these Sobolev norms.
+
+\subsection{Approximation at finite entropy}
+
+Let $g\in L_1(S^d;M_q)_+$, let $\Sigma=\E g$, and assume
+\[
+ \E\tr(g\log g)<\infty,\qquad 0\log0=0.
+\]
+The scalar function $u\log u$ is bounded below, so the integral is
+well defined. We set
+$D(g\|\Sigma)=\E\tr(g\log g)-\tr(\Sigma\log\Sigma)$, including
+when $\Sigma$ is singular.
+If $P=\supp\Sigma$, then $g=PgP$ almost everywhere.
+Indeed, for $v\in\ker\Sigma$, positivity and
+$\E\langle gv,v\rangle=0$ imply $g^{1/2}v=0$ almost everywhere.
+A basis of $\ker\Sigma$ gives the assertion simultaneously for all
+such $v$. Compression to $PM_qP$ makes the mean faithful without
+changing entropy; if $\Sigma=0$, then $g=0$ almost everywhere.
+
+\begin{proposition}\label{prop:finite-entropy}
+Fix $q\ge1$ and suppose that $P_t^A$ satisfies the entropy contraction
+bound with factor $e^{-2\kappa t}$ on smooth positive definite
+$M_q$-valued fields, for some $\kappa>0$. Then every positive semidefinite
+integrable field $g$ of finite entropy satisfies
+\begin{equation}\label{eq:domain-entropy-contraction}
+ D(P_t^Ag\|\E g)\le e^{-2\kappa t}D(g\|\E g),\qquad t\ge0.
+\end{equation}
+\end{proposition}
+\begin{proof}
+First suppose $g$ is bounded. For $s,\delta>0$, round smoothing and a
+scalar shift give the smooth positive field $Q_sg+\delta I$.
+Apply the smooth contraction estimate to this field, whose mean is
+$\Sigma+\delta I$.
+At fixed $s$, continuity of $u\log u$ on a bounded spectral interval
+permits $\delta\downarrow0$ on both sides. Next let $s\downarrow0$.
+Strong $L_2$ continuity gives $Q_sg\to g$ and
+$P_t^AQ_sg\to P_t^Ag$ in $L_2$, with a common uniform bound.
+These convergences imply convergence of integrated trace entropy:
+approximate $u\log u$ uniformly by polynomials and use
+\[
+ \|a^j-b^j\|_2\le jR^{j-1}\|a-b\|_2,\qquad 0\le a,b\le RI.
+\]
+The mean remains $\Sigma$, proving the bounded case.
+
+For general $g$, truncate its eigenvalues by
+$g_R=\min\{g,RI\}$, $R\ge1$, using spectral calculus.
+Then $g_R\to g$ in $L_1$ and $\Sigma_R=\E g_R\to\Sigma$.
+For $R\ge1$, the functions $\tr(g_R\log g_R)+q/e$ are nonnegative
+and increase pointwise to $\tr(g\log g)+q/e$. Monotone convergence,
+together with continuity of $a\mapsto\tr(a\log a)$ at $\Sigma$,
+including when $\Sigma$ is singular, gives
+\[
+ D(g_R\|\Sigma_R)\longrightarrow D(g\|\Sigma).
+\]
+Apply the bounded contraction estimate to $g_R$.
+The $L_1$ contraction property gives $P_t^Ag_R\to P_t^Ag$ in $L_1$,
+and lower semicontinuity of integrated trace entropy then proves
+\eqref{eq:domain-entropy-contraction}.
+\end{proof}
+
+For these general inputs, a right entropy production can be defined
+without an operator-domain assumption by
+\[
+ \cI_A^+(g)=\liminf_{t\downarrow0}
+ \frac{D(g\|\E g)-D(P_t^Ag\|\E g)}{t}.
+\]
+Dividing the entropy difference in~\eqref{eq:domain-entropy-contraction}
+by $t$ and using $(1-e^{-2\kappa t})/t\to2\kappa$ gives
+\[
+ \cI_A^+(g)\ge2\kappa D(g\|\E g).
+\]
+On smooth positive fields in the generator domain, entropy dissipation
+identifies $\cI_A^+(g)$ with $\E\tr((Ag)\log g)=\cI_A(g)$.

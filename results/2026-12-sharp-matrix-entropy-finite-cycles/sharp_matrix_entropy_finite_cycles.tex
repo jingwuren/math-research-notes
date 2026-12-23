@@ -1,0 +1,241 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,mathtools,microtype,xcolor}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.12in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!55!black]{hyperref}
+\allowdisplaybreaks
+\setlength{\emergencystretch}{2em}
+\title{Sharp complete modified logarithmic Sobolev inequalities on finite cycles}
+\author{Long Zhao (curator)}
+\date{December 12, 2026}
+\begin{document}
+\begin{abstract}
+For the uniform nearest-neighbor cycle with \(n\ge4\) vertices,
+the complete modified logarithmic Sobolev constant equals the spectral
+gap \(4\sin^2(\pi/n)\) when each directed jump has rate one and
+entropy production is bounded below by twice the constant times entropy.
+The proof uses a shifted square on the oriented edges and a common
+resolvent shift to retain the actual matrix mean.
+It yields a positive entropy remainder at every \(n\).
+On the \(d\)-dimensional hypercube, the optimal quadratic remainder
+has coefficient \(4/(3d)\) after normalizing the mass to one.
+\end{abstract}
+\maketitle
+
+Frank and Ivanisvili \cite{FI} compute the sharp scalar log-Sobolev
+constant for squared functions on a finite cycle.
+The inequality below concerns the dissipation of the entropy of a
+positive operator-valued field relative to its arithmetic mean.
+
+\section*{Statement}
+
+On the uniform $n$-cycle, $n\ge4$, let $(L G)_i=2G_i-G_{i-1}-G_{i+1}$ with indices modulo~$n$, and write $E$ for uniform average. Each neighbor has jump rate one. Take bounded positive semidefinite fields in a von Neumann algebra with faithful normal finite trace $\tau$, using natural logarithms, $M=E G$ and
+\[
+ H=E\tau(G_i\log G_i)-\tau(M\log M),\qquad
+ I_L=E\tau((LG)_i\log G_i)
+\]
+with $0\log0=0$ and extended edge Jeffreys production at the boundary. Put
+\[
+ \lambda_k=4\sin^2(\pi k/n),\quad \lambda=\lambda_1,\quad a=1-\lambda/\lambda_2,\quad
+ (r,c)=
+ \begin{cases}
+ (3,1/48)&n=4,\\
+ (2,\frac{\lambda^2}4[1-\frac{\lambda(n+17/2)}{36a}])&n\ge5 .
+ \end{cases}
+\]
+Then $c>0$ and for $\tau M>0$ one has
+\[
+ I_L-2\lambda H\ \ge\
+ \frac{c}{r(2r-1)n^r}\frac{H^r}{(\tau M)^{r-1}}.                        \tag{1}
+\]
+The zero field has zero deficit. In particular the complete and scalar sharp constants both equal $\lambda$ in the $I_L\ge2\alpha H$ convention. Equality in $I_L\ge2\lambda H$ holds exactly for constant fields. The same conclusions apply to normal positive functionals on any von Neumann algebra, using the relative-entropy definitions in Section~5. Section~6 gives an optimal quadratic remainder for the four-cycle. For both neighbor rates $1/2$ the production and all rate constants on the right scale by $1/2$.
+
+\section{A cubic estimate}
+
+For a centered self-adjoint tuple $X_i$, write $U_k=E e^{-2\pi\mathrm i k i/n}X_i$ for its Fourier coefficients and $\|B\|_2^2=\tau(B^*B)$. Thus $U_{-k}=U_k^*$, $U_0=0$, and
+\[
+ T=E X_i^2=\sum_k U_k^*U_k=\sum_k U_kU_k^*,\qquad
+ z^2=\sum_{k\ne0,\pm1}\|U_k\|_2^2.
+\]
+Call frequencies outside $\{0,\pm1\}$ high. For $n\ge5$, every ordered triple of nonzero frequencies with sum zero has at least one high frequency. If $h$ of the three positions are high, distribute a weight $1/h$ to each such position. Cyclicity of the trace gives
+\[
+ E\tau X_i^3=\sum_{k\ {\rm high}}\tau\left[U_k
+ \sum_{p+q=-k,\ p,q\ne0} (3/h) U_pU_q\right].
+\]
+At fixed $k$ there are $n-2$ pairs. If both $p,q$ are low there is at most one such pair, necessarily with identical signs. In this case there are at most two pairs with just one low frequency since using this identical sign forces the other index to be low as well. Otherwise there are at most four pairs with just one low frequency. Thus the sum of squared weights is bounded by
+\[
+ n-2+\max\{8+2(9/4-1),4(9/4-1)\}=n+17/2 .
+\]
+Apply Hilbert space Cauchy–Schwarz first over the high frequencies and then in each inner sum. Every ordered pair occurs for at most one $k$, and $\sum_{p,q}\|U_p U_q\|_2^2=\tau T^2$ by cycling. Consequently
+\[
+ |E\tau X_i^3|\le\sqrt{n+17/2}\,z\|T\|_2.                              \tag{2}
+\]
+Here $a=1-1/(4\cos^2(\pi/n))>3/5$ by the value at $5$, and $\lambda<40/n^2$ by $\pi^2<10$. Thus $36a/\lambda>27n^2/50\ge n+17/2$ for $n\ge5$.
+
+For $n=4$ set $U=U_1,\ V=U_2=V^*,\ P=UU^*+U^*U,\ Q=U^2+(U^*)^2$. Direct frequency summation gives
+\[
+ T=P+V^2,\qquad E\tau X_i^3=3\tau(VQ).
+\]
+Since $P\pm Q=(U\pm U^*)^*(U\pm U^*)\ge0$, testing each order inequality against the corresponding positive or negative part of $V$ gives $\tau(VQ)\le\tau(|V|P)$.
+
+\section{Shifted squares}
+
+Assume $A_i>0$ boundedly invertible and $EA=I$. Put $X_i=A_i-I$ and let $Y=L^+X$ denote the centered solution of $LY=X$. On oriented edges set
+\[
+ D_{ij}=A_i-A_j,\qquad W_{ij}=Y_i-Y_j-T/2,\qquad
+ J(A)=\tfrac12 E\sum_{j=i\pm1}\tau(A_i^{-1}D_{ij}^2).
+\]
+We prove
+\[
+                       J(A)\ge \lambda\tau T+c\tau T^r .              \tag{3}
+\]
+Expanding the average of $\|A_i^{-1/2}D_{ij}-\lambda A_i^{1/2}W_{ij}\|_2^2$, with the same factor $1/2$, gives
+\[
+ J(A)\ge2\lambda\tau T-\lambda^2\left(E\tau X_iY_i
+                        +\tfrac16 E\tau X_i^3-\tfrac14\tau T^2\right).
+\]
+Indeed the mixed inner product reduces to $\tau(D_{ij}W_{ij})$, the constant shift cancels in the directed sum, and summation by parts gives $E\tau X_i(LY)_i=\tau T$. In the last square, the shift cross term equals $-\tau T^2/2$ since $\sum_{j=i\pm1}(Y_i-Y_j)=X_i$ and $EA_i X_i=T$. Its pure square gives $\tau T^2/4$. The unshifted term with weight $I$ is $E\tau X_iY_i$. To calculate the rest put $R_i=Y_i-Y_{i+1}$, so $X_i=R_i-R_{i-1}$. Its value is
+\[
+ \tfrac12 E\tau[(R_i-R_{i-1})(R_i^2+R_{i-1}^2)]=\tfrac16 E\tau X_i^3.
+\]
+Expansion using cyclicity gives $3\tau[(R-S)(R^2+S^2)]=\tau(R-S)^3+2\tau(R^3-S^3)$, and the last difference telescopes. This uses the two incident cycle edges.
+
+Parseval gives $\tau T-\lambda E\tau X_iY_i\ge a z^2$. For $n\ge5$ the resulting lower bound on $J-\lambda\tau T$ is
+\[
+ \lambda a z^2-\frac{\lambda^2}6\sqrt{n+17/2}\,z\|T\|_2
+              +\frac{\lambda^2}4\|T\|_2^2\ge c\tau T^2
+\]
+by completing the square. For $n=4$, $\lambda=2,\ a=1/2$, so we have
+\[
+ J-\lambda\tau T
+ \ge\tau[V^2+T^2-2VQ]
+ \ge\tau[(P-|V|)^2+2PV^2+V^4].
+\]
+Since $0<A_i\le4I$, $T=EA_i^2-I\le3I$ and $0\le P,V^2\le3I$. With $0\le p\le3$ and $0\le v\le\sqrt3$ one has
+\[
+ p^3\le12(p-v)^2+4pv^2,\qquad v^6\le3v^4
+\]
+by splitting at $p=2v$. Integrate these scalar bounds against the joint spectral measure of left multiplication by $P$ and right multiplication by $|V|$ at the vector $I$ of tracial $L^2$. This positive measure integrates $f(p)g(v)$ to $\tau(f(P)g(|V|))$. Thus the last displayed trace bound on $J-\lambda\tau T$ dominates $\tau(P^3+V^6)/12$. The trace of the cube is convex on positive elements since the second derivative along a self-adjoint direction $B$ at $C\ge0$ is $6\tau(C B^2)\ge0$. Hence $\tau T^3\le4\tau(P^3+V^6)$, proving (3).
+
+\section{Integrating the auxiliary flow}
+
+Write
+\[
+ \mathcal B(A)=\tau\log(EA)-E\tau\log A_i,\qquad
+ \mathcal E(A)=E\sum_{j=i\pm1}\tau(A_i^{-1}A_j-I).
+\]
+Both are invariant under common invertible congruences. For $\mathcal E$ use cyclicity. For $\mathcal B$ use the polar decomposition and differentiate $\tau\log(e^{tB}Ae^{tB})$ for $B=B^*$ to obtain $2\tau B$. The trace derivative of log follows from its resolvent formula. Thus we may normalize $EA=I$ for this comparison by one common congruence. It can change individual traces. There is no sitewise normalization.
+
+Starting with such a normalized tuple solve
+\[
+ \dot A_i=-A_i^2+(N A_i+A_iN)/2,\qquad N=EA_i^2 .
+\]
+This polynomial equation has a unique local solution in the real Banach space of self-adjoint tuples. The mean minus $I$ solves a homogeneous linear equation with zero initial condition, so $EA=I$ and $N=I+T\ge I$. While the tuple is positive invertible, $A_i\le nI$. The inverse $B_i=A_i^{-1}$ obeys $\dot B_i=I-(B_iN+NB_i)/2$. Let $U(t,s)$ solve $\partial_t U=-N(t)U/2$, $U(s,s)=I$. The derivative of $U^*U$ is at most $-U^*U$, so $\|U(t,s)\|\le e^{-(t-s)/2}$. Variation of constants gives
+\[
+ B_i(t)=U(t,0)B_i(0)U(t,0)^*+\int_0^t U(t,s)U(t,s)^*\,ds
+ \ \le\ (1+C e^{-t})I,\qquad C=\max_i\|B_i(0)\|.
+\]
+Consequently $A_i(t)\ge(1+C e^{-t})^{-1}I$ and, by the mean, $A_i(t)\le (1+(n-1)C e^{-t})I$. These bounds ensure global existence and norm convergence to $I$.
+
+In differentiating $\mathcal E,\mathcal B$ the common congruence velocity contributes zero. The remaining velocity $-A_i^2$ gives
+\[
+ \dot{\mathcal B}=-\tau T,\qquad
+ \dot{\mathcal E}=E\sum_{j=i\pm1}\tau(A_j-A_i^{-1}A_j^2)=-2J(A).
+\]
+From $\dot X_i=-X_i-X_i^2+T+(TX_i+X_i T)/2$ we also get
+\[
+ \dot T=-2T-2E X_i^3+T^2+E X_i T X_i\ge -2nT,
+\]
+since $X_i^3\le(n-1)X_i^2$ by spectral calculus. Therefore $\tau T(t)^r\ge e^{-2rnt}\tau T(0)^r$. The power comparison is only under the trace, using the derivative $r\tau(C^{r-1}B)\ge0$ along a positive direction. Integrating (3) along the flow to infinity yields
+\[
+          \mathcal E(A)-2\lambda\mathcal B(A)\ge\frac{c}{rn}\tau T^r.   \tag{4}
+\]
+
+\section{Actual mean and shift integration}
+
+For a general boundedly invertible positive field $G$, set $M=EG$, $M_s=M+sI$, and
+\[
+ K_{i,s}=M_s^{-1/2}(G_i-M)M_s^{-1/2}.
+\]
+At each $s\ge0$ apply (4) to $A_i=I+K_{i,s}$, of mean $I$. Its left side equals that of $G+sI$ by congruence invariance. Integration of $\mathcal B(G+sI)$ and $\mathcal E(G+sI)$ over $ds$ gives respectively $H$ and $I_L$. For the first identity integrate $\log(x+s)$ up to a cutoff and cancel the constant and mean terms by averaging, using the uniformly bounded spectra. For the second, sum the two orientations of each edge and apply $\log G_i-\log G_j=\int_0^\infty[(G_j+sI)^{-1}-(G_i+sI)^{-1}]ds$ under the trace. For $r=2,3$ the trace of the $r$-th power is superadditive on the positive cone. For two positive terms $B,C$, the cross terms are $2\tau(BC)$ or $3\tau(B^2C+BC^2)$ and are nonnegative. Thus $T_s=E K_{i,s}^2$ satisfies $\tau T_s^r\ge n^{1-r}E\tau K_{i,s}^{2r}$, giving
+\[
+ I_L-2\lambda H\ \ge\ \frac c{r n^r} E\int_0^\infty\tau K_{i,s}^{2r}\,ds .           \tag{5}
+\]
+
+For completeness fix $D=G_i-M$ and omit the index $i$. There is a positive measure $\mu$ on the real line with $\int (u-t)_+\,d\mu(u)=\tau((D-tM)_+)$. Indeed the right side is convex by optimization against effects, affine far to the left and zero far to the right. Its distributional second derivative gives the measure with mass $\tau M$, mean integral $\tau D$ and compact support. The opposite hinge $\tau((-D-tM)_+)$ integrates $(-u-t)_+$ by subtracting the linear term. For $t>0$,
+\[
+ \int_0^\infty \tau 1_{(t,\infty)}(\pm K_s)\,ds
+   = t^{-1}\tau((\pm D-tM)_+).
+\]
+In fact $\pm K_s-tI$ is invertibly congruent to $\pm D-tM-tsI$. Their positive spectral subspaces have the same trace dimension. An invertible congruence carries the first positive subspace to a closed subspace with strictly positive quadratic form for the other operator, and the dimension is preserved by polar decomposition. Projection onto the latter positive spectral subspace is injective there, so polar decomposition gives a dimension inequality. The reverse congruence gives equality. Integrating the spectral counts now proves the identity.
+
+By the positive layer integral for the even powers, for each positive integer $b$,
+\[
+ \int_0^\infty\tau K_s^{2b}\,ds
+   = \int\!\left[2b\int_0^{|u|}t^{2b-2}(|u|-t)\,dt\right]d\mu(u)
+   =\frac1{2b-1}\int u^{2b}\,d\mu(u).
+\]
+For $b=1$ the left side equals $\tau D(D\log)_M[D]$ by the resolvent derivative. It dominates $D_e(G_i\Vert M)=\tau[G_i(\log G_i-\log M)-G_i+M]$. Indeed apply the supporting plane of the operator-concave logarithm at $M$ and pair with $G_i$, using $\tau M(D\log)_M[D]=\tau D$. Jensen for the normalized measure and then for the sites gives
+\[
+ E\int_0^\infty\tau K_{i,s}^{2r}ds
+ \ge \frac{E D_e(G_i\Vert M)^r}{(2r-1)(\tau M)^{r-1}}
+ \ge \frac{H^r}{(2r-1)(\tau M)^{r-1}},
+\]
+since $E D_e(G_i\Vert M)=H$ and every extended divergence is nonnegative. This proves (1). Adding the same $\epsilon I$ at all sites gives the positive semidefinite limit by entropy continuity and monotone convergence of the positive edge integrals, whose lower endpoints move down to zero.
+
+\section{Arbitrary memory and sharpness}
+
+Take normal positive functionals $G_i$ on any von Neumann algebra, $M=EG$, $m=M(1)>0$. With Araki relative entropy write $D_e(A\Vert B)=D(A\Vert B)-A(1)+B(1)$. Use $H=E D_e(G_i\Vert M)$ and $I_L=E[D_e(G_i\Vert G_{i+1})+D_e(G_{i+1}\Vert G_i)]$. These agree with the bounded tracial definitions. Domination $G_i\le nM$ gives $H\le m\log n$. We use the reduction and entropy properties of Haagerup, Junge and Xu \cite[Theorem~2.1]{HJX} and Correa da Silva et al.\ \cite[Proposition~3.4 and Theorems~3.17--3.19]{CDS}.
+
+In a finite normal trace representation with $L^1$ densities use $P=1_{[0,R]}(M)$, $Q=I-P$ and apply $A\mapsto PAP+\tau(QA)Q/\tau(Q)$ at every site, omitting the last term if $Q=0$. This is the predual of a unital completely positive map. It preserves masses and gives bounded densities by domination. The $L^1$ difference tends to zero since the discarded corner has vanishing mass and each off-diagonal trace norm is at most $\sqrt{\tau(PA)\tau(QA)}$ by factorization through $\sqrt A$. The compressed $I_L$ is at most the original by data processing. Lower semicontinuity gives the required lower limit of $H$. Thus (1) passes with $\tau M$ replaced by $m$.
+
+In general restrict to the support of $M$ without changing any of the divergences, since all functionals are supported there. The normalized mean is faithful on this corner. Lift the field by composition with the faithful normal conditional expectation of the reduction theorem, preserving all divergences by data processing in both directions. Restrict to the increasing weak-* dense family of finite subalgebras. These admit faithful normal finite traces by the restricted faithful state. All masses persist, the restricted production is at most the original and every ordered relative entropy against the mean converges by the increasing-subalgebra convergence theorem. This transfers (1) to general memory. If $H=0$, each $D_e(G_i\Vert M)$ vanishes. Restricting to the two outcomes of any effect by data processing shows equality of the two functionals on every effect, hence $G_i=M$ for every $i$. This proves the asserted equality condition, including degenerate fields.
+
+Finally the scalar perturbation $G_i=1+t\cos(2\pi i/n)$ has entropy $t^2 E\cos^2(2\pi i/n)/2+O(t^3)$ and production $\lambda t^2 E\cos^2(2\pi i/n)+O(t^3)$ as $t\to0$. It gives the upper bound $\alpha_1\le\lambda$. This verifies sharpness without any numerical scalar optimization.
+
+\section{Optimal quadratic remainder for the four-cycle and hypercubes}
+
+The four-cycle here is the product of two independent uniform binary chains, each flipping at rate one. More generally take the uniform $d$-cube with each of the $d\ge1$ coordinates flipping at rate one. In the setting of Section~5, including all normal positive functionals, we have
+\[
+                  I_L-4H\ \ge\ \frac{4}{3d}\frac{H^2}{m}.              \tag{6}
+\]
+The coefficient is optimal. For the four-cycle this improves (1) to the quadratic remainder $2H^2/(3m)$.
+
+Start with one bit and boundedly invertible finite tracial sites $M\pm D$. Use the measure $\mu$ for $D$ relative to $M$ in Section~4. Its support is a compact subinterval of $(-1,1)$ since $-bM\le D\le bM$ for some $b<1$. The normalized pair after a common shift is $I\pm K_s$ as in Section~4. Its log-entropy and production integrands are $-\frac12\tau\log(I-K_s^2)$ and $2\tau[K_s^2(I-K_s^2)^{-1}]$. These follow by substitution, with just one directed neighbor per vertex. Expanding in even powers and applying the positive layer identity of Section~4 gives
+\[
+ H=\int h(u)d\mu(u),\qquad I_L=2\int u\operatorname{atanh}u\,d\mu(u),
+ \qquad h(u)=\sum_{j\ge1}\frac{u^{2j}}{2j(2j-1)} .
+\]
+For $|u|<1$ the scalar inequality
+\[
+            2u\operatorname{atanh}u-4h(u)\ \ge\ \tfrac43 h(u)^2
+\]
+holds coefficient by coefficient. In the derivative of the difference, writing $q_j=1/[2j(2j-1)]$, the coefficient of $u^{2k+1}$ is
+\[
+ \frac{4k}{2k+1}-\frac83\sum_{j=1}^k\frac{q_j}{2k-2j+1}.
+\]
+It vanishes at $k=0,1$. At $k\ge2$ the sum is at most $(\log2)/3+1/12<5/12$ since $\sum q_j=\log2$ and $q_k\le1/12$. Thus the coefficient is positive. Jensen with the measure of mass $m$ proves (6) at $d=1$. Pass to positive semidefinite fields and general memory as in Sections~4--5.
+
+For each coordinate let $h_j$ be the entropy of its two conditional sites at fixed values of the other bits and $m_j$ their average mass. Denote averaging over those other bits by $E_{-j}$. The sum $S=\sum_j E_{-j}h_j$ satisfies $S\ge H$. Indeed, for a product of two blocks telescope the entropy around the mean over the second block. This gives the mean entropy in the second block plus the entropy of the first-block field after averaging out the second. By joint convexity of extended relative entropy the latter is at most the mean first-block entropy. Induct on the number of bits. This calculation can first be made for bounded invertible finite tracial sites. Production sums exactly, so by (6) for one bit and Cauchy–Schwarz with weights $m_j$,
+\[
+ I_L-4H\ge 4(S-H)+\tfrac43\sum_j E_{-j}h_j^2/m_j
+      \ge \tfrac43 S^2/(d m)\ge\tfrac4{3d}H^2/m.
+\]
+The same extension as in Sections~4--5 proves the result on the whole stated domain. For scalar fields $\prod_{j=1}^d(1+t s_j)$ with independent uniform signs $s_j$, the mass is one, the entropy is $d h(t)$ and production is $2dt\operatorname{atanh}t$. The ratio of the deficit to $H^2$ tends to $4/(3d)$ as $t\to0$. This proves optimality.
+
+\begin{thebibliography}{9}
+\bibitem{FI}
+R.~L. Frank and P. Ivanisvili,
+\emph{The sharp log Sobolev inequality on finite cycles},
+\href{https://arxiv.org/abs/2605.29035}{arXiv:2605.29035}, 2026.
+\bibitem{HJX}
+U. Haagerup, M. Junge and Q. Xu,
+\emph{A reduction method for noncommutative \(L_p\)-spaces and applications},
+\href{https://arxiv.org/abs/0806.3635}{arXiv:0806.3635}.
+\bibitem{CDS}
+R. Correa da Silva, M.~B. Fr\"ob, G. Lechner and L. Sangaletti,
+\emph{Integral representations of \(f\)-divergences for general von Neumann algebras},
+\href{https://arxiv.org/abs/2607.05195}{arXiv:2607.05195}, 2026.
+\end{thebibliography}
+\end{document}

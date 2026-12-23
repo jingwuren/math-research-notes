@@ -1,0 +1,190 @@
+\section{Preliminaries}\label{sec:prelim}
+
+Throughout the paper, all Hilbert spaces are finite-dimensional. We write $\cB(\cH)$ for the algebra of linear operators on $\cH$, equipped with the Hilbert--Schmidt inner product $\langle X,Y\rangle_{\HS}=\tr(X^\dagger Y)$ (conjugate-linear in the first argument), Hilbert--Schmidt norm $\|X\|_2=\langle X,X\rangle_{\HS}^{1/2}$, and operator norm $\|X\|_\infty$. For a linear map $\cM\colon\cB(\cH_A)\to\cB(\cH_B)$, its Heisenberg-picture adjoint with respect to $\langle\cdot,\cdot\rangle_{\HS}$ is denoted by $\cM^*\colon\cB(\cH_B)\to\cB(\cH_A)$. We write $A\preceq B$ for the positive semidefinite order on Hermitian operators, and $A\succ 0$ when $A$ is strictly positive definite (faithful).
+
+For positive operators $A,B$ on $\cH$, let $L_A(X)=AX$ and $R_B(X)=XB$ denote left and right multiplication on $\cB(\cH)$. For $s>0$, set
+\[
+\cJ_s(A,B)=L_A+sR_B,\qquad \cJ_s(A)=L_A+sR_A.
+\]
+For a faithful state $\rho$ on $\cH$ and $s>0$, define the weighted Hilbert--Schmidt norm
+\[
+\|X\|_{\rho,s}^2=\langle X,\cJ_s(\rho)X\rangle_{\HS}=\tr(\rho XX^\dagger)+s\tr(\rho X^\dagger X).
+\]
+
+We use the integral representations of the Umegaki relative entropy and the Bogoliubov--Kubo--Mori (BKM) monotone metric \cite{Pet96,LR99,Fre23,HT24}. For each $s>0$, the variational problem in \eqref{eq:rel-ent-sup} is quadratic and has a unique maximizer. Differentiating the relative entropy along $\rho+tK$ gives the BKM metric in \eqref{eq:bkm-int}.
+
+\begin{lemma}\label{lem:rel-ent-var}
+Let $\rho,\sigma$ be faithful density operators on $\cH$. Then
+\begin{equation}\label{eq:rel-ent-int}
+D(\rho\|\sigma)
+=\int_0^\infty\bigl\langle\rho-\sigma,\bigl(L_\rho+sR_\sigma\bigr)^{-1}(\rho-\sigma)\bigr\rangle_{\HS}\,\frac{s\,ds}{(1+s)^2},
+\end{equation}
+where for each $s>0$ the integrand equals the variational supremum
+\begin{equation}\label{eq:rel-ent-sup}
+\begin{aligned}
+&\bigl\langle\rho-\sigma,\bigl(L_\rho+sR_\sigma\bigr)^{-1}(\rho-\sigma)\bigr\rangle_{\HS}\\
+&\qquad=\sup_{X\in\cB(\cH)}\Bigl\{2\Re\tr\bigl(X^\dagger(\rho-\sigma)\bigr)-\tr(\rho XX^\dagger)-s\tr(\sigma X^\dagger X)\Bigr\},
+\end{aligned}
+\end{equation}
+attained uniquely at $X_s=(L_\rho+sR_\sigma)^{-1}(\rho-\sigma)$. Moreover, for any faithful density operator $\rho$ and traceless Hermitian operator $K$, the BKM metric satisfies
+\begin{equation}\label{eq:bkm-int}
+\gamma_\rho^{\mathrm{BKM}}(K,K)
+:=\left.\frac{\mathrm{d}^2}{\mathrm{d}t^2}D(\rho+tK\|\rho)\right|_{t=0}
+=\int_0^\infty\langle K,(L_\rho+sR_\rho)^{-1}K\rangle_{\HS}\,\frac{ds}{1+s}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $\rho=\sum_\alpha a_\alpha|e_\alpha\rangle\langle e_\alpha|$ and $\sigma=\sum_\beta b_\beta|f_\beta\rangle\langle f_\beta|$ be spectral decompositions on $\cH$, with $a_\alpha,b_\beta>0$. The operators $\{|e_\alpha\rangle\langle f_\beta|\}$ form an orthonormal basis of $\cB(\cH)$ that simultaneously diagonalizes the commuting operators $L_\rho$ and $R_\sigma$, with eigenvalues $a_\alpha$ and $b_\beta$, respectively. In this basis, $\rho-\sigma$ has matrix elements
+\[
+\langle e_\alpha,(\rho-\sigma)f_\beta\rangle=(a_\alpha-b_\beta)\langle e_\alpha,f_\beta\rangle.
+\]
+For all $a,b>0$, partial fractions yield the scalar integral identity
+\[
+\int_0^\infty\frac{(a-b)^2}{a+sb}\,\frac{s\,ds}{(1+s)^2}=a\ln\frac{a}{b}-a+b.
+\]
+Summing over $\alpha,\beta$ against $w_{\alpha\beta}=|\langle e_\alpha,f_\beta\rangle|^2$ and using $\sum_{\alpha,\beta}w_{\alpha\beta}(a_\alpha-b_\beta)=\tr(\rho-\sigma)=0$ gives \eqref{eq:rel-ent-int}.
+
+For each $s>0$, the operator $L_\rho+sR_\sigma$ is strictly positive definite on $\cB(\cH)$. Setting $X_s=(L_\rho+sR_\sigma)^{-1}(\rho-\sigma)$, completing the square gives, for every $X\in\cB(\cH)$,
+\[
+\begin{aligned}
+&2\Re\langle X,\rho-\sigma\rangle_{\HS}-\langle X,(L_\rho+sR_\sigma)X\rangle_{\HS}\\
+&\qquad=\langle X_s,(L_\rho+sR_\sigma)X_s\rangle_{\HS}-\langle X-X_s,(L_\rho+sR_\sigma)(X-X_s)\rangle_{\HS}.
+\end{aligned}
+\]
+Since $\langle X,(L_\rho+sR_\sigma)X\rangle_{\HS}=\tr(\rho XX^\dagger)+s\tr(\sigma X^\dagger X)$, the supremum over $X$ is attained uniquely at $X=X_s$, proving \eqref{eq:rel-ent-sup}.
+
+Finally, let $\rho$ be faithful with smallest eigenvalue $c_0>0$, and let $K$ be traceless and Hermitian. For $|t|$ small enough that $\rho+tK\succeq (c_0/2)I$, applying \eqref{eq:rel-ent-int} to the pair $(\rho+tK,\rho)$ yields
+\[
+\frac{D(\rho+tK\|\rho)}{t^2}
+=\int_0^\infty\langle K,(L_{\rho+tK}+sR_\rho)^{-1}K\rangle_{\HS}\,\frac{s\,ds}{(1+s)^2}.
+\]
+Because $L_{\rho+tK}+sR_\rho\succeq (c_0/2)(1+s)I$, the integrand is uniformly bounded by $(2\|K\|_2^2/c_0)s(1+s)^{-3}\in L^1(0,\infty)$. By dominated convergence, letting $t\to 0$ gives
+\[
+\frac{1}{2}\gamma_\rho^{\mathrm{BKM}}(K,K)
+=\lim_{t\to 0}\frac{D(\rho+tK\|\rho)}{t^2}
+=\int_0^\infty\langle K,(L_\rho+sR_\rho)^{-1}K\rangle_{\HS}\,\frac{s\,ds}{(1+s)^2}.
+\]
+Because $K=K^\dagger$, taking adjoints shows that
+\[
+\langle K,(L_\rho+sR_\rho)^{-1}K\rangle_{\HS}
+=\langle K,(R_\rho+sL_\rho)^{-1}K\rangle_{\HS}
+=\frac{1}{s}\langle K,(L_\rho+s^{-1}R_\rho)^{-1}K\rangle_{\HS}.
+\]
+Substituting $u=1/s$ therefore gives
+\[
+\int_0^\infty\langle K,(L_\rho+sR_\rho)^{-1}K\rangle_{\HS}\,\frac{s\,ds}{(1+s)^2}
+=\int_0^\infty\langle K,(L_\rho+uR_\rho)^{-1}K\rangle_{\HS}\,\frac{du}{(1+u)^2}.
+\]
+Adding these two equal integrals and using $s(1+s)^{-2}+(1+s)^{-2}=(1+s)^{-1}$ yields \eqref{eq:bkm-int}.
+\end{proof}
+
+In what follows, we write $d\nu(s)=s(1+s)^{-2}\,ds$ on $(0,\infty)$ and abbreviate $\gamma_\rho(K)=\gamma_\rho^{\mathrm{BKM}}(K,K)$. Integrating the BKM metric along the line segment $\sigma_u=\sigma+u(\rho-\sigma)$ ($0\le u\le 1$) recovers the relative entropy between any two faithful density operators $\rho$ and $\sigma$:
+\begin{equation}\label{eq:bkm-taylor}
+D(\rho\|\sigma)
+=\int_0^1(1-u)\,\gamma_{\sigma+u(\rho-\sigma)}(\rho-\sigma)\,du.
+\end{equation}
+Indeed, for any faithful state $\tau$ and $u\in[0,1]$,
+\[
+D(\tau\|\sigma)-D(\tau\|\sigma_u)=\tr\bigl(\tau(\ln\sigma_u-\ln\sigma)\bigr).
+\]
+Setting $\tau=\sigma_u+t(\rho-\sigma)$, the right-hand side is affine in $t$, so its second derivative at $t=0$ vanishes. Hence $f(u):=D(\sigma_u\|\sigma)$ satisfies $f''(u)=\gamma_{\sigma_u}(\rho-\sigma)$. Moreover, $f(0)=0$, and \eqref{eq:rel-ent-int} gives $f(t)=O(t^2)$ as $t\to 0$, so $f'(0)=0$. Taylor's formula with integral remainder then yields \eqref{eq:bkm-taylor}.
+
+The next identity is the starting point for both Section~\ref{sec:qubit-capacity} and Section~\ref{sec:block-barrier}. Let $\cN\colon\cB(\cH_A)\to\cB(\cH_B)$ and $\cM\colon\cB(\cH_A)\to\cB(\cH_E)$ be two quantum channels with the same input space, and suppose $Z\colon\cB(\cH_B)\to\cB(\cH_E)$ is a linear map satisfying $\cM^*Z=\cN^*$. Then $Z$ lifts any trial operator $X$ for $\cN$ to $\widetilde{X}=ZX$ for $\cM$ without changing the linear term in \eqref{eq:rel-ent-sup}.
+
+\begin{lemma}\label{lem:var-compare}
+Let $\cN\colon\cB(\cH_A)\to\cB(\cH_B)$ and $\cM\colon\cB(\cH_A)\to\cB(\cH_E)$ be quantum channels, let $Z\colon\cB(\cH_B)\to\cB(\cH_E)$ satisfy $\cM^* Z=\cN^*$, and let $\rho,\sigma$ be density operators on $\cH_A$ whose outputs under $\cN$ and $\cM$ are faithful. Define
+\[
+\cJ_{\cN,s}=L_{\cN(\rho)}+sR_{\cN(\sigma)},\qquad
+\cJ_{\cM,s}=L_{\cM(\rho)}+sR_{\cM(\sigma)},
+\]
+and put
+\[
+X_s=\cJ_{\cN,s}^{-1}\cN(\rho-\sigma),\qquad
+\widetilde{X}_s=ZX_s,\qquad
+R_s=\cM(\rho-\sigma)-\cJ_{\cM,s}\widetilde{X}_s.
+\]
+Then
+\begin{equation}\label{eq:complete-square}
+\begin{aligned}
+&D\bigl(\cN(\rho)\,\|\,\cN(\sigma)\bigr)-D\bigl(\cM(\rho)\,\|\,\cM(\sigma)\bigr)\\
+&\qquad=\int_0^\infty\Bigl[\langle\widetilde{X}_s,\cJ_{\cM,s}\widetilde{X}_s\rangle_{\HS}
+-\langle X_s,\cJ_{\cN,s}X_s\rangle_{\HS}
+-\langle R_s,\cJ_{\cM,s}^{-1}R_s\rangle_{\HS}\Bigr]\,d\nu(s).
+\end{aligned}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Because $\cM^* Z=\cN^*$, we have $\langle\widetilde{X}_s,\cM(\rho-\sigma)\rangle_{\HS}=\langle X_s,\cN(\rho-\sigma)\rangle_{\HS}=\langle X_s,\cJ_{\cN,s}X_s\rangle_{\HS}$. Completing the square in \eqref{eq:rel-ent-sup} for $\cM$ around $\widetilde{X}_s$ yields
+\[
+\bigl\langle\cM(\rho-\sigma),\cJ_{\cM,s}^{-1}\cM(\rho-\sigma)\bigr\rangle_{\HS}
+=2\Re\langle\widetilde{X}_s,\cM(\rho-\sigma)\rangle_{\HS}-\langle\widetilde{X}_s,\cJ_{\cM,s}\widetilde{X}_s\rangle_{\HS}+\langle R_s,\cJ_{\cM,s}^{-1}R_s\rangle_{\HS}.
+\]
+Subtracting this identity from $\langle X_s,\cJ_{\cN,s}X_s\rangle_{\HS}$ and integrating against $d\nu(s)$ via \eqref{eq:rel-ent-int} gives \eqref{eq:complete-square}.
+\end{proof}
+
+Since $\cJ_{\cM,s}^{-1}R_s=\cJ_{\cM,s}^{-1}\cM(\rho-\sigma)-ZX_s$, the nonnegative residual term $\langle R_s,\cJ_{\cM,s}^{-1}R_s\rangle_{\HS}$ measures the weighted squared distance between the lifted operator $ZX_s$ and the maximizer for $\cM$.
+
+We also record how relative entropy comparison between a channel and its complement implies vanishing private and coherent information. Recall that the optimized one-shot private information of a channel $\cN$ is
+\begin{equation}\label{eq:ip-def}
+I_p(\cN)=\sup_{\{p_i,\rho_i\}}\Bigl(\chi\bigl(\{p_i,\cN(\rho_i)\}\bigr)-\chi\bigl(\{p_i,\cN^c(\rho_i)\}\bigr)\Bigr),
+\end{equation}
+where $\chi(\{p_i,\sigma_i\})=S(\sum_i p_i\sigma_i)-\sum_i p_i S(\sigma_i)$ is the Holevo information in bits.
+
+\begin{lemma}\label{lem:dom-implies-zero}
+Let $\cN$ be a finite-dimensional quantum channel with complementary channel $\cN^c$. If $D(\cN(\rho)\|\cN(\sigma))\le D(\cN^c(\rho)\|\cN^c(\sigma))$ for all input density operators $\rho,\sigma$, then $I_p(\cN)=I_c(\cN)=0$.
+\end{lemma}
+
+\begin{proof}
+For any input ensemble $\{p_i,\rho_i\}$ with average $\bar{\rho}=\sum_i p_i\rho_i$, averaging the relative-entropy inequality over $(\rho_i,\bar{\rho})$ gives
+\[
+\chi\bigl(\{p_i,\cN(\rho_i)\}\bigr)=\frac{1}{\ln 2}\sum_i p_i D\bigl(\cN(\rho_i)\,\|\,\cN(\bar{\rho})\bigr)
+\le \frac{1}{\ln 2}\sum_i p_i D\bigl(\cN^c(\rho_i)\,\|\,\cN^c(\bar{\rho})\bigr)=\chi\bigl(\{p_i,\cN^c(\rho_i)\}\bigr),
+\]
+so $I_p(\cN)=0$ (using trivial single-state ensembles for the lower bound $I_p(\cN)\ge 0$). For any state $\rho$ with pure-state decomposition $\rho=\sum_i p_i|\psi_i\rangle\langle\psi_i|$, purity of each Stinespring output implies that $\cN(|\psi_i\rangle\langle\psi_i|)$ and $\cN^c(|\psi_i\rangle\langle\psi_i|)$ share the same nonzero eigenvalues and hence the same von Neumann entropy. Thus
+\[
+S\bigl(\cN(\rho)\bigr)-S\bigl(\cN^c(\rho)\bigr)
+=\chi\bigl(\{p_i,\cN(|\psi_i\rangle\langle\psi_i|)\}\bigr)-\chi\bigl(\{p_i,\cN^c(|\psi_i\rangle\langle\psi_i|)\}\bigr)\le 0,
+\]
+proving $I_c(\cN)=0$.
+\end{proof}
+
+We now specialize to the qubit depolarizing channel $\cD_q$ in \eqref{eq:depol-def}. Put
+\begin{equation}\label{eq:qubit-prob-params}
+p_0=1-q,\qquad p=\frac{q}{3},\qquad \lambda=1-\frac{4q}{3}=p_0-p.
+\end{equation}
+Its Kraus operators are $\sqrt{p_0}\,\sigma_0$ and $\sqrt{p}\,\sigma_j$ ($j=1,2,3$). In the four-dimensional environment basis $\{|0\rangle,|1\rangle,|2\rangle,|3\rangle\}$ indexing the Pauli operators, the complementary channel $\cD_q^c\colon M_2(\bC)\to M_4(\bC)$ and its adjoint $(\cD_q^c)^*$ act by
+\begin{equation}\label{eq:qubit-complement}
+\cD_q^c(\rho)=\sum_{h,l=0}^3\sqrt{p_h p_l}\,\tr(\sigma_h\rho\sigma_l)\,|h\rangle\langle l|,\qquad
+(\cD_q^c)^*(Z)=\sum_{h,l=0}^3\sqrt{p_h p_l}\,Z_{hl}\,\sigma_h\sigma_l,
+\end{equation}
+where $p_1=p_2=p_3=p$. Let $J_1,J_2,J_3$ be the $3\times 3$ Hermitian spin-$1$ matrices $(J_j)_{hl}=-\mathrm{i}\varepsilon_{jhl}$ on $\{1,2,3\}$, set $J_j^0=0\oplus J_j$ on $\bC\oplus\bC^3$, and set $e_j=|0\rangle\langle j|$ and $N_j=e_j+e_j^\dagger$. Expanding a bipartite state on $\cH_R\otimes\bC^2$ as $\rho_{RA}=(\rho_R\otimes I_2+\sum_{j=1}^3 A_j\otimes\sigma_j)/2$ with $\rho_R=\tr_A\rho_{RA}$, the actions of $\id_R\otimes\cD_q$ and $\id_R\otimes\cD_q^c$ take the block forms
+\begin{equation}\label{eq:qubit-block-action}
+\begin{aligned}
+(\id_R\otimes\cD_q)(\rho_{RA}) &= \frac{1}{2}\Bigl(\rho_R\otimes I_2+\lambda\sum_{j=1}^3 A_j\otimes\sigma_j\Bigr),\\
+(\id_R\otimes\cD_q^c)(\rho_{RA}) &= \rho_R\otimes\diag(p_0,p,p,p)+\sum_{j=1}^3 A_j\otimes\bigl(\sqrt{p_0 p}\,N_j+pJ_j^0\bigr).
+\end{aligned}
+\end{equation}
+When a reference system $\cH_R$ is present, we apply Lemma~\ref{lem:var-compare} to the pair $\id_R\otimes\cD_q$ and $\id_R\otimes\cD_q^c$. Here the complementary channel is taken before matrix amplification (in particular, $\id_R\otimes\cD_q^c$ is not in general complementary to $\id_R\otimes\cD_q$). We suppress $\id_R$ whenever the reference system is clear and write simply $\cD_q(\rho)$ and $\cD_q^c(\rho)$.
+
+Finally, recall that the symmetric-side-channel-assisted quantum capacity \cite{SSW08} of a channel $\cN$ is $\Qss(\cN)=\sup_{d_F\ge 1}I_c(\cN\otimes\cA_{d_F})$, where $\cA_{d_F}$ ranges over symmetric channels ($\cA_{d_F}=\cA_{d_F}^c$) of output dimension $d_F$. Given a Stinespring isometry $V\colon\cH_A\to\cH_B\otimes\cH_E$ realizing $\cN$ and $\cN^c$, for any finite-dimensional auxiliary spaces $R,U$ and input state $\rho_{RUA}$ define $\omega_{RUBE}=(I_{RU}\otimes V)\rho_{RUA}(I_{RU}\otimes V^\dagger)$. By \cite{SSW08},
+\begin{equation}\label{eq:qss-mi}
+2\ln(2)\,\Qss(\cN)
+=\sup_{\rho_{RUA}}\Bigl\{D\bigl(\omega_{RUB}\,\|\,\omega_R\otimes\omega_{UB}\bigr)-D\bigl(\omega_{RUE}\,\|\,\omega_R\otimes\omega_{UE}\bigr)\Bigr\}.
+\end{equation}
+For the input pair $\rho=\rho_{RUA}$ and $\sigma=\rho_R\otimes\rho_{UA}$ on $\cH_{RU}\otimes\cH_A$, we have
+\[
+\begin{aligned}
+\omega_{RUB} &= (\id_{RU}\otimes\cN)(\rho), &
+\omega_R\otimes\omega_{UB} &= (\id_{RU}\otimes\cN)(\sigma),\\
+\omega_{RUE} &= (\id_{RU}\otimes\cN^c)(\rho), &
+\omega_R\otimes\omega_{UE} &= (\id_{RU}\otimes\cN^c)(\sigma).
+\end{aligned}
+\]
+By continuity of mutual information on each fixed finite-dimensional space $\cH_{RU}\otimes\cH_A$, any bound
+\[
+D\bigl((\id_{RU}\otimes\cN)(\rho)\,\|\,(\id_{RU}\otimes\cN)(\sigma)\bigr)
+-D\bigl((\id_{RU}\otimes\cN^c)(\rho)\,\|\,(\id_{RU}\otimes\cN^c)(\sigma)\bigr)\le 2\ln(2)\,M
+\]
+that holds uniformly over all finite-dimensional spaces $R,U$ and faithful pairs $(\rho,\sigma)$ immediately implies $Q(\cN)\le\Qss(\cN)\le M$.

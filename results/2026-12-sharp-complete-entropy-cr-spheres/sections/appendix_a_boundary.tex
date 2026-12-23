@@ -1,0 +1,158 @@
+\section{Proof of the matrix boundary inequality}\label{app:boundary}
+
+We prove Lemma~\ref{lem:affine-boundary} for the affine invariant metric
+$\gamma$ in~\eqref{cr:affine-metric}. On the boundary $S^3$, choose a
+round orthonormal invariant frame satisfying
+\[
+ [X,Y]=-2Z,\qquad [Y,Z]=-2X,\qquad [Z,X]=-2Y.
+\]
+We take $Y=JX$ and $Z=Jn$, where $J$ is the standard complex structure
+of $\mathbb C^2$ and $n$ is the outward unit normal. For example,
+$X(z)=(-\overline z_2,\overline z_1)$. The frame $(X,Y,Z)$ has the
+outward boundary orientation. Replacing $Y$ by $-Y$ gives
+\eqref{cr:positive-brackets} with the same Hopf field and leaves
+both sides of \eqref{eq:affine-boundary} unchanged.
+
+\begin{proof}[Proof of Lemma~\ref{lem:affine-boundary}]
+We first extend $W$ harmonically into the Euclidean ball $B^4$, with
+target metric $\gamma$. The positive cone is a complete, simply
+connected Riemannian manifold with nonpositive sectional curvature.
+Indeed, congruence $F\mapsto CFC^*$ is an isometry, the geodesic
+exponential is
+\[
+ \exp_F U=F^{1/2}\exp(F^{-1/2}UF^{-1/2})F^{1/2},
+\]
+and its curvature at the identity is
+\begin{equation}\label{cr:affine-curvature}
+ R(U,V)T=-\frac14[[U,V],T].
+\end{equation}
+The compact set $W(S^3)$ lies in a finite geodesic ball. In this
+Hadamard manifold the ball lies in the normal range of each of its
+points, and the radius condition of the Dirichlet theorem holds with
+upper curvature bound zero. A smooth initial extension is obtained by
+geodesic contraction to the center, with a radial cutoff constant near
+the origin. For $q\geq2$, Hildebrandt--Kaul--Widman
+\cite[Theorems~1 and~4, and the boundary regularity remark on p.~13]{HildebrandtKaulWidman1977}
+therefore gives a smooth harmonic map $F:\overline B^4\to M_q^{++}$
+with boundary value $W$. Its equation in matrix coordinates is
+\begin{equation}\label{cr:matrix-dirichlet}
+ \Delta_{\mathbb R^4}F=\sum_{i=1}^4F_iF^{-1}F_i,\qquad F|_{S^3}=W,\qquad F_i=\partial_iF,
+\end{equation}
+where $\Delta_{\mathbb R^4}=\sum_i\partial_i^2$. For $q=1$, take
+$F=e^u$ with $u$ the harmonic extension of $\log W$; the same equation
+holds. Below, write $\langle U,V\rangle=\gamma_F(U,V)$ and
+$|U|^2=\gamma_F(U,U)$.
+
+The pullback of the target Levi--Civita connection acts on a Hermitian
+matrix field $U$ along $F$ by
+\[
+ D_vU=vU-\frac12\bigl((vF)F^{-1}U+UF^{-1}(vF)\bigr).
+\]
+Here $vU$ differentiates the matrix entries, whereas $D_v$ also
+differentiates the target metric. In particular,
+\[
+ v\langle U,V\rangle=\langle D_vU,V\rangle+\langle U,D_vV\rangle.
+\]
+The Euclidean connection on the domain, denoted by $\nabla^{\mathrm E}$,
+enters the covariant Hessian through
+$(\nabla dF)(v,w)=D_v(dF(w))-dF(\nabla^{\mathrm E}_v w)$.
+Thus, for constant Euclidean coordinate fields,
+$D_iF_j=(\nabla dF)(\partial_i,\partial_j)$ is symmetric, and
+\eqref{cr:matrix-dirichlet} says $\sum_iD_iF_i=0$.
+At a fixed point, a constant congruence makes $F=I$.
+Differentiating $F^{-1}$ in the formula for $D$ then gives
+\begin{equation}\label{cr:matrix-commutation}
+ [D_i,D_j]U=-\frac14[[F_i,F_j],U],\qquad D_i=D_{\partial_i}.
+\end{equation}
+This also verifies~\eqref{cr:affine-curvature}.
+
+For a matrix-valued one-form $\eta$, let $D\eta$ denote its covariant
+exterior derivative:
+\[
+ (D\eta)(v,w)=D_v(\eta(w))-D_w(\eta(v))-\eta([v,w]).
+\]
+Set $\alpha=-dF\circ J$ and $\Xi=D\alpha$. In positively oriented
+orthonormal coordinates with $e_2=Je_1$ and $e_4=Je_3$,
+$\alpha=(-F_2,F_1,-F_4,F_3)$. Symmetry of $D_iF_j$ and its vanishing
+trace give
+\[
+ \Xi_{12}+\Xi_{34}=0,\qquad \Xi_{13}-\Xi_{24}=0,\qquad \Xi_{14}+\Xi_{23}=0.
+\]
+Consequently $*\Xi=-\Xi$. We use
+$|\Xi|^2=\sum_{i<j}\gamma_F(\Xi_{ij},\Xi_{ij})$ and contract the matrix
+coefficients in wedge products with $\gamma_F$. Metric compatibility
+and the exterior product rule yield
+\begin{equation}\label{cr:stokes}
+ \langle\Xi\wedge\Xi\rangle=-|\Xi|^2\,dV,\qquad
+ d\langle\alpha\wedge\Xi\rangle=\langle\Xi\wedge\Xi\rangle-\langle\alpha\wedge D^2\alpha\rangle.
+\end{equation}
+In the last term, the curvature acts on the coefficient of $\alpha$:
+\[
+ (D^2\alpha)(v,w,z)=R(dF(v),dF(w))\alpha(z)+R(dF(w),dF(z))\alpha(v)+R(dF(z),dF(v))\alpha(w).
+\]
+
+For $1\le i\le4$ put $M_i=F^{-1/2}F_iF^{-1/2}$.
+Expanding with~\eqref{cr:matrix-commutation} gives
+\begin{align*}
+ \frac{\langle\alpha\wedge D^2\alpha\rangle}{dV}
+ &=\frac12\bigl(\|[M_1,M_3]\|_{\HS}^2+\|[M_1,M_4]\|_{\HS}^2
+                    +\|[M_2,M_3]\|_{\HS}^2+\|[M_2,M_4]\|_{\HS}^2\bigr)\\
+ &\quad+\tr([M_1,M_2][M_3,M_4]).
+\end{align*}
+By cyclicity and the Jacobi identity,
+\[
+ \tr([M_1,M_2][M_3,M_4])
+ =\tr([M_1,M_3][M_2,M_4])-\tr([M_1,M_4][M_2,M_3]).
+\]
+The commutators are anti-Hermitian, so
+\begin{align}\label{cr:curvature-square}
+ \langle\alpha\wedge D^2\alpha\rangle
+ &=\frac12\bigl(\|[M_1,M_3]-[M_2,M_4]\|_{\HS}^2
+          +\|[M_1,M_4]+[M_2,M_3]\|_{\HS}^2\bigr)dV\notag\\
+ &=2\left\|\left[\frac{M_1-iM_2}{\sqrt2},\frac{M_3-iM_4}{\sqrt2}\right]\right\|_{\HS}^2dV.
+\end{align}
+
+It remains to compute the boundary integral in Stokes' theorem. Write
+$a_V=VW$ and $\nu=\partial_nF$, and let $dS$ be unnormalized surface
+measure. Since $Y=JX$ and $JZ=-n$, the boundary components are
+\begin{align*}
+ &\alpha(X)=-a_Y,\qquad \alpha(Y)=a_X,\qquad \alpha(Z)=\nu,
+       \qquad\Xi(X,Y)=q_W+2\nu,\\
+ &\Xi(Y,Z)=D_Y\nu-D_Za_X-2a_Y,\qquad
+   \Xi(Z,X)=-D_Za_Y-D_X\nu+2a_X.
+\end{align*}
+Here $D_Xa_X+D_Ya_Y=q_W$ follows directly from the connection formula.
+Torsion freeness of the target connection gives
+$D_Va_U-D_Ua_V=a_{[V,U]}$ for tangential fields $U,V$. In particular,
+\[
+ D_Xa_Y-D_Ya_X=-2a_Z,\qquad
+ D_Za_X=D_Xa_Z-2a_Y,\qquad D_Za_Y=D_Ya_Z+2a_X.
+\]
+The fields $X,Y,Z$ are divergence free. Metric compatibility therefore
+allows integration by parts with $D$, and gives
+\begin{align*}
+ \int_{S^3}\bigl(\langle a_Y,D_Za_X\rangle-\langle a_X,D_Za_Y\rangle\bigr)\,dS
+ &=-\int_{S^3}\langle D_Xa_Y-D_Ya_X,a_Z\rangle\,dS
+       -2\int_{S^3}(|a_X|^2+|a_Y|^2)\,dS\\
+ &=2\int_{S^3}(|a_Z|^2-|a_X|^2-|a_Y|^2)\,dS.
+\end{align*}
+Expand the coefficient of $\alpha\wedge\Xi$ in the oriented frame
+$(X,Y,Z)$. The terms involving $D_X\nu,D_Y\nu$ integrate to
+$\int\langle q_W,\nu\rangle\,dS$, while the preceding identity cancels
+the horizontal squared norms. Thus
+\[
+ \int_{S^3}\langle\alpha\wedge\Xi\rangle
+ =2\int_{S^3}(|\nu|^2+\langle\nu,q_W\rangle+|a_Z|^2)\,dS.
+\]
+Combining this formula with Stokes' theorem and
+\eqref{cr:stokes}--\eqref{cr:curvature-square}, and completing the
+square in $\nu$, gives
+\begin{align}\label{cr:filling-identity}
+ \int_{S^3}(|q_W|^2-4|a_Z|^2)\,dS
+ &=4\int_{S^3}|\nu+q_W/2|^2\,dS+2\int_{B^4}|\Xi|^2\,dV\notag\\
+ &\quad+4\int_{B^4}\left\|\left[\frac{M_1-iM_2}{\sqrt2},\frac{M_3-iM_4}{\sqrt2}\right]\right\|_{\HS}^2\,dV\ge0.
+\end{align}
+On the boundary, $|q_W|^2=\gamma_W(q_W,q_W)$ and
+$|a_Z|^2=\gamma_W(ZW,ZW)$. Dividing by $|S^3|$ proves
+\eqref{eq:affine-boundary}.
+\end{proof}

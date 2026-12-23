@@ -1,0 +1,496 @@
+\section{Unitary Casimir quotients and Berger spheres}\label{sec:unitary-quotients}
+
+\subsection{The quotient generator}\label{subsec:casimir-op}
+
+For \(X\in\mathfrak u(N)\), write \(\widetilde X\) for the fundamental vector
+field of \(z\mapsto e^{tX}z\) on \(S(\C^N)\). Equip \(\mathfrak u(N)\) with
+the inner product \(\langle X,Y\rangle=-\tr(XY)\), and let
+\(C_N=-\sum_j\widetilde X_j^2\) for an orthonormal basis \((X_j)_j\).
+
+\begin{proposition}\label{prop:casimir-op}
+On \(S(\C^N)=U(N)/U(N-1)\), \(C_N=(L+V)/2=(L_H+2V)/2\).
+On the restrictions of harmonic polynomials of bidegree \((p,j)\),
+its eigenvalue is \(p^2+j^2+(N-1)(p+j)\). In particular, its
+spectral gap is \(N\).
+\end{proposition}
+
+\begin{proof}
+At \(e_1\), use the Lie algebra basis \(iE_{aa}\),
+\((E_{ab}-E_{ba})/\sqrt2\), and \(i(E_{ab}+E_{ba})/\sqrt2\) for
+\(a<b\) in the last two families. Evaluating the fields at \(e_1\) gives
+tangent covariance \(1\) in the Hopf direction and \(1/2\) on the horizontal
+space. Unitary invariance identifies the principal symbol of \(C_N\)
+with that of \((L+V)/2\). Both operators are symmetric and kill constants,
+so their difference, a symmetric first-order operator killing constants,
+vanishes. On the indicated harmonics \(L\) has eigenvalue
+\((p+j)(p+j+2N-2)\) and \(V\) has eigenvalue \((p-j)^2\).
+The resulting Casimir eigenvalue is at least \(N\) for \(p+j\ge1\),
+with equality for the linear harmonics. These eigenvalues also appear
+in~\cite[Theorem~3.5 and equation~(3.4e)]{SchlichtkrullTrapaVogan2018}.
+\end{proof}
+
+\begin{remark}\label{rem:gross-failure}
+The directly matrix-amplified Gross estimate would compare
+\(D(F^2\|\E F^2)\) with \(\dfrac{2}{N}\int\tr(F C_NF)\,d\sigma\).
+For \(F(z)=zz^*\), the mean is \(I_N/N\), and
+\(F-I_N/N\) has Casimir eigenvalue \(2N\) by Proposition~\ref{prop:casimir-op}.
+The two expressions are therefore \(\log N\) and \(4(N-1)/N\),
+respectively. The proposed bound fails for \(N\ge55\), including for
+\(F(z)=zz^*+\delta I_N\) with sufficiently small \(\delta>0\).
+\end{remark}
+
+\subsection{Complex entropy tensors and a Hopf identity}\label{subsec:weighted-hopf}
+
+On \(S^{k+1}\), \(k=2m\), write \(H=Z^\perp\) for the horizontal
+bundle. Its complex structure \(J\) extends to a tensor \(\varphi\)
+on the tangent bundle by \(\varphi Z=0\). In an orthonormal frame, use
+\(u=dg\), \(w=Zg\), and \(a=\Hess g\). Set
+\[
+ A=a_{HH},\qquad b_{HZ}=a_{HZ},\qquad \zeta=a_{ZZ},\qquad
+ \tau=\operatorname{tr}_H A,\qquad q_v=\zeta-\tau/k .
+\]
+We use \(A_\pm=(A\pm J^T A J)/2\) and
+\(A_+^0=A_+-\delta\tau/k\), where \(\delta\) is the horizontal metric.
+Define \(c_\pm,c_+^0\) from \(c_{HH}=(c(u_a,u_b))_{a,b}\) by the same
+projections, and put
+\[
+ c_*=\sum_{a\in H}c(u_a,u_a),\qquad
+ c_b=(c(u_a,w))_{a\in H},\qquad c_Z=c(w,w).
+\]
+The tensor norms and pairings on the sphere are integrated using \(h_g\).
+We use \(\cI_L=\cI_{L_H}+\cI_V\) and the integrated contractions
+\begin{align*}
+ W_H&=\int\sum_{a,b\in H}Q_g(u_a,u_a,u_b,u_b)\,d\sigma,\\
+ W_X&=\int\sum_{a\in H}Q_g(u_a,u_a,w,w)\,d\sigma,\qquad
+ W_Z=\int Q_g(w,w,w,w)\,d\sigma .
+\end{align*}
+
+\begin{lemma}\label{lem:complex-tensors}
+For \(k\ge4\),
+\begin{equation}\label{eq:complex-tensor-bounds}
+ W_H\ge2\|c_-\|^2+\frac{2k}{k-2}\|c_+^0\|^2,\qquad
+ W_H\ge4\|c_-\|^2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Work at a point and regard \(c\) and \(Q\) as forms on \(\R^k\) via
+\(u\). Choose \(v\) uniformly on the unit sphere and, given \(v\),
+choose \(v'\) uniformly on the unit sphere orthogonal to \(v,Jv\).
+Writing \(W_{\rm pt}=\sum_{a,b}Q(e_a,e_a,e_b,e_b)\), the fourth
+moments give
+\[
+ \E Q(v,v,Jv,Jv)=\E Q(v,v,v',v')=\frac{W_{\rm pt}}{k(k+2)} .
+\]
+Indeed the conditional covariance of \(v'\) is
+\((I-vv^T-(Jv)(Jv)^T)/(k-2)\).
+The skew contractions vanish in the first expectation by full
+symmetry of \(Q\), and \(\E Q(v,v,v,v)=3W_{\rm pt}/[k(k+2)]\).
+For the vector-valued form \(c\), the same moments give
+\[
+ \E\|c(v,Jv)\|^2=\frac{2\|c_-\|^2}{k(k+2)},\qquad
+ \E\|c(v,v')\|^2
+   =\frac{\|c_-\|^2+\dfrac{k}{k-2}\|c_+^0\|^2}{k(k+2)} .
+\]
+The first identity uses that the symmetric part of \(cJ\) is \(c_-J\)
+and has zero trace. For the second, subtract the contributions
+\(\E\|c(v,v)\|^2=(2\|c\|^2+\|c_*\|^2)/[k(k+2)]\) and
+\(\E\|c(v,Jv)\|^2\) from \(\|c\|^2/k\), then divide by \(k-2\).
+Averaging \(Q(v,v,w',w')\ge2\|c(v,w')\|^2\) from
+Lemma~\ref{lem:fourth} for \(w'=v'\) and \(w'=Jv\),
+and integrating over the sphere, gives both bounds.
+\end{proof}
+
+\begin{lemma}[Weighted Hopf identity]\label{lem:weighted-hopf}
+For \(k\ge2\),
+\begin{equation}\label{eq:weighted-hopf}
+ \|A_+\|^2-\|A_-\|^2+\langle A_+,c_+\rangle-\langle A_-,c_-\rangle
+ =(k+2)\cI_{L_H}-k(k+1)\cI_V .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+With \(\eta=\langle Z,\cdot\rangle\), differentiation in the ambient
+Euclidean space gives
+\[
+ \nabla_X Z=\varphi X,\qquad
+ (\nabla_X\varphi)Y=\eta(Y)X-\langle X,Y\rangle Z .
+\]
+The Levi-Civita connection of the target Hessian metric is \(D+c/2\),
+so the covariant Hessian of \(g\) is
+\(\mathscr A=a+c(u,u)/2\). Write \(\beta=dg\circ\varphi\) for the
+pullback tangent bundle-valued one-form. Its covariant derivative is
+\[
+ (\nabla^h_i\beta)_j
+   =\mathscr A_{i,\varphi e_j}+\eta(e_j)u_i-\delta_{ij}w .
+\]
+In an orthonormal frame the trace contraction of
+\(\mathscr A_{i,\varphi e_j}\) vanishes by symmetry and skew-symmetry.
+In~\eqref{cr:hopf-ibp}, \(b_a\) can be replaced by \(\mathscr A_{aZ}\)
+because the added cubic contraction pairs the symmetric \(T_g\) with
+the skew tensor \(\varphi\). In the normal frame we use
+\[
+ (d^{\nabla^h}\beta)_{ij}=(\nabla_i^h\beta)_j-(\nabla_j^h\beta)_i,\qquad
+ \delta^{\nabla^h}\beta=-\sum_i(\nabla_i^h\beta)_i .
+\]
+The squared norm of a two-form sums over \(i<j\). These conventions give
+\begin{align*}
+ \delta^{\nabla^h}\beta&=k w,\\
+ \|\nabla^h\beta\|^2
+   &=\|\mathscr A_{HH}\|^2+\|\mathscr A_{HZ}\|^2+\cI_{L_H}+k\cI_V,\\
+ \|d^{\nabla^h}\beta\|^2
+   &=2\|\mathscr A_{HH,+}\|^2+\|\mathscr A_{HZ}\|^2-\cI_{L_H}+2k\cI_V .
+\end{align*}
+For example, the antisymmetric horizontal part of
+\(\mathscr A_{i,\varphi e_j}\) is \(\mathscr A_{HH,+}J\),
+and the mixed antisymmetric part contributes
+\(\|\mathscr A_{HZ}-u\circ\varphi\|^2\).
+
+With \(R^h(U,W)=[\nabla^h_U,\nabla^h_W]-\nabla^h_{[U,W]}\),
+differentiating \(D+c/2\) gives
+\[
+ h(R^h(U,W)Y,X)=\frac14\bigl(
+ h(c(W,X),c(U,Y))-h(c(U,X),c(W,Y))\bigr).
+\]
+The target curvature contraction is thus
+\[
+ \int\sum_{i,j}h_g(R^h(u_i,u_j)\beta_i,\beta_j)\,d\sigma
+ =\frac14(\|c_+\|^2-\|c_-\|^2).
+\]
+In fact \(\sum_i c(u_i,\beta_i)=0\); the other contraction is the
+negative trace of \((c\varphi)^2\), summed over an \(h_g\)-orthonormal
+target basis at each point. The Weitzenb\"ock identity for bundle-valued
+one-forms on the unit sphere gives the integrated
+formula~\cite[Eq.~(2.17)]{EellsLemaire1978}
+\[
+ \|d^{\nabla^h}\beta\|^2+\|\delta^{\nabla^h}\beta\|^2
+ =\|\nabla^h\beta\|^2+k\|\beta\|^2+
+   \int\sum_{i,j}h_g(R^h(u_i,u_j)\beta_i,\beta_j)\,d\sigma .
+\]
+Integration by parts in a normal frame produces the cross term
+\[
+ \int\sum_{i,j}h_g\bigl(\beta_j,[\nabla_i^h,\nabla_j^h]\beta_i\bigr)\,d\sigma .
+\]
+The curvature on the covector index gives the round Ricci term.
+The curvature on the bundle index gives the target contraction.
+Substitution cancels the pure \(c^2\) terms and gives
+\eqref{eq:weighted-hopf}.
+\end{proof}
+
+
+\subsection{Mixed dissipation for Hopf deformations}\label{subsec:casimir-proof}
+
+For \(r,s>0\), set \(A_r=L_H+rV\), \(B_s=L_H+sV\), and let
+\[
+\begin{aligned}
+ a_0&=\frac{k^3+4k^2-k^2(2r+s)-4(k+1)rs}{k(k^2-4)},
+ & b_0&=\frac{(k+2r)(k+s)}{k(k+2)},\\
+ d_0&=r+s+\frac{2rs}{k}, & e_0&=rs,\\
+ u_0&=\frac{2k^2+2k-k(2r+s)-6rs}{k^2-4},
+ & v_0&=\frac{2k+2r+s}{k+2}, \qquad w_0=\frac{k^2-2rs}{2k(k+2)} .
+\end{aligned}
+\]
+
+\begin{proposition}\label{prop:parameter-deficit}
+Suppose \(k\ge4\) and \(r,s>0\). The excess mixed dissipation is
+\begin{align}
+ J_{A_r\mid B_s}-(k+r)\cI_{B_s}
+ ={}&a_0\|A_+^0\|^2+b_0\|A_-\|^2+d_0\|b_{HZ}\|^2+e_0\|q_v\|^2\notag\\
+ &+u_0\langle A_+^0,c_+^0\rangle+v_0\langle A_-,c_-\rangle
+       +2d_0\langle b_{HZ},c_b\rangle+e_0\langle q_v,c_Z\rangle\notag\\
+ &+w_0W_H+\frac{d_0}{2}W_X+\frac{e_0}{6}W_Z .
+ \label{eq:parameter-deficit}
+\end{align}
+In particular, \(J_{A_r\mid B_s}\ge(k+r)\cI_{B_s}\) if \(a_0>0\) and
+\[
+ \ell_0=\frac{(k-2)u_0^2}{8ka_0},\qquad
+ \eta_0=w_0-\ell_0\ge0,\qquad
+ \rho_0=4w_0-2\ell_0-\frac{v_0^2}{4b_0}\ge0 .
+\]
+\end{proposition}
+
+\begin{proof}
+Write \(C_H=\langle A,c_{HH}\rangle\), \(C_b=\langle b_{HZ},c_b\rangle\)
+and \(C_Z=\langle \zeta,c_Z\rangle\). Let \(\mathcal Z_{\mathrm{Hopf}}\) denote the left
+side minus the right side of \eqref{eq:weighted-hopf}. The identities
+for the round and vertical flows yield the following further zero terms:
+\begin{align*}
+ \mathcal Z_{\mathrm{Boch}}={}&\|\tau\|^2+2\langle\tau,\zeta\rangle-\|A\|^2-2\|b_{HZ}\|^2
+       -k(\cI_{L_H}+\cI_V)\\
+ &-3C_H-6C_b-3C_Z-W_H-2W_X-W_Z,\\
+ \mathcal Z_{\mathrm{mix}}={}&\langle\tau,\zeta\rangle-\|b_{HZ}\|^2-2C_b-\tfrac32C_Z
+       +\tfrac12\langle\tau,c_Z\rangle-\tfrac12W_X-\tfrac12W_Z
+       -2k\cI_V+\cI_{L_H},\\
+ \mathcal Z_H={}&\langle\tau,c_*\rangle+2C_H+W_H,\qquad
+ \mathcal Z_X=\langle\tau,c_Z\rangle+2C_b+W_X,\\
+ \mathcal Z_Z={}&3C_Z+W_Z .
+\end{align*}
+Equation~\eqref{cr:directional-divergence} with horizontal and vertical
+directions gives \(\mathcal Z_H=\mathcal Z_X=\mathcal Z_Z=0\). The
+round divergence formula~\eqref{cr:round-divergences}, using
+\(Lg=-(\tau+\zeta)\), gives \(\mathcal Z_{\mathrm{Boch}}=0\).
+
+We use \(J_{L\mid L}\) and \(J_{V\mid L}\) in the forms
+\eqref{cr:bochner} and~\eqref{cr:vertical-bochner}.
+Since \(L\) and \(V\) commute, \(J_{V\mid L}=J_{L\mid V}\).
+In the latter order the mixed entropy derivative gives
+\(
+ J_{L\mid V}=\langle\tau+\zeta,\zeta\rangle+
+              \tfrac12\langle\tau+\zeta,c_Z\rangle,
+\)
+by moving \(V\) from \(VLg\) onto \(D\Phi_g\).
+Comparing with~\eqref{cr:vertical-bochner} gives
+\(\mathcal Z_{\mathrm{mix}}=0\). The corresponding
+vertical derivative gives
+\(J_{V\mid V}=\|\zeta\|^2+2C_Z+W_Z/2=\|\zeta\|^2+C_Z/2\).
+
+Expanding by bilinearity in \(L,V\) and subtracting
+\((k+r)(\cI_{L_H}+s\cI_V)\) gives the expression
+\begin{align*}
+ &\|A\|^2+(r+s)\|b_{HZ}\|^2+rs\|\zeta\|^2
+        -(2r+s-2)\cI_{L_H}+(2kr+ks-rs-3k)\cI_V\\
+ &\quad+2C_H+2(r+s)C_b+\frac{rs+3r+3s-3}{2}C_Z
+      +\frac12W_H+\frac{r+s}{2}W_X+\frac{r+s-1}{2}W_Z .
+\end{align*}
+Add the vanishing combination
+\[
+ \alpha\mathcal Z_{\mathrm{Hopf}}
+ +\beta(\mathcal Z_{\mathrm{Boch}}+\mathcal Z_X)
+ +\gamma\mathcal Z_{\mathrm{mix}}+\delta_0\mathcal Z_H+\xi_0\mathcal Z_Z
+\]
+with
+\begin{align*}
+ \alpha&=(a_0-b_0)/2, & \beta&=1-(a_0+b_0)/2,\\
+ \gamma&=-2rs/k-2\beta, &
+ \delta_0&=(u_0+v_0-4+6\beta)/4,\\
+ \xi_0&=\bigl(rs-(rs+3r+3s-3)/2+3\beta+3\gamma/2\bigr)/3 .
+\end{align*}
+These coefficients cancel both first-derivative terms and all terms
+containing \(\tau\) after substituting \(A_+=A_+^0+\delta\tau/k\) and
+\(\zeta=q_v+\tau/k\). The resulting identity is \eqref{eq:parameter-deficit}.
+
+Complete the four squares with shifts
+\(\frac{u_0}{2a_0}c_+^0,\frac{v_0}{2b_0}c_-,c_b,\frac12c_Z\),
+respectively. Their coefficients are positive under the stated
+hypotheses. The remaining expression is
+\begin{align*}
+ &\ell_0\left(W_H-2\|c_-\|^2-\frac{2k}{k-2}\|c_+^0\|^2\right)
+       +\eta_0(W_H-4\|c_-\|^2)+\rho_0\|c_-\|^2\\
+ &\quad+\frac{d_0}{2}(W_X-2\|c_b\|^2)
+       +\frac{e_0}{6}(W_Z-2\|c_Z\|^2)+\frac{e_0}{12}\|c_Z\|^2 .
+\end{align*}
+Every term is nonnegative by Lemmas~\ref{lem:complex-tensors}
+and~\ref{lem:fourth}.
+\end{proof}
+
+
+\subsection{The sharp interval}\label{subsec:adaptive-berger}
+
+\begin{proof}[Proof of Theorem~\ref{thm:unitary-casimir}]
+On \(S^3\) choose the three orthonormal Hopf fields \(Z_1,Z_2,Z_3\)
+of a quaternionic frame, with \(Z_1=Z\). Writing \(V_i=-Z_i^2\), we
+have \(L=V_1+V_2+V_3\) and
+\(
+ L+V_1=(L-V_2)+(L-V_3).
+\)
+Both summands are orthogonal conjugates of the standard CR generator
+and satisfy the sharp bound in Theorem~\ref{thm:cr-sphere}. Adding their
+Fisher informations proves the result for \(C_2\).
+
+For \(k\ge4\), first take \(r=2,\ s=1/2\) in
+Proposition~\ref{prop:parameter-deficit}. Let
+\(\Delta_k=2k^3-k^2-8k-8\). The three sign conditions have denominators
+\(2k(k^2-4)\), \(16k(k+2)\Delta_k\), and
+\(2k(k+4)(2k+1)\Delta_k\), respectively. With \(j=k-4\), their numerators are
+\begin{align*}
+ \Delta_k&=2j^3+23j^2+80j+72,\\
+ \operatorname{num}(\eta_0)&=32j^4+487j^3+2604j^2+5632j+3968,\\
+ \operatorname{num}(\rho_0)&=16j^5+307j^4+2218j^3+7407j^2+11184j+6096 .
+\end{align*}
+They are positive. Integrating along the elliptic auxiliary
+\(B_{1/2}=L-V/2\) gives
+\(\cI_{L+V}(g)\ge2(k+2)D(g\|\E g)\) by Proposition~\ref{prop:aux-flow}.
+Since \(k+2=2N\), the quotient inequality follows for \(C_N=(L+V)/2\).
+Combining the estimates for \(L_H\) and \(L+V\) proves the sharp
+inequality for \(A_r=(1-r/2)L_H+(r/2)(L+V)\) when \(0\le r\le2\).
+
+Now let \(k\ge4\) and \(2\le r<R_k\), and set
+\[
+ M=-2kr^2+(6k-2)r+2k^2-k,\qquad s=\frac{M}{72k^2}.
+\]
+The polynomial \(M\) decreases for \(r\ge2\) and vanishes at \(R_k\).
+At \(r=k/2+7/4\), its value is
+\(-[4j^3+36j^2+77j+16]/8<0\) for \(j=k-4\). Hence
+\(r<k/2+7/4<k\) and \(0<M\le3k^2\), so \(0<s\le1/24\).
+Write \(p_a=k(k^2-4)a_0\). Its value at \(s=0\) is
+\(k^2(k+4-2r)>k^2/2\), and the absolute value of its \(s\)-coefficient
+is \(k^2+4(k+1)r\le6k^2\), giving \(p_a>k^2/4\).
+
+For the remaining conditions, write
+\[
+ p_\eta=8k(k+2)p_a\eta_0,\qquad
+ p_\rho=2k(k+2)(k+2r)(k+s)p_a\rho_0 .
+\]
+These are polynomials \(p_\eta=\sum_{j=0}^2 E_js^j\) and
+\(p_\rho=\sum_{j=0}^3 N_js^j\). Substitution gives
+\begin{align*}
+ E_0&=2k^2M+2k^3+4k^2(k-1)(k-r),\qquad N_0=2k^4M,\\
+ E_1&=-4k^3r+4k^3-8k^2r^2-24k^2r \ \ge -18k^4,\\
+ E_2&=-k^3-4k^2r-4kr^2+32r^2 \ \ge -9k^3 .
+\end{align*}
+Using \(0\le r\le k\), dropping the positive monomials from \(N_1,N_2\)
+gives \(N_1\ge-16k^6-52k^5-6k^4\ge-30k^6\) and
+\(N_2\ge-7k^5-56k^4\ge-21k^5\). Also
+\(N_3=3k^3r+18k^2r^2+2k^2r+28kr^3+32kr^2+64r^3\ge0\).
+Since \(k\ge4\) and \(0<s\le1/24\), the terms of degree one and two
+satisfy
+\[
+ E_1s+E_2s^2\ge-24k^4s=-\frac{k^2M}{3},\qquad
+ N_1s+N_2s^2\ge-36k^6s=-\frac{k^4M}{2}.
+\]
+The constant terms and \(N_3\ge0\) give \(p_\eta,p_\rho>0\).
+Thus Proposition~\ref{prop:parameter-deficit} applies to \(B_s\).
+Integrating its mixed bound along the elliptic \(B_s\)-heat proves
+the estimate for \(2\le r<R_k\). Continuity in \(r\) of
+\(\cI_{A_r}=\cI_{L_H}+r\cI_V\) includes \(R_k\).
+
+To extend the lower bounds beyond the sharp intervals, take \(r_0=2\)
+when \(k=2\) and \(r_0=R_k\) when \(k\ge4\). For \(r\ge r_0\),
+\[
+ \cI_{A_r}(g)=\cI_{A_{r_0}}(g)+(r-r_0)\cI_V(g)
+    \ge 2(k+r_0)D(g\|\E g),
+\]
+since \(\cI_V(g)=\E\|Zg\|_g^2\ge0\).
+
+Every real coordinate has \(A_r\)-eigenvalue \(k+r\) and
+\(C_N\)-eigenvalue \(N\). At a prescribed mean \(\Sigma>0\) the fields
+\((1+\varepsilon\operatorname{Re}z_1)\Sigma\) therefore give the
+matching upper bounds for \(C_N\) and for \(A_r\) on the intervals
+of sharpness. These fields also prove optimality of the corresponding
+entropy decay exponents at every fixed positive time. Smooth heat approximation gives the
+finite-entropy conclusion as in Appendix~\ref{app:domains}.
+
+When \(N\ge3\), equality in the smooth faithful Casimir inequality
+forces vanishing of the mixed deficit along the auxiliary heat,
+including at time zero by continuity. The term
+\(e_0\|c_Z\|^2/12\) gives \(c_g(w,w)=0\). Since the BKM Hessian is
+homogeneous of degree \(-1\) in the base point,
+\(h_g(c_g(w,w),g)=-h_g(w,w)\); hence \(w=0\). Then
+\(c_b=(c_g(u_a,w))_{a\in H}=0\), so the vanishing square
+\(\|b_{HZ}+c_b\|^2=0\) gives \(b_{HZ}=0\). Differentiating \(Zg=0\)
+in horizontal directions now gives \(u_{\varphi e_a}=-b_a=0\).
+Together with the vertical derivative this gives \(dg=0\).
+Constants attain equality.
+\end{proof}
+
+\begin{corollary}\label{cor:psi-casimir}
+Let \(\Omega\) be an open convex subset of a finite-dimensional real
+vector space. Suppose \(\Psi\in C^4(\Omega)\) has positive definite
+Hessian and \((a,U)\mapsto D^2\Psi(a)[U,U]\) is jointly convex.
+For \(N\ge3\) and smooth \(F:S(\C^N)\to\Omega\) whose range lies in a
+compact convex subset of \(\Omega\),
+\[
+ \int D\Psi_{F}[C_NF]\,d\sigma
+ \ \ge\ 2N\left(\int\Psi(F)\,d\sigma-\Psi(\E F)\right).
+\]
+The coefficient is optimal at every prescribed mean in \(\Omega\).
+\end{corollary}
+
+\begin{proof}
+The geometric calculation and square completion use only the symmetric
+derivatives of \(\Psi\) and the inequalities
+\(Q(U,U,W,W)\ge2\|c(U,W)\|_h^2\), which follow by differentiating the
+jointly convex Hessian in the direction \((U,-c(U,W))\).
+The auxiliary heat stays in the compact convex set and converges to the
+mean, so integrating the same mixed inequality gives the conclusion.
+Applying scalar first-harmonic perturbations along a fixed nonzero
+target direction proves optimality by Taylor expansion at that mean.
+\end{proof}
+
+For \(1<p\le2\), this applies to the matrix power entropy
+\(\Psi_p(a)=\tr(a^p)/[p(p-1)]\). At \(p=2\) the Hessian is
+constant. For \(1<p<2\), the scalar identity
+\[
+ x^{p-2}=b_p\int_0^\infty\frac{t^{p-2}}{x+t}\,dt,\qquad
+ b_p=\left(\int_0^\infty\frac{t^{p-2}}{1+t}\,dt\right)^{-1},
+\]
+represents the scalar power function modulo an affine term as an integral
+of the functions \((x+t)\log(x+t)\) after subtracting their values and
+linear terms at \(x=0\). Taking traces by functional calculus and
+differentiating gives the Hessian as the positive integral of the
+jointly convex Hessians \(h_{a+tI}\).
+
+\subsection{Scalar obstructions}\label{subsec:berger-obstructions}
+
+The spectrum of \(A_r\) in bidegree \((p,j)\) is
+\(k(p+j)+4pj+r(p-j)^2\), so \(\lambda_1(A_r)=\min\{k+r,2k+4\}\).
+
+\begin{proposition}\label{prop:berger-obstruction}
+For \(k\ge4\), the scalar and complete constants satisfy
+\(\alpha_c(A_r)\le\alpha(A_r)<\lambda_1(A_r)\) whenever
+\(r>2+\sqrt{k+4}\). For \(k=2\) this strict inequality holds if
+\(2+\sqrt6<r\le6\). On \(S^5\), for every \(r\ge5\) and every \(s>0\),
+there is a smooth positive scalar field for which
+\(J_{A_r\mid B_s}<(4+r)\cI_{B_s}\).
+\end{proposition}
+
+\begin{proof}
+Let \(z_1=x+iy\) and use the perturbation
+\[
+ F_\varepsilon=1+\varepsilon x+\varepsilon^2(a_2h_2+a_0h_0),\qquad
+ h_2=\frac{x^2-y^2}{2},\qquad h_0=\frac{x^2+y^2}{2}-\frac{1}{k+2}.
+\]
+The two quadratic harmonics are orthogonal and
+\(x^2=1/(k+2)+h_2+h_0\). Put \(n_i=\E h_i^2\), so
+\[
+ n_2=\frac{1}{(k+2)(k+4)},\qquad
+ n_0=\frac{k}{(k+2)^2(k+4)},\qquad \E x^4=3n_2 .
+\]
+The corresponding \(A_r\)-eigenvalues are \(\lambda=k+r\) on \(x\),
+\(\lambda_2=2k+4r\) on \(h_2\), and \(\lambda_0=2k+4\) on \(h_0\).
+For \(0\le r<k+4\), the quadratic and cubic terms in
+\(\cI_{A_r}(F_\varepsilon)-2\lambda D(F_\varepsilon\|1)\) vanish.
+Expanding \(\log F_\varepsilon\), the fourth coefficient is
+\[
+ \frac{\lambda}{6}\E x^4
+ +\sum_{i=0,2}n_i\left[(\lambda_i-\lambda)a_i^2-\frac{\lambda_i}{2}a_i\right].
+\]
+Its minimum over \(a_0,a_2\) equals
+\[
+ \frac{(k+r)\bigl(k+4-(r-2)^2\bigr)}
+ {2(k+2)(k+4)(k+3r)(k+4-r)} ,
+\]
+which is negative for \(2+\sqrt{k+4}<r<k+4\). At \(r=k+4\)
+the coefficient is affine in \(a_0\) with negative slope.
+For \(r\ge k+4\) and \(k\ge4\), the first eigenfunction \(h_0\)
+has positive third moment: \(|z_1|^2\) has beta law with parameters
+\(1,k/2\), whose third central moment is positive for \(k/2>1\).
+For an eigenfunction \(A_rf=\lambda_1 f\) with \(\E f=0\), the
+third coefficient of the static deficit at \(1+\varepsilon f\)
+is \(-\lambda_1\E f^3/6\). Taking \(f=h_0\) gives strictness.
+
+For the mixed assertion take \(k=4\), and write \(\mu=4+s\),
+\(\mu_2=8+4s\), and \(\mu_0=12\) for the corresponding \(B_s\)
+eigenvalues. Differentiation along \(B_s\)-heat shows that the first
+nonzero possible coefficient of the mixed deficit is the fourth,
+\[
+ \frac{\mu\lambda}{48}+
+ \sum_{i=0,2}n_i\left[\mu_i(\lambda_i-\lambda)a_i^2
+           -\frac{\lambda_i(2\mu+\mu_i)}{4}a_i\right].
+\]
+For \(5\le r<8\), minimizing in \(a_i\) gives a rational function
+with denominator \(192(r-8)(3r+4)(s+2)<0\) and numerator
+\begin{align*}
+ &(6r+8)s^3+(3r^3+4r^2-64r-48)s^2\\
+ &\qquad +(24r^3-504r-416)s+32r^3-592r-448.
+\end{align*}
+All coefficients are positive at \(r=5\) and increasing for \(r\ge5\).
+At \(r=8\), choose \(a_0\) large using the negative linear coefficient.
+For \(r>8\), \(1+\varepsilon h_0\) has a negative quadratic mixed
+deficit because \(\lambda_0<4+r\). In each case the perturbation remains
+positive for sufficiently small \(\varepsilon\).
+\end{proof}
+
+For \(k=2\) and \(r>6\), the gap is \(8\) and the preceding cubic
+test vanishes because \(|z_1|^2\) is uniform on \([0,1]\), so
+\(h_0\) has zero third moment.

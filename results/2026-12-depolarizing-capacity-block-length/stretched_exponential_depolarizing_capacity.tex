@@ -1,0 +1,81 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\numberwithin{equation}{section}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\Qss}{Q_{\mathrm{ss}}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cJ}{\mathcal{J}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cV}{\mathcal{V}}
+\newcommand{\bC}{\mathbb{C}}
+\newcommand{\bE}{\mathbb{E}}
+\newcommand{\bR}{\mathbb{R}}
+
+\title[Stretched-exponential bounds for the qubit depolarizing channel]{Stretched-exponential bounds on quantum capacity and block length for the qubit depolarizing channel}
+
+\author{Long Zhao}
+\address{School of Mathematics and Statistics, Wuhan University, Wuhan 430072, China}
+\email{longzhao@whu.edu.cn}
+
+\date{December 23, 2026}
+
+\keywords{Quantum capacity, qubit depolarizing channel, symmetric side channels, antidegradable boundary, relative entropy, block-length converse}
+\subjclass[2020]{Primary 81P45, 94A40; Secondary 46L52, 81P70}
+
+\begin{document}
+
+\begin{abstract}
+Let $\cD_q$ be the qubit depolarizing channel with total Pauli error probability $q=1/4-\Delta$. We show that its quantum capacity, even with the assistance of a symmetric side channel, is at most $\exp(-c/\sqrt{\Delta})$ for some universal constant $c>0$ and all sufficiently small $\Delta>0$.
+
+For $n\le\exp(c/\sqrt{\Delta})$, the environment distinguishes any two $n$-qubit input states at least as well as the receiver in Umegaki relative entropy. In particular, the optimized coherent and private information of $\cD_q^{\otimes n}$ both vanish. The input states may be arbitrarily entangled across the $n$ channel uses; the relative entropy comparison fails, however, for a single use in the presence of a suitable reference system.
+
+Both proofs use a variational formula for relative entropy to construct test operators for the complementary channel.
+\end{abstract}
+
+\maketitle
+
+\input{sections/01_intro}
+\input{sections/02_preliminaries}
+\input{sections/03_qubit_capacity}
+\input{sections/04_block_barrier}
+\input{sections/05_open_problems}
+
+\bibliographystyle{amsplain}
+\bibliography{stretched_exponential_depolarizing_capacity}
+
+\end{document}

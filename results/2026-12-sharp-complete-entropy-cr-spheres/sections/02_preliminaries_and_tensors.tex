@@ -1,0 +1,331 @@
+\section{Matrix entropy calculus}\label{sec:prelim}
+
+\subsection{Relative entropy and dissipation}
+
+Let $(M,\mu)$ be a compact smooth probability space and let $A$ be
+a nonnegative symmetric diffusion generator. We assume that
+$P_t^A=e^{-tA}$ preserves $\mu$ and the core of smooth uniformly
+positive matrix fields. For such a field $g$, write
+$\Sigma=\E g=\int_Mg\,d\mu$. The relative entropy is
+\[
+ D(g\|\Sigma)=\E\tr(g\log g)-\tr(\Sigma\log\Sigma)
+             =\E\tr\bigl(g(\log g-\log\Sigma)\bigr).
+\]
+The last equality uses that $\log\Sigma$ is spatially constant.
+Convexity of $a\mapsto\tr(a\log a)$ gives $D(g\|\Sigma)\ge0$.
+No normalization of $\tr\Sigma$ is imposed.
+
+The entropy production is
+\[
+ \cI_A(g)=\E\tr\bigl((Ag)(\log g-\log\Sigma)\bigr)
+        =\E\tr\bigl((Ag)\log g\bigr).
+\]
+The constant logarithm integrates to zero by invariance of $\mu$.
+Compactness gives $\varepsilon I\le g\le RI$ for some $\varepsilon,R>0$.
+Markov averaging preserves this interval, so logarithmic differentiation
+is justified along the heat flow. The trace derivative is
+\[
+ \frac{\mathrm d}{\mathrm dt}\tr(g_t\log g_t)
+ =\tr\bigl((I+\log g_t)\partial_tg_t\bigr).
+\]
+Using $\partial_tg_t=-Ag_t$, preservation of the mean, and
+$\E Ag_t=0$, we obtain
+\[
+ \frac{\mathrm d}{\mathrm dt}D(P_t^Ag\|\Sigma)=-\cI_A(P_t^Ag).
+\]
+The differential arguments below concern smooth positive fields.
+Appendix~\ref{app:domains} gives the approximation needed for the
+finite-entropy statement in Theorem~\ref{thm:cr-sphere}.
+
+\subsection{Comparison along an auxiliary semigroup}\label{subsec:aux-flow}
+
+Let $A,B$ be nonnegative symmetric Markov generators on a probability
+space. Let their semigroups act entrywise on matrix fields and preserve
+a common class of smooth uniformly positive fields on which entropy
+and Fisher information are differentiable along the flows. For a field
+$g$ in this class define
+\[
+ J_{A\mid B}(g)
+ =-\left.\frac12\frac{\mathrm d}{\mathrm dt}
+       \cI_A(e^{-tB}g)\right|_{t=0}.
+\]
+We use the entropy dissipation identity above for both generators.
+
+\begin{proposition}\label{prop:aux-flow}
+Suppose $D(e^{-tB}g\|\E g)\to0$ as $t\to\infty$ and
+$J_{A\mid B}(g)\ge\kappa\cI_B(g)$ for every field in the common class,
+with $\kappa>0$. Then on this class,
+\[
+ \cI_A(g)\ge2\kappa D(g\|\E g),\qquad
+ D(e^{-tA}g\|\E g)\le e^{-2\kappa t}D(g\|\E g)\quad(t\ge0).
+\]
+These bounds hold at every matrix size for which the hypotheses hold.
+If $A v=\kappa v$ for a bounded nonzero real function $v$ with
+$\E v=0$, and $(1+\epsilon v)\Sigma$ belongs to the class for
+sufficiently small $\epsilon$ and every positive definite $\Sigma$,
+the constant and fixed-time factors are sharp at each such mean.
+\end{proposition}
+
+\begin{proof}
+Set $g_t=e^{-tB}g$ and $\Sigma=\E g$. The semigroup property gives
+\[
+ -\frac{\mathrm d}{\mathrm dt}\cI_A(g_t)
+ =2J_{A\mid B}(g_t)\ge2\kappa\cI_B(g_t).
+\]
+Integration and $-\frac{\mathrm d}{\mathrm dt}D(g_t\|\Sigma)=\cI_B(g_t)$
+give
+\[
+ \cI_A(g)\ge\cI_A(g_T)+2\kappa\bigl(D(g\|\Sigma)-D(g_T\|\Sigma)\bigr).
+\]
+Since $\cI_A$ is nonnegative by entropy monotonicity, taking
+$T\to\infty$ gives the first bound. Entropy dissipation along
+$e^{-tA}g$ and Gr\"onwall's inequality give the second. Finally, the
+field $g_\epsilon=(1+\epsilon v)\Sigma$ satisfies
+$e^{-tA}g_\epsilon=g_{\epsilon e^{-t\kappa}}$. Expansion at
+$\epsilon=0$ gives
+\[
+ D(g_\epsilon\|\Sigma)=\frac{\epsilon^2}{2}\tr(\Sigma)\E v^2+O(\epsilon^3),
+ \qquad
+ \cI_A(g_\epsilon)=\kappa\epsilon^2\tr(\Sigma)\E v^2+O(\epsilon^3).
+\]
+The quotients in the two bounds tend to the corresponding equality
+values.
+\end{proof}
+
+\subsection{Entropy derivatives}
+
+The Bochner calculation differentiates the matrix entropy through fourth
+order. We first record these derivatives on the positive cone, before
+combining them with derivatives on the sphere. Fix a matrix size $q\geq1$
+and let $(M_q)_{\sa}$ be the real vector space of Hermitian matrices.
+For $a\in M_q^{++}$ set $\Phi(a)=\tr(a\log a)$ and define
+\[
+ h_a=D^2\Phi(a),\qquad T_a=D^3\Phi(a),\qquad Q_a=D^4\Phi(a),\qquad \|U\|_a^2=h_a(U,U).
+\]
+Here $D^j$ denotes Fr\'echet differentiation: for fixed Hermitian directions
+$U_1,\ldots,U_j$,
+\[
+ D^j\Phi(a)[U_1,\ldots,U_j]
+ =\left.\frac{\partial^j}{\partial t_1\cdots\partial t_j}
+       \Phi\left(a+\sum_{\ell=1}^jt_\ell U_\ell\right)\right|_{t_1=\cdots=t_j=0}.
+\]
+Thus $h_a,T_a,Q_a$ are real symmetric multilinear forms. Differentiating
+the base point while keeping all directions fixed gives
+\[
+ \left.\frac{\mathrm d}{\mathrm dt}h_{a+tX}(U,V)\right|_{t=0}=T_a(X,U,V),
+ \qquad
+ \left.\frac{\mathrm d}{\mathrm dt}T_{a+tY}(U,V,X)\right|_{t=0}=Q_a(Y,U,V,X).
+\]
+These identities account for the third- and fourth-order terms below.
+
+Write $r_s(a)=(a+sI)^{-1}$. The derivative of the logarithm is
+\[
+ \mathcal K_a(V):=\left.\frac{\mathrm d}{\mathrm dt}\log(a+tV)\right|_{t=0}
+ =\int_0^\infty r_s(a)V r_s(a)\,\mathrm ds.
+\]
+Consequently, $h_a(U,V)=\tr\bigl(U\mathcal K_a(V)\bigr)$.
+The form $h_a$ is the Bogoliubov--Kubo--Mori (BKM) inner product on
+$(M_q)_{\sa}$. It pairs matrix directions; the round metric on the sphere
+will pair tangent directions. Its positive definiteness follows from
+\[
+ h_a(U,U)=\int_0^\infty
+       \bigl\|r_s(a)^{1/2}U r_s(a)^{1/2}\bigr\|_{\HS}^2\,\mathrm ds,
+ \qquad \|B\|_{\HS}^2=\tr(B^*B).
+\]
+
+We represent the third derivative using this inner product. For fixed
+$a,U,V$, there is a unique Hermitian matrix $c_a(U,V)$ such that
+\begin{equation}\label{pre:c-vector}
+ h_a(c_a(U,V),W)=T_a(U,V,W),\qquad
+ c_a(U,V)=\mathcal K_a^{-1}\bigl(D\mathcal K_a[U](V)\bigr).
+\end{equation}
+This defines a symmetric bilinear map of $U,V$. In the second formula,
+$D\mathcal K_a[U]$ differentiates the base point $a$ in direction $U$,
+with the argument $V$ held fixed. In an eigenbasis of $a$, the inverse
+operator is the logarithmic mean:
+\[
+ \mathcal K_a^{-1}(W)=\int_0^1a^\theta W a^{1-\theta}\,\mathrm d\theta.
+\]
+The map $c_a$ represents the variation of the BKM inner product in Hermitian directions.
+For $q=1$, these objects reduce to
+\[
+\begin{gathered}
+ h_a(U,V)=\frac{UV}{a},\qquad T_a(U,V,W)=-\frac{UVW}{a^2},\\
+ Q_a(U,V,X,Y)=\frac{2UVXY}{a^3},\qquad c_a(U,V)=-\frac{UV}{a}.
+\end{gathered}
+\]
+
+The identity $D r_s(a)[U]=-r_s(a)U r_s(a)$ makes the matrix order in the
+higher derivatives explicit. With $r_s=r_s(a)$, we have
+\begin{align*}
+ D\mathcal K_a[U](V)
+  &=-\int_0^\infty r_s(Ur_sV+Vr_sU)r_s\,\mathrm ds,\notag\\
+ Q_a(U,V,X,Y)
+  &=\int_0^\infty\sum_{\pi\in S_3}
+       \tr(Yr_sX_{\pi(1)}r_sX_{\pi(2)}r_sX_{\pi(3)}r_s)\,\mathrm ds,
+\end{align*}
+where $(X_1,X_2,X_3)=(U,V,X)$ and $S_3$ is the permutation group on three
+indices. Differentiation under the integral is uniform on compact
+subsets of $M_q^{++}$: a positive lower bound controls $s=0$, while each
+additional resolvent gives decay as $s\to\infty$.
+
+\subsection{Convexity and tensor estimates}
+
+The required positivity comes from joint convexity of the BKM quadratic
+form; see~\cite{Lieb73}. We include the inverse-operator representation
+because it also gives a square formula used in the mixed Bochner identity.
+
+\begin{lemma}\label{lem:jointconvex}
+The map $(a,U)\mapsto h_a(U,U)$ is jointly convex on
+$M_q^{++}\times(M_q)_{\sa}$ for every $q\geq1$.
+\end{lemma}
+\begin{proof}
+Work on the complex Hilbert--Schmidt space with inner product
+$\langle U,V\rangle_{\HS}=\tr(U^*V)$. Left and right multiplication are
+denoted by $L_aV=aV$ and $R_aV=Va$. For $0\leq\theta\leq1$ put
+$M_\theta(a)=(1-\theta)L_a+\theta R_a$. These operators are positive,
+invertible, and affine in $a$. Evaluation on matrix units in an eigenbasis
+of $a$ gives
+\begin{equation}\label{pre:inverse-affine}
+ \mathcal K_a=\int_0^1M_\theta(a)^{-1}\,\mathrm d\theta.
+\end{equation}
+For any positive invertible operator $B$ on a Hilbert space, completing
+the square gives
+\[
+ \langle U,B^{-1}U\rangle
+ =\sup_Z\bigl(2\operatorname{Re}\langle U,Z\rangle-\langle Z,BZ\rangle\bigr).
+\]
+For fixed $Z$ and $B=M_\theta(a)$, the expression inside the supremum is
+affine in $(a,U)$. Its supremum is jointly convex. Integrating in
+$\theta$ and restricting $U$ to Hermitian matrices proves the assertion.
+The full complex Hilbert--Schmidt space is used because
+$M_\theta(a)^{-1}$ need not preserve Hermitian matrices for each $\theta$.
+\end{proof}
+
+The first consequence controls the third derivative by the fourth. It is
+the logarithmic case of the differential matrix-entropy criterion
+in~\cite[Theorem~3.3(e)]{CH16}; the short argument below also identifies
+the direction that realizes the bound.
+
+\begin{lemma}\label{lem:fourth}
+For every $a\in M_q^{++}$ and $U,V\in(M_q)_{\sa}$,
+\begin{equation}\label{eq:q-vs-c}
+ Q_a(U,U,V,V)\geq2\|c_a(U,V)\|_a^2\geq0.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix $C=c_a(U,V)$ at the base point $a$ and hold it constant along the
+path. Joint convexity makes $f(t)=h_{a+tU}(V-tC,V-tC)$ convex for
+sufficiently small $t$. Differentiating its base point and its two
+direction arguments gives
+\[
+ f'(t)=T_{a+tU}(U,V-tC,V-tC)-2h_{a+tU}(C,V-tC).
+\]
+A second derivative at zero therefore yields
+\[
+ 0\leq f''(0)=Q_a(U,U,V,V)-4T_a(U,V,C)+2h_a(C,C)
+            =Q_a(U,U,V,V)-2\|C\|_a^2,
+\]
+where the last equality uses~\eqref{pre:c-vector}. This proves the bound.
+\end{proof}
+
+We next combine the bounds for several directions. The trace in this
+lemma is over the direction indices $i,j$, and is distinct from the
+matrix trace $\tr$. The case $r=2$ will be used for the two horizontal
+directions on $S^3$.
+
+\begin{lemma}\label{lem:tracefree}
+Let $d\geq2$ be an integer, fix $a\in M_q^{++}$ and
+$U_1,\ldots,U_d\in(M_q)_{\sa}$, and put
+\[
+ c_{ij}=c_a(U_i,U_j),\qquad c_*=\sum_{\ell=1}^d c_{\ell\ell},\qquad
+ c^0_{ij}=c_{ij}-\frac{\delta_{ij}}d c_*.
+\]
+Then
+\begin{equation}\label{pre:tracefree-bound}
+ \sum_{i,j=1}^d\|c^0_{ij}\|_a^2
+ \leq\frac{d-1}{2d}\sum_{i,j=1}^dQ_a(U_i,U_i,U_j,U_j).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $q_{ij}=Q_a(U_i,U_i,U_j,U_j)$. Apply~\eqref{eq:q-vs-c} to
+$U_i+U_j$ and $U_i-U_j$. Full symmetry of $Q_a$ cancels the odd terms,
+and bilinearity of $c_a$ gives
+\[
+ q_{ii}+q_{jj}-2q_{ij}\geq2\|c_{ii}-c_{jj}\|_a^2.
+\]
+The diagonal trace-free part is controlled by the Hilbert space variance
+identity
+\[
+ \sum_{i<j}\|c_{ii}-c_{jj}\|_a^2
+ =d\sum_i\|c_{ii}\|_a^2-\|c_*\|_a^2
+ =d\sum_i\left\|c_{ii}-\frac{c_*}d\right\|_a^2.
+\]
+Summing over $i<j$ thus gives
+\[
+ 2d\sum_i\|c^0_{ii}\|_a^2
+ \leq(d-1)\sum_iq_{ii}-2\sum_{i<j}q_{ij}.
+\]
+For $i\ne j$, we have $c^0_{ij}=c_{ij}=c_{ji}$ and
+$2\|c_{ij}\|_a^2\leq q_{ij}$ by~\eqref{eq:q-vs-c}. Adding these
+off-diagonal contributions to the preceding estimate yields
+\begin{align*}
+ 2d\sum_{i,j}\|c^0_{ij}\|_a^2
+ &=2d\sum_i\|c^0_{ii}\|_a^2+4d\sum_{i<j}\|c_{ij}\|_a^2\\
+ &\leq(d-1)\sum_iq_{ii}+2(d-1)\sum_{i<j}q_{ij}
+  =(d-1)\sum_{i,j}q_{ij}.
+\end{align*}
+Division by $2d$ proves~\eqref{pre:tracefree-bound}.
+\end{proof}
+
+Finally, the quadratic, cubic, and quartic terms in the Bochner calculation
+form a nonnegative expression. The first formula below follows directly
+from Lemma~\ref{lem:fourth}; the integral formula retains the structure
+needed when averaging over tangent subspaces.
+
+\begin{lemma}\label{lem:simultaneous}\label{lem:joint-convexity-basic}
+For $a\in M_q^{++}$ and $A,U,V\in(M_q)_{\sa}$, define
+\[
+ \cX_a(A;U,V)
+ :=h_a(A,A)+2T_a(A,U,V)+\frac12Q_a(U,U,V,V).
+\]
+Then
+\[
+ \cX_a(A;U,V)=\|A+c_a(U,V)\|_a^2
+       +\frac12Q_a(U,U,V,V)-\|c_a(U,V)\|_a^2\geq0.
+\]
+More precisely, let $B_\theta=M_\theta(a)^{-1}$ and
+$D_\theta(U)=(1-\theta)L_U+\theta R_U$. Then
+\begin{equation}\label{eq:simultaneous-square}
+ \cX_a(A;U,V)
+ =\int_0^1\left\|B_\theta^{1/2}
+       \bigl(A-D_\theta(U)B_\theta V\bigr)\right\|_{\HS}^2\,\mathrm d\theta.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The first formula follows by expanding the square and using the Riesz
+identity~\eqref{pre:c-vector}. For the second, differentiate
+$M_\theta(a)B_\theta=\id$ while keeping $U$ fixed. Equation~\eqref{pre:inverse-affine}
+then gives
+\begin{align*}
+ D\mathcal K_a[U]&=-\int_0^1B_\theta D_\theta(U)B_\theta\,\mathrm d\theta,\\
+ D^2\mathcal K_a[U,U]
+ &=2\int_0^1B_\theta D_\theta(U)B_\theta D_\theta(U)B_\theta\,\mathrm d\theta.
+\end{align*}
+Expanding the squared norm in~\eqref{eq:simultaneous-square} gives the
+three terms
+\begin{align*}
+ \int_0^1\langle A,B_\theta A\rangle_{\HS}\,\mathrm d\theta&=h_a(A,A),\\
+ -2\operatorname{Re}\int_0^1\langle A,B_\theta D_\theta(U)B_\theta V\rangle_{\HS}\,\mathrm d\theta
+ &=2T_a(A,U,V),
+\end{align*}
+and
+\[
+ \int_0^1\langle V,B_\theta D_\theta(U)B_\theta D_\theta(U)B_\theta V\rangle_{\HS}\,\mathrm d\theta
+ =\frac12Q_a(U,U,V,V).
+\]
+The last equality is the identity
+$Q_a(U,U,V,V)=\tr\bigl(V D^2\mathcal K_a[U,U](V)\bigr)$, which follows
+by differentiating $h_a(V,V)$ twice in direction $U$. This proves the
+integral formula.
+\end{proof}

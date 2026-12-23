@@ -1,0 +1,593 @@
+\section{The CR sphere}\label{sec:cr-spheres}
+
+\subsection{Mixed Bochner identity}\label{sec:geometry}\label{subsec:cr-bochner}
+
+\subsubsection{Differentiation and tensor contractions}
+
+We use the round metric and the nonnegative Laplacian
+\(L=-\Div\grad\). Derivatives act entrywise. In a local orthonormal
+frame \((e_i)\), write \(u_i=dg(e_i)\) and
+\(a_{ij}=(\nabla_i dg)(e_j)=\Hess g(e_i,e_j)\), so
+\(Lg=-\sum_i a_{ii}\). We contract tangent indices using the round
+metric and pair matrix coefficients using \(h_g\). For instance,
+\(\|\Hess g\|_g^2=\sum_{i,j}h_g(a_{ij},a_{ij})\).
+
+Stokes' theorem for a real one-form \(\omega\) gives
+\begin{equation}\label{cr:divergence}
+ \E\sum_i(\nabla_i\omega)_i=\E\Div(\omega^\sharp)=0.
+\end{equation}
+For matrix-valued fields \(U,V,W\), varying the base point \(g\)
+in the entropy tensors gives
+\begin{align*}
+ \partial h_g(U,V)
+ &=T_g(\partial g,U,V)+h_g(\partial U,V)+h_g(U,\partial V),\\
+ \partial T_g(U,V,W)
+ &=Q_g(\partial g,U,V,W)+T_g(\partial U,V,W)\\
+ &\quad+T_g(U,\partial V,W)+T_g(U,V,\partial W).
+\end{align*}
+Here \(\partial\) is a spatial or time derivative. For tensor-valued
+arguments use covariant derivatives on the tangent indices.
+
+\subsubsection{Horizontal directions and Fisher information}
+
+Let $J$ denote multiplication by $i$ in the ambient complex space.
+The Hopf vector field $Z(p)=Jp$ is tangent and has unit length. Its
+orthogonal complement in the tangent space is
+\[
+ H_p=\{p,Jp\}^\perp,\qquad \dim_{\R}H_p=2m.
+\]
+The horizontal gradient is $\grad_Hf=P_H\grad f$.
+The one-form $\theta(V)=\langle Z,V\rangle$ has kernel $H$ and
+satisfies $d\theta(U,V)=2\langle JU,V\rangle$ for horizontal vectors.
+Thus horizontal vector fields can have a nonzero vertical commutator:
+$\theta([U,V])=-d\theta(U,V)$. Together with the horizontal directions,
+these commutators span the tangent space.
+The Hopf flow $p\mapsto e^{it}p$ consists of round isometries and
+preserves $\sigma$. Thus $Z$ is Killing and divergence free.
+We set $V=-Z^2$ and $L_H=L-V$.
+For a local orthonormal horizontal frame $e_1,\ldots,e_{2m}$,
+\[
+ L_Hf=-\sum_{a=1}^{2m}\bigl(e_a(e_af)-(\nabla_{e_a}e_a)f\bigr).
+\]
+Here $\nabla_ZZ=0$, so subtracting $V$ from $L$ removes precisely
+the vertical Hessian component. The operators $L$ and $L_H$ commute,
+since $Z$ commutes with the round Laplacian.
+
+The logarithmic chain rule is $\partial_i\log g=\mathcal K_g(\partial_i g)$.
+Integration by parts therefore gives
+\[
+ \cI_{L_H}(g)=\E\sum_{a=1}^{2m}\|\partial_a g\|_g^2,\qquad
+ \cI_V(g)=\E\|Zg\|_g^2,\qquad \cI_L(g)=\cI_{L_H}(g)+\cI_V(g).
+\]
+For example, the first identity follows by pairing the horizontal
+Dirichlet form of $g$ and $\log g$, and then using
+$h_g(U,V)=\tr(U\mathcal K_g(V))$.
+Although the horizontal frame is local, its summed quadratic form is
+the contraction of $dg|_H$ with the round metric and $h_g$.
+
+We use $Q_t=e^{-tL}$ for round heat and $P_t^H=e^{-tL_H}$ for
+horizontal heat. Define
+\[
+ J_{L_H\mid L}(g)=-\left.\frac12\frac{\mathrm d}{\mathrm dt}\cI_{L_H}(Q_tg)\right|_{t=0}.
+\]
+The notation records both the information being differentiated and the
+flow along which it is differentiated. The quantities $J_{L\mid L}$
+and $J_{V\mid L}$ are defined in the same way.
+
+\subsubsection{Variation along round heat}
+
+The next identity separates the matrix differential terms from the
+Hopf contribution. For the next lemma and its proof, write
+$u_v=dg(v)$ and $a_{vw}=\Hess g(v,w)$, and suppress the base point $g$
+in $h,T,Q,c,\cX$; thus $\|U\|_h^2=h_g(U,U)$.
+
+\begin{lemma}\label{lem:cr-mixed-bochner}
+For every smooth $g:S^{2m+1}\to M_q^{++}$,
+\begin{equation}\label{eq:cr-mixed-bochner}
+ J_{L_H\mid L}-2m\cI_L
+ =\E\sum_{a,b=1}^{2m}\cX(a_{ab};u_a,u_b)
+  +\E\sum_{b=1}^{2m}\cX(a_{Zb};u_Z,u_b)+\cI_{L_H}-4m\cI_V.
+\end{equation}
+The horizontal sums are taken in any local orthonormal frame.
+\end{lemma}
+\begin{proof}
+First choose a local round orthonormal frame $(e_i)_{i=1}^{2m+1}$
+with $e_{2m+1}=Z$, and put
+$u_i=dg(e_i)$, $a_{ij}=\Hess g(e_i,e_j)$. The Ricci tensor of the
+unit $(2m+1)$-sphere is $2m$ times the metric. The contracted Ricci
+commutation formula, applied to each matrix entry, is
+\[
+ \sum_i(\nabla_i\Hess g)_{ij}=-\partial_jLg+2m\partial_jg.
+\]
+Set $C=\E\sum_{i,j}T(a_{ij},u_i,u_j)$ and
+$W=\E\sum_{i,j}Q(u_i,u_i,u_j,u_j)$.
+We apply~\eqref{cr:divergence} to two real one-forms:
+\[
+ \eta(X)=\sum_jT(dg(X),u_j,u_j),\qquad
+ \omega(X)=h(Lg,dg(X))+\sum_jh(u_j,\Hess g(X,e_j)).
+\]
+They are globally defined because the $j$ indices are contracted.
+The product rule for $T$ and $\sum_i a_{ii}=-Lg$ give
+\[
+ 0=\E\Div(\eta^\sharp)
+   =W-\E\sum_iT(Lg,u_i,u_i)+2C.
+\]
+For $\omega$, the derivatives of $Lg$ cancel those from the
+contracted Ricci formula. The product rule for $h$ therefore gives
+\[
+ 0=\E\Div(\omega^\sharp)
+   =\E\sum_iT(Lg,u_i,u_i)+C
+     +\E\sum_{i,j}\|a_{ij}\|_h^2+2m\cI_L-\E\|Lg\|_h^2.
+\]
+Thus
+\begin{equation}\label{cr:round-divergences}
+\begin{aligned}
+ \E\sum_iT(Lg,u_i,u_i)&=2C+W,\\
+ \E\|Lg\|_h^2&=\E\sum_{i,j}\|a_{ij}\|_h^2+2m\cI_L+3C+W.
+\end{aligned}
+\end{equation}
+
+Since $\partial_tQ_tg|_{t=0}=-Lg$, direct differentiation gives
+\[
+ J_{L\mid L}=\frac12\E\sum_iT(Lg,u_i,u_i)
+                   +\E\sum_i h(\partial_iLg,u_i).
+\]
+For the last term, apply~\eqref{cr:divergence} to
+$\zeta(X)=h(Lg,dg(X))$. Its divergence gives
+\[
+ \E\sum_i h(\partial_iLg,u_i)
+ =\E\|Lg\|_h^2-\E\sum_iT(Lg,u_i,u_i).
+\]
+Consequently,
+\[
+ J_{L\mid L}=\E\|Lg\|_h^2-\frac12\E\sum_iT(Lg,u_i,u_i).
+\]
+Substitution of the preceding two identities proves
+\begin{equation}\label{cr:bochner}
+ J_{L\mid L}=\E\sum_{i,j}\cX(a_{ij};u_i,u_j)+2m\cI_L.
+\end{equation}
+All differentiations may be taken at $t=0$ because smooth positive
+fields on the compact sphere have a uniform positive lower bound.
+
+It remains to compute the vertical contribution. Let $\varphi$ be the
+tangential part of $J$, so $\varphi Z=0$ and $\varphi v=Jv$ for
+$v\in H$. Tangential projection of the ambient derivatives gives
+\[
+ \nabla_vZ=\varphi v,\qquad \nabla_ZZ=0,\qquad
+ (\nabla_v\varphi)w=-\langle v,w\rangle Z+\langle Z,w\rangle v.
+\]
+The matrix-valued one-form $dg\circ\varphi$ has covariant divergence
+$-2mZg$: its Hessian contribution contracts to zero against the
+skew-symmetric tensor $\varphi$.
+Apply~\eqref{cr:divergence} to the real one-form
+$X\mapsto h(Zg,dg(\varphi X))$.
+The cubic term vanishes by symmetry of $T$, and
+$d(Zg)(e_i)=a_{iZ}+dg(\varphi e_i)$. Consequently,
+\begin{equation}\label{cr:hopf-ibp}
+ \E\sum_{a=1}^{2m}h(a_{aZ},dg(Je_a))=2m\cI_V-\cI_{L_H}.
+\end{equation}
+
+Set $v=Zg$. Since $Z$ commutes with $L$, differentiation along round
+heat gives $\partial_t(ZQ_tg)|_{t=0}=-Lv$.
+The product rules and one integration by parts then give
+\[
+ J_{V\mid L}=\E\sum_i\left(h(\partial_i v,\partial_i v)
+             +2T(u_i,\partial_i v,v)+\frac12Q(u_i,u_i,v,v)\right).
+\]
+Substitute $\partial_iv=a_{iZ}+dg(\varphi e_i)$.
+The terms without $\varphi$ are
+$\sum_i\cX(a_{iZ};u_i,u_Z)$.
+The cubic cross term vanishes by symmetry, the squared
+$dg(\varphi e_i)$ term is $\cI_{L_H}$, and the remaining cross term is
+twice~\eqref{cr:hopf-ibp}. We obtain
+\begin{equation}\label{cr:vertical-bochner}
+ J_{V\mid L}=\E\sum_i\cX(a_{iZ};u_i,u_Z)-\cI_{L_H}+4m\cI_V.
+\end{equation}
+Finally $J_{L_H\mid L}=J_{L\mid L}-J_{V\mid L}$.
+Subtracting this identity from~\eqref{cr:bochner} cancels the
+$Z$ column of the full Hessian sum and proves~\eqref{eq:cr-mixed-bochner}.
+\end{proof}
+
+For \(E,F\in\{H,\R Z\}\), let \(\tau_E=\operatorname{tr}_E a\),
+where \(a=\Hess g\). The divergence of the tangent field
+\(\sum_{i\in E,j\in F}T(u_i,u_j,u_j)e_i\) gives
+\begin{equation}\label{cr:directional-divergence}
+ 0=\E\sum_{j\in F}T(\tau_E,u_j,u_j)
+   +\E\sum_{i\in E,j\in F}\bigl(2T(a_{ij},u_i,u_j)+Q(u_i,u_i,u_j,u_j)\bigr).
+\end{equation}
+Both orthogonal projections onto \(H\) and \(\R Z\) have zero
+divergence since \(Z\) is divergence free and \(\nabla_ZZ=0\).
+When the derivative acts on the projection onto \(F\), its
+contribution is, up to sign, \(2\sum_{i\in E}T(u_i,u_Z,dg(\varphi e_i))\).
+This vanishes by symmetry of \(T\) and skew-symmetry of
+\(\varphi|_E\). The remaining terms follow from the product rule for
+\(T_g\).
+
+\subsection{The three-dimensional estimate}\label{sec:cr-three}\label{subsec:cr-s3}
+
+We now prove the mixed estimate on $S^3$. The mixed Bochner identity
+contains the negative Hopf contribution $-4\cI_V$.
+We control it by an inequality for maps into the positive matrix cone,
+then combine the resulting remainder with the fourth-order entropy terms.
+Throughout this section, $g:S^3\to M_q^{++}$ is smooth and $q$ is
+arbitrary. The tensors $h,T,Q,c$ and $\cX$ are evaluated at $g$;
+we suppress this base point and write $\|U\|_h^2=h(U,U)$.
+
+\subsubsection{Integration by parts on \texorpdfstring{$SU(2)$}{SU(2)}}
+
+Identify the round three-sphere with $SU(2)$ and choose an orthonormal
+invariant frame $V_1=X,V_2=Y,V_3=Z$ satisfying
+\begin{equation}\label{cr:positive-brackets}
+ [X,Y]=2Z,\qquad [Y,Z]=2X,\qquad [Z,X]=2Y.
+\end{equation}
+Each field is divergence free for Haar probability measure, which is
+the normalized round surface measure. Put
+\[
+ u_i=V_ig,\qquad a_{ij}=\frac12(V_iV_j+V_jV_i)g,\qquad c_{ij}=c(u_i,u_j),\qquad \tau=a_{11}+a_{22}.
+\]
+The connection of the bi-invariant metric is
+$\nabla_{V_i}V_j=\frac12[V_i,V_j]$, so $a_{ij}=\Hess g(V_i,V_j)$.
+We use the two-component fields
+\[
+ \boldsymbol a=(a_{11}-a_{22},2a_{12}),\qquad
+ \boldsymbol c=(c_{11}-c_{22},2c_{12}),
+\]
+with pairings and squared norms summed over their two components.
+For example,
+$h(\boldsymbol a,\boldsymbol c)=h(a_{11}-a_{22},c_{11}-c_{22})+4h(a_{12},c_{12})$.
+The horizontal fourth-order term is
+\[
+ W_4=\E\sum_{a,b=1}^2Q(u_a,u_a,u_b,u_b).
+\]
+
+\begin{lemma}\label{lem:cr-su2-ibp}
+With this notation,
+\begin{equation}\label{cr:ibp}
+\begin{gathered}
+ \E h(\boldsymbol a,\boldsymbol c)+2\E h(\tau,c_{11}+c_{22})+W_4=0,\\
+ \E(\|\tau\|_h^2-\|\boldsymbol a\|_h^2)
+ =8\cI_{L_H}-12\cI_V+\E\bigl(h(\boldsymbol a,\boldsymbol c)-h(\tau,c_{11}+c_{22})\bigr).
+\end{gathered}
+\end{equation}
+\end{lemma}
+\begin{proof}
+For any divergence-free field $V$ and smooth Hermitian matrix fields
+$U,W$, the product rule for $h_g$ gives
+$Vh_g(U,W)=T_g(Vg,U,W)+h_g(VU,W)+h_g(U,VW)$.
+Integrating this scalar derivative yields
+\begin{equation}\label{cr:metric-ibp}
+ \E h(VU,W)=-\E h(U,VW)-\E T(Vg,U,W).
+\end{equation}
+Thus integration by parts differentiates both the matrix arguments and
+the base point of the BKM inner product.
+
+Use~\eqref{cr:directional-divergence} with $E=F=H$.
+The Riesz identity and the horizontal trace decomposition give
+\begin{align*}
+ 0&=W_4+\E h(\tau,c_{11}+c_{22})+2\E\sum_{a,b=1}^2 h(a_{ab},c_{ab})\\
+  &=W_4+2\E h(\tau,c_{11}+c_{22})+\E h(\boldsymbol a,\boldsymbol c).
+\end{align*}
+
+For the second identity, the brackets imply
+$Xu_3=a_{13}-u_2$ and $Yu_3=a_{23}+u_1$.
+Applying~\eqref{cr:metric-ibp}, we obtain
+\begin{equation}\label{cr:skew-ibp}
+\begin{aligned}
+ \E\bigl(h(a_{13},u_2)-h(a_{23},u_1)\bigr)
+ &=\cI_{L_H}-\E h(u_3,Xu_2-Yu_1)\\
+ &=\cI_{L_H}-2\cI_V.
+\end{aligned}
+\end{equation}
+The two terms containing $T$ cancel by symmetry, and
+$Xu_2-Yu_1=[X,Y]g=2u_3$.
+
+Next integrate $Xh(u_1,Yu_2)-Yh(u_1,Xu_2)$ and the expression
+obtained by interchanging $X,u_1$ with $Y,u_2$. Both integrals vanish.
+Use $Xu_2=a_{12}+u_3$, $Yu_1=a_{12}-u_3$, and average the resulting
+two identities. The quadratic terms give
+$\E\bigl(h(a_{11},a_{22})-\|a_{12}\|_h^2\bigr)+\cI_V$;
+the commutators of the third derivatives give
+$\E\bigl(h(Zu_1,u_2)-h(Zu_2,u_1)\bigr)$.
+Moving the cubic terms to the right contributes
+$\frac14\E\bigl(h(\boldsymbol a,\boldsymbol c)-h(\tau,c_{11}+c_{22})\bigr)$.
+Since
+$\|\tau\|_h^2-\sum_{a,b=1}^2\|a_{ab}\|_h^2
+=2\bigl(h(a_{11},a_{22})-\|a_{12}\|_h^2\bigr)$, this yields
+\begin{align*}
+ &\E\left(\|\tau\|_h^2-\sum_{a,b=1}^2\|a_{ab}\|_h^2\right)\\
+ &\qquad=-2\cI_V+2\E\bigl(h(Zu_1,u_2)-h(Zu_2,u_1)\bigr)\\
+ &\qquad\quad+\frac12\E\bigl(h(\boldsymbol a,\boldsymbol c)-h(\tau,c_{11}+c_{22})\bigr)\\
+ &\qquad=4\cI_{L_H}-6\cI_V+\frac12\E\bigl(h(\boldsymbol a,\boldsymbol c)-h(\tau,c_{11}+c_{22})\bigr).
+\end{align*}
+The last equality uses $Zu_1=a_{13}+u_2$, $Zu_2=a_{23}-u_1$,
+and~\eqref{cr:skew-ibp}. Finally,
+$\|\boldsymbol a\|_h^2=2\sum_{a,b=1}^2\|a_{ab}\|_h^2-\|\tau\|_h^2$.
+Multiplication by two proves the second identity in~\eqref{cr:ibp}.
+\end{proof}
+
+\subsubsection{Matrix boundary inequality}
+
+We need a second inner product on the positive matrix cone. Its
+role is to produce a boundary inequality that controls $Zg$.
+
+\begin{lemma}[Affine boundary inequality]\label{lem:affine-boundary}
+For every finite $q$ and smooth $W:S^3\to M_q^{++}$, put
+\[
+ q_W=X^2W+Y^2W-(XW)W^{-1}(XW)-(YW)W^{-1}(YW).
+\]
+Equip $M_q^{++}$ with the affine invariant metric
+\begin{equation}\label{cr:affine-metric}
+ \gamma_W(U,V)=\tr(W^{-1}UW^{-1}V).
+\end{equation}
+Then
+\begin{equation}\label{eq:affine-boundary}
+ \int_{S^3}\tr\bigl((W^{-1}q_W)^2\bigr)\,d\sigma
+ \ge4\int_{S^3}\tr\bigl((W^{-1}ZW)^2\bigr)\,d\sigma,
+\end{equation}
+where $\sigma$ is probability surface measure.
+\end{lemma}
+
+The integrands are the affine-metric squared norms of \(q_W\) and
+\(ZW\). For a Hermitian direction \(U\), this norm is
+\(\gamma_W(U,U)=\|W^{-1/2}UW^{-1/2}\|_{\HS}^2\).
+Appendix~\ref{app:boundary} proves the inequality by extending \(W\)
+harmonically to the Euclidean ball and integrating an identity for
+matrix-valued differential forms.
+
+\subsubsection{Common-shift projection}
+
+To relate the affine metric to the entropy Hessian, apply the preceding
+inequality to the family $g+sI$. For $s\ge0$, write
+\[
+ r_s=(g+sI)^{-1},\qquad h_s(U,V)=\tr(r_sUr_sV),\qquad c_s(U,V)=-(Ur_sV+Vr_sU).
+\]
+Thus $h_s=\gamma_{g+sI}$ and $h=\int_0^\infty h_s\,\mathrm ds$.
+The representative $c_s$ is defined by
+$h_s(c_s(U,V),W)=D h_s[U](V,W)$, where the derivative acts on
+the base point $g$ with $s$ fixed. As above,
+$\|U\|_{h_s}^2=h_s(U,U)$.
+Put $A_s=r_s^{1/2}u_1r_s^{1/2}$ and
+$B_s=r_s^{1/2}u_2r_s^{1/2}$, and define
+\[
+ P_4=\int_0^\infty\E\tr\bigl((A_s^2+B_s^2)^2\bigr)\,\mathrm ds\ge0.
+\]
+We also use
+$\boldsymbol c_s=(c_s(u_1,u_1)-c_s(u_2,u_2),2c_s(u_1,u_2))$.
+The following orthogonality relates this shifted representative to
+$\boldsymbol c$, which is evaluated once at $g$.
+
+\begin{lemma}\label{lem:cr-common-shift}
+For Hermitian directions $U,V,W$ independent of $s$,
+\begin{equation}\label{cr:projection}
+ \int_0^\infty h_s(c_s(U,V)-c(U,V),W)\,\mathrm ds=0.
+\end{equation}
+Moreover,
+\begin{equation}\label{cr:layer-identities}
+ \int_0^\infty\E\|\boldsymbol c_s-\boldsymbol c\|_{h_s}^2\,\mathrm ds
+ =2W_4-8P_4-\E\|\boldsymbol c\|_h^2\ge0.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Integrating $h_s$ gives $h$, while the resolvent formula for the
+third derivative gives
+\[
+ T(U,V,W)=\int_0^\infty h_s(c_s(U,V),W)\,\mathrm ds.
+\]
+The defining identity $h(c(U,V),W)=T(U,V,W)$ proves
+\eqref{cr:projection}. All factors in each integrand use the same
+scalar shift $s$. Applying this orthogonality componentwise with
+$W$ equal to the corresponding component of $\boldsymbol c$ gives
+\[
+ \int_0^\infty\E\|\boldsymbol c_s-\boldsymbol c\|_{h_s}^2\,\mathrm ds
+ =\int_0^\infty\E\|\boldsymbol c_s\|_{h_s}^2\,\mathrm ds-\E\|\boldsymbol c\|_h^2.
+\]
+This is the usual Pythagorean identity for projection onto fields
+independent of $s$, with the integral of $h_s$ as inner product.
+
+Write $Q_s=D^4(-\log\det)(g+sI)$. Differentiation of the
+resolvent shows that $Q=\int_0^\infty Q_s\,\mathrm ds$ and, for
+$A=r_s^{1/2}Ur_s^{1/2}$ and $B=r_s^{1/2}Vr_s^{1/2}$,
+\[
+ Q_s(U,U,U,U)=6\tr(A^4),\qquad
+ Q_s(U,U,V,V)=4\tr(A^2B^2)+2\tr(ABAB).
+\]
+Congruence by $r_s^{1/2}$ sends $\boldsymbol c_s$ to
+$-2(A_s^2-B_s^2,A_sB_s+B_sA_s)$. Its squared Hilbert--Schmidt
+norm is therefore $4\tr(A_s^4+B_s^4+2A_sB_sA_sB_s)$.
+The difference between twice the sum of the fourth derivatives over
+$U,V\in\{u_1,u_2\}$ and this norm is
+$8\tr\bigl((A_s^2+B_s^2)^2\bigr)$.
+Integrating in $s$ and using the preceding projection identity proves
+\eqref{cr:layer-identities}.
+\end{proof}
+
+\subsubsection{Nonnegative completion}
+
+Apply Lemma~\ref{lem:affine-boundary} to $W=g+sI$. Since the scalar shift
+has zero spatial derivative, its horizontal expression is
+\[
+ q_s:=q_{g+sI}=\tau-u_1r_su_1-u_2r_su_2
+                  =\tau+\frac12\bigl(c_s(u_1,u_1)+c_s(u_2,u_2)\bigr).
+\]
+In the affine metric, the boundary inequality reads
+$\E\|q_s\|_{h_s}^2\ge4\E\|u_3\|_{h_s}^2$.
+The quadratic term involving $c_s(u_1,u_1)+c_s(u_2,u_2)$ is precisely
+the integrand defining $P_4$. The linear term in $c_s$ is replaced by
+$c$ using~\eqref{cr:projection}, with $\tau$ held fixed. Expansion and
+integration in $s$ consequently give
+\begin{equation}\label{cr:affine-remainder}
+\begin{aligned}
+ P_\partial&:=\int_0^\infty\E\bigl(\|q_s\|_{h_s}^2-4\|u_3\|_{h_s}^2\bigr)\,\mathrm ds\\
+ &=\E\bigl(\|\tau\|_h^2+h(\tau,c_{11}+c_{22})\bigr)+P_4-4\cI_V\ge0.
+\end{aligned}
+\end{equation}
+A uniform positive lower bound for $g$ controls $s=0$.
+For large $s$, $r_s=O(s^{-1})$ and all matrix fields and their
+spatial derivatives are bounded, so the displayed integrands are
+integrable. This justifies the integration of the boundary inequality.
+
+Lemma~\ref{lem:tracefree}, applied to $u_1,u_2$, also gives
+\begin{equation}\label{cr:tracefree-remainder}
+ \frac12W_4-\E\|\boldsymbol c\|_h^2\ge0.
+\end{equation}
+Indeed, the squared norm of the trace-free two-by-two array
+$(c_{ab})$ is $\frac12\|\boldsymbol c\|_h^2$.
+
+\begin{proposition}\label{prop:cr-s3}
+For every finite $q$ and smooth $g:S^3\to M_q^{++}$,
+\begin{equation}\label{cr:three-mixed}
+ J_{L_H\mid L}(g)\ge2\cI_L(g).
+\end{equation}
+More precisely, the quantities defined above satisfy
+\begin{align}\label{cr:squares}
+ J_{L_H\mid L}-2\cI_L
+ &=\frac38\E\left\|\boldsymbol a+\frac56\boldsymbol c\right\|_h^2
+   +\E\sum_{a=1}^2\cX(a_{a3};u_a,u_3)+\frac58P_\partial\notag\\
+ &\quad+\frac{23}{288}\int_0^\infty\E\|\boldsymbol c_s-\boldsymbol c\|_{h_s}^2\,\mathrm ds\notag\\
+ &\quad+\frac{13}{72}\left(\frac12W_4-\E\|\boldsymbol c\|_h^2\right)+\frac1{72}P_4\ge0.
+\end{align}
+\end{proposition}
+\begin{proof}
+For $m=1$, the trace decomposition of the horizontal Hessian and
+Lemma~\ref{lem:cr-mixed-bochner} give
+\begin{align*}
+ J_{L_H\mid L}-2\cI_L
+ &=\E\sum_{a=1}^2\cX(a_{a3};u_a,u_3)
+   +\frac12\E(\|\boldsymbol a\|_h^2+\|\tau\|_h^2)\notag\\
+ &\quad+\E\bigl(h(\boldsymbol a,\boldsymbol c)+h(\tau,c_{11}+c_{22})\bigr)
+   +\frac12W_4+\cI_{L_H}-4\cI_V.
+\end{align*}
+Use the second identity in~\eqref{cr:ibp} to eliminate $\cI_{L_H}$,
+then~\eqref{cr:affine-remainder} to replace the terms in $\|\tau\|_h^2$
+and $\cI_V$. The first identity in~\eqref{cr:ibp} removes the remaining
+$h(\tau,c_{11}+c_{22})$ term. Collecting the coefficients yields
+\begin{align*}
+ J_{L_H\mid L}-2\cI_L
+ &=\E\sum_{a=1}^2\cX(a_{a3};u_a,u_3)+\frac58P_\partial\\
+ &\quad+\frac38\E\|\boldsymbol a\|_h^2
+   +\frac58\E h(\boldsymbol a,\boldsymbol c)+\frac14W_4-\frac58P_4.
+\end{align*}
+The coefficient $\beta=5/6$ is determined by
+$2\cdot\frac38\beta=\frac58$, so completing the square leaves the
+fourth-order remainder
+$\frac14W_4-\frac58P_4-\frac{25}{96}\E\|\boldsymbol c\|_h^2$.
+It is the following positive combination of the two available remainders:
+\begin{align*}
+ \frac14W_4-\frac58P_4-\frac{25}{96}\E\|\boldsymbol c\|_h^2
+ &=\frac{23}{288}\left(2W_4-8P_4-\E\|\boldsymbol c\|_h^2\right)\\
+ &\quad+\frac{13}{72}\left(\frac12W_4-\E\|\boldsymbol c\|_h^2\right)+\frac1{72}P_4.
+\end{align*}
+By~\eqref{cr:layer-identities}, the first parenthesis is
+$\int_0^\infty\E\|\boldsymbol c_s-\boldsymbol c\|_{h_s}^2\,\mathrm ds$.
+This proves~\eqref{cr:squares}. Every term is nonnegative by
+Lemma~\ref{lem:simultaneous}, the boundary inequality,
+\eqref{cr:tracefree-remainder}, and the definitions of $P_4$ and the
+squared norms. Hence~\eqref{cr:three-mixed} follows.
+\end{proof}
+
+\subsection{Averaging over complex sections}\label{sec:cr}\label{subsec:cr-higher}
+
+We now average Proposition~\ref{prop:cr-s3} over three-sphere
+sections determined by complex two-planes. We retain the generators and Fisher
+informations from Section~\ref{sec:geometry}. The mixed estimate needed
+to prove Theorem~\ref{thm:cr-sphere} is the following.
+
+\begin{proposition}\label{prop:cr-higher}
+For every $m\geq1$, every finite $q$, and every smooth
+$g:S^{2m+1}\to M_q^{++}$,
+\begin{equation}\label{cr:mixed}
+ J_{L_H\mid L}(g)\geq2m\cI_L(g).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Let $\mathcal G=\operatorname{Gr}_{\mathbb C}(2,m+1)$ carry its
+invariant probability measure $\nu$. For $W\in\mathcal G$, the section
+$S_W=W\cap S^{2m+1}$ is a unit totally geodesic $S^3$. Its Hopf field
+is the restriction of $Z$, and its normalized surface measure is
+$\sigma_W$. We first describe how these section measures average to the
+ambient probability measure.
+
+Choose $W$ with law $\nu$ and then $p\in S_W$ with law $\sigma_W$.
+The resulting pair $(p,W)$ has invariant probability measure on the
+incidence space. Its $p$-marginal is $\sigma$. Conditional on $p$, write
+$W=\mathbb Cp\oplus\ell$, where $\ell\subset H_p$ is a uniformly
+distributed complex line, with probability measure $\nu_p$. Thus
+\begin{equation}\label{cr:incidence-disintegration}
+ \int_{\mathcal G}\int_{S_W}f(p,W)\,d\sigma_W(p)\,d\nu(W)
+ =\int_{S^{2m+1}}\int f(p,\ell)\,d\nu_p(\ell)\,d\sigma(p).
+\end{equation}
+On the right, $f(p,\ell)$ means $f(p,\mathbb Cp\oplus\ell)$.
+Unitary invariance makes the average projection onto $\ell$ a scalar
+multiple of $P_{H_p}$. Taking real traces, with
+$\dim_{\mathbb R}\ell=2$ and $\dim_{\mathbb R}H_p=2m$, gives
+\begin{equation}\label{cr:projection-average}
+ \int P_\ell\,d\nu_p(\ell)=\frac1mP_{H_p}.
+\end{equation}
+Here $P_E$ denotes round orthogonal projection onto $E$.
+
+Write $u_v=dg(v)$ and $a_{vw}=\Hess g(v,w)$, as in
+Lemma~\ref{lem:cr-mixed-bochner}, and suppress the base point $g$ in
+$\cX$. All sums over subspaces below use real round
+orthonormal bases. Since $a_{vw}$ is bilinear and $u_v$ is linear in
+$v$, each of the three terms in
+\[
+ \cX(a_{vw};u_v,u_w)
+ =h(a_{vw},a_{vw})+2T(a_{vw},u_v,u_w)+\frac12Q(u_v,u_v,u_w,u_w)
+\]
+is quadratic in $v$ for fixed $w$, and quadratic in $w$ for fixed
+$v$. These sums are therefore independent of the chosen bases.
+Applying~\eqref{cr:projection-average} to the first slot gives,
+pointwise at $p$,
+\[
+ m\int\sum_{v\in\ell}\sum_{w\in H_p}\cX(a_{vw};u_v,u_w)\,d\nu_p(\ell)
+ =\sum_{a,b=1}^{2m}\cX(a_{ab};u_a,u_b).
+\]
+Splitting the second sum as $H_p=\ell\oplus\ell^\perp$ separates
+its section contribution from the transverse contribution. The
+same projection identity in the horizontal slot gives
+\[
+ m\int\sum_{v\in\ell}\cX(a_{Zv};u_Z,u_v)\,d\nu_p(\ell)
+ =\sum_{b=1}^{2m}\cX(a_{Zb};u_Z,u_b).
+\]
+It also averages the horizontal Fisher density with factor $1/m$.
+The vertical density is present in every section, so multiplying its
+section coefficient $-4$ by $m$ gives $-4m$.
+
+Since $S_W$ is totally geodesic, its intrinsic Hessian is the
+restriction of the round Hessian to $T S_W$. Thus all terms with
+both slots in $\ell\oplus\mathbb RZ$ are precisely the terms of
+Lemma~\ref{lem:cr-mixed-bochner} on $S_W$. Put
+$\mathcal B_m(g)=J_{L_H\mid L}(g)-2m\cI_L(g)$. Integrating the preceding
+averages by~\eqref{cr:incidence-disintegration} yields
+\begin{align}\label{cr:incidence}
+ \mathcal B_m(g)
+ &=m\int_{\mathcal G}\mathcal B_1(g|_{S_W})\,d\nu(W)\notag\\
+ &\quad+m\int_{S^{2m+1}}\int
+    \sum_{v\in\ell}\sum_{w\in\ell^\perp}\cX(a_{vw};u_v,u_w)\,d\nu_p(\ell)\,d\sigma(p).
+\end{align}
+The functionals of $g|_{S_W}$ are computed using the intrinsic
+three-sphere generators. Formula~\eqref{cr:incidence} averages their
+Bochner expressions; it uses neither commutation of heat flow with
+restriction nor section means. Its first term is nonnegative by
+Proposition~\ref{prop:cr-s3}, and its second by
+Lemma~\ref{lem:simultaneous}. For $m=1$ the transverse sum is empty.
+Hence $\mathcal B_m(g)\geq0$, proving~\eqref{cr:mixed}.
+\end{proof}
+
+\subsection{Sharp entropy contraction}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cr-sphere}]
+Apply Proposition~\ref{prop:aux-flow} to $A=L_H$ and $B=L$
+with $\kappa=2m$, using Proposition~\ref{prop:cr-higher}.
+Round heat preserves the mean and converges to it smoothly, so
+$D(e^{-tL}g\|\E g)\to0$. Both heat semigroups preserve smooth positive
+fields, as shown in Appendix~\ref{app:domains}.
+
+For sharpness take $v(p)=\operatorname{Re}p_1$. Then $\E v=0$,
+$Lv=(2m+1)v$, and $Z^2v=-v$, so $L_Hv=2mv$. The perturbations
+$g_\epsilon=(1+\epsilon v)\Sigma$ have mean $\Sigma$ at each
+matrix size. Proposition~\ref{prop:aux-flow} gives sharpness for
+the inequality and the contraction factor at every fixed time.
+Proposition~\ref{prop:finite-entropy}, with $\kappa=2m$, extends the contraction
+to positive semidefinite integrable fields of finite entropy.
+\end{proof}

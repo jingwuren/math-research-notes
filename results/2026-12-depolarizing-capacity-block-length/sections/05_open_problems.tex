@@ -1,0 +1,54 @@
+\section{Discussion and open problems}\label{sec:open}
+
+\begin{remark}\label{rem:shared-constant}
+In the proof of Theorem~\ref{thm:qubit-collapse}, the exponent is determined by the constants
+\[
+\Lambda_0=\frac{224}{27},\qquad \kappa_*(0)=\frac{7}{9}.
+\]
+In the proof of Theorem~\ref{thm:block-barrier}, it comes from the coefficients
+\[
+A_0=\frac{28}{9},\qquad B_0=\frac{7}{6}
+\]
+in \eqref{eq:equalized-quad}. They satisfy
+\[
+\Lambda_0=\frac{8}{3}A_0,\qquad \kappa_*(0)=\frac{2}{3}B_0,
+\]
+and consequently
+\[
+\frac{\pi^2}{3\sqrt{\Lambda_0\kappa_*(0)}}
+=\frac{\pi^2}{4\sqrt{A_0 B_0}}
+=C_*.
+\]
+Whether a deeper structural relation accounts for this agreement remains open.
+\end{remark}
+
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=1.8em]
+\item \textbf{The quantum capacity threshold.}
+For $0\le q_1<q_2\le 3/4$, the composition identity
+\[
+\cD_{q_2}=\cD_r\circ\cD_{q_1},\qquad r=\frac{q_2-q_1}{1-4q_1/3}\in(0,3/4],
+\]
+implies $Q(\cD_{q_2})\le Q(\cD_{q_1})$ by data processing. Thus the question of whether the qubit depolarizing channel has positive quantum capacity for every $q<1/4$ is equivalent to asking whether
+\[
+\sup\bigl\{q\in[0,3/4]:Q(\cD_q)>0\bigr\}=\frac{1}{4}.
+\]
+By Theorem~\ref{thm:block-barrier}, any family of finite-block witnesses approaching $q=1/4$ must have block length satisfying
+\[
+\liminf_{\Delta\downarrow 0}\sqrt{\Delta}\,\ln n_{\mathrm{first}}(\Delta)\ge C_*.
+\]
+
+\item \textbf{Exact asymptotic decay of the assisted quantum capacity.}
+Does the limit
+\[
+\lim_{\Delta\downarrow 0}\sqrt{\Delta}\,\ln\frac{1}{\Qss(\cD_{1/4-\Delta})}
+\]
+exist? If so, is it equal to $C_*$? It is also open whether a direct quantitative mechanism connects the asymptotic decay rate of $\Qss(\cD_{1/4-\Delta})$ to the minimal block length $n_{\mathrm{first}}(\Delta)$.
+
+\item \textbf{Relative entropy comparison under tensor powers.}
+Under what conditions on a quantum channel $\cN$ does the ordinary relative entropy comparison
+\[
+D\bigl(\cN^{\otimes n}(\rho)\,\|\,\cN^{\otimes n}(\sigma)\bigr)
+\le D\bigl((\cN^c)^{\otimes n}(\rho)\,\|\,(\cN^c)^{\otimes n}(\sigma)\bigr)
+\]
+persist across tensor powers? Theorem~\ref{thm:abstract-domination} and Proposition~\ref{prop:ordinary-vs-complete} give one sufficient mechanism and show that this inequality can hold for exponentially many uses even when matrix amplification breaks it at $n=1$.
+\end{enumerate}

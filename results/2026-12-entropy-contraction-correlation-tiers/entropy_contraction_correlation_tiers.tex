@@ -1,0 +1,2389 @@
+\documentclass[12pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,mathrsfs,graphicx,booktabs,array}
+\usepackage[hmargin=1in,vmargin=.96in]{geometry}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\usepackage{etoolbox}
+\usepackage[hidelinks]{hyperref}
+
+\apptocmd{\thebibliography}{\interlinepenalty=10000\emergencystretch=2.5em\relax}{}{%
+  \PackageError{correlation_tier_contraction}{Could not set bibliography break penalties}{}%
+}
+
+\hypersetup{
+  pdftitle={Entropy Contraction Across Correlation Tiers: Matrix-Cone Geometry, Bound Entanglement, and Reference Optimization}
+}
+
+% Theorem-like environment fonts following the AMS plain/definition role split:
+% bold upright headings, medium upright optional titles; italic bodies for
+% theorem/proposition/lemma/corollary/definition; upright bodies for remark/example.
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\numberwithin{equation}{section}
+
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\ran}{ran}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\sgn}{sgn}
+
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\Ksep}{K_{\mathrm{sep}}}
+\newcommand{\Kppt}{K_{\mathrm{PPT}}}
+\newcommand{\Kcb}{K_{\mathrm{cb}}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\D}[2]{D\bigl(#1\big\|#2\bigr)}
+\newcommand{\Dsand}[3]{\widetilde{D}_{#1}\bigl(#2\big\|#3\bigr)}
+\newcommand{\Dht}[3]{D_{#1}^{\mathrm{HT}}\bigl(#2\big\|#3\bigr)}
+\newcommand{\Dopt}[2]{D_{#1}^{\uparrow}\bigl(#2\bigr)}
+\newcommand{\EP}[2]{\mathrm{EP}_{#1}\bigl(#2\bigr)}
+\newcommand{\sGNS}{s_{\mathrm{GNS}}}
+\newcommand{\sKMS}{s_{\mathrm{KMS}}}
+\newcommand{\lGNS}{\lambda_{\mathrm{GNS}}}
+\newcommand{\lKMS}{\lambda_{\mathrm{KMS}}}
+\newcommand{\lBKM}{\lambda_{\mathrm{BKM},1}}
+
+\setlength{\parindent}{1.4em}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+
+\title[Correlation tiers in quantum entropy contraction]
+{Entropy Contraction Across Correlation Tiers: Matrix-Cone Geometry, Bound Entanglement, and Reference Optimization}
+
+
+\date{December 4, 2026}
+
+\subjclass[2020]{Primary 46L53, 81P45; Secondary 15B48, 46L51, 47D07, 94A17}
+\keywords{Quantum entropy contraction, matrix amplification, completely positive matrices,
+bound entanglement, Pimsner--Popa index, sandwiched R\'enyi divergence,
+Hirche--Tomamichel divergence, modified logarithmic Sobolev inequality}
+
+\begin{document}
+
+\begin{abstract}
+Passing from single-system inputs to bipartite inputs coupled to a passive
+reference can strictly slow down relative entropy contraction under a quantum
+channel.
+We show that the correlation resource responsible for this slowdown is not
+governed by a single entanglement criterion or completely bounded index, but
+instead decomposes into three distinct mechanisms determined by the dynamics,
+the R\'enyi order $\alpha \ge 1$, and whether the reference state is fixed or
+optimized across the correlation ladder
+$1 \subseteq \mathrm{QC} \subseteq \mathrm{sep} \subseteq \mathrm{PPT} \subseteq \mathrm{all}$.
+
+First, at fixed-reference order two, matrix-cone geometry governs
+entanglement-free amplification: every stationary classical Markov kernel on
+$m \le 4$ states satisfies complete order-two stability
+$\eta_{2,c} = \eta_{2,1}$ in both sandwiched ($\widetilde{D}_2$) and
+Hirche--Tomamichel ($D_2^{\mathrm{HT}}$) divergences via equality of doubly
+nonnegative and completely positive $4 \times 4$ matrices, whereas explicit
+strictly positive reversible and nonreversible five-state kernels fail
+stability on a qubit reference and a six-state family fails at every real
+order $\alpha \ge 31/20$.
+In the quantum setting, every primitive qubit channel satisfies
+$\eta_{2,1}^{\mathrm{Sand}} = \eta_{2,\mathrm{sep}}^{\mathrm{Sand}} = \eta_{2,\mathrm{PPT}}^{\mathrm{Sand}}$
+with no unitality or symmetry hypothesis; for unital qubits, both order-two
+divergences yield exact closed formulas characterizing $\mathrm{NPT}$
+advantage by $\sum_{j=1}^3 \lambda_j^2 > 2\max_j\lambda_j^2 + \max_j\lambda_j^4$,
+while a single non-modular qubit exhibits divergence-dependent tier inversion
+between $D_2^{\mathrm{HT}}$ and $\widetilde{D}_2$.
+
+Second, for any faithful conditional expectation $\cE : M_D \to \cN$, we
+determine the $\mathrm{PPT}$-restricted Pimsner--Popa index $\Kppt(\cE)$ and
+prove $\Kppt(\cE) > \Ksep(\cE)$ if and only if some central sector satisfies
+$2 \le m_i < n_i$.
+On tracial partial resets of $M_m \otimes M_n$ ($2 \le m < n$), operator-order
+capacity decouples from finite-order moments: $\mathrm{PPT}$ states match the
+complete constant at $\alpha = 1$ via stationary padding and strictly beat
+separable states at $\alpha = 1$ and $1 < \alpha < 17/11$, collapse back to
+the separable value at $\alpha = 2$ despite $\Kppt = \Kcb = n^2 > mn = \Ksep$,
+and reopen a strict three-way hierarchy
+$\eta_{\alpha,\mathrm{sep}} < \eta_{\alpha,\mathrm{PPT}} < \eta_{\alpha,c}$
+at every fixed $\alpha > 2$ (realized on the single fixed channel
+$M_2 \otimes M_5$, $p = 1/20$ across $\alpha \in \{1, 11/10, 2, 16\}$).
+
+Third, optimizing the reference state in $D_\alpha^\uparrow$ creates a new
+singular boundary-reference mechanism that produces separable slowdown even for
+primitive resets at every finite $\alpha > 1$, yielding the exact unital qubit
+order-two law
+$\eta_{2,\mathrm{sep}}^\uparrow = \eta_{2,\mathrm{PPT}}^\uparrow = s^{4/3} > \log(1+s^2)/\log 2 = \eta_{2,\mathrm{QC}}^\uparrow$
+($0 < s < 1$) while restoring zero $\mathrm{PPT}$ slowdown at $\alpha = \infty$.
+Finally, we record the resulting separable-tier refinements for continuous-time
+MLSI collapse, anisotropic Pauli phases, and finite-time rigidity of strong
+conditional hypercontractivity.
+\end{abstract}
+
+\maketitle
+
+%======================================================================
+\section{Introduction}\label{sec:intro}
+%======================================================================
+
+Strong data-processing inequalities quantify how rapidly a noisy quantum
+channel erases distinguishability by bounding the ratio of output to input
+relative entropy.
+Let $\Phi_* : M_D \to M_D$ be a completely positive trace-preserving (CPTP)
+channel compatible with a faithful conditional expectation $\cE : M_D \to \cN$
+onto its fixed-point $*$-subalgebra $\cN \subset M_D$, meaning
+$\Phi_* \circ \cE_* = \cE_* \circ \Phi_* = \cE_*$ for the trace-dual state
+projection $\cE_*$.
+Tensorization of entropy decay across composite systems requires controlling
+not only single-system inputs $\rho \in \cS(M_D)$, but also arbitrary matrix
+amplifications $\Phi_{*,r} = \Phi_* \otimes \id_r$ acting on bipartite states
+$\rho \in \cS(M_D \otimes M_r)$ with reference state
+$\cE_{*,r}(\rho) = (\cE_* \otimes \id_r)(\rho)$
+\cite{GaoJungeLaRacuente2020Fisher,GaoRouze2022,BrannanGaoJunge2022,GaoJungeLaRacuenteLi2025}.
+In continuous time, differentiating Umegaki relative entropy along a compatible
+quantum Markov semigroup (QMS) $T_t = e^{-t\cL}$ gives the modified logarithmic
+Sobolev inequality (MLSI)
+\begin{equation}\label{eq:intro-mlsi}
+  \EP{\cL}{\rho}
+  := -\left.\frac{d}{dt}\right|_{t=0} \D{T_{*,t}(\rho)}{\cE_*(\rho)}
+  \ge 2\alpha(\cL)\,\D{\rho}{\cE_*(\rho)},
+\end{equation}
+and its complete constant $\alpha_c(\cL)$, obtained by taking the infimum of
+the constant in \eqref{eq:intro-mlsi} over all finite matrix amplifications
+$T_{*,t} \otimes \id_r$
+\cite{DiaconisSaloffCoste1996,KastoryanoTemme2013,CarlenMaas2020,GaoRouze2022,BardetRouze2022}.
+
+Recent analyses of generalized quantum depolarization and reset dynamics
+\cite{GaoZhao2026Depol,GaoZhao2026Reset} and of general compatible channels
+beyond detailed balance \cite{GaoGuo2026BKM,GaoGuo2026Tight,GaoWang2026Cond}
+have shown that matrix amplification can strictly degrade contraction rates.
+Yet two basic questions remain: \emph{which correlation resource between the
+active system $A$ and the passive reference $R$ actually drives this slowdown,
+and does a single index or entanglement boundary explain it?}
+To resolve these questions, we organize bipartite states on $M_D \otimes M_r$
+into the five-tier correlation ladder across the $A:R$ cut:
+\begin{equation}\label{eq:intro-tiers}
+  (r = 1) \;\subseteq\; \mathrm{QC} \;\subseteq\; \mathrm{sep}
+  \;\subseteq\; \mathrm{PPT} \;\subseteq\; \mathrm{all}\ (\mathrm{cb}).
+\end{equation}
+Here $\mathrm{QC}$ consists of quantum--classical states
+$\rho = \bigoplus_{k=1}^r p_k \rho_k$ with a classical reference register;
+$\mathrm{sep}$ consists of separable states
+$\rho = \sum_\ell p_\ell \rho_\ell^A \otimes \tau_\ell^R$;
+$\mathrm{PPT}$ consists of states whose partial transpose
+$\rho^\Gamma = (\id_A \otimes \mathsf{T}_R)(\rho)$ is positive semidefinite
+\cite{Peres1996,Horodecki1996,Horodecki1998Bound}; and the unrestricted tier
+takes the supremum over all states and all finite $r \ge 1$, admitting
+negative-partial-transpose ($\mathrm{NPT}$) entanglement.
+Note that a classical--quantum state
+$\rho_{XR} = \sum_x p_x |x\rangle\langle x| \otimes \rho_R^x$ is always
+separable across $X:R$, yet lies outside $\mathrm{QC}$ whenever its
+conditional reference blocks $\rho_R^x$ fail to commute; noncommuting reference
+side information can therefore produce amplification effects without any
+entanglement.
+
+For each tier $\mathcal{T} \in \{1, \mathrm{QC}, \mathrm{sep}, \mathrm{PPT}, c\}$
+(or $\mathcal{T},r$ at fixed reference size $r$) and each divergence
+$\mathbb{D}$ among Umegaki relative entropy $D$ \cite{Umegaki1962,Araki1976},
+fixed-reference sandwiched R\'enyi divergence $\widetilde{D}_\alpha$
+\cite{MullerLennertEtAl2013,WildeWinterYang2014,Beigi2013,FrankLieb2013},
+Hirche--Tomamichel (HT) R\'enyi divergence $D_\alpha^{\mathrm{HT}}$
+\cite{HircheTomamichel2024,BeigiHircheTomamichel2025,LiuHircheCheng2025}, and
+optimized-reference sandwiched R\'enyi divergence
+$D_\alpha^\uparrow(\rho) := \inf_{\tau \in \cS(\cN_r)} \Dsand{\alpha}{\rho}{\tau}$
+($\alpha > 1$), define the optimal tier-restricted contraction coefficient
+\begin{equation}\label{eq:intro-eta}
+  \eta_{\alpha,\mathcal{T}}^{\mathbb{D}}(\Phi_*)
+  := \sup\left\{
+    \frac{\mathbb{D}\bigl(\Phi_{*,r}(\rho)\big\|\cE_{*,r}(\rho)\bigr)}
+         {\mathbb{D}\bigl(\rho\big\|\cE_{*,r}(\rho)\bigr)}
+    :\; r \ge 1,\ \rho \in \mathcal{T}_r,\
+        0 < \mathbb{D}\bigl(\rho\big\|\cE_{*,r}(\rho)\bigr) < \infty
+  \right\},
+\end{equation}
+with $\mathbb{D}(\cdot\|\cE_{*,r}\rho)$ replaced by $D_\alpha^\uparrow(\cdot)$
+in the optimized-reference case.
+Thus $\mathbb{D}(\Phi_{*,r}\rho\|\cE_{*,r}\rho) \le \eta_{\alpha,\mathcal{T}}^{\mathbb{D}}(\Phi_*)\,
+\mathbb{D}(\rho\|\cE_{*,r}\rho)$ is the sharp strong data-processing
+inequality on tier $\mathcal{T}$, and
+$\eta_{\alpha,1}^{\mathbb{D}} \le \eta_{\alpha,\mathrm{QC}}^{\mathbb{D}}
+\le \eta_{\alpha,\mathrm{sep}}^{\mathbb{D}} \le \eta_{\alpha,\mathrm{PPT}}^{\mathbb{D}}
+\le \eta_{\alpha,c}^{\mathbb{D}}$.
+
+Our baseline observation (Proposition~\ref{prop:qc-equality}) confirms that
+classical references never alter contraction:
+$\eta_{\alpha,\mathrm{QC}}^{\mathbb{D}} = \eta_{\alpha,1}^{\mathbb{D}}$ for
+all $\alpha \ge 1$ and all four divergences (extending the classical-reference
+stability principle recently noted in the conditional contraction framework of
+\cite{HircheGeorgeNuradhaWilde2026} to both fixed and optimized invariant
+references).
+The main theme of this work is that \emph{which correlation tier governs
+entropy contraction depends sharply on the dynamics, the R\'enyi order, and
+reference optimization}, organized around three distinct mathematical
+mechanisms together with their continuous-time consequences.
+
+%----------------------------------------------------------------------
+\subsection{Main results}\label{subsec:main-results}
+%----------------------------------------------------------------------
+
+Our first theorem shows that at fixed-reference order two, matrix-cone
+geometry governs both classical matrix amplification and qubit $\mathrm{PPT}$
+stability, while breaking down away from order two or under a change of
+divergence.
+
+\begin{theorem}[Matrix-cone geometry at order two and divergence inversion]\label{thm:intro-cone}
+Let $\alpha \ge 1$.
+\begin{enumerate}
+  \item[\emph{(i)}] \emph{Exact four-versus-five state boundary for classical kernels.}
+  Let $W$ be a row-stochastic Markov kernel on $m$ states with faithful
+  stationary law $\pi$.
+  If $m \le 4$, then for both fixed-reference divergences
+  $\mathbb{D} \in \{\widetilde{D}_2, D_2^{\mathrm{HT}}\}$ and every matrix
+  amplification $r \ge 1$,
+  \begin{equation}\label{eq:intro-classical-m4}
+    \mathbb{D}\bigl((W\otimes\id_r)\rho\big\|(\Pi_\pi\otimes\id_r)\rho\bigr)
+    \le \eta_{2,1}^{\mathbb{D}}(W)\,
+        \mathbb{D}\bigl(\rho\big\|(\Pi_\pi\otimes\id_r)\rho\bigr),
+  \end{equation}
+  so $\eta_{2,c}^{\mathbb{D}}(W) = \eta_{2,1}^{\mathbb{D}}(W)$.
+  At $m = 5$, there exist explicit strictly positive reversible and
+  nonreversible kernels satisfying
+  $\eta_{2,1}^{\mathbb{D}}(W) < 8/25 < \eta_{2,2}^{\mathbb{D}}(W)$
+  (and $\eta_{2,1}^{\mathbb{D}}(W') < 321/1000 < \eta_{2,2}^{\mathbb{D}}(W')$
+  in the nonreversible case) on a qubit reference.
+  On $m = 6$ states, the reversible hexagon family
+  $W_\lambda = \Pi + \frac{\lambda}{3} C$ ($0 < \lambda < 1/2$) gives
+  $\eta_{\alpha,1}^{\mathbb{D}}(W_\lambda) < \eta_{\alpha,2}^{\mathbb{D}}(W_\lambda)$
+  for every real $\alpha \ge 31/20$ and all three R\'enyi divergences
+  $\mathbb{D} \in \{\widetilde{D}_\alpha, D_\alpha^{\mathrm{HT}}, D_\alpha^\uparrow\}$.
+  \item[\emph{(ii)}] \emph{Universal primitive qubit $\mathrm{PPT}$ stability and unital classification at order two.}
+  For \emph{every} CPTP qubit channel $\Phi_* : M_2 \to M_2$ fixing a faithful
+  state $\sigma$ (with no unitality, symmetry, or modular-covariance
+  hypothesis),
+  \begin{equation}\label{eq:intro-qubit-o2}
+    \eta_{2,1}^{\mathrm{Sand}}(\Phi_*)
+    = \eta_{2,\mathrm{sep}}^{\mathrm{Sand}}(\Phi_*)
+    = \eta_{2,\mathrm{PPT}}^{\mathrm{Sand}}(\Phi_*).
+  \end{equation}
+  If $\Phi_*$ is unital with Bloch singular values $\lambda_1, \lambda_2, \lambda_3$
+  and $a = \max_j \lambda_j^2$, then for both
+  $\mathbb{D} \in \{\widetilde{D}_2, D_2^{\mathrm{HT}}\}$,
+  \begin{equation}\label{eq:intro-unital-qubit-o2}
+    \eta_{2,\mathrm{PPT}}^{\mathbb{D}}(\Phi_*) = \frac{\log(1+a)}{\log 2},
+    \qquad
+    \eta_{2,c}^{\mathbb{D}}(\Phi_*)
+    = \max\left\{ \frac{\log(1+a)}{\log 2},\;
+                  \frac{\log(1 + \sum_{j=1}^3 \lambda_j^2)}{\log 4} \right\},
+  \end{equation}
+  so strict $\mathrm{NPT}$ advantage holds if and only if
+  $\sum_{j=1}^3 \lambda_j^2 > 2a + a^2$, and
+  $\sup_{\Phi_*} \eta_{2,c}^{\mathbb{D}}/\eta_{2,\mathrm{PPT}}^{\mathbb{D}} = 3/2$
+  (approached already by entanglement-breaking depolarizing channels as
+  $p \downarrow 0$).
+  Every thermal phase-covariant qubit channel likewise satisfies
+  $\eta_{2,\mathrm{PPT}}^{\mathbb{D}} = \eta_{2,1}^{\mathbb{D}}$ in both
+  $\widetilde{D}_2$ and $D_2^{\mathrm{HT}}$.
+  \item[\emph{(iii)}] \emph{Divergence-dependent tier inversion and higher-order breakdown.}
+  There exists an explicit non-modular primitive qubit channel
+  (Example~\ref{ex:nonmod-74}, with $\sKMS = 1/2 < 1 = \sGNS$) for which
+  separable qubit-reference sequences drive complete HT collapse at every
+  finite order,
+  \begin{equation}\label{eq:intro-inv-ht}
+    \eta_{\alpha,1}^{\mathrm{HT}} < 1
+    = \eta_{\alpha,\mathrm{sep},2}^{\mathrm{HT}}
+    = \eta_{\alpha,c}^{\mathrm{HT}}
+    \qquad (1 \le \alpha < \infty),
+  \end{equation}
+  whereas at sandwiched order two all $\mathrm{PPT}$ states yield zero
+  slowdown and only $\mathrm{NPT}$ entanglement surpasses $\eta_{2,1}^{\mathrm{Sand}}$:
+  \begin{equation}\label{eq:intro-inv-sand}
+    \eta_{2,1}^{\mathrm{Sand}} = \eta_{2,\mathrm{sep}}^{\mathrm{Sand}}
+    = \eta_{2,\mathrm{PPT}}^{\mathrm{Sand}} < \frac{79}{200}
+    < 0.39704 \le \eta_{2,c}^{\mathrm{Sand}} \le \frac{1}{2}.
+  \end{equation}
+  Moreover, even modular-covariant unital qubit channels (such as the
+  transpose-depolarizing channel $\Phi_2$) break separable stability at higher
+  orders ($\alpha \ge 7/2$).
+\end{enumerate}
+\end{theorem}
+
+The $m \le 4$ stability in Theorem~\ref{thm:intro-cone}(i) stems from the
+equality $\mathrm{CP}_m = \mathrm{DNN}_m$ of completely positive and doubly
+nonnegative matrices for $m \le 4$ \cite{MaxfieldMinc1962,Diananda1962,BermanShakedMonderer2003},
+whereas the $m = 5$ failure converts the five-dimensional separation
+$\mathrm{CP}_5 \subsetneq \mathrm{CPSD}_5$ \cite{LaurentPiovesan2015} into
+genuine reversible and nonreversible Markov kernels for standard logarithmic
+R\'enyi divergences (see Remark~\ref{rem:literature-classical} for the
+distinction from matrix $\Phi$-entropic SDPI in \cite{WangGohari2026} and from
+Problem~6.4 of \cite{GaoJungeLaRacuenteLi2025}).
+
+Our second main theorem moves to nonprimitive conditional expectations and
+establishes the exact $\mathrm{PPT}$-restricted Pimsner--Popa index together
+with a non-monotone transition showing that operator-order capacity does not
+determine finite-order contraction on restricted tiers.
+For a faithful conditional expectation $\cE : M_D \to \cN$ with block
+decomposition $\C^D = \bigoplus_i \C^{m_i} \otimes \C^{n_i}$ and noisy state
+eigenvalues $0 < \lambda_{i1} \le \cdots \le \lambda_{in_i}$, define
+\begin{equation}\label{eq:intro-indices}
+  K_{\mathcal{T}}(\cE)
+  := \inf\bigl\{ C > 0 :\; \rho \le C\,\cE_{*,r}(\rho)\ \text{for all }
+                 r \ge 1,\ \rho \in \mathcal{T}_r \bigr\},
+  \qquad \mathcal{T} \in \{\mathrm{sep}, \mathrm{PPT}, \mathrm{cb}\}.
+\end{equation}
+Exact formulas for the ordinary index $K_1(\cE)$ (which equals $\Ksep(\cE)$ by
+convexity of the separable cone) and the completely bounded index $\Kcb(\cE)$
+were established for general faithful expectations by Singh and Bergh
+\cite[Theorem~3.2, eq.~(3.181)]{SinghBergh2026} (see also
+\cite{PimsnerPopa1986,GaoJungeLaRacuenteLi2025}).
+The new index-level contribution below is the exact intermediate index
+$\Kppt(\cE)$, the exact structural criterion for $\Kppt(\cE) > \Ksep(\cE)$,
+and its contrasting behavior across R\'enyi orders on partial resets.
+
+\begin{theorem}[PPT Pimsner--Popa index and bound-entanglement transitions]\label{thm:intro-ppt-index}
+Let $\cE : M_D \to \cN$ be a faithful conditional expectation with block
+decomposition $\C^D = \bigoplus_i \C^{m_i} \otimes \C^{n_i}$ and noisy
+eigenvalues $0 < \lambda_{i1} \le \cdots \le \lambda_{in_i}$.
+\begin{enumerate}
+  \item[\emph{(i)}] \emph{Exact $\mathrm{PPT}$ index.}
+  Between $\Ksep(\cE) = K_1(\cE) = \sum_i \sum_{a=1}^{\min(m_i,n_i)} \lambda_{ia}^{-1}$
+  and $\Kcb(\cE) = \sum_i \Tr(\sigma_i^{-1})$, the $\mathrm{PPT}$ index is
+  \begin{equation}\label{eq:intro-kppt}
+    \Kppt(\cE)
+    = \sum_{i : m_i=1} \lambda_{i1}^{-1}
+      + \sum_{i : m_i \ge 2} \Tr(\sigma_i^{-1}).
+  \end{equation}
+  In particular, $\Kppt(\cE) > \Ksep(\cE)$ if and only if some central sector
+  satisfies $2 \le m_i < n_i$, and $\Kppt(\cE) = \Kcb(\cE)$ if and only if
+  every sector with $m_i = 1$ also has $n_i = 1$.
+  On the minimal space $M_6 \to M_2 \otimes I_3$ with $\sigma = \tau_3$,
+  $(\Ksep,\Kppt,\Kcb) = (6,9,9)$ and an explicit bound-entangled state
+  attains the cap $9 > 6$.
+  \item[\emph{(ii)}] \emph{Non-monotone $\mathrm{PPT}$ transitions on partial resets.}
+  Let $T_p = p\id + (1-p)(\Tr_B \otimes \tau_n)$ ($0 < p < 1$) be the tracial
+  partial reset on $M_m \otimes M_n$ with $2 \le m < n$ (so
+  $\Ksep = mn < n^2 = \Kppt = \Kcb$), and let
+  $R_{\alpha,p}(y) := \log\bigl(y^{-1}(1+p(y-1))^\alpha + (1-y^{-1})(1-p)^\alpha\bigr) / ((\alpha-1)\log y)$.
+  For both $\widetilde{D}_\alpha$ and $D_\alpha^{\mathrm{HT}}$:
+  \begin{itemize}
+    \item At $\alpha = 1$, stationary padding proves
+    $\eta_{1,\mathrm{PPT}}(T_p) = \eta_{1,c}(T_p)$ for every single-block
+    partial reset with $m \ge 2$ (even with non-tracial $\sigma_B$), while
+    $\eta_{1,\mathrm{sep}} < \eta_{1,\mathrm{PPT}}$ already on
+    $M_2 \otimes M_5$ at $p = 1/20$.
+    \item For every fixed $1 < \alpha < 17/11$, strict separation
+    $\eta_{\alpha,\mathrm{sep}} < \eta_{\alpha,\mathrm{PPT}}$ holds for
+    suitable $(n,p)$ at $m = 2$ (including $M_2 \otimes M_5$, $p=1/20$,
+    $\alpha = 11/10$).
+    \item At $\alpha = 2$, despite $\Kppt = \Kcb = n^2$, the second-moment
+    bound $Q_2 \le mn$ collapses $\mathrm{PPT}$ contraction back to the
+    separable value:
+    \begin{equation}\label{eq:intro-ppt-order2-collapse}
+      \eta_{2,1}(T_p) = \eta_{2,\mathrm{sep}}(T_p) = \eta_{2,\mathrm{PPT}}(T_p)
+      = R_{2,p}(mn) < R_{2,p}(n^2) = \eta_{2,c}(T_p).
+    \end{equation}
+    \item For every fixed $\alpha > 2$ and $0 < p < 1$, bound entanglement
+    reopens a strict three-way hierarchy at $m = 2$ and all sufficiently large
+    $n$ (explicitly at $M_2 \otimes M_5$, $p=1/20$, $\alpha = 16$, and at
+    $p = 1/2$ for $(n,\alpha) \in \{(17,3), (7,4), (3,11), (3,16)\}$):
+    \begin{equation}\label{eq:intro-ppt-threeway}
+      \eta_{\alpha,\mathrm{sep}}(T_p) = R_{\alpha,p}(2n)
+      < \eta_{\alpha,\mathrm{PPT}}(T_p)
+      \le R_{\alpha,p}\!\left((n^{2\alpha-3}\cdot 2)^{1/(\alpha-1)}\right)
+      < R_{\alpha,p}(n^2) = \eta_{\alpha,c}(T_p).
+    \end{equation}
+    Moreover, for \emph{any} faithful $\cE$ with $\Kppt(\cE) > \Ksep(\cE)$,
+    $p\id + (1-p)\cE_*$ satisfies $\eta_{\alpha,\mathrm{sep}} < \eta_{\alpha,\mathrm{PPT}}$
+    for all sufficiently large finite $\alpha$.
+  \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+All four regimes of Theorem~\ref{thm:intro-ppt-index}(ii) occur on the
+\emph{single fixed channel} $T_{1/20}$ on $M_2 \otimes M_5$, displaying the
+complete disappearance and reappearance of bound-entanglement advantage as
+$\alpha$ traverses $1 \to 11/10 \to 2 \to 16$ (Table~\ref{tab:fixed-m2m5}).
+
+Our third main theorem turns to the optimized-reference sandwiched R\'enyi
+divergence $D_\alpha^\uparrow$, which connects directly to operator-valued
+Schatten norms and optimized conditional R\'enyi entropies
+\cite{FawziEtAl2026}.
+Whereas fixed-reference primitive resets exhibit zero separable and
+$\mathrm{PPT}$ slowdown for every $\alpha \ge 2$, optimizing the reference
+produces a singular boundary-reference scaling that alters the hierarchy even
+for unital qubit channels and two-state classical resets.
+
+\begin{theorem}[Reference optimization and the exact $s^{4/3}$ law]\label{thm:intro-opt-ref}
+Let $\Phi_{p,\sigma}(\rho) = p\rho + (1-p)\sigma\Tr\rho$ ($0 < p < 1$) be a
+primitive reset on $M_d$ ($d \ge 2$) with faithful $\sigma$,
+$C = \lambda_{\min}(\sigma)^{-1}$, and $\Kcb = \Tr(\sigma^{-1})$.
+\begin{enumerate}
+  \item[\emph{(i)}] \emph{Exact unital qubit order-two law.}
+  For every unital qubit channel $\Phi_* : M_2 \to M_2$ with largest Bloch
+  singular value $s \in (0,1)$,
+  \begin{equation}\label{eq:intro-opt-s43}
+    \eta_{2,1}^\uparrow(\Phi_*) = \eta_{2,\mathrm{QC}}^\uparrow(\Phi_*)
+    = \frac{\log(1+s^2)}{\log 2}
+    < s^{4/3}
+    = \eta_{2,\mathrm{sep},2}^\uparrow(\Phi_*)
+    = \eta_{2,\mathrm{PPT}}^\uparrow(\Phi_*),
+  \end{equation}
+  with equality at $s \in \{0,1\}$.
+  For qubit depolarization at $p = 1/2$, the Bell state further yields a
+  strict three-way separation
+  $\log(5/4)/\log 2 < 2^{-4/3} < \log(7/4)/\log 4 \le \eta_{2,c}^\uparrow$.
+  \item[\emph{(ii)}] \emph{Universal finite-order boundary-reference lower bound.}
+  For every $d \ge 2$, faithful $\sigma$, $0 < p < 1$, and finite $\alpha > 1$,
+  \begin{equation}\label{eq:intro-opt-lb}
+    \eta_{\alpha,\mathrm{sep},2}^\uparrow(\Phi_{p,\sigma})
+    \ge p^{2\alpha/(2\alpha-1)}.
+  \end{equation}
+  Because $\eta_{\alpha,1}^\uparrow(\Phi_{p,\sigma}) = O(p^2)$ as
+  $p \downarrow 0$ while $2\alpha/(2\alpha-1) < 2$, strict separable slowdown
+  holds for all sufficiently small $p > 0$ at every faithful $\sigma$ and
+  finite $\alpha > 1$.
+  \item[\emph{(iii)}] \emph{General $\mathrm{PPT}$ cap and $\mathrm{NPT}$ gap for $q \ge 2$.}
+  For every real $q \ge 2$,
+  \begin{equation}\label{eq:intro-opt-ppt-cap}
+    \eta_{q,\mathrm{PPT}}^\uparrow(\Phi_{p,\sigma})
+    \le 1 - \frac{1}{q} + \frac{1}{q} R_{q,p}\bigl(C^{1/q}\bigr),
+  \end{equation}
+  giving strict $\mathrm{NPT}$ advantage
+  $\eta_{q,\mathrm{PPT}}^\uparrow(\Phi_{p,\tau_d}) < \eta_{q,c}^\uparrow(\Phi_{p,\tau_d})$
+  for all sufficiently large $d$ (and already at $d = 3$ for $1/2 < p < 1$ and
+  $d = 4$, $p = 9/10$ at $q = 2$).
+  \item[\emph{(iv)}] \emph{Endpoint $\alpha = \infty$ restoration.}
+  At $D_\infty^\uparrow(\rho) = \log\min\{\Tr B : B \ge 0,\ \rho \le \sigma \otimes B\}$,
+  separable and $\mathrm{PPT}$ slowdown disappear:
+  \begin{equation}\label{eq:intro-opt-infty}
+    \begin{aligned}
+      \eta_{\infty,1}^\uparrow(\Phi_{p,\sigma})
+      = \eta_{\infty,\mathrm{sep}}^\uparrow(\Phi_{p,\sigma})
+      &= \eta_{\infty,\mathrm{PPT}}^\uparrow(\Phi_{p,\sigma})
+      = \frac{\log(1+p(C-1))}{\log C} \\
+      &< \frac{\log(1+p(\Kcb-1))}{\log \Kcb}
+      = \eta_{\infty,c}^\uparrow(\Phi_{p,\sigma}).
+    \end{aligned}
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+Finally, we record the continuous-time and conditional-hypercontractivity
+counterparts of our correlation-tier analysis.
+It was recently proved by Gao and Guo \cite{GaoGuo2026BKM} and by Liu, Wan,
+and Wu \cite[Theorem~5.2]{LiuWanWu2026} that a vanishing GNS gap collapses the
+complete MLSI constant already at qubit ancilla dimension without KMS symmetry;
+similarly, vanishing strong $L_2$-logarithmic Sobolev constants for
+nonprimitive expectations were identified by Bardet and Rouz\'e
+\cite{BardetRouze2022}, motivating the hyperboundedness framework ($M > 1$) of
+Gao and Wang \cite{GaoWang2026Cond}.
+Our fourth theorem clarifies the exact correlation tier of these obstructions
+and adds finite-time rigidity for general compatible channels together with the
+phase diagram of anisotropic Pauli semigroups.
+
+\begin{theorem}[Continuous-time collapse, Pauli phases, and conditional hypercontractivity]\label{thm:intro-ct}
+Let $\cE : M_D \to \cN$ be a faithful conditional expectation.
+\begin{enumerate}
+  \item[\emph{(i)}] \emph{Separable-tier attribution of MLSI collapse.}
+  For any compatible QMS $T_t = e^{-t\cL}$, one has
+  $\alpha(\cL) \ge \lBKM(\cL)/(2 K_1(\cE))$.
+  Whenever $\lGNS(\cL) = 0$, an explicit sequence of separable states on
+  $M_D \otimes M_2$ drives $\EP{\cL_2}{\rho_t}/(2\D{\rho_t}{\cE_{*,2}\rho_t}) \to 0$,
+  so $\lBKM(\cL) > 0 = \lGNS(\cL)$ yields
+  $\alpha(\cL) > 0 = \alpha_{\mathrm{sep},2}(\cL) = \alpha_c(\cL)$
+  (explicitly verified for driven qubit amplitude damping with
+  $\alpha(\cL) > 1/32$).
+  \item[\emph{(ii)}] \emph{Anisotropic Pauli semigroup phases.}
+  For $\cL_c = (\id-\Ad_X) + (\id-\Ad_Y) + c(\id-\Ad_Z)$ ($c \ge 0$), with
+  single-system MLSI constant $g(c) = \min\{2(1+c), 4\}$: complete equality
+  $\alpha(\cL_c) = \alpha_{\mathrm{sep}}(\cL_c) = \alpha_c(\cL_c) = 4$ and
+  $\eta_{1,c}(e^{-t\cL_c}) = e^{-8t}$ hold for all $c \ge 1.22283838296$ (and
+  at late times $e^{-4(c-1)t} \le (1+e^{-4t})/2$ for every $c > 1$); on
+  Bell-diagonal states the constant equals $g(c)$ on $[0,1/2]$ and for
+  $c \ge c_{\mathrm{Bell}} \in (1.16054386140, 1.16054386149]$, dropping
+  strictly below $g(c)$ on separable Bell-diagonal states throughout
+  $1/2 < c \le 1.16054386140$; and at $c \approx 1.0002886$, $t = (\log 2)/4$,
+  there is a strict finite-time gap
+  $\eta_{1,\mathrm{PPT}} \le 0.2650735 < 0.2655 < \eta_{1,c}$.
+  \item[\emph{(iii)}] \emph{Finite-time separable rigidity of strong conditional hypercontractivity.}
+  For any compatible channel $\Phi_*$ and every $r \ge 2$, both the
+  Schr\"odinger norm
+  $\|\Phi_{*,r} : L_1^p(\cN_r \subset \cM_r) \to L_1^q(\cN_r \subset \cM_r)\|$
+  ($1 < p < q < \infty$) and the Heisenberg norm
+  $\|\Phi_r : L_2(\omega) \to L_2^q(\cN_r,\omega)\|$ ($q > 2$) restricted to
+  separable positive inputs equal $1$ if and only if $\Phi_* = \cE_*$.
+  If $\cE \ne \id$, every compatible QMS has separable strong power
+  $q$-logarithmic Sobolev constant zero at every $r \ge 2$ and $q > 1$.
+\end{enumerate}
+\end{theorem}
+
+Table~\ref{tab:tier-master} summarizes every correlation boundary across the
+settings studied in this paper.
+
+\begin{table}[t]
+\centering
+\caption{Correlation-tier transitions across channel classes and divergences.
+Here $\mathrm{QC} = 1$ always holds (Proposition~\ref{prop:qc-equality});
+each column compares that tier against the tier immediately to its left.}
+\label{tab:tier-master}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Channel class and divergence & $\mathrm{QC} \to \mathrm{sep}$ & $\mathrm{sep} \to \mathrm{PPT}$ & $\mathrm{PPT} \to \mathrm{all}$ ($\mathrm{NPT}$) \\
+\midrule
+Classical $W$, $\widetilde{D}_2$ or $D_2^{\mathrm{HT}}$ & $=$ ($m\le 4$); $<$ ($m=5$) & $=$ (classical) & $=$ (classical) \\
+Classical $W$, $\alpha \ge 31/20$ ($\widetilde{D}_\alpha, D_\alpha^{\mathrm{HT}}, D_\alpha^\uparrow$) & $<$ ($m=6$) & $=$ & $=$ \\
+Primitive qubit, $\widetilde{D}_2$ & $=$ & $=$ & $<$ (unital test) \\
+Unital / Davies qubit, $D_2^{\mathrm{HT}}$ & $=$ & $=$ & $<$ (unital test) \\
+Non-modular Ex.~\ref{ex:nonmod-74}, $D_\alpha^{\mathrm{HT}}$ ($1\le \alpha < \infty$) & $<$ ($<1$ to $1$) & $=$ ($1$) & $=$ ($1$) \\
+Non-modular Ex.~\ref{ex:nonmod-74}, $\widetilde{D}_2$ & $=$ ($<79/200$) & $=$ & $<$ ($>0.397$) \\
+Modular-cov.\ ($\Phi_d$, Davies, $T_e$), $\alpha > 2$ & $<$ (finite-amp.) & $\le$ & $<$ ($T_e$, $\alpha=2$) \\
+Primitive reset, fixed $\alpha \ge 2$ ($\widetilde{D}_\alpha, D_\alpha^{\mathrm{HT}}$) & $=$ ($R_{\alpha,p}(C)$) & $=$ & $<$ ($d\ge 2$) \\
+Partial reset ($2 \le m < n$), $\alpha = 1$ & $\le$ & $<$ ($M_2\otimes M_5$) & $=$ ($m\ge 2$) \\
+Partial reset ($2 \le m < n$), $\alpha = 2$ & $=$ ($R_{2,p}(mn)$) & $=$ (collapse) & $<$ ($R_{2,p}(n^2)$) \\
+Partial reset ($2 \le m < n$), fixed $\alpha > 2$ & $=$ ($R_{\alpha,p}(mn)$) & $<$ ($M_2\otimes M_5, \alpha=16$) & $<$ ($2\le m < n$) \\
+Optimized $D_2^\uparrow$, unital qubit ($0 < s < 1$) & $<$ ($s^{4/3}$) & $=$ ($s^{4/3}$) & $<$ ($p=1/2$) \\
+Optimized $D_\infty^\uparrow$, primitive reset & $=$ & $=$ & $<$ ($\Kcb > C$) \\
+QMS MLSI ($\lBKM > 0 = \lGNS$) & $<$ ($>0$ to $0$) & $=$ ($0$) & $=$ ($0$) \\
+Strong cond.\ HC ($r \ge 2$, $\Phi_* \ne \cE_*$) & $<$ (norm $>1$) & $\le$ & $\le$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%----------------------------------------------------------------------
+\subsection{Organization of the paper}\label{subsec:organization}
+%----------------------------------------------------------------------
+
+Section~\ref{sec:prelim} establishes notation, proves universal $\mathrm{QC}$
+stability and local separability, and collects the statewise order-cap bounds
+and the unital HT-to-sandwiched comparison.
+Section~\ref{sec:cone-geometry} develops our first main line (matrix-cone
+geometry at order two and divergence inversion), proving
+Theorem~\ref{thm:intro-cone}.
+Section~\ref{sec:ppt-index} develops our second main line ($\Kppt$ and
+non-monotone bound-entanglement transitions), proving
+Theorem~\ref{thm:intro-ppt-index} and presenting the fixed $M_2 \otimes M_5$
+model.
+Section~\ref{sec:opt-ref} develops our third main line (reference optimization
+and the exact $s^{4/3}$ law), proving Theorem~\ref{thm:intro-opt-ref}.
+Section~\ref{sec:continuous-time} proves Theorem~\ref{thm:intro-ct} on
+separable MLSI collapse, anisotropic Pauli phases, and strong conditional
+hypercontractivity.
+Section~\ref{sec:open} formulates four sharp open problems, including a
+counterexample refuting the naive all-order pure-power formula for
+$\eta_{\alpha,\mathrm{PPT}}^\uparrow$.
+
+%======================================================================
+\section{Preliminaries, QC Stability, and Statewise Order Caps}\label{sec:prelim}
+%======================================================================
+
+All Hilbert spaces and matrix algebras are finite-dimensional unless noted
+otherwise, $\Tr$ is the ordinary matrix trace, and all logarithms are natural.
+A state $\rho \in \cS(M_D)$ satisfies $\rho \ge 0$ and $\Tr\rho = 1$; it is
+faithful if $\rho > 0$.
+Given a faithful conditional expectation $\cE : M_D \to \cN$ and a compatible
+CPTP channel $\Phi_* : M_D \to M_D$, its Heisenberg UCP adjoint
+$\Phi = (\Phi_*)^*$ fixes $\cN$ and is $\cN$-bimodular by the
+multiplicative-domain property.
+When $\cN = \C I_D$, $\cE_*(X) = \sigma\Tr(X)$ is primitive for a faithful
+invariant state $\sigma$.
+For $\rho \in \cS(M_D \otimes M_r)$, write $T = \Phi_{*,r} = \Phi_* \otimes \id_r$
+and $\omega = \cE_{*,r}(\rho)$ ($\omega = \sigma \otimes \rho_R$ in the
+primitive case), compressing inverse powers of $\omega$ to $\supp(\omega)$.
+
+For finite $\alpha > 1$, the fixed-reference sandwiched and Hirche--Tomamichel
+moments and divergences are
+\begin{align}
+  \widetilde{Q}_\alpha(\rho|\omega)
+  &:= \Tr\!\left[\bigl(\omega^{(1-\alpha)/(2\alpha)}\rho\,
+      \omega^{(1-\alpha)/(2\alpha)}\bigr)^\alpha\right],
+  & \Dsand{\alpha}{\rho}{\omega}
+  &:= \frac{\log \widetilde{Q}_\alpha(\rho|\omega)}{\alpha-1}, \label{eq:def-sand} \\
+  Q_\alpha^{\mathrm{HT}}(\rho|\omega)
+  &:= \int_0^\infty x^\alpha\,d\mu_{\rho,\omega}(x),
+  & \Dht{\alpha}{\rho}{\omega}
+  &:= \frac{\log Q_\alpha^{\mathrm{HT}}(\rho|\omega)}{\alpha-1}, \label{eq:def-ht}
+\end{align}
+where $\mu_{\rho,\omega}$ is the unique mean-one probability measure on
+$[0,\infty)$ whose call function is
+$c_{\rho,\omega}(x) = \Tr(\rho - x\omega)_+ = \int (y-x)_+\,d\mu_{\rho,\omega}(y)$
+\cite{HircheTomamichel2024}, admitting the resolvent layer-cake representation
+\cite{LiuHircheCheng2025}
+\begin{equation}\label{eq:ht-resolvent}
+  Q_\alpha^{\mathrm{HT}}(\rho|\omega)
+  = (\alpha-1)\int_0^\infty
+    \Tr\!\left[\bigl((\omega+uI)^{-1/2}\rho(\omega+uI)^{-1/2}\bigr)^\alpha\right]\,du.
+\end{equation}
+As $\alpha \downarrow 1$, both families converge to
+$\D{\rho}{\omega} = \Tr[\rho(\log\rho - \log\omega)]$.
+We write $\sKMS(\Phi)$ and $\sGNS(\Phi)$ for the centered operator norms of
+$\Phi|_{\ker\cE}$ in the KMS and GNS Hilbert spaces, which are independent of
+$r$ and of the faithful invariant state $\omega$ by $\cN$-bimodularity
+\cite{GaoGuo2026Tight}.
+
+%----------------------------------------------------------------------
+\subsection{Quantum--classical references and local separability}\label{subsec:qc-local}
+%----------------------------------------------------------------------
+
+We first verify the $\mathrm{QC}$ baseline for both fixed and optimized
+references (cf.\ \cite{HircheGeorgeNuradhaWilde2026} for classical-reference
+stability in conditional contraction coefficients).
+
+\begin{proposition}\label{prop:qc-equality}
+Let $\Phi_* : M_D \to M_D$ be compatible with a faithful conditional
+expectation $\cE_* : M_D \to \cN_*$.
+For every $\alpha \ge 1$ and every
+$\mathbb{D} \in \{D, \widetilde{D}_\alpha, D_\alpha^{\mathrm{HT}}, D_\alpha^\uparrow\}$,
+$\eta_{\alpha,\mathrm{QC}}^{\mathbb{D}}(\Phi_*) = \eta_{\alpha,1}^{\mathbb{D}}(\Phi_*)$.
+\end{proposition}
+
+\begin{proof}
+Taking a one-dimensional classical reference gives
+$\eta_{\alpha,\mathrm{QC}}^{\mathbb{D}} \ge \eta_{\alpha,1}^{\mathbb{D}}$.
+Conversely, let $\rho = \bigoplus_{k=1}^r p_k \rho_k$ ($p_k > 0$,
+$\sum_k p_k = 1$) with $\omega = \bigoplus_{k=1}^r p_k \cE_*(\rho_k)$, and put
+$\eta := \eta_{\alpha,1}^{\mathbb{D}}(\Phi_*) \in [0,1]$.
+At $\alpha = 1$, direct-sum additivity of $D$ gives the bound immediately.
+For fixed-reference $\widetilde{D}_\alpha$ or $D_\alpha^{\mathrm{HT}}$
+($\alpha > 1$), block additivity of trace powers and of $c_{\rho,\omega}$ gives
+$Q_{\mathrm{out}} = \sum_k p_k Q_{k,\mathrm{out}}
+\le \sum_k p_k Q_{k,\mathrm{in}}^\eta \le (\sum_k p_k Q_{k,\mathrm{in}})^\eta
+= Q_{\mathrm{in}}^\eta$ by concavity of $t \mapsto t^\eta$.
+For $D_\alpha^\uparrow$ ($\alpha > 1$), dephasing $R$ leaves $\rho$ fixed and
+preserves $\cS(\cN_r)$, so by data processing we may optimize over
+block-diagonal references $\bigoplus_k q_k \nu_k$ ($\nu_k \in \cS(\cN)$).
+Minimizing over $\nu_k$ and then over $q$ via H\"older's inequality yields
+$Q_\alpha^\uparrow(\rho) = (\sum_k p_k Q_{k,*}^{1/\alpha})^\alpha$ where
+$Q_{k,*} = Q_\alpha^\uparrow(\rho_k)$, and applying concavity of $t^\eta$ to
+$Q_{k,*,\mathrm{out}}^{1/\alpha} \le (Q_{k,*,\mathrm{in}}^{1/\alpha})^\eta$
+completes the proof.
+\end{proof}
+
+Next, every faithful product state lies in the interior of the separable cone
+\cite{GurvitsBarnum2002}, which clarifies why local quadratic ratios are
+already accessible within $\mathrm{sep}$.
+
+\begin{lemma}\label{lem:local-sep}
+If $\Omega = \omega \otimes M$ is a faithful product state on
+$M_D \otimes M_r$ and $\Delta = \Delta^*$ has $\Tr\Delta = 0$, then
+$\Omega + \varepsilon\Delta$ is separable for all sufficiently small
+$|\varepsilon| > 0$.
+\end{lemma}
+
+\begin{proof}
+Write $\Omega^{-1/2}\Delta\Omega^{-1/2} = \sum_{j=1}^N H_j \otimes K_j$ with
+Hermitian factors; then
+$\Omega^{-1/2}(\Omega + \varepsilon\Delta)\Omega^{-1/2}
+= \frac{1}{N}\sum_{j=1}^N (I + N\varepsilon H_j \otimes K_j)$, where each term
+is a positive sum of product spectral projections whenever
+$N|\varepsilon|\max_j \|H_j\|_\infty \|K_j\|_\infty \le 1$.
+Conjugating back by $\omega^{1/2} \otimes M^{1/2}$ preserves separability.
+\end{proof}
+
+On a tangent $\Omega + \varepsilon\Delta$, the BKM Hessian kernel (governing
+$D$ and all finite-order $D_\alpha^{\mathrm{HT}}$) is
+$h_{\mathrm{BKM}}(x,y) = (\log x - \log y)/(x-y)$, while the sandwiched
+Hessian kernel \cite{TakahashiFujiwara2017} is
+\begin{equation}\label{eq:sand-hessian-kernel}
+  h_\alpha(x,y)
+  = \frac{\alpha}{\alpha-1}(xy)^{(1-\alpha)/\alpha}
+    \frac{x^{(\alpha-1)/\alpha} - y^{(\alpha-1)/\alpha}}{x^{1/\alpha} - y^{1/\alpha}},
+  \qquad h_\alpha(x,x) = \frac{\alpha}{x}.
+\end{equation}
+Because both kernels are $(-1)$-homogeneous, amplification leaves the local
+quadratic contraction factor invariant for all classical channels, all
+modular-covariant channels, and all channels at $\widetilde{D}_2$ (where
+$h_2(x,y) = 2(xy)^{-1/2}$ factors across $A$ and $R$).
+Any separable slowdown in those regimes is therefore necessarily a global
+finite-amplitude effect, whereas non-modular channels can break local
+invariance along imbalanced reference ratios $m_u/m_v \to \infty$.
+
+%----------------------------------------------------------------------
+\subsection{Statewise order caps and HT-to-sandwiched ordering}\label{subsec:order-caps}
+%----------------------------------------------------------------------
+
+For $q > 1$, $C > 1$, and $u, a \in [0,1]$, set $J_C := C^{q-1}$,
+$f_q(y) := (y^q - 1 - q(y-1))/(q(q-1))$, $B := 2 f_q(C)/(C-1)^2$,
+\begin{equation}\label{eq:def-G-Lambda}
+  G_C(a) := \frac{\log\bigl(1 + a(J_C - 1)\bigr)}{\log J_C},
+  \qquad
+  \Lambda_q(J, u) :=
+  \begin{cases}
+    u J + (1-u) J^{(q-2)/(q-1)}, & q \ge 2, \\
+    J^{2-q}\bigl[1 + u(J-1)\bigr]^{q-1}, & 1 < q \le 2.
+  \end{cases}
+\end{equation}
+
+\begin{proposition}\label{prop:statewise-caps}
+Let $\Phi_* : M_D \to M_D$ be compatible with a faithful $\cE_* : M_D \to \cN_*$,
+with $k = \sKMS(\Phi)$, $s = \sGNS(\Phi)$, and $\kappa = 1 - s^2$.
+Fix $r \ge 1$, $q > 1$, and $\rho \in \cS(M_D \otimes M_r)$ obeying
+$\rho \le C \omega$ ($\omega = \cE_{*,r}\rho$, $C > 1$) with positive input
+divergence.
+\begin{enumerate}
+  \item[\emph{(i)}] \emph{Sandwiched and HT order-cap bounds.}
+  One has
+  \begin{equation}\label{eq:cap-sand-ht}
+    \frac{\Dsand{q}{\Phi_{*,r}\rho}{\omega}}{\Dsand{q}{\rho}{\omega}}
+    \le \frac{\log \Lambda_q(J_C, k^2)}{\log J_C},
+    \qquad
+    \frac{\Dht{q}{\Phi_{*,r}\rho}{\omega}}{\Dht{q}{\rho}{\omega}}
+    \le G_C(a),
+  \end{equation}
+  where $a$ may be chosen as the minimum of all applicable entries:
+  $1 - (q-1)\kappa$ ($1 < q < 2$); $s^2$ ($q = 2$);
+  $1 - \min_{0 \le p \le 1} \ell_q(\kappa,p)/(B - (B-1)p)$ ($q > 2$, where
+  $\ell_q(\kappa,p) = \kappa - (1-2/q)p$ for $p \le \kappa$ and
+  $(2/q)\kappa^{q/2} p^{1-q/2}$ for $p > \kappa$);
+  $\min\{1, s^2 \max(qB/2, 2/(qB))\}$ (all $q > 1$); and
+  $1 - \min\{q-1, (q-1)^{-1}\}\kappa$ when $\Phi_*$ is modular-covariant.
+  \item[\emph{(ii)}] \emph{Unital and classical HT-to-sandwiched ordering.}
+  If $\Phi_*$ is either a stationary classical Markov kernel or a unital
+  primitive quantum channel, then for every $q > 1$, $r \ge 1$, and tier
+  $\mathcal{T} \in \{1,\mathrm{QC},\mathrm{sep},\mathrm{PPT},c\}$,
+  \begin{equation}\label{eq:ht-le-sand}
+    \eta_{q,\mathcal{T},r}^{\mathrm{HT}}(\Phi_*)
+    \le \eta_{q,\mathcal{T},r}^{\mathrm{Sand}}(\Phi_*),
+  \end{equation}
+  with equality whenever $\rho_R$ is proportional to a projection (in
+  particular at $r = 1$).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Compress to $\supp(\omega)$, so $\omega > 0$ and $\rho \le C\omega$.
+For the sandwiched bound in (i), put $b = 1/q$,
+$X = \omega^{(b-1)/2}\rho\,\omega^{(b-1)/2}$, $Q = \Tr X^q$, and
+$S_z = \Gamma_\omega^{z-1} S \Gamma_\omega^{1-z}$
+($\Gamma_\omega^z(A) = \omega^{z/2} A \omega^{z/2}$) for
+$S \in \{\Phi_{*,r}, \cE_{*,r}\}$, writing $P_z$ for $\cE_{*,r}$.
+Because $T_0, T_1$ are contractions in $\|\cdot\|_\infty, \|\cdot\|_1$,
+$T_{1/2}$ contracts $\ker P_{1/2}$ by $k$, and block positivity yields
+$\|P_{u+iy}(X^{q(u+iy)})\|_{1/u} \le \|P_u(X^{qu})\|_{1/u}$, three-lines
+interpolation on $[0,1/2]$ ($q \ge 2$) or $[1/2,1]$ ($1 < q \le 2$) combined
+with interpolating $P_z(X^{qz})$ gives $\|T_b X\|_q^q \le \Lambda_q(Q, k^2)$,
+while interpolating $\Gamma_\omega^{z-1}\rho$ gives $1 \le Q \le J_C$;
+convexity of $x \mapsto \log \Lambda_q(e^x, k^2)$ gives the first inequality in
+\eqref{eq:cap-sand-ht}.
+
+For the HT bound, put $\Delta = \rho - \omega$,
+$Z_v = (\omega+vI)^{-1/2}\Delta(\omega+vI)^{-1/2}$, and
+$M_{\tau,u} = (1-u)L_\tau + u R_\tau$.
+Sylvester inertia gives
+\begin{equation}\label{eq:inertia-F2}
+  \begin{aligned}
+    \int_0^\infty \#\{\lambda(\pm Z_v) > z\}\,dv
+    &= z^{-1}\Tr(\pm\Delta - z\omega)_+, \\
+    F_2(\rho) = \frac{1}{2}\int_0^\infty \Tr Z_v^2\,dv
+    &= \frac{1}{2}\int_0^1 \langle \Delta, M_{\omega,u}^{-1}\Delta \rangle\,du,
+  \end{aligned}
+\end{equation}
+where $Q_q^{\mathrm{HT}}(\rho|\omega) = 1 + q(q-1)F_q(\rho)$ with
+$F_q(\rho) = \int f_q\,d\mu_\rho$.
+Duality of the centered $M_{\omega,u}$-norm yields $F_2(T\rho) \le s^2 F_2(\rho)$,
+proving $a = s^2$ at $q = 2$ and the all-$q$ bound via the extrema
+$\{2/q, B\}$ of $f_q/f_2$ on $[0,C]$.
+At $q > 2$, letting $L(x) = c_\rho(x) - c_{T\rho}(x) \ge 0$ and
+$p = \frac{1}{2F_2(\rho)}\int_{y\le 1}(1-y)^2\,d\mu_\rho(y)$, the cumulative
+bound $\int_0^x L(t)\,dt \le p x^2 F_2(\rho)$ ($x \le 1$) and total mass
+$\int_0^C L(x)\,dx \ge \kappa F_2(\rho)$ imply
+$F_q(\rho) - F_q(T\rho) \ge \ell_q(\kappa,p) F_2(\rho)$ while
+$F_q(\rho) \le (p + (1-p)B)F_2(\rho)$, strictly improving the cutoff bound of
+\cite{GaoGuo2026Tight}.
+At $1 < q < 2$, integrating the Schur-complement variational estimate for
+$M_{\tau_\lambda,u}^{-1}$ against $\lambda^{1-q}(1-\lambda)^q$ yields
+$a = 1 - (q-1)\kappa$; in the modular-covariant case, the direct-integral
+channel $(\widehat{T}X)(v) = \sum_a d_a^{-1} K_a X(v/d_a) K_a^*$ intertwining
+\eqref{eq:ht-resolvent} with trace Bregman bounds gives
+$a = 1 - \min\{q-1, (q-1)^{-1}\}\kappa$.
+
+For (ii), in the unital primitive case ($\omega = \tau_d \otimes M$), put
+$X_v = (\omega+vI)^{-1/2}\rho(\omega+vI)^{-1/2}$, $N_v = \Tr_A X_v$, and
+$z_v = \Tr N_v^q$.
+The locally filtered state
+$\rho_v := z_v^{-1}(I_d \otimes N_v^{(q-1)/2}) X_v (I_d \otimes N_v^{(q-1)/2})$
+remains in tier $\mathcal{T}_r$, commutes with $\Phi_{*,r}$, and satisfies
+$\widetilde{Q}_q(\rho_v|\tau_d \otimes N_v^q/z_v) = d^{q-1}\Tr(X_v^q)/z_v$.
+By \eqref{eq:ht-resolvent}, $d\nu(v) = (q-1)d^{1-q} z_v\,dv$ is a probability
+measure integrating $\widetilde{Q}_q(\rho_v)$ to $Q_q^{\mathrm{HT}}(\rho|\omega)$
+before and after $\Phi_{*,r}$; concavity of $x^\eta$ gives \eqref{eq:ht-le-sand},
+and the same local filter on $R$ handles classical kernels.
+\end{proof}
+
+%======================================================================
+\section{Matrix-Cone Geometry at Order Two and Divergence Inversion}\label{sec:cone-geometry}
+%======================================================================
+
+This section develops our first main line and proves
+Theorem~\ref{thm:intro-cone}: at fixed-reference order two, both classical
+matrix amplification and primitive qubit $\mathrm{PPT}$ contraction reduce to
+linear functionals on positive semidefinite Gram cones whose extreme-point
+geometry dictates exactly when amplification stability holds.
+
+%----------------------------------------------------------------------
+\subsection{Classical Markov kernels: four-state stability versus five-state failure}\label{subsec:classical-o2}
+%----------------------------------------------------------------------
+
+Let $W$ be a row-stochastic Markov kernel on $\{1,\dots,m\}$ with faithful
+stationary distribution $\pi$.
+A state $\rho$ on $\ell_\infty^m \otimes M_r$ is a tuple of positive matrices
+$A_1,\dots,A_m \in M_r$ with mean $M = \sum_{i=1}^m \pi_i A_i$ ($\Tr M = 1$);
+since every such state is separable across the classical--quantum cut,
+$\eta_{\alpha,\mathrm{sep}}(W) = \eta_{\alpha,\mathrm{PPT}}(W) = \eta_{\alpha,c}(W)$.
+
+\begin{theorem}\label{thm:classical-m4-m5}
+Let $\mathbb{D} \in \{\widetilde{D}_2, D_2^{\mathrm{HT}}\}$.
+\begin{enumerate}
+  \item[\emph{(i)}] For every stationary Markov kernel $W$ on $m \le 4$ states
+  with faithful stationary law $\pi$ (with no reversibility assumption) and
+  every finite reference dimension $r \ge 1$ (and every finite von Neumann
+  algebra), $\eta_{2,c}^{\mathbb{D}}(W) = \eta_{2,1}^{\mathbb{D}}(W)$.
+  \item[\emph{(ii)}] On $m = 5$ states, let $v_1 = (1,0)$,
+  $v_{2,3} = (5/13, \pm 12/13)$, $v_{4,5} = (-4/5, \pm 3/5)$, and
+  \[
+    \pi = \left(\frac{25}{144},\, \frac{507}{2464},\, \frac{507}{2464},\,
+                \frac{575}{2772},\, \frac{575}{2772}\right).
+  \]
+  Then $W_{ij} := \pi_j(1 + v_i \cdot v_j)$ is a strictly positive reversible
+  kernel satisfying
+  $\eta_{2,1}^{\mathbb{D}}(W) < \frac{8}{25} < \frac{\log(5/4)}{\log 2} \le \eta_{2,2}^{\mathbb{D}}(W)$
+  (and strict separation persists on $\alpha \in [1999/1000, 2001/1000]$ and at
+  $\alpha = 3, 4$).
+  With $S$ antisymmetric ($S_{12} = S_{23} = S_{31} = 1$, zero outside this
+  triangle), $V_{ij} := \pi_j + S_{ij}/(1000\pi_i)$, and $\delta = 10^{-5}$,
+  the strictly positive nonreversible kernel $W' := (1-\delta)W + \delta V$
+  satisfies
+  $\eta_{2,1}^{\mathbb{D}}(W') < \frac{321}{1000} < \eta_{2,2}^{\mathbb{D}}(W')$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Proof of (i).}
+Compress all $A_i$ to $\supp(M)$, so $M > 0$.
+Set $G_{ij} := \Tr(X_i X_j)$ with $X_i = M^{-1/4} A_i M^{-1/4}$ for
+$\widetilde{D}_2$, or $G_{ij} := \int_0^\infty \Tr[X_i(u) X_j(u)]\,du$ with
+$X_i(u) = (M + uI)^{-1/2} A_i (M + uI)^{-1/2}$ for $D_2^{\mathrm{HT}}$.
+By direct expansion (for $\widetilde{D}_2$) and \eqref{eq:inertia-F2} together
+with $\int_0^\infty \Tr[((M+uI)^{-1} M)^2]\,du = 1$ (for $D_2^{\mathrm{HT}}$),
+$G$ lies in the doubly nonnegative cone
+$\mathrm{DNN}_m := \{ G \in \R_{\mathrm{sym}}^{m\times m} : G \ge 0,\ G_{ij} \ge 0 \}$
+(in fact in the completely positive semidefinite cone $\mathrm{CPSD}_m$) and
+satisfies
+\begin{equation}\label{eq:gram-moments}
+  \pi G \pi^\mathsf{T} = 1,
+  \qquad
+  e^{D_{\mathrm{in}}} = \sum_{i=1}^m \pi_i G_{ii},
+  \qquad
+  e^{D_{\mathrm{out}}} = \sum_{j,i,k=1}^m \pi_j W_{ji} W_{jk} G_{ik}.
+\end{equation}
+For $m \le 4$, $\mathrm{DNN}_m$ coincides with the completely positive cone
+$\mathrm{CP}_m := \{ \sum_\ell v_\ell v_\ell^\mathsf{T} : v_\ell \in \R_+^m \}$
+\cite{MaxfieldMinc1962,Diananda1962,BermanShakedMonderer2003}:
+an extreme point $G$ of $\{G \in \mathrm{DNN}_m : \Tr G = 1\}$ (after deleting
+zero rows/columns) has a connected graph of strictly positive off-diagonal
+entries, hence at most three zero off-diagonal pairs.
+Factoring $G = U^\mathsf{T} U$ with full row rank $r$, if $r \ge 3$ then the
+space of $r \times r$ symmetric matrices $S$ has dimension at least $6$,
+exceeding the at most $4$ linear constraints $(U^\mathsf{T} S U)_{ij} = 0$ on
+zero pairs and $\Tr(U^\mathsf{T} S U) = 0$; perturbing by $\pm\varepsilon S$
+contradicts extremality.
+At $r = 2$, nonnegativity of inner products places all Gram columns within a
+sector of angle at most $\pi/2$, which rotates into the first quadrant; $r = 1$
+is immediate.
+Writing $G = \sum_\ell v_\ell v_\ell^\mathsf{T}$ with nonzero
+$v_\ell \in \R_+^m$, setting $w_\ell = (\pi v_\ell)^2$ and
+$a_\ell = v_\ell/(\pi v_\ell)$ expresses $(e^{D_{\mathrm{in}}}, e^{D_{\mathrm{out}}})$
+in \eqref{eq:gram-moments} as a convex mixture of normalized scalar moment
+pairs, and concavity of $x \mapsto x^{\eta_{2,1}}$ yields
+$e^{D_{\mathrm{out}}} \le (e^{D_{\mathrm{in}}})^{\eta_{2,1}}$.
+
+\emph{Proof of (ii).}
+Direct rational arithmetic verifies $\sum_i \pi_i = 1$, $\sum_i \pi_i v_i = 0$,
+$\sum_i \pi_i v_i v_i^\mathsf{T} = I_2/2$, and $v_i \cdot v_j > -1$, so $W$ is
+strictly positive, reversible, and stationary.
+With real Pauli matrices $Z = \diag(1,-1)$,
+$X = \begin{psmallmatrix}0&1\\1&0\end{psmallmatrix}$, and
+$B(v) = v_x Z + v_y X$, the rank-one projections $A_i := (I + B(v_i))/2$ on
+$M_2$ have mean $M = I_2/2$ and output $(WA)_i = (I + B(v_i)/2)/2$.
+Both $\widetilde{D}_2$ and $D_2^{\mathrm{HT}}$ give $Q_{\mathrm{in}} = 2$ and
+$Q_{\mathrm{out}} = 5/4$ (note that the quadratic power ratio
+$(Q_{\mathrm{out}}-1)/(Q_{\mathrm{in}}-1) = 1/4$ is unchanged, while global
+positivity and logarithmic normalization yield
+$\log(5/4)/\log 2 \approx 0.321928 > 8/25$, since $(5/4)^{25} > 2^8$).
+
+For any scalar distribution $p$, put $q = \sum_i p_i^2/\pi_i \in [1, 144/25]$
+and $z = \sum_i p_i v_i$, so $Q_{\mathrm{in}} = q$ and
+$Q_{\mathrm{out}} = 1 + |z|^2/2$.
+Projection onto $\mathrm{span}\{v_x, v_y\}$ yields $2|z|^2 \le q - 1$, and
+monotonicity of $\log(1+x/4)/\log(1+x)$ bounds the scalar ratio below $8/25$
+on $1 < q \le 19/10$ via $(49/40)^{25} < (19/10)^8$.
+On $q \in [19/10, 144/25]$, covering the unit circle by $80$ rational unit
+directions $u$ with spacing $\le 1/10$ (so $u \cdot z \ge (799/800)|z|$) and
+applying the weighted Cauchy--Schwarz bound
+$u \cdot z \le a + \sqrt{q \sum_i \pi_i (u \cdot v_i - a)_+^2}$ over $386$
+subintervals of width $1/100$ verifies
+$[1 + \frac{1}{2}(800 b / 799)^2]^{25} < q_L^8$ across all $30\,880$ cells in
+exact rational arithmetic, yielding $\eta_{2,1}^{\mathbb{D}}(W) < 8/25$.
+Comparison of second derivatives of $f^\alpha - 1 - \alpha(f-1)$ and $(f-1)^2$
+extends strict separation to $\alpha \in [1999/1000, 2001/1000]$, and the
+analogous weighted H\"older net verifies $\eta_{3,1} < 2/5 < \eta_{3,2}$ and
+$\eta_{4,1} < 9/20 < \eta_{4,2}$.
+For the nonreversible perturbation $W' = (1-\delta)W + \delta V$, contractivity
+of the centered $L_2(\pi)$ norm gives
+$\eta_{2,1}(W') \le 8/25 + \delta/\min_i \pi_i < 321/1000$, while Jensen
+contractivity on the qubit witness gives
+$Q_{W'}^{\mathrm{out}} \ge 1 + (1/2 - 2\delta)^2 > 2^{321/1000}$.
+\end{proof}
+
+We next extend failure of classical matrix-amplification stability to every
+real order $\alpha \ge 31/20$, including the optimized divergence
+$D_\alpha^\uparrow$, with a completely analytic finite-face proof covering
+every real $\alpha \ge 2$.
+
+\begin{theorem}\label{thm:classical-hexagon}
+For $j \in \{0,\dots,5\}$, put $v_j = (\cos(j\pi/3), \sin(j\pi/3))$,
+$C_{ij} = v_i \cdot v_j$, $\Pi_{ij} = 1/6$, and
+$W_\lambda := \Pi + \frac{\lambda}{3} C$ ($0 < \lambda < 1/2$, uniform $\pi$).
+For every real $\alpha \ge 31/20$ there exists $\lambda \in (0, 1/2)$ such that
+\begin{equation}\label{eq:hexagon-gap}
+  \eta_{\alpha,1}^{\mathbb{D}}(W_\lambda)
+  < J_\alpha(\lambda)
+  := \frac{\log\bigl[((1+\lambda)^\alpha + (1-\lambda)^\alpha)/2\bigr]}{(\alpha-1)\log 2}
+  \le \eta_{\alpha,2}^{\mathbb{D}}(W_\lambda)
+\end{equation}
+simultaneously for
+$\mathbb{D} \in \{\widetilde{D}_\alpha, D_\alpha^{\mathrm{HT}}, D_\alpha^\uparrow\}$.
+In particular: every real $\alpha \ge 2$ satisfies \eqref{eq:hexagon-gap} for
+all $0 < \lambda \le 1/(1000\alpha)$ (with $\lambda = 1/20$ serving
+$\alpha \in \{2,3,4\}$ and $\lambda = 1/2$ giving rational separations at
+$\alpha \in \{8/5, 7/4, 2, 3, 4, 5\}$), while the single rational kernel
+$\lambda = 1/10000$ satisfies \eqref{eq:hexagon-gap} for every real
+$\alpha \in [31/20, 2]$.
+\end{theorem}
+
+\begin{proof}
+Since $C^2 = 3C$, $C\mathbf{1} = 0$, and $\frac{1}{6}\sum_j v_j v_j^\mathsf{T} = I_2/2$,
+the rank-one qubit projections $A_j := (I + v_{j,1}Z + v_{j,2}X)/2$ have mean
+$I_2/2$ and output $(W_\lambda A)_j = (I + \lambda(v_{j,1}Z + v_{j,2}X))/2$,
+giving ratio $J_\alpha(\lambda)$ in both $\widetilde{D}_\alpha$ and
+$D_\alpha^{\mathrm{HT}}$.
+Simultaneous cyclic label shifts with $\pi/3$ $XZ$-rotations and label
+reflection with $Z$-conjugation uniquely fix $B = I_2/2$; convexity in $B$
+(Section~\ref{sec:opt-ref}) makes $B = I_2/2$ optimal in $D_\alpha^\uparrow$
+for both input and output, so $D_\alpha^\uparrow$ attains the same ratio
+$J_\alpha(\lambda)$.
+
+For any scalar input $p$, put $a_j = 6 p_j$, $z = \sum_j p_j v_j$,
+$x = |z|^2 \le 1$, $Q = 6\sum_j p_j^2 \in [1,6]$, and $h_j = 2 v_j \cdot z$.
+We first prove the global simplex inequality $\log Q \ge \frac{7}{5} x$.
+On $[1, 19/10]$, $x \le (Q-1)/2$ suffices by concavity of $\log Q - \frac{7}{10}(Q-1)$.
+On $[19/10, 9/4]$, $[9/4, 3]$, and $[3, 6]$, solving the $63$ invertible face
+systems $(C - 6\mu I)_{SS} p_S = b\mathbf{1}$, $\mathbf{1}^\mathsf{T} p_S = 1$
+for $\mu \in \{7/20, 6/25, 1/10\}$ yields the exact affine upper bounds
+$x \le \frac{7}{20} Q - \frac{63}{290}$,
+$x \le \frac{6}{25} Q + \frac{3}{100}$, and
+$x \le \frac{1}{10} Q + \frac{9}{20}$; concavity and rational endpoint checks
+prove $\log Q \ge \frac{7}{5} x$ on the entire simplex.
+
+For every real $\alpha \ge 2$, Jensen under $p$ gives
+$D_\alpha(p\|\pi) \ge \log Q \ge \frac{7}{5} x$, while Taylor's formula on
+$(1 + \lambda h_j)^\alpha$ gives
+$\log(\frac{1}{6}\sum_j (1+\lambda h_j)^\alpha) \le \alpha(\alpha-1)\lambda^2 x (1+2\lambda)^{\alpha-2}$,
+whence $\eta_{\alpha,1}(W_\lambda) \le \frac{5}{7}\alpha\lambda^2(1+2\lambda)^{\alpha-2}$.
+Taking $0 < \lambda \le 1/(1000\alpha)$ yields $(1+2\lambda)^{\alpha-2} \le 500/499$,
+whereas the witness has output moment $\ge 1 + y$ with
+$y = \alpha(\alpha-1)\lambda^2(1-\lambda)^{\alpha-2}/2 \le (2\cdot 10^6)^{-1}$
+and $(1-\lambda)^{\alpha-2} \ge 999/1000$; using $\log 2 < 347/500$ gives
+\[
+  \frac{J_\alpha(\lambda)}{\alpha\lambda^2}
+  > \frac{999/1000}{(1 + (2\cdot 10^6)^{-1})\,2\,(347/500)}
+  > \frac{5}{7}\cdot\frac{500}{499}
+  \ge \frac{\eta_{\alpha,1}(W_\lambda)}{\alpha\lambda^2}.
+\]
+The explicit choices $\lambda = 1/20$ ($\alpha \in \{2,3,4\}$) and
+$\lambda = 1/2$ ($\alpha \in \{8/5, 7/4, 2, 3, 4, 5\}$, via dihedral reduction
+to $[0,\pi/6]$ and weighted H\"older nets) give the stated rational bounds.
+For $\alpha \in [31/20, 2]$, establishing $D_{31/20}(p\|\pi) \ge \frac{139}{100}|z|^2$
+(analytically on $Q \le 203/200$ and via a $13$-direction, $1942$-interval
+rational H\"older cover above $203/200$), monotonicity of $D_\alpha$ in
+$\alpha$, and Taylor's formula at $\lambda = 1/10000$ give
+$J_\alpha(\lambda) > \alpha\lambda^2/[2(347/500)(1+\lambda)(1+\lambda^2)]
+> \alpha\lambda^2/[(139/100)(1-2\lambda)] \ge \eta_{\alpha,1}(W_\lambda)$.
+Multiplying $W_\lambda$ on the output by a cyclic shift yields nonreversible
+kernels with identical ratios.
+\end{proof}
+
+\begin{remark}\label{rem:literature-classical}
+Three boundaries clarify the scope of Theorems~\ref{thm:classical-m4-m5}
+and~\ref{thm:classical-hexagon}.
+First, the five-dimensional cone separation $\mathrm{CP}_5 \subsetneq \mathrm{CPSD}_5$
+and its real-qubit pentagon geometry are well known \cite{LaurentPiovesan2015};
+Theorem~\ref{thm:classical-m4-m5} converts this conic threshold into the exact
+alphabet-size threshold ($m \le 4$ vs.\ $m = 5$) for logarithmic R\'enyi-2
+contraction of stationary Markov kernels.
+Second, Wang and Gohari \cite{WangGohari2026} recently exhibited examples where
+the matrix $\Phi$-SDPI constant exceeds the scalar $\Phi$-SDPI constant for
+tailored matrix $\Phi$-entropies; our theorems instead treat standard
+logarithmic R\'enyi divergences and pinpoint the minimal four-versus-five
+state boundary, while leaving open both the subadditivity-class question of
+\cite[Remark~4]{WangGohari2026} and the continuous-time symmetric classical
+MLSI question of \cite[Problem~6.4]{GaoJungeLaRacuenteLi2025}.
+Third, while Theorem~\ref{thm:classical-m4-m5}(i) and the $\alpha \ge 2$ part
+of Theorem~\ref{thm:classical-hexagon} (via the $63$ invertible simplex faces)
+are completely analytic, the global scalar upper bounds for $m = 5$
+($30\,880$ cells) and for the fractional hexagon range $\alpha \in [31/20, 2)$
+rely on finite rational interval covers whose full threshold tables belong in
+a companion verification archive.
+\end{remark}
+
+We also record four non-reset classical classes where complete amplification
+stability $\eta_{\alpha,c} = \eta_{\alpha,1}$ persists (together with lumping
+invariance: if $W$ averages within blocks of a partition, applies a coarse
+kernel $V$, and lifts back, then $\eta_{\alpha,r}^{\mathbb{D}}(W) = \eta_{\alpha,r}^{\mathbb{D}}(V)$
+for all $r$ and all four divergences by data processing).
+
+\begin{proposition}\label{prop:classical-stable}
+Complete stability $\eta_{\alpha,c}(W) = \eta_{\alpha,1}(W)$ holds for:
+\begin{enumerate}
+  \item[\emph{(i)}] \emph{Binary-statistic kernels} ($WP = W$ for a two-block
+  conditional expectation $P$): in $D_\alpha^{\mathrm{HT}}$ for all $\alpha > 1$,
+  in Umegaki $D$, and in $\widetilde{D}_2, \widetilde{D}_3$.
+  \item[\emph{(ii)}] \emph{Nonreversible reveal--erase kernels} (fine states
+  $(b,1), (b,0)$ with weights $\mu_b q, \mu_b(1-q)$ averaging within block $b$
+  or globally): at all $\alpha \ge 1$ in both $\widetilde{D}_\alpha$ and
+  $D_\alpha^{\mathrm{HT}}$, with $\eta_{1,c} = q$ and
+  $\eta_{\alpha,c} = \log(1 + q(C^{\alpha-1}-1))/((\alpha-1)\log C)$
+  ($C = (\min_b \mu_b)^{-1}$).
+  \item[\emph{(iii)}] \emph{Balanced two-block chains} $W = E + q(B-E)$
+  ($|q| \le 1$, equal-mass blocks): at $\alpha = 1$, $\eta_{1,c}(W) = q^2$, and
+  for $1/2 \le q < 1$, $\alpha_c(I-W) = \alpha(I-W) = 1 - q$.
+  \item[\emph{(iv)}] \emph{Finite independent products} at $\alpha = 1$:
+  $\eta_{1,c}(W_A \otimes W_B) = \max\{\eta_{1,c}(W_A), \eta_{1,c}(W_B)\}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For (i), $WP = W$ reduces inputs to $A_i = M + b_i \Delta$ with $b_i$ taking
+two values and $\E_\pi b = 0$.
+The call measure of $(M + b\Delta, M)$ is the pushforward of the Hermitian
+call measure $\mu$ of $(\Delta, M)$ under $x \mapsto 1 + bx$, so integrating
+the scalar inequality against $\mu$ gives HT and Umegaki equality; for
+$\widetilde{D}_q$ ($q = 2, 3$), placing weights $B_{kk}^q$ at $h_k/B_{kk}$
+in an eigenbasis of $H = M^{-(q-1)/(2q)}\Delta M^{-(q-1)/(2q)}$ ($B = M^{1/q}$)
+matches the input and output moments to scalar mixtures.
+For (ii), direct-sum homogeneity gives $Q_\alpha^{\mathrm{out}} = 1 + q(Q_\alpha(BA\|M)-1)$
+with $BA \le C M$, maximized by concentrating on a rarest coarse block.
+For (iii), the balanced pair $M \pm tH$ has resolvent expansion
+\begin{equation}\label{eq:balanced-resolvent}
+  \frac{1}{2}\Tr\bigl[g(M+tH) + g(M-tH)\bigr] - \Tr g(M)
+  = \int_0^\infty s \sum_{k=1}^\infty t^{2k} \Tr\bigl(S^{-1} K^{2k}\bigr)\,ds
+\end{equation}
+($g(x) = x\log x$, $S = M+sI$, $K = S^{-1/2} H S^{-1/2}$), immediately giving
+$F(q) \le q^2 F(1)$; combining \eqref{eq:balanced-resolvent} with the chain
+rule along $B$ proves $\alpha_c(I-W) = 1 - q$ for $q \ge 1/2$.
+Part (iv) follows directly from the Umegaki chain rule and data processing.
+\end{proof}
+
+%----------------------------------------------------------------------
+\subsection{Universal qubit order-two PPT stability and exact unital classification}\label{subsec:qubit-o2}
+%----------------------------------------------------------------------
+
+In the quantum setting, the same Gram-cone geometry produces a remarkably
+strong universal theorem on qubits: \emph{every} primitive qubit channel has
+zero $\mathrm{PPT}$ slowdown in $\widetilde{D}_2$, with no symmetry or
+unitality assumption.
+
+\begin{theorem}\label{thm:qubit-o2}
+Let $\Phi_* : M_2 \to M_2$ be any CPTP channel fixing a faithful state $\sigma$.
+\begin{enumerate}
+  \item[\emph{(i)}] For every finite $r \ge 1$,
+  $\eta_{2,1}^{\mathrm{Sand}}(\Phi_*) = \eta_{2,\mathrm{sep},r}^{\mathrm{Sand}}(\Phi_*)
+  = \eta_{2,\mathrm{PPT},r}^{\mathrm{Sand}}(\Phi_*)$.
+  \item[\emph{(ii)}] If $\Phi_*$ is unital with Bloch singular values
+  $\lambda_1, \lambda_2, \lambda_3$ and $a = \max_j \lambda_j^2$, then for
+  both $\mathbb{D} \in \{\widetilde{D}_2, D_2^{\mathrm{HT}}\}$,
+  \begin{equation}\label{eq:unital-qubit-exact}
+    \eta_{2,\mathrm{PPT}}^{\mathbb{D}}(\Phi_*) = \frac{\log(1+a)}{\log 2},
+    \qquad
+    \eta_{2,c}^{\mathbb{D}}(\Phi_*)
+    = \max\left\{\frac{\log(1+a)}{\log 2},\;
+                 \frac{\log\bigl(1+\sum_{j=1}^3 \lambda_j^2\bigr)}{\log 4}\right\}.
+  \end{equation}
+  Strict $\mathrm{NPT}$ advantage occurs if and only if
+  $\sum_{j=1}^3 \lambda_j^2 > 2a + a^2$ (attained on a maximally entangled
+  state at $r = 2$), and the ratio
+  $\eta_{2,c}^{\mathbb{D}}/\eta_{2,\mathrm{PPT}}^{\mathbb{D}}$ has sharp
+  supremum $3/2$, approached by entanglement-breaking depolarizing channels as
+  $p \downarrow 0$.
+  \item[\emph{(iii)}] If $\sigma = \diag(p,q)$ ($0 < p \le q = 1-p$) and
+  $\Phi_*$ is thermal phase-covariant with centered diagonal multiplier of
+  modulus $a$ and coherence multiplier of modulus $b$, then for both
+  $\mathbb{D} \in \{\widetilde{D}_2, D_2^{\mathrm{HT}}\}$ and every $r \ge 1$,
+  \begin{equation}\label{eq:davies-o2-exact}
+    \eta_{2,\mathrm{PPT},r}^{\mathbb{D}}(\Phi_*)
+    = \eta_{2,1}^{\mathbb{D}}(\Phi_*)
+    = \max_{h \in [p,1],\; z \in \{0, v(h)\}}
+      \frac{\log(1 + a^2 u(h) + b^2 z)}{\log(1 + u(h) + z)},
+  \end{equation}
+  where $u(h) = (h-p)^2/(pq)$, $v(h) = 2 k_{p,q}^{\mathbb{D}}(1,1) h(1-h)$,
+  $k_{p,q}^{\mathrm{Sand}}(1,1) = (pq)^{-1/2}$, and
+  $k_{p,q}^{\mathrm{HT}}(1,1) = \frac{\log(q/p)}{q-p}$ (taking $z = v(h)$ alone
+  when $a \le b$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (i), let $\rho \in \mathrm{PPT}_r$ with marginal $M = \rho_R$ (compressed
+to $\supp M$).
+Since $H \mapsto (\Tr H) I_2 - H = Y H^\mathsf{T} Y$ on $M_2$, the
+$\mathrm{PPT}$ reduction criterion gives $\rho \le I_2 \otimes M$
+\cite{Horodecki1999Reduction}.
+Setting $L = M^{1/2}$ and
+$V = (I_2 \otimes M^{-1/4})\rho(I_2 \otimes M^{-1/4})
+= \frac{1}{2}(I_2 \otimes L + \sum_{j=1}^3 P_j \otimes U_j)$
+(Pauli basis $(X,Y,Z)$), $0 \le V \le I_2 \otimes L$ implies
+$\frac{1}{2}(1 + \sum_{j=1}^3 \Tr U_j^2) = \Tr V^2 \le \Tr[V(I_2 \otimes L)] = 1$.
+Thus the $4 \times 4$ real Gram matrix $G$ of $(L, U_1, U_2, U_3)$ lies in
+$\cG := \{ G \in \R_{\mathrm{sym}}^{4\times 4} : G \ge 0,\ G_{00} = 1,\ \sum_{j=1}^3 G_{jj} \le 1 \}$.
+Every extreme point of $\cG$ has rank $1$: if $\rank G = k \ge 2$, the
+$k(k+1)/2 \ge 3$ real symmetric perturbations on $\ran G$ admit a nonzero
+direction satisfying the two linear constraints ($00$-entry zero and trace of
+the last three diagonal entries zero).
+Rank-one elements $(1, u)(1, u)^\mathsf{T}$ ($|u| \le 1$) are single-qubit
+Bloch states.
+Since $\widetilde{Q}_2(\rho|\omega)$ and $\widetilde{Q}_2(\Phi_{*,r}\rho|\omega)$
+are linear in $G$, concavity of $t \mapsto t^{\eta_{2,1}}$ proves (i).
+
+For (ii), choose Pauli bases diagonalizing the Bloch matrix as
+$\pm \lambda_j$ and set $b_j := \Tr(U_j^2)$ for arbitrary $\rho$.
+In the $Z$-basis blocks of $V \ge 0$, putting $P = (L+U_3)/2$, $Q = (L-U_3)/2$,
+and $C = (U_1 - iU_2)/2 = P^{1/2} K Q^{1/2}$ ($\|K\|_\infty \le 1$) gives
+$|\Tr(C^2)| \le \Tr(PQ) = (1-b_3)/4$, hence $b_1 - b_2 \le 1 - b_3$, and by
+symmetry $b_i + b_j \le 1 + b_k$ for all distinct $i,j,k$.
+With $m = \min_j b_j$, $b$ is a convex combination of $(1,1,1)$ (weight $m$),
+$e_j$ (weights $b_j - m$), and $0$ (weight $1 - \sum_j b_j + 2m \ge 0$).
+Since $\widetilde{Q}_{2,\mathrm{in}} = 1 + \sum_j b_j$ and
+$\widetilde{Q}_{2,\mathrm{out}} = 1 + \sum_j \lambda_j^2 b_j$, concavity yields
+\eqref{eq:unital-qubit-exact}.
+For $D_2^{\mathrm{HT}}$, \eqref{eq:inertia-F2} yields
+$Q_2^{\mathrm{HT}} - 1 = \sum_j \int_0^\infty \Tr[((M+wI)^{-1/2} W_j (M+wI)^{-1/2})^2]\,dw$
+($\rho = \frac{1}{2}(I_2 \otimes M + \sum_j P_j \otimes W_j)$); applying the
+same block estimate pointwise in $w$ with $\int_0^\infty \Tr[M^2(M+wI)^{-2}]\,dw = 1$
+proves \eqref{eq:unital-qubit-exact} for $D_2^{\mathrm{HT}}$ as well.
+Finally, $1 + \sum_j \lambda_j^2 \le 1 + 3a \le (1+a)^3$ gives
+$\eta_{2,c}/\eta_{2,\mathrm{PPT}} \le 3/2$, approached by entanglement-breaking
+depolarizers ($0 < p \le 1/3$) as $p \downarrow 0$.
+
+For (iii), filtering $\rho \in \mathrm{PPT}_r$ by $I_2 \otimes M^{-1/2}$ into
+$\begin{psmallmatrix} F & C \\ C^* & I-F \end{psmallmatrix} \ge 0$ and adding
+the Schur complements of $\rho$ and $\rho^{\mathsf{T}_A}$ gives
+$C^*C, CC^* \le F(I-F)$.
+Both quadratic excesses take the form $u + v$ (output $a^2 u + b^2 v$) with
+$u = (pq)^{-1}\sum_{i,j} k_{1,1}(m_i,m_j)|(F-pI)_{ij}|^2$ and
+$v = 2\sum_{i,j} k_{p,q}(m_i,m_j)|C_{ij}|^2$, where
+$k_{d,e}^{\mathrm{Sand}}(x,y) = \sqrt{xy/(de)}$ and
+$k_{d,e}^{\mathrm{HT}}(x,y) = xy\int_0^1 [(1-t)dx + tey]^{-1}\,dt$.
+Joint concavity and $1$-homogeneity of $k_{d,e}$ give tangent bounds at $(1,1)$
+yielding $v \le 2 k_{p,q}(1,1)\Tr[MF(I-F)] \le 2 k_{p,q}(1,1)[pq + (1-2p)\sqrt{pqu} - pqu]$
+(matched by the pure qubit of population $h = p + \sqrt{pqu}$); endpoint
+monotonicity in $v$ at fixed $u$ proves \eqref{eq:davies-o2-exact}.
+\end{proof}
+
+%----------------------------------------------------------------------
+\subsection{Divergence-dependent tier inversion and breakdown away from order two}\label{subsec:inversion-higher}
+%----------------------------------------------------------------------
+
+Order-two Gram stability is delicate in two fundamental directions: changing
+the divergence on a single non-modular qubit can completely invert the active
+correlation tier, while moving to $\alpha \ne 2$ breaks separable stability
+even for modular-covariant unital qubits.
+
+\begin{example}\label{ex:nonmod-74}
+Let $U = \frac{1}{\sqrt{2}}\begin{psmallmatrix}1&-1\\1&1\end{psmallmatrix}$,
+$K_0 = \diag(1,1/2)$, $K_1 = \frac{\sqrt{3}}{2}|0\rangle\langle 1|$, and define
+the non-modular primitive qubit channel
+$F_2(A) := \sum_{j=0}^1 K_j U A U^* K_j^*$, with faithful invariant state
+$\sigma = (I_2 + \frac{1}{3}X + \frac{2}{3}Z)/2$, Bloch map
+$(x,y,z) \mapsto (z/2, y/2, 3/4 - x/4)$, $\sKMS(F_2) = 1/2$, and
+$\sGNS(F_2) = 1$.
+For comparison, let $F_1(A) := 2\sqrt{\sigma_1}\diag(A)\sqrt{\sigma_1}$ with
+$\sigma_1 = (I_2 + \frac{4}{5}X)/2$ ($\sKMS = 3/5$, $\sGNS = 1$).
+\end{example}
+
+\begin{theorem}\label{thm:div-inversion}
+For the non-modular qubit channel $F_2$ of Example~\ref{ex:nonmod-74}:
+\begin{enumerate}
+  \item[\emph{(i)}] At every finite order $\alpha \ge 1$, the single-system HT
+  coefficient obeys $\eta_{\alpha,1}^{\mathrm{HT}}(F_2) < 1$ (with
+  $\eta_{2,1}^{\mathrm{HT}}(F_2) < 0.487$), whereas an explicit sequence of
+  separable two-qubit states drives the HT supremum to $1$:
+  \begin{equation}\label{eq:ht-sep-collapse}
+    \eta_{\alpha,1}^{\mathrm{HT}}(F_2) < 1
+    = \eta_{\alpha,\mathrm{sep},2}^{\mathrm{HT}}(F_2)
+    = \eta_{\alpha,c}^{\mathrm{HT}}(F_2)
+    \qquad (1 \le \alpha < \infty).
+  \end{equation}
+  (Here equality to $1$ is attained in the supremum over imbalanced separable
+  states; no fixed non-invariant state has zero HT decay.)
+  \item[\emph{(ii)}] At sandwiched order two, all separable and $\mathrm{PPT}$
+  inputs give zero slowdown, whereas the pure $\mathrm{NPT}$ state
+  $|\psi\rangle = (6|00\rangle + 3|01\rangle + 3|10\rangle + 19|11\rangle)/\sqrt{415}$
+  opens a strict gap:
+  \begin{equation}\label{eq:f2-sand-inversion}
+    \eta_{2,1}^{\mathrm{Sand}}(F_2)
+    = \eta_{2,\mathrm{sep}}^{\mathrm{Sand}}(F_2)
+    = \eta_{2,\mathrm{PPT}}^{\mathrm{Sand}}(F_2)
+    < \frac{79}{200}
+    < 0.39704
+    \le \eta_{2,c}^{\mathrm{Sand}}(F_2)
+    \le \frac{1}{2}.
+  \end{equation}
+  (By contrast, $F_1$ also satisfies \eqref{eq:ht-sep-collapse} with
+  $\eta_{1,1}(F_1) = 9/25$ and $\eta_{2,1}^{\mathrm{HT}}(F_1) < 0.628$, yet has
+  zero $\mathrm{NPT}$ advantage at sandwiched order two:
+  $\eta_{2,c}^{\mathrm{Sand}}(F_1) = \eta_{2,1}^{\mathrm{Sand}}(F_1) \approx 0.42377$.)
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (i), let $T_\pm(z) = \Tr(\pm(\rho-\omega) - z\omega)_+$ and
+$H_\alpha(\rho\|\omega) = \int_0^\infty (1+z)^{\alpha-2} T_+(z)\,dz
++ \int_0^1 (1-z)^{\alpha-2} T_-(z)\,dz$, so $D = H_1$ and
+$Q_\alpha^{\mathrm{HT}} = 1 + \alpha(\alpha-1)H_\alpha$ ($\alpha > 1$), while
+$\int_0^\infty (T_+ + T_-)\,dz = \frac{1}{2}\|\rho-\omega\|_{\mathrm{BKM},\omega}^2$
+by \eqref{eq:inertia-F2}.
+Whenever $(1-h)\omega \le \rho \le (1+h)\omega$, $H_\alpha$ lies within
+$\frac{1}{2}\|\rho-\omega\|_{\mathrm{BKM},\omega}^2$ times the extrema of
+$x^{\alpha-2}$ on $[1-h, 1+h]$.
+Because the dual BKM and KMS forms average the contractive
+$[(1-\theta)L_\sigma + \theta R_\sigma]^{-1}$ forms against $d\theta$ and
+$d\theta/(\pi\sqrt{\theta(1-\theta)})$ respectively, $\sKMS(F_2) = 1/2 < 1$
+forces strict $r = 1$ BKM contraction (exact squared factor $1/4$ for $F_2$,
+giving $\eta_{2,1}^{\mathrm{HT}}(F_2) \le \log(1+(C-1)/4)/\log C < 0.487$ with
+$C = (9+3\sqrt{5})/2$), and hence $\eta_{\alpha,1}^{\mathrm{HT}}(F_2) < 1$ for
+every finite $\alpha \ge 1$ by near-equilibrium bounds and compactness.
+Conversely, for $V = |0\rangle\langle 1| - I/6$ and
+$J = F_2^*(V) = U^*|0\rangle\langle 1|U/2 - I/6$, the nonzero traceless
+operators $B = J\sigma$ and $B' = V\sigma = F_2(B)$ satisfy
+$\Tr(B\sigma^{-1} B^*) = \Tr(B'\sigma^{-1} B'^*)$.
+With $H = (B+B^*)/2$, $K = (B-B^*)/(2i)$, and $\tau_t = \diag(t,1)/(t+1)$,
+the product ensemble
+\[
+  \rho_{t,\delta} := \frac{1}{4}\sum_{\varepsilon = \pm 1}
+  \Bigl[\bigl(\sigma + \tfrac{\varepsilon}{16} H\bigr)\otimes\bigl(\tau_t + 32\varepsilon\delta X\bigr)
+      + \bigl(\sigma + \tfrac{\varepsilon}{16} K\bigr)\otimes\bigl(\tau_t + 32\varepsilon\delta Y\bigr)\Bigr]
+\]
+is separable for $32\delta \le \sqrt{t}/(t+1)$ with tangent
+$\delta(B\otimes|1\rangle\langle 0| + B^*\otimes|0\rangle\langle 1|)$.
+Its BKM weight $w_{ij}(t) = (t+1)\log(t\lambda_j/\lambda_i)/(t\lambda_j - \lambda_i)$
+obeys $w_{ij}(t)/\log t \to \lambda_j^{-1}$, so the squared BKM ratio tends to
+$\Tr(B'\sigma^{-1}B'^*)/\Tr(B\sigma^{-1}B^*) = 1$ as $t \to \infty$; letting
+$\delta \downarrow 0$ and then $t \to \infty$ proves \eqref{eq:ht-sep-collapse}
+(the same argument with $V = \sqrt{\sigma_1} Z \sigma_1^{-1/2}$ handles $F_1$).
+
+For (ii), Theorem~\ref{thm:qubit-o2}(i) gives
+$\eta_{2,1}^{\mathrm{Sand}}(F_2) = \eta_{2,\mathrm{PPT}}^{\mathrm{Sand}}(F_2)$.
+Along rays from $\sigma$, the scalar ratio increases to the pure boundary
+($y^2 = 1 - x^2 - z^2$), where
+$\widetilde{Q}_{2,\mathrm{in}} = \frac{15}{4} - \frac{3}{2}(x+2z) + \frac{3}{20}(x+2z)^2$
+and $\widetilde{Q}_{2,\mathrm{out}} = (249 - 39x^2 - 12xz - 6x + 6z^2 - 84z)/160$;
+a $773$-box rational dyadic cover of $[-1,1]^2$ verifies
+$\widetilde{Q}_{2,\mathrm{out}}^{200} < \widetilde{Q}_{2,\mathrm{in}}^{79}$,
+giving $\eta_{2,1}^{\mathrm{Sand}}(F_2) < 79/200$.
+For $|\psi\rangle$ ($\det = 105 \ne 0$, hence $\mathrm{NPT}$),
+Cayley--Hamilton gives rational moments
+$\widetilde{Q}_{2,\mathrm{in}} = 2523/332$ and
+$\widetilde{Q}_{2,\mathrm{out}} = 148551/66400$ with
+$\widetilde{Q}_{2,\mathrm{out}}^{200} > \widetilde{Q}_{2,\mathrm{in}}^{79}$
+(ratio $\approx 0.397043$), while $\Kcb = \Tr(\sigma^{-1}) = 9$ and
+$\sKMS^2 = 1/4$ give $\eta_{2,c}^{\mathrm{Sand}}(F_2) \le 1/2$ by
+Proposition~\ref{prop:statewise-caps}(i).
+For $F_1$, applying the block estimate of Theorem~\ref{thm:qubit-o2}(ii) in
+the $Z$-basis yields $\eta_{2,c}^{\mathrm{Sand}}(F_1) = \eta_{2,1}^{\mathrm{Sand}}(F_1)$.
+\end{proof}
+
+Finally, even under modular covariance (where local quadratic factors are
+invariant under amplification), order-two stability does not persist to higher
+orders.
+
+\begin{proposition}\label{prop:higher-order-breakdown}
+For $d \ge 2$, let $\Phi_d(X) = \frac{1}{d+1} X^\mathsf{T} + \frac{d}{d+1}\tau_d \Tr X$
+be the unital transpose-depolarizing channel.
+For both $\mathbb{D} \in \{\widetilde{D}_\alpha, D_\alpha^{\mathrm{HT}}\}$ and
+every $\alpha \ge 2$, $\eta_{\alpha,1}^{\mathbb{D}}(\Phi_d) = R_{\alpha, 1/(d+1)}(d)$,
+whereas the separable symmetric state $\rho = (I + F_d)/(d(d+1))$ yields
+\begin{equation}\label{eq:transpose-depol}
+  \eta_{\alpha,\mathrm{sep},d}^{\mathbb{D}}(\Phi_d)
+  \ge L_\alpha(d)
+  := \frac{\log\bigl[(c^\alpha + (d^2-1)(1-(d+1)^{-2})^\alpha)/d^2\bigr]}{(\alpha-1)\log c},
+  \qquad c = \frac{2d}{d+1}.
+\end{equation}
+On qubits ($d = 2$), $L_\alpha(2) > \eta_{\alpha,1}^{\mathbb{D}}(\Phi_2)$ for
+\emph{every} real $\alpha \ge 7/2$ (contrast Theorem~\ref{thm:qubit-o2}(ii) at
+$\alpha = 2$), and for every $d \ge 2$,
+$\lim_{\alpha\to\infty} L_\alpha(d) = 1 > \log c/\log d = \lim_{\alpha\to\infty}\eta_{\alpha,1}^{\mathbb{D}}(\Phi_d)$.
+\end{proposition}
+
+\begin{proof}
+Since transposition preserves spectrum, every scalar input of $\Phi_d$ has the
+same divergence ratio as under depolarization of parameter $s = 1/(d+1)$,
+giving $\eta_{\alpha,1}^{\mathbb{D}}(\Phi_d) = R_{\alpha,s}(d)$ for
+$\alpha \ge 2$ (Lemma~\ref{lem:reset-order-cap} below).
+Averaging $(|z_{\mathbf{k}}\rangle\langle z_{\mathbf{k}}|)^{\otimes 2}$ over
+vectors $z_{\mathbf{k}} = d^{-1/2}(\zeta^{k_1},\dots,\zeta^{k_d})$ ($\zeta$ a
+primitive cube root of unity) and mixing with $\frac{1}{d}\sum_i |ii\rangle\langle ii|$
+shows $\rho = (I + F_d)/(d(d+1))$ is separable.
+Since $F_d^{\mathsf{T}_A} = d P_\Omega$, $(\Phi_d \otimes \id_d)(\rho)$
+commutes with $I/d^2$ and has relative spectrum $c$ on $P_\Omega$ and $1 - s^2$
+on its complement, yielding \eqref{eq:transpose-depol}.
+At $d = 2$, $H(\alpha) := \log[((4/3)^\alpha + 3(8/9)^\alpha)/4]
+- \frac{\log(4/3)}{\log 2}\log[((4/3)^\alpha + (2/3)^\alpha)/2]$ satisfies
+$H(7/2) > 9/10000$ and $H'(\alpha) > 0$ on $[7/2,\infty)$.
+\end{proof}
+
+\begin{remark}\label{rem:other-higher-examples}
+While unital qubit channels still satisfy exact $\mathrm{PPT}$ stability at
+$\alpha = 3$ whenever $s \le 1/2$ (and at all $\alpha \ge 2$ in the
+axis-dominant subclass $(t,t,s)$, $|t| \le s$), finite-amplitude separable
+slowdown is pervasive beyond order two: it occurs in transverse Pauli
+semigroups $(b,b,b^2)$ for all large $\alpha$ (and explicitly at $b = 7/10$,
+$\alpha = 24$), in Pauli $(1/2,1/2,0)$ at $\alpha = 6$, in GNS-symmetric
+thermal Davies qubits at $\widetilde{D}_{24}$ and $D_{48}^{\mathrm{HT}}$, in
+Werner--Holevo mixtures \cite{WernerHolevo2002} at $\alpha = 1$ ($d = 3, 4$),
+in entanglement-breaking qutrit spin channels at $\alpha \in \{3/2, 3, 4\}$,
+and on both sides of $\alpha = 2$ ($\alpha = 5/4, 10$) for rank-one
+non-modular qubits (despite exact complete stability at $\alpha = 2, \infty$).
+Conversely, entanglement-breaking channels \cite{HorodeckiShorRuskai2003}
+admit both complete equality (when factoring through an eigenbasis pinching)
+and dimension-unbounded $\mathrm{NPT}$-over-$\mathrm{PPT}$ advantage: for
+depolarizing resets $T_p$ ($p \le 1/(d+1)$),
+$\eta_{\alpha,c}(T_p)/\eta_{\alpha,\mathrm{PPT}}(T_p)$ grows as $\Omega(d)$
+($p \downarrow 0$, $1 \le \alpha < 2$) and as $\Omega(d\log d)$ ($p = 1/(d+1)$,
+$\alpha > 2$).
+\end{remark}
+
+
+%======================================================================
+\section{The PPT Pimsner--Popa Index and Non-Monotone Bound-Entanglement Transitions}\label{sec:ppt-index}
+%======================================================================
+
+This section develops our second main line and proves
+Theorem~\ref{thm:intro-ppt-index}: for nonprimitive conditional expectations,
+$\mathrm{PPT}$ operator-order capacity can strictly exceed the separable index
+and even match $\Kcb(\cE)$, yet finite-order R\'enyi contraction depends not
+merely on this index but on the interplay between operator order and moment
+constraints.
+
+%----------------------------------------------------------------------
+\subsection{Exact PPT Pimsner--Popa index}\label{subsec:kppt}
+%----------------------------------------------------------------------
+
+Decompose the active space as $\C^D = \bigoplus_i \cH_i$ with
+$\cH_i = \C^{m_i} \otimes \C^{n_i}$ so that
+$\cE_*(X) = \bigoplus_i \Tr_{n_i}(X_{ii}) \otimes \sigma_i$, where each
+faithful density $\sigma_i = \diag(\lambda_{i1},\dots,\lambda_{in_i})$ has
+eigenvalues $0 < \lambda_{i1} \le \cdots \le \lambda_{in_i}$.
+By \cite[Theorem~3.2, eq.~(3.181)]{SinghBergh2026}, the ordinary and completely
+bounded indices are $K_1(\cE) = \sum_i \sum_{a=1}^{\min(m_i,n_i)} \lambda_{ia}^{-1}$
+and $\Kcb(\cE) = \sum_i \Tr(\sigma_i^{-1})$; by linearity and convexity of the
+separable cone, $\Ksep(\cE) = K_1(\cE)$.
+Our next theorem determines the intermediate $\mathrm{PPT}$ index $\Kppt(\cE)$
+in closed form.
+
+\begin{theorem}\label{thm:kppt}
+For every faithful conditional expectation $\cE : M_D \to \cN$ as above,
+\begin{equation}\label{eq:kppt-exact}
+  \Kppt(\cE)
+  = \sum_{i : m_i = 1} \lambda_{i1}^{-1}
+    + \sum_{i : m_i \ge 2} \Tr(\sigma_i^{-1}).
+\end{equation}
+Consequently, $\Kppt(\cE) > \Ksep(\cE)$ if and only if some central sector
+has $2 \le m_i < n_i$, and $\Kppt(\cE) = \Kcb(\cE)$ if and only if every
+sector with $m_i = 1$ also satisfies $n_i = 1$.
+\end{theorem}
+
+\begin{proof}
+Order the Choi space as output $O$ followed by input $I$, set
+$J(\Lambda) := \sum_{a,b} \Lambda(|a\rangle\langle b|) \otimes |a\rangle\langle b|$
+\cite{Choi1975}, and let $\Gamma$ denote partial transpose on $I$.
+Because the cone $S_+ + S_+^\Gamma$ of decomposable Choi matrices is closed
+and dual under the trace pairing to the $\mathrm{PPT}$ cone
+$S_+ \cap S_+^\Gamma$ \cite{Stormer1963,Woronowicz1976}, a map $\Lambda$ sends
+every $\mathrm{PPT}$ state (at all $r \ge 1$) to a positive operator if and
+only if $J(\Lambda) \in S_+ + S_+^\Gamma$, with reference size $r = D$ already
+sufficient to detect failure via
+$\rho = \mathrm{Swap}(H^\mathsf{T})\mathrm{Swap}^*/\Tr H$ and
+$\langle \Omega_D, (\Lambda\otimes\id_D)(\rho)\Omega_D \rangle = \Tr(J(\Lambda)H)/\Tr H$
+($\Omega_D = \sum_{a=1}^D |a,a\rangle$).
+Hence $\Kppt(\cE) = \inf\{ C > 0 : J(C\cE_* - \id) \in S_+ + S_+^\Gamma \}$.
+
+\emph{Decomposable upper bound.}
+Put $\Omega_k = \sum_{a=1}^k |a,a\rangle$ and $L_k = |\Omega_k\rangle\langle\Omega_k|$.
+In sector $\cH_i(O) \otimes \cH_i(I)$ regrouped into retained and noisy pairs,
+write $T_i = L_{m_i} \otimes (\sigma_i \otimes I_{n_i})$ and
+$u_i = \Omega_{m_i} \otimes \Omega_{n_i}$, so $J(\cE_*) = \sum_i T_i$ and
+$J(\id) = |\sum_i u_i\rangle\langle \sum_i u_i|$.
+Let $c_i := \lambda_{i1}^{-1}$ if $m_i = 1$, $c_i := \Tr(\sigma_i^{-1})$ if
+$m_i \ge 2$, and $C_* := \sum_i c_i$.
+For $m_i \ge 2$, $\langle u_i, T_i^+ u_i \rangle = c_i$ gives
+$c_i T_i - u_i u_i^* \ge 0$ (CP).
+For $m_i = 1$, the input partial transpose is
+$(c_i T_i - u_i u_i^*)^\Gamma = c_i \sigma_i \otimes I_{n_i} - F_{n_i} \ge 0$
+(co-CP), where $F_k$ is the swap on $\C^k \otimes \C^k$.
+Decomposing
+\[
+  J(C_* \cE_* - \id)
+  = \left(\sum_i \frac{C_*}{c_i} u_i u_i^*
+      - \Bigl|\sum_i u_i\Bigr\rangle\Bigl\langle \sum_i u_i\Bigr|\right)
+    + \sum_i \frac{C_*}{c_i}\bigl(c_i T_i - u_i u_i^*\bigr),
+\]
+the first bracket is positive semidefinite by weighted Cauchy--Schwarz
+($\sum_i c_i/C_* = 1$), so $J(C_* \cE_* - \id) \in S_+ + S_+^\Gamma$ and
+$\Kppt(\cE) \le C_*$.
+
+\emph{Dual $\mathrm{PPT}$ witness.}
+Define $v_i := T_i^+ u_i$ for $m_i \ge 2$, $v_i := \lambda_{i1}^{-1}|1,1\rangle$
+(in the noisy eigenbasis) for $m_i = 1$, and $v := \sum_i v_i$, so
+$\langle v_i, T_i v_i \rangle = \langle u_i, v_i \rangle = c_i$.
+Let $S$ be the sum of the identities on all mismatched sectors
+$\cH_i(O) \otimes \cH_j(I)$ ($i \ne j$) together with
+$(I_{m_i^2} - L_{m_i}/m_i) \otimes I_{n_i^2}$ on matched sectors with $m_i \ge 2$.
+Then $S \ge 0$, $J(\cE_*) S = J(\id) S = 0$, and $S^\Gamma$ vanishes on
+$m_i = 1$ matched sectors while obeying $S^\Gamma \ge \frac{1}{2} I$ on their
+orthogonal complement (since $L_{m_i}^\Gamma = F_{m_i}$ and $1 - 1/m_i \ge 1/2$).
+Because $(vv^*)^\Gamma$ preserves this splitting, is positive semidefinite on
+$m_i = 1$ matched sectors, and has operator norm at most $\|v\|^2$, the matrix
+$H := S + t v v^*$ is positive and $\mathrm{PPT}$ for $0 < t \le (2\|v\|^2)^{-1}$
+and satisfies $\Tr[J(C\cE_* - \id) H] = t C_* (C - C_*) < 0$ for all $C < C_*$.
+Thus $\Kppt(\cE) = C_*$.
+\end{proof}
+
+\begin{example}\label{ex:minimal-bound}
+On the minimal space $M_6 \to M_2 \otimes I_3$ with $\sigma = \tau_3$,
+Theorem~\ref{thm:kppt} gives $(\Ksep,\Kppt,\Kcb) = (6,9,9)$.
+With $P_k = L_k/k$, the explicit state (in regrouped retained--noisy order)
+\[
+  \rho = \frac{1}{10}\!\left(P_2 \otimes P_3
+         + \frac{1}{3}(I_4 - P_2) \otimes I_9\right)
+\]
+has partial-transpose eigenvalues $xy/60 + (1 - x/2)/30 \ge 0$ across the
+swap sectors $x, y \in \{\pm 1\}$, so $\rho$ is $\mathrm{PPT}$, yet attains
+likelihood ratio $9 > 6 = \Ksep$ on $P_2 \otimes P_3$ relative to
+$\cE_{*,6}(\rho)$, proving directly that $\rho$ is bound entangled
+\cite{Horodecki1998Bound}.
+\end{example}
+
+%----------------------------------------------------------------------
+\subsection{Non-monotone PPT transitions on partial resets and a fixed model}\label{subsec:partial-reset-ppt}
+%----------------------------------------------------------------------
+
+Let $A \otimes B$ have $\dim A = m$, $\dim B = n$,
+$\cE_*(X) = \Tr_B(X) \otimes \tau_n$, and $T_p := p\id + (1-p)\cE_*$
+($0 < p < 1$), with all correlation tiers referring to the active--reference
+cut $AB : R$.
+Write $k := n\min(m,n) = \Ksep(\cE)$, $c := n^2 = \Kcb(\cE)$, and for
+$\alpha \ge 2$, $y > 1$,
+\begin{equation}\label{eq:def-HR}
+  H_{\alpha,p}(y) := \frac{(1 + p(y-1))^\alpha}{y} + \left(1 - \frac{1}{y}\right)(1-p)^\alpha,
+  \qquad
+  R_{\alpha,p}(y) := \frac{\log H_{\alpha,p}(y)}{(\alpha-1)\log y}.
+\end{equation}
+We first isolate the sharp order-only reset bound at $\alpha \ge 2$.
+
+\begin{lemma}\label{lem:reset-order-cap}
+If states $\rho, \omega$ satisfy $\rho \le y\omega$ ($y > 1$) and
+$\rho_p = (1-p)\omega + p\rho$ ($0 < p < 1$), then for every $\alpha \ge 2$
+and both $\mathbb{D} \in \{\widetilde{D}_\alpha, D_\alpha^{\mathrm{HT}}\}$,
+$\mathbb{D}(\rho_p\|\omega) \le R_{\alpha,p}(y)\,\mathbb{D}(\rho\|\omega)$,
+with equality on commuting pairs supported on likelihoods $\{0, y\}$.
+\end{lemma}
+
+\begin{proof}
+Set $a = 1-p$, $\gamma = \alpha - 1 \ge 1$, so
+$H_{\alpha,p}(y) = a^\alpha + \alpha\int_0^p (a + ty)^\gamma\,dt$.
+For $D_\alpha^{\mathrm{HT}}$, let $Y \in [0,y]$ have call law $\mu_{\rho,\omega}$
+and set $v = (\E Y^\alpha)^{1/\gamma} \le y$; Minkowski's inequality in
+$L_\gamma(Y\,d\mathbb{P})$ yields $\E[Y(a+tY)^\gamma] \le (a+tv)^\gamma$, and
+integrating on $[0,p]$ gives $Q_\alpha^{\mathrm{HT}}(\rho_p|\omega) \le H_{\alpha,p}(v)$.
+For $\widetilde{D}_\alpha$, on $\supp(\omega)$ put $W = \omega^{1/\alpha}$,
+$A = \omega^{-\gamma/(2\alpha)}\rho\,\omega^{-\gamma/(2\alpha)} \le yW$,
+$v = (\Tr A^\alpha)^{1/\gamma} \le y$, and $F(t) = \Tr[A(aW+tA)^\gamma]$.
+Operator convexity of $x^\gamma$ (for $1 \le \gamma \le 2$) and the trapezoid
+divided-difference bound $\gamma(c_i^{\gamma-1} + c_j^{\gamma-1})/2$ with
+H\"older on eigenvector overlaps (for $\gamma \ge 2$) both yield
+$F(t)^{1/\gamma} \le a + tv$, and integrating $\alpha F(t)$ gives
+$\widetilde{Q}_\alpha(\rho_p|\omega) \le H_{\alpha,p}(v)$.
+Strict convexity of $u \mapsto \log H_{\alpha,p}(e^u)$ makes $R_{\alpha,p}(v)$
+strictly increasing on $(1,\infty)$, proving the bound.
+\end{proof}
+
+Operational utility of bound entanglement has long been known for channel
+discrimination \cite{PianiWatrous2009}; our next theorem determines its exact
+order-dependent behavior within partial-reset entropy contraction.
+
+\begin{theorem}\label{thm:partial-reset-transitions}
+Let $T_p = p\id + (1-p)(\Tr_B \otimes \tau_n)$ ($0 < p < 1$) act on
+$M_m \otimes M_n$ with $2 \le m < n$ ($k = mn < n^2 = c$).
+For both $\mathbb{D} \in \{\widetilde{D}_\alpha, D_\alpha^{\mathrm{HT}}\}$:
+\begin{enumerate}
+  \item[\emph{(i)}] \emph{Order-two $\mathrm{PPT}$ collapse.}
+  Despite $\Kppt = \Kcb = n^2$,
+  $\eta_{2,1}(T_p) = \eta_{2,\mathrm{sep}}(T_p) = \eta_{2,\mathrm{PPT}}(T_p)
+  = R_{2,p}(mn) < R_{2,p}(n^2) = \eta_{2,c}(T_p)$.
+  More generally, $\eta_{2,\mathrm{PPT}} = R_{2,p}(\sum_i k_i) = \eta_{2,\mathrm{sep}}$
+  for any direct sum of uniform noisy blocks ($k_i = n_i\min(m_i,n_i)$).
+  \item[\emph{(ii)}] \emph{Strict three-way hierarchy at $\alpha > 2$.}
+  For every $\alpha \ge 2$, $\eta_{\alpha,\mathrm{sep}}(T_p) = R_{\alpha,p}(mn)$
+  and
+  \begin{equation}\label{eq:ppt-upper-gt2}
+    \eta_{\alpha,\mathrm{PPT}}(T_p)
+    \le R_{\alpha,p}\!\left((c^{\alpha-2} k)^{1/(\alpha-1)}\right)
+    < R_{\alpha,p}(c) = \eta_{\alpha,c}(T_p).
+  \end{equation}
+  For every fixed $\alpha > 2$ and $0 < p < 1$, strict separation
+  $\eta_{\alpha,\mathrm{sep}}(T_p) < \eta_{\alpha,\mathrm{PPT}}(T_p)$ holds
+  at $m = 2$ for all sufficiently large $n$ (and explicitly for $(n,p,\alpha)
+  = (5, 1/20, 16)$ with $\eta_{16,\mathrm{sep}} < 3/25 < \eta_{16,\mathrm{PPT}}$,
+  and at $p = 1/2$ for $(n,\alpha) \in \{(17,3), (7,4), (3,11), (3,16)\}$).
+  Moreover, for any faithful $\cE$ with $\Kppt(\cE) > \Ksep(\cE)$,
+  $p\id + (1-p)\cE_*$ satisfies $\eta_{\alpha,\mathrm{sep}} < \eta_{\alpha,\mathrm{PPT}}$
+  for all sufficiently large finite $\alpha$.
+  \item[\emph{(iii)}] \emph{Order-one stationary padding and separable gap.}
+  For every single-block partial reset $p\id + (1-p)(\Tr_B \otimes \sigma_B)$
+  with $m \ge 2$ and faithful $\sigma_B$, $\eta_{1,\mathrm{PPT}} = \eta_{1,c}$.
+  On $M_2 \otimes M_5$ with $\sigma_B = \tau_5$ and $p = 1/20$,
+  $\eta_{1,\mathrm{sep}} < 0.006329 < 0.007022 < \eta_{1,\mathrm{PPT}} = \eta_{1,c}$.
+  \item[\emph{(iv)}] \emph{Fractional-order $\mathrm{PPT}$ advantage.}
+  On $M_2 \otimes M_5$ with $p = 1/20$ and $\alpha = 11/10$,
+  $\eta_{11/10,\mathrm{sep}} < 67/10000 < \eta_{11/10,\mathrm{PPT}}$.
+  For every fixed $1 < \alpha < 17/11$, $\eta_{\alpha,\mathrm{sep}}(T_{p_n})
+  < \eta_{\alpha,\mathrm{PPT}}(T_{p_n})$ holds at $m = 2$, $p_n = n^{-3}$ for
+  all sufficiently large $n$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since $\Ksep(\cE) = mn$, Lemma~\ref{lem:reset-order-cap} gives
+$\eta_{\alpha,\mathrm{sep}}(T_p) = R_{\alpha,p}(mn)$ for all $\alpha \ge 2$,
+attained at $r = 1$ by a maximally entangled state between $A$ and an
+$m$-dimensional subspace of $B$.
+
+\emph{Proof of (i).}
+Write $Q = AR$, $M = \rho_Q$, and $\omega = M \otimes \tau_n$.
+For $\rho \in \mathrm{PPT}_r$ across $AB:R$, applying the CP map
+$Z \mapsto (\Tr Z)I_{AB} - Z^\mathsf{T}$ to $\rho^{\mathsf{T}_{AB}}$ gives
+$\rho \le I_{AB} \otimes \rho_R$.
+Setting $X = (M^{-1/4}\otimes I_B)\rho(M^{-1/4}\otimes I_B)$ on $\supp(M)$,
+\begin{equation}\label{eq:ppt-q2-collapse}
+  \widetilde{Q}_2(\rho|\omega) = n \Tr(X^2)
+  \le n \Tr\!\bigl[M M^{-1/2}(I_A \otimes \rho_R) M^{-1/2}\bigr]
+  = n \Tr\!\bigl[P_{\supp M}(I_A \otimes \rho_R)\bigr] \le mn = k.
+\end{equation}
+For $D_2^{\mathrm{HT}}$, \eqref{eq:inertia-F2} and $2\sinh(u/2) \ge u$ give
+$Q_2^{\mathrm{HT}}(\rho|\omega) \le \widetilde{Q}_2(\rho|\omega) \le k$.
+Since $Q_2(T_p\rho|\omega) - 1 = p^2(Q_2(\rho|\omega) - 1)$ and
+$z \mapsto \log(1+p^2 z)/\log(1+z)$ increases, $\eta_{2,\mathrm{PPT}}(T_p) = R_{2,p}(k)$.
+For direct sums of uniform blocks $\rho = VV^*$ with block rows $V_i$ and
+$Z_i = V_i^* \omega_i^{-1/2} V_i$, \eqref{eq:ppt-q2-collapse} gives
+$\|Z_i\|_2^2 \le p_i k_i$, whence
+$\widetilde{Q}_2 = \|\sum_i Z_i\|_2^2 \le \sum_i k_i$.
+
+\emph{Proof of (ii).}
+For $\rho \in \mathrm{PPT}_r$ and $\alpha \ge 2$, $\rho \le c\omega$ and
+$Q_2 \le k$ imply $Q_\alpha \le c^{\alpha-2} k$ (integrating
+$Y^\alpha \le c^{\alpha-2} Y^2$ for $D_\alpha^{\mathrm{HT}}$, and using
+three-lines interpolation of $\Tr[Y^{\alpha'(1-z/2)}\omega^{z/4} X \omega^{z/4}]$
+with $X = \omega^{-1/2}\rho\omega^{-1/2}$ for $\widetilde{D}_\alpha$).
+Lemma~\ref{lem:reset-order-cap} proves \eqref{eq:ppt-upper-gt2}, while a state
+product on $A$ and maximally entangled across $B:B'$ attains $R_{\alpha,p}(c)$.
+
+For the lower witness, take $R = A'B'$ ($\dim A' = m$, $\dim B' = n$), let
+$P_m, P_n$ be normalized maximally entangled projectors on $AA', BB'$, and set
+\begin{equation}\label{eq:ppt-witness-family}
+  w := \frac{1}{1 + (m+1)n},
+  \qquad
+  \rho := w P_m \otimes P_n + \frac{w}{n(m-1)}(I_{m^2} - P_m) \otimes I_{BB'}.
+\end{equation}
+On swap sign sectors $s_m, s_n \in \{\pm 1\}$, the eigenvalue of
+$\rho^{\mathsf{T}_R}/w$ is $s_m s_n/(mn) + (1 - s_m/m)/(n(m-1)) \ge 0$, so
+$\rho$ is $\mathrm{PPT}$, commutes with $\omega = \cE_{*,r}(\rho)$, and gives
+the exact moments $U_n = 1 + w(n^{2(\alpha-1)} - 1)$ and
+$V_n = 1 + w(H_{\alpha,p}(n^2) - 1)$ in both divergences.
+At $m = 2$, fixed $\alpha > 2$, and $p \in (0,1)$,
+$\log U_n = (2\alpha-3)\log n + O(1)$ and $V_n/U_n \to p^\alpha$, giving
+\[
+  \lim_{n\to\infty} \log n \left[\frac{\log V_n}{\log U_n} - R_{\alpha,p}(2n)\right]
+  = \alpha\log p \left(\frac{1}{2\alpha-3} - \frac{1}{\alpha-1}\right) > 0.
+\]
+Exact rational power comparisons verify $(n,p,\alpha) = (5, 1/20, 16)$
+($H_{16,1/20}(10)^{25} < 10^{45}$ and $V_5^{25} > U_5^3$, giving
+$\eta_{16,\mathrm{sep}} < 3/25 < \eta_{16,\mathrm{PPT}}$)
+and the four listed $p = 1/2$ cases.
+For any faithful $\cE$ with $c' = \Kppt(\cE) > \Ksep(\cE) = k'$, the dual
+$\mathrm{PPT}$ state from Theorem~\ref{thm:kppt} has
+$\|\omega^{-1/2}\rho\omega^{-1/2}\|_\infty = c'$, so its ratio converges as
+$\alpha \to \infty$ to $\log(1-p+pc')/\log c' > \log(1-p+pk')/\log k'$.
+
+\emph{Proof of (iii).}
+For $\cE_* = \id_M \otimes \cE_{*,B}$ ($\dim M = m \ge 2$,
+$\cE_{*,B}(X) = \sigma_B \Tr X$), $\eta_{1,c}$ equals that of the primitive
+reset on $B$.
+Given any test state $\xi$ on $BS$ with $\nu = \sigma_B \otimes \xi_S$
+(compressed to $\supp\xi_S$), append an $m$-dimensional register $R_M$ and
+define the stationary-padded state on $(MR_M)(BS)$:
+\begin{equation}\label{eq:stationary-padding}
+  \rho_{\mathrm{pad}}
+  := w_{\mathrm{pad}} P_m \otimes \xi
+     + (1 - w_{\mathrm{pad}})\frac{I_{m^2} - P_m}{m^2 - 1} \otimes \nu,
+  \qquad w_{\mathrm{pad}} := \frac{\lambda_{\min}(\nu)}{m + 1 + \lambda_{\min}(\nu)}.
+\end{equation}
+Since $\|P_m^{\mathsf{T}_{R_M}}\|_\infty = 1/m$ and $\|\xi^{\mathsf{T}_S}\|_\infty \le 1$,
+the partial transpose of the first term on $R_M S$ has norm at most
+$w_{\mathrm{pad}}/m$, dominated by the second term's partial transpose
+$\ge (1 - w_{\mathrm{pad}})\lambda_{\min}(\nu)I/[m(m+1)] = (w_{\mathrm{pad}}/m)I$.
+Hence $\rho_{\mathrm{pad}}$ is $\mathrm{PPT}$ across $(M \otimes B) : (R_M S)$.
+Direct-sum additivity of $D$ cancels the common weight $w_{\mathrm{pad}}$
+between input and output, yielding $\eta_{1,\mathrm{PPT}} = \eta_{1,c}$.
+
+For the separable upper bound at $\alpha = 1$, integrating the call
+representation $\D{\rho}{\omega} = \int f(y)\,d\mu_{\rho,\omega}(y)$
+($f(y) = y\log y - y + 1$) with increasing curvature ratio
+$p^2 y/(1-p+py)$ gives
+$\D{(1-p)\omega + p\rho}{\omega}/\D{\rho}{\omega} \le f(1 - p + pC)/f(C)$
+whenever $\rho \le C\omega$.
+At $M_2 \otimes M_5$, $p = 1/20$, separable inputs obey $\rho \le 10\omega$,
+so $\eta_{1,\mathrm{sep}} \le f(29/20)/f(10) < 0.006329$.
+Evaluating the tracial $\mathrm{PPT}$ witness \eqref{eq:ppt-witness-family}
+($w = 1/16$, giving
+$\rho = \frac{1}{16} P_2 \otimes P_5 + \frac{15}{16}\frac{I-P_2}{3}\otimes\frac{I_{25}}{25}$)
+yields contraction ratio
+$[(11/5)\log(11/5) + 24(19/20)\log(19/20)]/(25\log 25) \approx 0.00702256 > 0.007022$.
+
+\emph{Proof of (iv).}
+For $1 < q < 2$ and $\rho \le C\omega$, set $a_q(C,p) := f_q(1+p(C-1))/f_q(C)$
+and $U_q(C,p) := G_C(a_q(C,p))$.
+The increasing curvature ratio $p^2[(1-p+px)/x]^{q-2}$ gives the HT bound
+$U_q(C,p)$, while operator antitonicity of $x^{q-2}$ applied to the
+trace-power Hessian $H(t)$ of $\Tr(\omega^{1/q} + tA)^q$ gives the same
+sandwiched bound $U_q(C,p)$.
+At $M_2 \otimes M_5$, $p = 1/20$, $q = 11/10$, rational root bounds verify
+$U_{11/10}(10,1/20) < 67/10000 < \log Q_{\mathrm{out}}/\log Q_{\mathrm{in}}$
+on \eqref{eq:ppt-witness-family} ($w = 1/16$); at $m = 2$, $p_n = n^{-3}$,
+comparing $U_q(2n, p_n) \sim q p_n^2 n/\log n$ against
+\eqref{eq:ppt-witness-family} ($w_n = (3n+1)^{-1}$) proves strict separation
+for every fixed $1 < q < 17/11$ at large $n$.
+\end{proof}
+
+Note that in Theorem~\ref{thm:partial-reset-transitions}(iii), the
+$\mathrm{PPT}$ condition holds across the active--reference cut
+$(M_m \otimes M_n) : R$ (where $M_m$ is the retained subsystem inside $A$),
+without requiring $\mathrm{PPT}$ across the distinct cut $M_n : (M_m \otimes R)$;
+this explains why $\eta_{1,\mathrm{PPT}} = \eta_{1,c}$ on partial resets
+coexists smoothly with strict $\mathrm{NPT}$ advantage for primitive resets.
+Table~\ref{tab:fixed-m2m5} displays all four regimes of
+Theorem~\ref{thm:partial-reset-transitions} on the \emph{single fixed channel}
+$T_{1/20}$ on $M_2 \otimes M_5$, and Figure~\ref{fig:tier-transitions}
+illustrates both the classical matrix-amplification gap of
+Section~\ref{sec:cone-geometry} and the $\alpha \ge 2$ partial-reset
+transition.
+
+\begin{table}[t]
+\centering
+\caption{Disappearance and reappearance of $\mathrm{PPT}$ bound-entanglement
+advantage on the single fixed tracial partial reset $T_{1/20}$ on
+$M_2 \otimes M_5$ ($\Ksep = 10$, $\Kppt = \Kcb = 25$; witness
+\eqref{eq:ppt-witness-family} with $w = 1/16$).}
+\label{tab:fixed-m2m5}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+$\alpha$ & Hierarchy on $M_2 \otimes M_5$, $p = 1/20$ & Bounds ($\mathrm{sep}$ vs.\ $\mathrm{PPT}$ vs.\ $\mathrm{all}$) \\
+\midrule
+$1$ & $\eta_{\mathrm{sep}} < \eta_{\mathrm{PPT}} = \eta_c$ & $\eta_{\mathrm{sep}} < 0.006329 < 0.007022 < \eta_{\mathrm{PPT}} = \eta_c$ \\
+$11/10$ & $\eta_{\mathrm{sep}} < \eta_{\mathrm{PPT}} \le \eta_c$ & $\eta_{\mathrm{sep}} < 67/10000 < \eta_{\mathrm{PPT}}$ \\
+$2$ & $\eta_{\mathrm{sep}} = \eta_{\mathrm{PPT}} < \eta_c$ & $R_{2,p}(10) < R_{2,p}(25)$ \\
+$16$ & $\eta_{\mathrm{sep}} < \eta_{\mathrm{PPT}} < \eta_c$ & $\eta_{\mathrm{sep}} < 3/25 < \eta_{\mathrm{PPT}} \le R_{16,p}((2\cdot5^{29})^{1/15}) < \eta_c$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/tier_transitions.pdf}
+  \caption{(a)~Classical matrix amplification on the six-state hexagon kernel
+  $W_{1/2}$ (Theorem~\ref{thm:classical-hexagon}): the qubit-reference witness
+  $J_\alpha(1/2)$ strictly exceeds the scalar coefficient
+  $\eta_{\alpha,1}(W_{1/2})$ across fractional and integer orders (marked
+  points indicate verified rational gaps at $\alpha = 8/5, 7/4, 2, 3, 4, 5$).
+  (b)~Bound-entanglement transition for the tracial partial reset $T_{1/2}$ on
+  $M_2 \otimes M_7$ ($k = 14$, $c = 49$,
+  Theorem~\ref{thm:partial-reset-transitions}): at $\alpha = 2$,
+  $\eta_{2,\mathrm{PPT}}$ collapses to $\eta_{2,\mathrm{sep}} = R_{2,1/2}(14)$,
+  while the explicit $\mathrm{PPT}$ witness \eqref{eq:ppt-witness-family}
+  crosses strictly above the separable curve at $\alpha \approx 3.95$
+  (providing an upper bound on the $\mathrm{PPT}$ transition order, verified
+  rationally at $\alpha = 4$) and remains strictly below the $\mathrm{PPT}$
+  upper bound \eqref{eq:ppt-upper-gt2} and complete curve $R_{\alpha,1/2}(49)$.}
+  \label{fig:tier-transitions}
+\end{figure}
+
+%======================================================================
+\section{Reference Optimization and the Exact \texorpdfstring{$s^{4/3}$}{s\textasciicircum(4/3)} Law}\label{sec:opt-ref}
+%======================================================================
+
+This section develops our third main line and proves
+Theorem~\ref{thm:intro-opt-ref}.
+The optimized sandwiched R\'enyi divergence $D_\alpha^\uparrow$ is closely
+tied to operator-valued Schatten norms and conditional R\'enyi entropies
+\cite{FawziEtAl2026}.
+Here we determine its exact tier-restricted contraction rate on unital qubits
+at order two and identify the boundary-reference mechanism separating it from
+fixed-reference contraction.
+
+For a primitive fixed point $\sigma > 0$ on $M_d$ ($d \ge 2$), finite
+$\alpha > 1$, and $a := (\alpha-1)/\alpha$, write
+\begin{equation}\label{eq:def-F-Qopt}
+  F_\alpha(\rho, B)
+  := \Tr\!\left[\bigl((\sigma \otimes B)^{-a/2} \rho\, (\sigma \otimes B)^{-a/2}\bigr)^\alpha\right],
+  \qquad
+  Q_\alpha^\uparrow(\rho)
+  := \inf_{B > 0,\ \Tr B = 1} F_\alpha(\rho, B),
+\end{equation}
+and $D_\alpha^\uparrow(\rho) = (\alpha-1)^{-1}\log Q_\alpha^\uparrow(\rho)$.
+Operator convexity of $B \mapsto B^{-a}$ restricts optimization to
+$\supp(\rho_R)$, where $F_\alpha(\rho, B)$ is convex in $B$ and diverges at
+the boundary, so every optimizer $B$ is strictly positive on $\supp(\rho_R)$.
+Around any fixed faithful product $\omega = \sigma \otimes M$, the
+$(-1)$-homogeneity of \eqref{eq:sand-hessian-kernel} makes the cross term
+between a centered perturbation $\Delta$ ($\Tr_A \Delta = 0$) and
+$\sigma \otimes (B - M)$ vanish, so $D_\alpha^\uparrow(\omega + \varepsilon\Delta)$
+and $\Dsand{\alpha}{\omega+\varepsilon\Delta}{\omega}$ share the same local
+quadratic expansion.
+The new separable slowdown below is therefore driven strictly by references
+approaching the rank-deficient boundary of the state simplex.
+
+%----------------------------------------------------------------------
+\subsection{Boundary-reference mechanism and universal lower bound}\label{subsec:opt-sep-lb}
+%----------------------------------------------------------------------
+
+\begin{theorem}\label{thm:opt-sep-lb}
+For every $d \ge 2$, faithful $\sigma \in \cS(M_d)$, retention $0 < p < 1$,
+and finite $\alpha > 1$, the primitive reset $\Phi_{p,\sigma}$ obeys
+\begin{equation}\label{eq:opt-sep-lb}
+  \eta_{\alpha,\mathrm{sep},2}^\uparrow(\Phi_{p,\sigma})
+  \ge p^{2\alpha/(2\alpha - 1)}.
+\end{equation}
+Since $\eta_{\alpha,1}^\uparrow(\Phi_{p,\sigma}) = O(p^2)$ as
+$p \downarrow 0$ and $2\alpha/(2\alpha-1) < 2$, strict separable slowdown
+occurs for all sufficiently small $p > 0$ at every faithful $\sigma$ and finite
+$\alpha > 1$.
+\end{theorem}
+
+\begin{proof}
+Pick distinct eigenvectors $|i\rangle, |j\rangle$ of $\sigma$, put
+$H = |i\rangle\langle j| + |j\rangle\langle i|$, and for $0 < u < 1$ set
+$|\psi_\pm\rangle = \sqrt{1-u}\,|0\rangle \pm \sqrt{u}\,|1\rangle$ and
+\begin{equation}\label{eq:opt-sep-family}
+  \rho_u := \frac{1}{2}\sigma^{1/2}(I + H)\sigma^{1/2} \otimes |\psi_+\rangle\langle\psi_+|
+            + \frac{1}{2}\sigma^{1/2}(I - H)\sigma^{1/2} \otimes |\psi_-\rangle\langle\psi_-|.
+\end{equation}
+Symmetry under flipping the sign of $|i\rangle$ paired with $\diag(1,-1)$ on
+$R$ reduces $B$ to $\diag(1-z, z)$ by convexity.
+Setting $S = \sigma^{1/\alpha}$, $T = \sigma^{1/(2\alpha)} H \sigma^{1/(2\alpha)}$,
+$x = (1-u)(1-z)^{-a}$, and $y = u z^{-a}$, the sandwiched matrix of
+$\Phi_{p,\sigma,2}(\rho_u)$ has two coupled $2 \times 2$ blocks with diagonals
+$(x s_i, y s_j)$ and $(x s_j, y s_i)$ and off-diagonal $p\sqrt{xy}\,|T_{ij}|$.
+Expanding the larger eigenvalues as $x \to 1$, $y \to 0$ with
+$\beta := |T_{ij}|^2(s_i^{\alpha-2} + s_j^{\alpha-2}) > 0$ yields
+\[
+  F_\alpha\bigl(\Phi_{p,\sigma,2}(\rho_u), \diag(1-z,z)\bigr)
+  = 1 + \alpha\bigl(a z + p^2 \beta u z^{-a}\bigr) + o(z + u z^{-a}).
+\]
+The minimizing scale $z \asymp (p^2 u)^{1/(1+a)}$ (forced by
+$F_\alpha \ge x^\alpha + y^\alpha$) gives
+$Q_\alpha^\uparrow(\Phi_{p,\sigma,2}\rho_u)
+= 1 + \alpha(1+a)(p^2 \beta)^{1/(1+a)} u^{1/(1+a)} + o(u^{1/(1+a)})$.
+Dividing the output logarithm by the $p = 1$ input logarithm and letting
+$u \downarrow 0$ yields $(p^2)^{1/(1+a)} = p^{2\alpha/(2\alpha-1)}$.
+At $r = 1$, positive definiteness of the Hessian at $\sigma$ and compactness
+give $\eta_{\alpha,1}^\uparrow = O(p^2)$.
+\end{proof}
+
+For $\sigma = \tau_2$, a basis change turns \eqref{eq:opt-sep-family} into the
+classical--quantum state
+$\rho_u = \frac{1}{2}|0\rangle\langle 0|\otimes|\psi_+\rangle\langle\psi_+|
++ \frac{1}{2}|1\rangle\langle 1|\otimes|\psi_-\rangle\langle\psi_-|$, showing
+that optimized-reference slowdown occurs already on a uniform two-state
+classical reset (entirely consistent with Theorem~\ref{thm:classical-m4-m5}(i),
+which governs the fixed-reference functional).
+Rational choices $k = 2q-1$, $p = 2^{-k}$, $u = (1+64^k)^{-1}$ give explicit
+finite separations at $q = 2, 3, 4$ (e.g.\ at $q = 2, p = 1/8$: ratio $> 1/20$
+versus scalar upper bound $< 3/128$).
+
+%----------------------------------------------------------------------
+\subsection{Exact unital qubit order-two theorem}\label{subsec:opt-qubit-o2}
+%----------------------------------------------------------------------
+
+At $\alpha = 2$, the boundary exponent $2\alpha/(2\alpha-1) = 4/3$ is exact
+across all separable and $\mathrm{PPT}$ inputs for every unital qubit channel.
+
+\begin{lemma}\label{lem:trace-ineq}
+Let $A > 0$ and $B_j = B_j^*$ ($j = 1,\dots,m$) satisfy
+$\sum_j K_j^2 \le I$ where $K_j := A^{-1/2} B_j A^{-1/2}$.
+Put $W := \sum_j B_j^2$, $H := (A^2 + W)^{1/2}$, $F := \Tr H^2$, and
+$v := \Tr(W)/F$.
+Then
+\begin{equation}\label{eq:core-trace-ineq}
+  \frac{\Tr(AH)}{F} \ge 1 - \frac{3}{4} v + \frac{9}{32} v^2 \ge e^{-3v/4}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Stacking $\mathcal{B} = (B_j)$ and setting $D_t = (A^2 + tI)^{-1}$, the
+square-root integral $\sqrt{x} = \pi^{-1}\int_0^\infty t^{-1/2} x/(x+t)\,dt$
+and the Woodbury resolvent identity yield
+\[
+  \Tr[A(H - A)]
+  = \frac{1}{\pi}\int_0^\infty \sqrt{t}\,
+    \Tr\!\bigl[A D_t \mathcal{B}^*(I + \mathcal{B} D_t \mathcal{B}^*)^{-1} \mathcal{B} D_t\bigr]\,dt.
+\]
+Using $A D_t \le (2\sqrt{t})^{-1} I$ and $\mathcal{K}\mathcal{K}^* \le I$
+gives $\mathcal{B} D_t \mathcal{B}^* \le \diag(A,\dots,A)/(2\sqrt{t})$.
+Inverting and substituting $\sqrt{t} = a_i u$ in the eigenbasis of $A$
+yields $\Tr[A(H - A)] \ge \sum_{j,i,l} |(B_j)_{il}|^2 I(a_l/a_i)$ with
+$I(r) := \frac{2}{\pi}\int_0^\infty \frac{u^2}{(1+u^2)^2}\frac{2u}{2u+r}\,du$.
+Putting $x = (r + r^{-1})/2$ and pairing $u \in (0, 1/2)$ with $(4u)^{-1}$
+gives
+\begin{align*}
+  \frac{I(r) + I(r^{-1})}{2} &= \frac{1}{4} + d(x), \\
+  d(x) &:= \frac{2}{\pi}\int_{1/2}^\infty
+           \left(\frac{u^2}{(1+u^2)^2} - \frac{4}{(1+16u^2)^2}\right)
+           \frac{u - 1/(4u)}{2(x + u + 1/(4u))}\,du.
+\end{align*}
+Since the integrand bracket is nonnegative on $[1/2,\infty)$, $d(x)$ is
+decreasing and convex while $(x+1)d(x)$ increases.
+For $V = \Tr W > 0$, the symmetric weights $|(B_j)_{il}|^2/V$ give
+$\sum_{j,i,l} \frac{|(B_j)_{il}|^2}{V} x_{il} \le \Tr(A^2)/V$, so Jensen and
+both monotonicities bound the weighted mean of $d(x_{il})$ below by
+$d(\Tr(A^2)/V) \ge 2 d(1) v$.
+Partial fractions evaluate
+$I(1) = \frac{14}{25} - \frac{10 + 4\log 2}{25\pi} > \frac{25}{64}$, so
+$2 d(1) > 9/32$, yielding
+$\Tr(AH) \ge \Tr(A^2) + \frac{1}{4} V + \frac{9}{32} V^2/F
+= F(1 - \frac{3}{4}v + \frac{9}{32}v^2) \ge F e^{-3v/4}$.
+\end{proof}
+
+\begin{theorem}\label{thm:opt-qubit}
+Let $\Phi_* : M_2 \to M_2$ be any unital qubit channel with largest Bloch
+singular value $s \in [0,1]$.
+Then
+\begin{equation}\label{eq:opt-qubit-exact}
+  \eta_{2,1}^\uparrow(\Phi_*) = \eta_{2,\mathrm{QC}}^\uparrow(\Phi_*)
+  = \frac{\log(1 + s^2)}{\log 2},
+  \qquad
+  \eta_{2,\mathrm{sep},2}^\uparrow(\Phi_*) = \eta_{2,\mathrm{sep}}^\uparrow(\Phi_*)
+  = \eta_{2,\mathrm{PPT}}^\uparrow(\Phi_*) = s^{4/3},
+\end{equation}
+with strict separation $\log(1+s^2)/\log 2 < s^{4/3}$ for all $0 < s < 1$.
+For qubit depolarization $\Phi_{1/2,\tau_2}$, the maximally entangled Bell
+state yields
+$\log(5/4)/\log 2 < 2^{-4/3} < 2/5 < \log(7/4)/\log 4 \le \eta_{2,c}^\uparrow(\Phi_{1/2,\tau_2})$.
+\end{theorem}
+
+\begin{proof}
+The $r = 1$ and $\mathrm{QC}$ formula follows from Theorem~\ref{thm:qubit-o2}(ii)
+and Proposition~\ref{prop:qc-equality}; differentiating $x^{-2/3}\log(1+x)$ on
+$(0,1]$ (with $\log 2 < 3/4$) yields $\log(1+s^2)/\log 2 < s^{4/3}$ for
+$0 < s < 1$.
+
+For the $\mathrm{PPT}$ upper bound, let $\rho \in \mathrm{PPT}_r$ (compressed
+to $\supp\rho_R$) with optimal reference $B > 0$ and $F = Q_2^\uparrow(\rho)$.
+Write
+$X = (I_2 \otimes B^{-1/4})(2\rho)(I_2 \otimes B^{-1/4})
+= I_2 \otimes A + \sum_{j=1}^3 \sigma_j \otimes B_j$
+($A = B^{-1/4}\rho_R B^{-1/4} > 0$).
+The $\mathrm{PPT}$ reduction bound $0 \le X \le 2 I_2 \otimes A$ gives
+$\sum_{j=1}^3 K_j^2 \le I$ ($K_j = A^{-1/2} B_j A^{-1/2}$).
+First-order stationarity in $B$ gives $A^2 + \sum_{j=1}^3 B_j^2 = F B$, so
+$H = F^{1/2} B^{1/2}$ and $\Tr(AH) = F^{1/2}\Tr(A B^{1/2}) = F^{1/2}$.
+Putting $G(\rho) := \frac{1}{2}\log F = -\log(\Tr(AH)/F)$,
+Lemma~\ref{lem:trace-ineq} yields $G(\rho) \le \frac{3}{4} v$
+($v = \Tr W/F$).
+For a depolarizing step $\Phi_{e^{-h},\tau_2}$ ($h \ge 0$), testing the same
+$B$ on the output gives
+\[
+  G(\Phi_{e^{-h},\tau_2,r}\rho)
+  \le G(\rho) + \frac{1}{2}\log\bigl(1 - (1 - e^{-2h})v\bigr)
+  \le \left[1 - \frac{2}{3}(1 - e^{-2h})\right] G(\rho).
+\]
+Since depolarization preserves $\mathrm{PPT}$, iterating $h = t/n$ and taking
+$n \to \infty$ yields $D_2^\uparrow(\Phi_{s,\tau_2,r}\rho) \le s^{4/3} D_2^\uparrow(\rho)$.
+For any unital qubit channel with Bloch matrix $T$ ($\|T\|_{2\to 2} = s$),
+the output quadratic moment at every trial $B$ is bounded by that of
+$\Phi_{s,\tau_2}$, giving $\eta_{2,\mathrm{PPT}}^\uparrow(\Phi_*) \le s^{4/3}$.
+Aligning \eqref{eq:opt-sep-family} with a top right singular axis of $T$
+matches $s^{4/3}$ as $u \downarrow 0$.
+At $p = 1/2$, paired Weyl symmetry fixes $B = \tau_2$ for the Bell state,
+giving $\log(7/4)/\log 4 > 2/5 > 2^{-4/3}$ via $(7/4)^5 > 16$ and $(2/5)^3 > 1/16$.
+\end{proof}
+
+Table~\ref{tab:fixed-vs-opt} contrasts fixed and optimized order-two
+contraction on qubit depolarization at $p = 1/2$, and
+Figure~\ref{fig:pauli-and-opt} plots the three-tier curves across $p \in [0,1]$
+together with the anisotropic Pauli MLSI phase diagram of Section~\ref{sec:continuous-time}.
+
+\begin{table}[t]
+\centering
+\caption{Fixed-reference ($\widetilde{D}_2$) versus optimized-reference
+($D_2^\uparrow$) order-two contraction on qubit depolarization $\Phi_{1/2,\tau_2}$
+(Theorems~\ref{thm:qubit-o2} and~\ref{thm:opt-qubit}).}
+\label{tab:fixed-vs-opt}
+\footnotesize
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Input correlation tier & Fixed reference $\widetilde{D}_2$ & Optimized reference $D_2^\uparrow$ \\
+\midrule
+Ancilla-free ($r = 1$) / $\mathrm{QC}$ & $\log(5/4)/\log 2 \approx 0.321928$ & $\log(5/4)/\log 2 \approx 0.321928$ \\
+Separable / $\mathrm{PPT}$ & $\log(5/4)/\log 2 \approx 0.321928$ & $2^{-4/3} \approx 0.396850$ \\
+Unrestricted ($\mathrm{all}$) & $\log(7/4)/\log 4 \approx 0.403677$ & $\ge \log(7/4)/\log 4 \approx 0.403677$ (exact open) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/pauli_and_opt.pdf}
+  \caption{(a)~Anisotropic Pauli MLSI phase diagram for $\cL_c$
+  (Theorem~\ref{thm:aniso-pauli}): the single-system constant
+  $g(c) = \min\{2(1+c), 4\}$ (dashed) agrees with the Bell-diagonal/separable
+  MLSI constant (solid) on $[0, 1/2]$ and for $c \ge c_{\mathrm{Bell}} \approx 1.1605$,
+  drops strictly below $g(c)$ on $(1/2, c_{\mathrm{Bell}})$, and agrees with
+  the complete constant $\alpha_c(\cL_c) = 4$ in the shaded regime
+  $c \ge c_{\mathrm{pt}} \approx 1.22284$.
+  (b)~Optimized-reference order-two contraction for qubit depolarization
+  $\Phi_{p,\tau_2}$ (Theorem~\ref{thm:opt-qubit}): the exact separable and
+  $\mathrm{PPT}$ law $p^{4/3}$ lies strictly above the ancilla-free/$\mathrm{QC}$
+  curve $\log(1+p^2)/\log 2$ across all $0 < p < 1$, while for $p > 0.463$ the
+  Bell-state $\mathrm{NPT}$ curve $\log(1+3p^2)/\log 4$ rises strictly above
+  $p^{4/3}$ (producing the marked three-tier separation at $p = 1/2$).}
+  \label{fig:pauli-and-opt}
+\end{figure}
+
+%----------------------------------------------------------------------
+\subsection{General PPT caps, endpoint restoration, and higher-order comparison}\label{subsec:opt-general-infty}
+%----------------------------------------------------------------------
+
+\begin{theorem}\label{thm:opt-ppt-infty}
+Let $\Phi_{p,\sigma}$ ($0 < p < 1$) be a primitive reset on $M_d$ ($d \ge 2$)
+with faithful $\sigma$, $C = \lambda_{\min}(\sigma)^{-1}$, and
+$\Kcb = \Tr(\sigma^{-1})$.
+\begin{enumerate}
+  \item[\emph{(i)}] \emph{General $\mathrm{PPT}$ cap for $q \ge 2$.}
+  For every real $q \ge 2$,
+  \begin{equation}\label{eq:opt-ppt-general}
+    \eta_{q,\mathrm{sep}}^\uparrow(\Phi_{p,\sigma})
+    \le \eta_{q,\mathrm{PPT}}^\uparrow(\Phi_{p,\sigma})
+    \le 1 - \frac{1}{q} + \frac{1}{q} R_{q,p}\bigl(C^{1/q}\bigr).
+  \end{equation}
+  For $\sigma = \tau_d$, the maximally entangled state attains $R_{q,p}(d^2)$,
+  strictly exceeding \eqref{eq:opt-ppt-general} whenever
+  $d^{1/q} > ((1-p)^q + q(1-p))/(p^{q/2} - p^q)$ (e.g.\ $p = 1/2$,
+  $d \ge \lceil 3^q \rceil$, or $d = 4$, $p = 9/10$ at $q = 2$).
+  For general primitive channels with KMS factor $k$ at $q = 2$,
+  $\eta_{2,\mathrm{PPT}}^\uparrow(\Phi_*) \le 1 + \log[k^2 + (1-k^2)/\sqrt{C}]/\log C$.
+  \item[\emph{(ii)}] \emph{Order-two qutrit $\mathrm{NPT}$ separation.}
+  For $\Phi_{p,\tau_d}$ with $d \in \{2,3,4\}$ and $1/2 \le p \le 1$,
+  $\eta_{2,\mathrm{PPT}}^\uparrow(\Phi_{p,\tau_d}) \le \log[(1-w)d + w\sqrt{d}]/\log d$
+  with $w = \frac{4}{3}(1-p^2)$; at $d = 3$, this gives strict $\mathrm{NPT}$
+  advantage for all $1/2 < p < 1$.
+  \item[\emph{(iii)}] \emph{Endpoint $\alpha = \infty$ restoration.}
+  At $D_\infty^\uparrow(\rho) = \log\min\{\Tr B : B \ge 0,\ \rho \le \sigma \otimes B\}$,
+  \begin{equation}\label{eq:opt-max-exact}
+    \begin{aligned}
+      \eta_{\infty,1}^\uparrow(\Phi_{p,\sigma})
+      = \eta_{\infty,\mathrm{sep}}^\uparrow(\Phi_{p,\sigma})
+      &= \eta_{\infty,\mathrm{PPT}}^\uparrow(\Phi_{p,\sigma})
+      = \frac{\log(1 + p(C-1))}{\log C} \\
+      &< \frac{\log(1 + p(\Kcb-1))}{\log \Kcb}
+      = \eta_{\infty,c}^\uparrow(\Phi_{p,\sigma}).
+    \end{aligned}
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (i), let $\tau > 0$ optimize $Q = Q_q^\uparrow(\rho)$ on $\supp(\rho_R)$,
+and put $\beta = (q-1)/q$, $\omega = \sigma \otimes \tau$,
+$X = \omega^{-\beta/2}\rho\,\omega^{-\beta/2}$,
+$Y = \omega^{-\beta/2}(\sigma\otimes\rho_R)\omega^{-\beta/2}$, and
+$B = \Tr Y^q$.
+First-order stationarity yields $\Tr_A(X^q) = Q\tau$, and operator concavity
+of $x^{1/q}$ gives $Y \le Q^{1/q}\omega^{1/q}$, whence $1 \le B \le Q^{1-1/q}$,
+while $\tau = \rho_R$ gives $Q \le C^{q-1}$ for $\mathrm{PPT}$ states.
+Applying the integration proof of Lemma~\ref{lem:reset-order-cap} to
+$U = B^{-1/q} X$, $W = B^{-1/q} Y$ (using $\Tr(X Y^{q-1}) = B$) yields
+$\Tr((1-p)Y + pX)^q \le B\,H_{q,p}((Q/B)^{1/(q-1)})$; maximizing over
+$B \le Q^{1-1/q}$ and $Q \le C^{q-1}$ proves \eqref{eq:opt-ppt-general}.
+For general primitive channels at $q = 2$, splitting $X$ into
+$PX = \sqrt{\sigma}\otimes Y$ ($\|PX\|_2^2 \le \sqrt{Q}$) and $(I-P)X$ gives
+$Q_2^\uparrow(\Phi_{*,r}\rho) \le k^2 Q + (1-k^2)\sqrt{Q}$.
+For (ii), expanding $X = I_d \otimes A + \sum_j H_j \otimes B_j$ ($k = d-1 \le 3$)
+yields $\sum_j K_j^2 \le kI$ and replaces $I(r)$ in Lemma~\ref{lem:trace-ineq}
+by $I_k(r) = \frac{2}{\pi}\int_0^\infty \frac{u^2}{(1+u^2)^2}\frac{2u}{2u+kr}\,du$,
+which obeys $[I_k(r) + I_k(r^{-1})]/2 \ge 1/4$ whenever $k^2 \le 12$ ($d \le 4$),
+giving $v \ge \frac{4}{3}(1 - F^{-1/2})$ and strict concavity of
+$1 + 8p^2 - [(1-w)3 + w\sqrt{3}]^2 > 0$ on $1/2 < p < 1$ at $d = 3$.
+For (iii), $p\rho + (1-p)\sigma\otimes\rho_R \le \sigma\otimes B$ rearranges to
+$\rho \le \sigma\otimes[(B - (1-p)\rho_R)/p]$, giving the exact identity
+$m(\Phi_{p,\sigma,r}\rho) = 1 + p(m(\rho) - 1)$ for
+$m(\rho) = \min\{\Tr B : B \ge 0,\ \rho \le \sigma\otimes B\}$, which is
+maximized at $C$ over $\mathrm{PPT}$ inputs and at $\Kcb$ over unrestricted
+inputs.
+\end{proof}
+
+\begin{remark}\label{rem:opt-pure-power-false}
+Unlike at $\alpha = 2$, the boundary-reference exponent $p^{2\alpha/(2\alpha-1)}$
+of Theorem~\ref{thm:opt-sep-lb} does \emph{not} equal
+$\eta_{\alpha,\mathrm{PPT}}^\uparrow(\Phi_{p,\tau_2})$ for all $\alpha > 1$
+and $p \in (0,1)$.
+Already at $p = 1/2$ and $\alpha = 6$, the single-qubit pure input
+$\rho = |0\rangle\langle 0|$ has output $\diag(3/4, 1/4)$ and ratio
+\[
+  \frac{\Dsand{6}{\Phi_{1/2,\tau_2}(|0\rangle\langle 0|)}{\tau_2}}
+       {\Dsand{6}{|0\rangle\langle 0|}{\tau_2}}
+  = \frac{\log(365/64)}{5\log 2}
+  \approx 0.5023505
+  > \frac{1}{2}
+  > 2^{-12/11}
+  \approx 0.4694655
+\]
+(verified rationally by $(365/64)^2 = 133225/4096 > 32$ and $2^{12/11} > 2$).
+Thus at general $\alpha > 1$ one always has
+$\eta_{\alpha,\mathrm{PPT}}^\uparrow(\Phi_{p,\tau_2})
+\ge \max\{\eta_{\alpha,1}^\uparrow(\Phi_{p,\tau_2}),\, p^{2\alpha/(2\alpha-1)}\}$,
+reflecting a competition between bulk single-system inputs and boundary
+reference optimization.
+\end{remark}
+
+%======================================================================
+\section{Continuous-Time Implications: MLSI Collapse, Pauli Phases, and Hypercontractivity}\label{sec:continuous-time}
+%======================================================================
+
+In this section we prove Theorem~\ref{thm:intro-ct}, establishing the
+separable-tier refinements for continuous-time MLSI collapse, anisotropic
+Pauli semigroups, and strong conditional hypercontractivity.
+
+%----------------------------------------------------------------------
+\subsection{Separable-tier attribution of MLSI collapse}\label{subsec:mlsi-collapse}
+%----------------------------------------------------------------------
+
+Let $T_t = e^{-t\cL}$ be a compatible QMS with faithful invariant $\cE$ and
+forward generator $\cG_* = -\cL_*$.
+For faithful invariant $\omega$, let
+$\mathcal{B}_\omega(A) = \int_0^\infty (\omega+uI)^{-1} A (\omega+uI)^{-1}\,du$,
+$H_\omega(A) = \Tr[A^* \mathcal{B}_\omega(A)]$, and
+$Q_\omega(A) = -\Re\Tr[(\cG_* A)^* \mathcal{B}_\omega(A)]$, with single-system
+BKM gap $\lBKM(\cL) = \inf_{\omega, A \in \ker\cE_*} Q_\omega(A)/H_\omega(A)$
+and GNS gap $\lGNS(\cL) = \inf_{W \in \ker\cE} -\Re\Tr[\omega W^* \cG(W)]/\Tr[\omega W^* W]$.
+Gao and Guo \cite{GaoGuo2026BKM} showed that complete BKM coercivity equals
+$\lGNS(\cL)$ (already at qubit ancilla dimension) and gave examples with
+$\alpha(\cL) > 0 = \alpha_c(\cL)$; Liu, Wan, and Wu
+\cite[Theorem~5.2]{LiuWanWu2026} directly proved that a zero GNS-dissipation
+direction forces $\alpha_c(\cL) = 0$ on a qubit ancilla without requiring KMS
+symmetry.
+Because small perturbations of faithful product states lie inside the
+separable cone (Lemma~\ref{lem:local-sep}), this collapse belongs to the
+separable tier; the proposition below makes the explicit separable sequence
+and a concrete driven-damping model self-contained.
+
+\begin{proposition}\label{prop:mlsi-collapse}
+Let $T_t = e^{-t\cL}$ be a compatible QMS with faithful $\cE : M_D \to \cN$.
+\begin{enumerate}
+  \item[\emph{(i)}] One has $\alpha(\cL) \ge \lBKM(\cL)/(2 K_1(\cE))$, and
+  whenever $\lGNS(\cL) = 0$, an explicit sequence of separable states on
+  $M_D \otimes M_2$ yields $\alpha_{\mathrm{sep},2}(\cL) = \alpha_c(\cL) = 0$.
+  \item[\emph{(ii)}] For driven qubit amplitude damping,
+  $\cG_*(\rho) = -i[X/2, \rho] + V\rho V^* - \frac{1}{2}\{V^* V, \rho\}$
+  ($V = |0\rangle\langle 1$), the invariant state is
+  $\omega = (I_2 - \frac{2}{3}Y + \frac{1}{3}Z)/2$, with
+  $\lBKM(\cL) = \lKMS(\cL) = 1/2$ and $\lGNS(\cL) = 0$, so
+  $\alpha(\cL) \ge (3 - \sqrt{5})/24 > 1/32$ while
+  $\alpha_{\mathrm{sep},2}(\cL) = \alpha_c(\cL) = 0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For (i), putting $A = \rho - \omega$ ($\rho \le C\omega$, $C = K_1(\cE)$) and
+$c_\pm(z) = \Tr(\pm A - z\omega)_+ - \Tr(\pm TA - z\omega)_+ \ge 0$, the
+call-profile identity gives
+\begin{align*}
+  \D{\rho}{\omega} - \D{T\rho}{\omega}
+  &= \int_0^{C-1} \frac{c_+(z)}{1+z}\,dz + \int_0^1 \frac{c_-(z)}{1-z}\,dz \\
+  &\ge \frac{1}{C}\int_0^\infty (c_+(z) + c_-(z))\,dz
+   = \frac{H_\omega(A) - H_\omega(TA)}{2C}.
+\end{align*}
+Differentiating at $t = 0$ along $e^{t\cG_*}$ gives
+$\EP{\cL}{\rho} \ge Q_\omega(A)/C$, while
+$\mathcal{B}_{\omega + sA} \le (1-s)^{-1}\mathcal{B}_\omega$ gives
+$\D{\rho}{\omega} \le H_\omega(A)$, proving $\alpha(\cL) \ge \lBKM(\cL)/(2C)$.
+If $\lGNS(\cL) = 0$, pick nonzero $W \in \ker\cE$ with
+$-\Re\Tr[\omega W^* \cG(W)] = 0$, put $B = W\omega \in \ker\cE_*$,
+$\Omega_t = \omega \otimes \diag(t,1)/(t+1)$,
+$\Delta = B\otimes|1\rangle\langle 0| + B^*\otimes|0\rangle\langle 1|$, and
+$\rho_t = \Omega_t + \varepsilon_t \Delta$ with
+$\varepsilon_t = \frac{\lambda_{\min}(\omega)}{8(1+\|B\|_\infty)}(t+1)^{-3}$.
+Then $\rho_t$ is separable by Lemma~\ref{lem:local-sep},
+$H_{\Omega_t}(\Delta)/\log t \to 2\Tr(B^* B \omega^{-1}) > 0$,
+$Q_{\Omega_t}(\Delta)/\log t \to 0$, and the log-resolvent remainder
+$O(\varepsilon_t^3/\lambda_{\min}(\Omega_t)^2)$ yields
+$\EP{\cL_2}{\rho_t}/(2\D{\rho_t}{\Omega_t}) \to 0$.
+
+For (ii), $W = V + \frac{i}{3}I_2 \in \ker\cE$ commutes with $V$, giving
+$\lGNS(\cL) = 0$ and $B = \frac{1}{9}\begin{psmallmatrix}-i&2\\1&i\end{psmallmatrix}$,
+whereas in Bloch coordinates the BKM metric
+$G_k = kI + (9/2 - k)ee^\mathsf{T}$ ($e = (0,-2,1)/\sqrt{5}$, $2 < k < 9/2$)
+obeys $-(G_k F + F^\mathsf{T} G_k)/2 \ge G_k/2$ on the $(y,z)$-plane and
+quotient $1/2$ on $x$, giving $\lBKM(\cL) = 1/2$ and
+$\alpha(\cL) \ge (4 K_1(\cE))^{-1} = (3-\sqrt{5})/24 > 1/32$.
+\end{proof}
+
+%----------------------------------------------------------------------
+\subsection{Anisotropic Pauli semigroup phases}\label{subsec:aniso-pauli}
+%----------------------------------------------------------------------
+
+For the anisotropic Pauli Lindbladian
+$\cL_c := (\id - \Ad_X) + (\id - \Ad_Y) + c(\id - \Ad_Z)$ ($c \ge 0$), the
+single-system MLSI constant is $g(c) := \min\{2(1+c), 4\}$ and
+$\eta_{1,1}(e^{-t\cL_c}) = e^{-2 g(c) t}$.
+
+\begin{theorem}\label{thm:aniso-pauli}
+For $\cL_c$ ($c \ge 0$) with $g(c) = \min\{2(1+c), 4\}$:
+\begin{enumerate}
+  \item[\emph{(i)}] For every $c \ge 1.22283838296$ (and by an elementary
+  closed-form proof for every $c \ge 5/4$),
+  $\alpha(\cL_c) = \alpha_{\mathrm{sep}}(\cL_c) = \alpha_c(\cL_c) = 4$ and
+  $\eta_{1,c}(e^{-t\cL_c}) = e^{-8t}$ for all $t \ge 0$; at $c = 0$,
+  $\alpha_c(\cL_0) = 2$ and $\eta_{1,c}(e^{-t\cL_0}) = e^{-4t}$.
+  \item[\emph{(ii)}] For every $c > 1$, eventual fixed-time complete equality
+  $\eta_{1,c}(e^{-t\cL_c}) = e^{-8t}$ holds whenever $p = e^{-4t}$ satisfies
+  $p^{c-1} \le (1+p)/2$.
+  \item[\emph{(iii)}] On two-qubit Bell-diagonal states, the MLSI constant
+  equals $g(c)$ for $0 \le c \le 1/2$ and for
+  $c \ge c_{\mathrm{Bell}} \in (1.16054386140, 1.16054386149]$, while
+  separable Bell-diagonal states drop strictly below $g(c)$ throughout
+  $1/2 < c \le 1.16054386140$.
+  \item[\emph{(iv)}] For $\Phi_{a,b}$ with multipliers
+  $(a,a,b) = (9999/20000, 9999/20000, 1/2)$ (occurring on $e^{-t\cL_c}$ at
+  $t = (\log 2)/4$, $c \approx 1.0002886$),
+  $\eta_{1,\mathrm{sep}}(\Phi_{a,b}) \le \eta_{1,\mathrm{PPT}}(\Phi_{a,b})
+  \le 0.2650735 < 0.2655 < \eta_{1,c}(\Phi_{a,b})$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (i), on the Pauli orbit $A_i = (\Ad_i \otimes \id_r)(\rho)$ ($i \in \{0,X,Y,Z\}$)
+with mean $M = \tau_2 \otimes \rho_R$, the common-shift integral
+representations of $H = \frac{1}{4}\sum_i \Tr(A_i\log A_i) - \Tr(M\log M)$
+and $I_c = \frac{1}{4}\sum_{\{i,j\}} \gamma_{i+j}\Tr[(A_i-A_j)(\log A_i - \log A_j)]$
+reduce $I_c \ge 8 H$ at each shift $u > 0$ (after common congruence putting
+the pair means of $\{0,Z\}$ and $\{X,Y\}$ equal to $I$ and $P > 0$) to
+eigenbasis-overlap averages of
+\[
+  F_c(z,v,w) = zv + \frac{w}{z} - 2 + c(v+w-2) - 8\log\frac{1+z}{2\sqrt{z}} - 2\log(vw)
+  \qquad (z > 0,\ v,w \ge 1).
+\]
+For $z \ge 1$ and $c \ge 1$, minimizing at $v = 1$, $w = \max(1, 2z/(1+cz))$
+gives $B(x)$ ($x = 1 - 1/z \le c-1$) and $B(x) - S(x-(c-1))$ ($x > c-1$),
+which is nonnegative directly for $c \ge 5/4$ (via $(5z^3 - 11z^2 + 8)/4 > 0$)
+and verified positive at $c = 1.22283838296$ by $11$ rational Bernstein
+intervals.
+At $c = 0$, $\cL_0 = 2(\id - E_X) + 2(\id - E_Y)$ with $E_X E_Y = \cE_*$
+gives $\alpha_c(\cL_0) = 2$ by \eqref{eq:balanced-resolvent} and the chain
+rule.
+For (ii), whenever $a \le b(1+b)/2$, factoring
+$\Phi_{a,b} = P_{Z, 2a/(1+b)} \circ \Phi_{(1+b)/2, b}$ and applying the chain
+rule along $P_Z$ with \eqref{eq:balanced-resolvent} gives
+$\eta_{1,c}(\Phi_{a,b}) = b^2$.
+For (iii), parametrizing Bell eigenvalues by $(n(1+t), n(1-t), 1+u, 1-u)$
+reduces to $u = 0$; $c = 1/2$ is verified analytically, $1/2 < c < 1$ via a
+quartic separable perturbation, $1 \le c \le 1.16054386140$ via the rational
+separable witness $(n,t) = (207687823/10^8, 39468912/10^8)$, and
+$c = 1.16054386149$ via a $51$-box bivariate rational Bernstein cover.
+For (iv), writing $\Phi_{a,b} = (1-\delta)\mathcal{D}_{1/2} + \delta\Phi_{0,1/2}$
+($\delta = 1/10000$) and using $\eta_{1,\mathrm{PPT}}(\mathcal{D}_{1/2}) \le 53/200$
+(from the qubit depolarizer $\mathrm{PPT}$ tail bound, matching the exact
+isotropic threshold $p_* \approx 0.97937$ of \cite{GaoZhao2026Depol}) yields
+$\eta_{1,\mathrm{PPT}}(\Phi_{a,b}) \le 530147/2000000$, beaten by the
+$\mathrm{NPT}$ isotropic state $(1-u)I_4/4 + u P_{\mathrm{Bell}}$ at
+$u = 7/15$ ($\approx 0.265589$).
+\end{proof}
+
+\begin{remark}\label{rem:gad}
+For generalized amplitude damping with faithful bath $\sigma = \diag(q,1-q)$
+and population retention $p \in (0,1)$, the symmetric bath $q = 1/2$ factors
+as two commuting partial Pauli pinchings, giving exact $\eta_{1,c} = \eta_{1,1} = p$,
+while for asymmetric $q \ne 1/2$, Schur-complement log-determinant concavity
+gives $\eta_{1,1} = p$ and partial $Z$-pinching factorization gives
+$p \le \eta_{1,c} \le p/([p+(1-p)q][p+(1-p)(1-q)]) < 1$.
+\end{remark}
+
+%----------------------------------------------------------------------
+\subsection{Finite-time separable rigidity of strong conditional hypercontractivity}\label{subsec:sep-hc}
+%----------------------------------------------------------------------
+
+In the block decomposition $\C^D = \bigoplus_i \C^{m_i} \otimes \C^{n_i}$
+($d_i = r m_i$, $\Gamma(B) = \bigoplus_i B_i \otimes \sigma_i$), define the
+positive-input variational norm
+\begin{equation}\label{eq:var-norm-F}
+  \mathcal{F}_{u,a}(Z)
+  := \inf_{B > 0,\ \sum_i \Tr B_i = 1}
+     \bigl\| \Gamma(B)^{-a/2} Z \Gamma(B)^{-a/2} \bigr\|_u
+  \qquad (u > 1,\ 0 < a < 1),
+\end{equation}
+which equals $N_u(\rho) = \mathcal{F}_{u, 1-1/u}(\rho)$ in the Schr\"odinger
+norm $L_1^u(\cN_r \subset \cM_r)$ and
+$\|X\|_{L_2^q(\cN_r,\omega_0)} = \mathcal{F}_{q, 1/2-1/q}(\omega_0^{1/4} X \omega_0^{1/4})$
+in the Heisenberg norm (with any faithful invariant $\omega = \omega_0 h_0$
+isometric via $X \mapsto h_0^{1/4} X h_0^{1/4}$ \cite{GaoWang2026Cond}).
+Whereas Bardet and Rouz\'e \cite{BardetRouze2022} proved vanishing strong
+$L_2$-logarithmic Sobolev constants for nonprimitive structures and Gao and
+Wang \cite{GaoWang2026Cond} bypassed norm-$1$ contractivity via conditional
+hyperboundedness ($M > 1$), the theorem below proves exact finite-time
+norm-$1$ rigidity on separable inputs for arbitrary compatible channels.
+
+\begin{theorem}\label{thm:sep-hc-rigidity}
+Let $\cE : M_D \to \cN$ be a faithful conditional expectation, and let
+$\Phi_* : M_D \to M_D$ be compatible with $\cE_*$.
+\begin{enumerate}
+  \item[\emph{(i)}] For every $r \ge 2$ and $1 < p < q < \infty$,
+  $\sup_{\rho \in \mathrm{sep}_r} N_q(\Phi_{*,r}\rho)/N_p(\rho) = 1$ if and
+  only if $\Phi_* = \cE_*$.
+  \item[\emph{(ii)}] For every $r \ge 2$, $q > 2$, and faithful invariant
+  $\omega$, $\sup \|\Phi_r(X)\|_{L_2^q(\cN_r,\omega)}/\|X\|_{L_2(\omega)} = 1$
+  over positive separable $X$ (or separable $\omega^{1/4} X \omega^{1/4}$) if
+  and only if $\Phi_* = \cE_*$.
+  \item[\emph{(iii)}] If $\cE \ne \id$, every compatible QMS $T_t = e^{-t\cL}$
+  has separable strong power $q$-logarithmic Sobolev constant zero at every
+  $r \ge 2$ and $q > 1$, with tests $X \ge 0$ for which both $X$ and $X^q$ are
+  separable.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Sufficiency ($\Phi_* = \cE_*$) follows from H\"older's inequality.
+For necessity in (i), if $\Phi_* \ne \cE_*$ then by $\cN$-bimodularity either
+some diagonal noisy map $\Psi_{ii} \ne \cE_{*,i}$ or some off-central map
+$\Psi_{ij} \ne 0$.
+In the diagonal case, pick traceless $C = C^*$ with $\Psi_{ii}(C) \ne 0$ and
+$\|H\|_\infty \le 1$ ($H = \sigma_i^{-1/2} C \sigma_i^{-1/2}$), and place
+$\rho_\delta = \begin{psmallmatrix} h\sigma_i & \sqrt{h\delta}\,C \\ \sqrt{h\delta}\,C & \delta\sigma_i \end{psmallmatrix}$
+($h = 1 - \delta$) on one retained vector $u_i \in \C^{m_i}$ and two
+orthonormal reference vectors $e_0, e_1$; spectral decomposition of $H$
+expresses $\rho_\delta$ as a sum of positive product terms, so $\rho_\delta$ is
+separable.
+In the off-central case, place
+$\rho_\delta = \begin{psmallmatrix} h\sigma_i & \sqrt{h\delta}\,C \\ \sqrt{h\delta}\,C^* & \delta\sigma_j \end{psmallmatrix}$
+on one retained vector from each of $i, j$ tensored with a pure reference
+$e_0$.
+Testing $B = \diag(1-z, z)$ with $z = \delta^{\beta_p}$
+($\beta_u = (2 - 1/u)^{-1}$) gives $N_p(\rho_\delta) \le 1 + O(\delta^{\beta_p})$,
+whereas on the output, complex interpolation of the spectral-projection
+measurement (diagonal case) or pinching onto a nonzero weighted matrix entry
+(off-central case) yields
+\[
+  N_q(\Phi_{*,r}\rho_\delta)
+  \ge \inf_{0 < z < 1} \bigl[ h(1-z)^{-a_q} + V\delta z^{-a_q} \bigr]
+  = 1 + \frac{V^{\beta_q}}{\beta_q}\delta^{\beta_q} + o(\delta^{\beta_q})
+\]
+with $V > 0$ and $\beta_q < \beta_p$, forcing
+$N_q(\Phi_{*,r}\rho_\delta) > N_p(\rho_\delta)$ for small $\delta > 0$.
+The same two-line construction for $Y_\delta = \omega_0^{1/4} X_\delta \omega_0^{1/4}$
+(using $\sigma_i^{1/2}$ in place of $\sigma_i$) gives $\|Y_\delta\|_2 = 1 + O(\delta)$
+against output excess $\asymp \delta^{(3/2-1/q)^{-1}} \gg \delta$, proving (ii).
+For (iii), when some $n_i \ge 2$, the orthogonal product sum
+$X_\delta = \sum_b \lambda_b^{1/q} |u_i,b\rangle\langle u_i,b| \otimes |v_b\rangle\langle v_b|$
+($v_b = \sqrt{h}\,e_0 + s_b\sqrt{\delta}\,e_1$, nonconstant signs
+$s_b \in \{\pm 1\}$) has all positive powers separable,
+$\mathcal{H}_q(X_\delta) \asymp \delta\log(1/\delta)$, and
+$\mathcal{D}_q(X_\delta) = O(\delta)$; when all $n_i = 1$,
+$X_\delta = |\sqrt{h} u_i + \sqrt{\delta} u_j\rangle\langle \cdot| \otimes |e_0\rangle\langle e_0|$
+gives the same $O(1/\log(1/\delta)) \to 0$ decay.
+\end{proof}
+
+%======================================================================
+\section{Open Problems}\label{sec:open}
+%======================================================================
+
+Our three lines of investigation leave four concrete questions open.
+
+\begin{enumerate}
+  \item \emph{Classical matrix amplification at order one and $1 < \alpha < 31/20$.}
+  Theorems~\ref{thm:classical-m4-m5} and~\ref{thm:classical-hexagon} settle
+  classical matrix-amplification stability negatively for all $\alpha \ge 31/20$
+  (with exact boundary $m = 5$ at $\alpha = 2$).
+  It remains open whether $\eta_{1,c}(W) = \eta_{1,1}(W)$ holds for all
+  finite-state Markov kernels in Umegaki relative entropy, whether
+  $\alpha_c(I - W) = \alpha(I - W)$ holds for every symmetric classical
+  generator (\cite[Problem~6.4]{GaoJungeLaRacuenteLi2025}), whether matrix
+  amplification breaks stability within the matrix subadditivity class of
+  \cite[Remark~4]{WangGohari2026}, and where the exact R\'enyi stability
+  threshold lies on $1 < \alpha < 31/20$.
+
+  \item \emph{$\mathrm{PPT}$-versus-separable separation for primitive channels and non-tracial partial resets.}
+  Theorem~\ref{thm:partial-reset-transitions} exhibits strict
+  $\eta_{\alpha,\mathrm{sep}} < \eta_{\alpha,\mathrm{PPT}}$ for nonprimitive
+  partial resets at $\alpha = 1$, $1 < \alpha < 17/11$, and every $\alpha > 2$,
+  with collapse at $\alpha = 2$ in the tracial case.
+  It remains open whether any \emph{primitive} channel separates
+  $\mathrm{PPT}$ from separable states at $\alpha = 1$ or $\alpha = 2$
+  (necessarily in dimension $d \ge 3$ for $\widetilde{D}_2$ by
+  Theorem~\ref{thm:qubit-o2}(i)), and whether
+  $\eta_{2,\mathrm{PPT}} = \eta_{2,\mathrm{sep}}$ persists for non-tracial
+  partial resets on $M_m \otimes M_n$ ($2 \le m < n$).
+
+  \item \emph{Anisotropic Pauli MLSI and asymmetric generalized amplitude damping.}
+  Theorem~\ref{thm:aniso-pauli} proves $\alpha_c(\cL_c) = 4$ for
+  $c \ge 1.22283838296$ and classifies Bell-diagonal inputs everywhere, leaving
+  open whether $\alpha_{\mathrm{sep}}(\cL_c) = \alpha_c(\cL_c)$ holds on
+  $0 < c < 1.22283838296$ ($c \ne 1$) and whether the fixed-time equality
+  region for $e^{-t\cL_c}$ ($c > 1$) is a single half-line.
+  For asymmetric generalized amplitude damping ($q \ne 1/2$,
+  Remark~\ref{rem:gad}), determining whether $\eta_{1,c} = p$ holds for
+  indefinite population displacements also remains open.
+
+  \item \emph{Optimized-reference contraction beyond order two and at the complete tier.}
+  Theorem~\ref{thm:opt-qubit} determines
+  $\eta_{2,\mathrm{sep}}^\uparrow = \eta_{2,\mathrm{PPT}}^\uparrow = s^{4/3}$
+  for unital qubits, while Remark~\ref{rem:opt-pure-power-false} refutes the
+  all-order pure-power formula $\eta_{\alpha,\mathrm{PPT}}^\uparrow(\Phi_{p,\tau_2})
+  = p^{2\alpha/(2\alpha-1)}$ (already at $p = 1/2$, $\alpha = 6$).
+  It remains open whether
+  $\eta_{\alpha,\mathrm{PPT}}^\uparrow(\Phi_{p,\tau_2})
+  = \max\{\eta_{\alpha,1}^\uparrow(\Phi_{p,\tau_2}),\, p^{2\alpha/(2\alpha-1)}\}$
+  holds for all $\alpha > 1$, how sharply \eqref{eq:opt-ppt-general} can be
+  improved at $q > 2$, and what the exact complete constant
+  $\eta_{2,c}^\uparrow(\Phi_{p,\tau_2})$ equals.
+\end{enumerate}
+
+\bibliographystyle{amsplain}
+\bibliography{entropy_contraction_correlation_tiers}
+
+\end{document}

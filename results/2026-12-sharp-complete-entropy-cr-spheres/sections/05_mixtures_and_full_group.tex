@@ -1,0 +1,423 @@
+\section{Mixtures and unitary group heat}\label{sec:mixtures}
+
+\subsection{Positive mixtures and Clifford frames}\label{subsec:mixtures-clifford}
+
+For an orthogonal complex structure \(J\) on \(\R^{d+1}\), set
+\(Z_J(x)=Jx\) and \(V_J=-Z_J^2\). Orthogonal conjugacy identifies
+\(L-V_J\) with the standard horizontal generator and \(L+V_J\) with
+twice the unitary Casimir quotient. The sharp constants of these
+operators are \(d-1\) and \(d+1\), respectively, by
+Theorems~\ref{thm:cr-sphere} and~\ref{thm:unitary-casimir}. The round
+operator \(L\) has complete constant \(d\)~\cite[Theorem~1]{GaoZhao2026Sphere}.
+
+\begin{corollary}\label{cor:positive-mixtures}
+Let \(d\ge3\) be odd. Let \(J_1,\dots,J_p\) and \(K_1,\dots,K_s\) be
+orthogonal complex structures on \(\R^{d+1}\), and let
+\(c_0,a_1,\dots,a_p,b_1,\dots,b_s\ge0\) be coefficients with at least one
+positive entry. Define
+\[
+ A=c_0L+\sum_{j=1}^p a_j(L-V_{J_j})+\sum_{j=1}^s b_j(L+V_{K_j}),
+ \qquad
+ \kappa=dc_0+(d-1)\sum_{j=1}^p a_j+(d+1)\sum_{j=1}^s b_j.
+\]
+For every \(q\ge1\) and every smooth \(g:S^d\to M_q^{++}\) with mean
+\(\Sigma=\E g\), one has
+\begin{equation}\label{eq:mixture-entropy}
+ \cI_A(g)\ge2\kappa D(g\|\Sigma),\qquad
+ D(e^{-tA}g\|\Sigma)\le e^{-2\kappa t}D(g\|\Sigma),\quad t\ge0.
+\end{equation}
+Both bounds are sharp at every prescribed faithful matrix mean,
+and \(\alpha_c(A)=\alpha(A)=\lambda_1(A)=\kappa\).
+\end{corollary}
+
+\begin{proof}
+Fisher information is linear in its generator. The three input
+inequalities give the static bound in \eqref{eq:mixture-entropy}.
+A positive round or \(L+V_K\) term makes \(A\) elliptic. A mixture
+of horizontal generators has a symbol dominating a positive multiple
+of a bracket-generating CR symbol. In both cases \(A\) generates a
+conservative symmetric heat semigroup preserving smooth fields and
+their positive lower bounds. Differentiating the entropy along
+this flow yields the decay estimate.
+
+Each ambient coordinate \(f(x)=x_\ell\) satisfies \(Lf=df\) and
+\(Z_J^2f(x)=e_\ell^{\mathsf T}J^2x=-f(x)\), hence \(Af=\kappa f\).
+In particular, the relevant perturbation is
+\(g_\varepsilon=(1+\varepsilon f)\Sigma\), which has actual mean
+\(\Sigma\) for every \(|\varepsilon|<1\).
+By scalar functional calculus,
+\[
+ D(g_\varepsilon\|\Sigma)
+ =\frac{\varepsilon^2}{2}\tr(\Sigma)\,\E f^2+O(\varepsilon^3),
+ \qquad
+ \cI_A(g_\varepsilon)
+ =\varepsilon^2\kappa\tr(\Sigma)\,\E f^2+O(\varepsilon^3).
+\]
+Replacing \(\varepsilon\) by \(\varepsilon e^{-\kappa t}\) computes the
+evolved entropy and proves sharpness at every fixed time. The same
+linearization for arbitrary scalar smooth real mean-zero \(f\) yields
+\(\langle f,Af\rangle\ge\kappa\langle f,f\rangle\). The coordinate
+eigenfunctions then give \(\lambda_1(A)=\kappa\).
+\end{proof}
+
+Since each \(Z_J\) generates round isometries, \(A\) commutes with
+round heat. Proposition~\ref{prop:finite-entropy} extends the decay
+estimate to positive semidefinite fields of finite entropy.
+
+Let \(d\in\{3,7\}\) and choose real skew-symmetric matrices
+\(J_i\in M_{d+1}(\R)\) satisfying
+\(J_iJ_j+J_jJ_i=-2\delta_{ij}I_{d+1}\), with \(1\le i,j\le d\).
+Their vector fields \(Z_i(x)=J_ix\) form a round orthonormal Killing
+frame. Denote by \(J(v)=\sum_i v_iJ_i\) the complex structure defined
+by a unit vector \(v\in\R^d\).
+
+\begin{theorem}\label{thm:mixtures-s7}
+Let \(Q\) be a real symmetric \(d\times d\) matrix. The operator
+\(A_Q=-\sum_{i,j}Q_{ij}Z_iZ_j\) is a finite nonnegative combination
+of \(L\), \(L-V_{J(v)}\) and \(L+V_{J(v)}\) if and only if there exists
+\(t\ge0\) such that
+\begin{equation}\label{eq:clifford-cone}
+ \|Q-tI_d\|_1\le t,
+\end{equation}
+where \(\|\cdot\|_1\) is the sum of absolute eigenvalues. For every
+nonzero \(Q\) in this cone, \eqref{eq:mixture-entropy} holds with
+\(\kappa=\tr Q\), and \(\alpha_c(A_Q)=\alpha(A_Q)=\lambda_1(A_Q)=\tr Q\).
+
+If \(Q>0\), let \(\mathsf g_Q\) be the metric with inverse matrix \(Q\)
+in the Killing frame. Then \(A_Q=-\Delta_{\mathsf g_Q}\), and its
+normalized volume is round probability measure. Every nonscalar \(Q\)
+in the cone yields a metric \(\mathsf g_Q\) that cannot be isometric
+to a scaled round sphere.
+\end{theorem}
+
+\begin{proof}
+The frame fields are divergence-free, so \(L=-\sum_i Z_i^2\).
+The matrix of \(V_{J(v)}\) in this representation is \(vv^{\mathsf T}\).
+A mixture therefore has the form \(Q=tI_d+B-C\), where \(B,C\ge0\)
+collect the plus and minus weights and
+\(\tr B+\tr C\le t\). The remaining round weight is
+\(t-\tr B-\tr C\). The trace norm triangle inequality gives
+\eqref{eq:clifford-cone}. Conversely, take \(B=(Q-tI_d)_+\) and
+\(C=(tI_d-Q)_+\). Their traces sum to \(\|Q-tI_d\|_1\), and their
+spectral decompositions supply the required rank-one terms. The
+mixture constant in Corollary~\ref{cor:positive-mixtures} is
+\[
+ d(t-\tr B-\tr C)+(d+1)\tr B+(d-1)\tr C
+ =dt+\tr B-\tr C=\tr Q.
+\]
+Each atom has positive trace, so \(\tr Q>0\) for nonzero \(Q\) in
+the cone.
+
+For \(Q>0\), the volume form of \(\mathsf g_Q\) is
+\((\det Q)^{-1/2}\) times the round volume form. The fields \(Z_i\)
+are divergence-free for both measures, and the divergence formula for
+\(\Delta_{\mathsf g_Q}\) gives \(A_Q=-\Delta_{\mathsf g_Q}\).
+An isometry to a round sphere of radius \(R\) would force
+\[
+ \frac{d}{R^2}=\tr Q,\qquad
+ (\det Q)^{-1/2}=R^d,\qquad
+ \det Q=\left(\frac{\tr Q}{d}\right)^d.
+\]
+Equality in the arithmetic--geometric mean inequality implies
+that \(Q\) is scalar.
+\end{proof}
+
+For \(d=3\), left multiplication by the imaginary quaternion units
+gives the required matrices. For \(d=7\), put
+\[
+ \mathsf I=I_2,\qquad
+ \mathsf A=\begin{pmatrix}0&1\\-1&0\end{pmatrix},\qquad
+ \mathsf B=\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad
+ \mathsf C=\begin{pmatrix}1&0\\0&-1\end{pmatrix}.
+\]
+One choice of \(J_1,\dots,J_7\) is
+\[
+ \mathsf I\mathsf I\mathsf A,\quad \mathsf I\mathsf A\mathsf B,\quad
+ \mathsf A\mathsf I\mathsf C,\quad \mathsf A\mathsf B\mathsf B,\quad
+ \mathsf A\mathsf C\mathsf B,\quad \mathsf B\mathsf A\mathsf C,\quad
+ \mathsf C\mathsf A\mathsf C ,
+\]
+where juxtaposition denotes tensor product. Each string has one
+skew-symmetric factor, and each pair has an odd number of positions with
+anticommuting factors. For example, the coefficient matrix
+\(Q=\diag(2,2,2,2,2,3,3)\) satisfies \eqref{eq:clifford-cone} with
+\(t=2\). Its nonround metric on \(S^7\) has complete constant and
+spectral gap \(16\).
+
+\subsection{Complex-coordinate averages}\label{subsec:complex-coord-avg}
+
+On \(S(\C^N)\), let \(1\le\ell\le N-1\) and put \(p=N-\ell\).
+For each complex \(p\)-plane \(W\subset\C^N\), let \(P_W\) average
+over \(U(W)\), acting trivially on \(W^\perp\). Thus \(P_Wg\)
+is the conditional expectation given the retained complex coordinates
+\(\Pi_{W^\perp}z\). Averaging the entropies of these marginals gives
+a complete Shearer-type inequality for the sphere. Under the round
+cometric the averaged projection onto retained covectors preserves
+different fractions of horizontal and Hopf Fisher information.
+A Berger deformation makes these fractions equal.
+
+\begin{theorem}\label{thm:complex-coord-avg}
+Let \(dW\) be invariant Grassmannian probability measure. For each
+\(q\ge1\) and every smooth \(g:S(\C^N)\to M_q^{++}\) with mean
+\(\Sigma=\E g\), one has
+\begin{equation}\label{eq:complex-coord-avg}
+ \int_{\Gr_{\C}(p,N)} D(P_Wg\|\Sigma)\,dW
+ \le \frac{2\ell}{2N-1}\,D(g\|\Sigma).
+\end{equation}
+The coefficient is sharp for scalar fields, and at every prescribed
+faithful matrix mean.
+\end{theorem}
+
+The identity \(D(g\|\Sigma)=D(g\|P_Wg)+D(P_Wg\|\Sigma)\) follows
+by averaging \(g\) against the \(P_W\)-invariant field \(\log(P_Wg)\).
+Here \(D(g\|P_Wg)=\E\tr[g(\log g-\log(P_Wg))]\). Consequently
+\eqref{eq:complex-coord-avg} is equivalent to
+\[
+ \int_{\Gr_{\C}(p,N)}D(g\|P_Wg)\,dW
+ \ge\frac{2p-1}{2N-1}\,D(g\|\Sigma).
+\]
+
+\begin{proof}
+For \(s>0\), let \(B_s=L_H+sV\) with cometric \(\Pi_H+s\Pi_V\),
+where \(\Pi_H,\Pi_V\) are the round cotangent projections onto horizontal
+and Hopf covectors. The \(U(N)\)-action preserves this cometric and
+\(\sigma\), so \(P_W\) commutes with \(B_s\). Let \(\Pi_{s,W}\) denote
+the cometric-orthogonal projection onto the annihilator of the
+\(U(W)\)-orbit. The differential of \(P_Wg\) takes values in this
+annihilator. Differentiating the average and projecting gives
+\(d(P_Wg)=\int_{U(W)}\Pi_{s,W}\,d(g\circ U)\,dU\).
+Apply joint convexity of the BKM quadratic form
+(Lemma~\ref{lem:jointconvex}) in a cometric-orthonormal frame and
+use equivariance of the projection under \(U(W)\). After integration
+over the sphere, this gives
+\begin{equation}\label{eq:projected-fisher}
+ \cI_{B_s}(P_Wg)
+ \le \int_{S(\C^N)} h_g(\Pi_{s,W}dg,\Pi_{s,W}dg)_{B_s}\,d\sigma.
+\end{equation}
+The subscript \(B_s\) on the right denotes cotangent contraction
+with the cometric. The exceptional set on which the \(U(W)\)-orbit collapses has
+\(\sigma\)-measure zero.
+
+Fix \(z\) and write \(z'= \Pi_{W^\perp}z\), \(a=|z'|^2\). For
+\(0<a<1\), the annihilator consists of the tangent projections
+of covectors in \(W^\perp\), using the round metric to identify
+vectors with covectors. It has \(2\ell-1\) horizontal directions
+from real vectors perpendicular to \(iz'\) in \(W^\perp\).
+The remaining direction is \(\eta=iz'/\sqrt a\), a round unit covector
+with \(|\Pi_H\eta|^2=1-a\), \(|\Pi_V\eta|^2=a\), and squared
+cometric norm \(1+(s-1)a\). The horizontal covectors from the
+first subspace are cometric-orthogonal to \(\eta\).
+The horizontal and vertical traces of the resulting projected
+quadratic form in \eqref{eq:projected-fisher} are
+\[
+ 2\ell-1+\frac{1-a}{1+(s-1)a},\qquad
+ \frac{s^2a}{1+(s-1)a}.
+\]
+Indeed the contribution of \(\eta\) to that form on a round
+covector \(\xi\) is
+\(\langle \xi,(\Pi_H+s\Pi_V)\eta\rangle^2/[1+(s-1)a]\).
+Averaging over \(W\), invariance under the stabilizer \(U(N-1)\)
+makes the form diagonal on the horizontal and Hopf spaces and
+scalar on the former. Write its two coefficients as \(a_s,b_s\).
+They satisfy
+\[
+ (2N-2)a_s+\frac{b_s}{s}=2\ell,\qquad
+ \frac{b_s}{s}=\E_W\frac{sa}{1+(s-1)a}.
+\]
+Here \(a\in(0,1)\) almost surely, and \(\E_W a=\ell/N\) by
+unitary invariance. The last expression is strictly increasing
+and continuous in \(s\), with value \(\ell/N\) at \(s=1\) and limit
+\(1\) as \(s\to\infty\). Since
+\(\ell/N<2\ell/(2N-1)<1\), there is a unique \(s>1\) at which
+the averaged projected form is \(2\ell/(2N-1)\) times the full
+cometric.
+
+Apply the averaged form of \eqref{eq:projected-fisher} to \(e^{-tB_s}g\).
+The elliptic heat flow converges smoothly to \(\Sigma\), and
+commutation with \(P_W\) gives
+\[
+ \int_{\Gr_{\C}(p,N)} D(P_Wg\|\Sigma)\,dW
+ =\int_0^\infty\!\int_{\Gr_{\C}(p,N)}
+     \cI_{B_s}(P_We^{-tB_s}g)\,dW\,dt
+ \le\frac{2\ell}{2N-1}\,D(g\|\Sigma).
+\]
+
+For sharpness, let \(A_\varepsilon\) be a geodesic cap of radius
+\(\varepsilon\) and take the scalar probability density
+\(g_\varepsilon=(1-\varepsilon)1_{A_\varepsilon}/\sigma(A_\varepsilon)
++\varepsilon\), with \(0<\varepsilon<1\). If
+\(E_W=\Pi_{W^\perp}(A_\varepsilon)\), the projected law assigns
+\(E_W\) mass at least \(1-\varepsilon\). The stationary projected
+law has bounded density proportional to \((1-|w|^2)^{p-1}\)
+on the unit ball in \(\C^\ell\), as follows by spherical polar
+coordinates in \(W\) and \(W^\perp\). As \(E_W\) lies in a
+Euclidean ball of radius \(\varepsilon\), its stationary mass is
+\(O(\varepsilon^{2\ell})\) uniformly in \(W\). The entropy of the
+projected law relative to this stationary law equals
+\(D(P_Wg_\varepsilon\|1)\). Binary data processing therefore gives
+\(D(P_Wg_\varepsilon\|1)\ge2\ell\log(1/\varepsilon)-O(1)\)
+uniformly in \(W\).
+On the sphere,
+\(D(g_\varepsilon\|1)\le\log\|g_\varepsilon\|_\infty
+\le(2N-1)\log(1/\varepsilon)+O(1)\).
+For each \(\varepsilon\), round heat gives smooth approximations
+preserving the mean and the positive lower and upper bounds.
+The averaged projected entropies converge because \(x\log x\)
+is Lipschitz on this fixed range and the \(P_W\) are \(L_1\)
+contractions. The limiting entropy ratio yields sharpness for
+smooth scalar fields. Multiplication by \(\Sigma\) multiplies
+each entropy by \(\tr\Sigma\) and preserves the ratio, proving
+the assertion at every faithful matrix mean.
+\end{proof}
+
+\subsection{The full unitary group}\label{subsec:full-un}
+
+Let \(\cL_N\) be the positive Laplace--Beltrami operator on \(U(N)\)
+for the bi-invariant metric \(-\tr(XY)\), and \(h_N\) its normalized
+Haar measure. Its action on functions of the first column is \(C_N\).
+
+\begin{proposition}\label{prop:full-un}
+For \(N\ge2\), the spectral gap of \(\cL_N\) is \(N\), and
+\[
+ \frac{N(N^2-1)}{2(N^2-2)}
+ \le\alpha_c(\cL_N)\le\alpha(\cL_N)<N.
+\]
+At \(N=2\), one has \(\alpha(\cL_2)\le479/240\).
+\end{proposition}
+
+\begin{proof}[Proof of the lower bound]
+The Hilbert--Schmidt metric on \(SU(N)\) has dimension \(n=N^2-1\)
+and Ricci tensor \(\rho\,\mathsf g\) with \(\rho=N/2\), because the
+Ricci tensor is \(-1/4\) times the Killing form. We adapt the
+round-sphere calculation of~\cite[Section~3]{GaoZhao2026Sphere}
+to obtain \(\beta_N=n\rho/(n-1)\) for \(SU(N)\).
+Use the positive Laplacian \(L_{SU(N)}=-\Div\nabla\) and write
+\(F=L_{SU(N)}g_t\), \(u_i=dg_t(e_i)\), \(a_{ij}=(\Hess g_t)_{ij}\),
+and \(c_{ij}=c_{g_t}(u_i,u_j)\) along its heat flow. Let
+\[
+ C=\E\sum_{i,j}T(a_{ij},u_i,u_j),\qquad
+ M=\E\sum_i T(F,u_i,u_i),\qquad
+ W=\E\sum_{i,j} Q(u_i,u_i,u_j,u_j),
+\]
+with tensors evaluated at \(g_t\). Write \(I=\cI_{L_{SU(N)}}(g_t)\),
+\(B=\E\|F\|_{g_t}^2\), and \(B_0=\E\sum_{i,j}\|a^0_{ij}\|_{g_t}^2\),
+where \(0\) denotes the spatial trace-free part. Differentiation
+and Stokes' theorem give
+\[
+ -\tfrac12\partial_t I=B-\tfrac12 M,\qquad
+ M=2C+W,\qquad
+ \frac{n-1}{n}B=\rho I+B_0+C+M.
+\]
+The last two identities come from the one-forms with components
+\(\sum_jT(u_i,u_j,u_j)\) and
+\(\sum_jh(a_{ij},u_j)+h(F,u_i)\), using
+\(\sum_i\nabla_i a_{ij}=-\nabla_jF+\rho u_j\).
+Since \(\E\sum_{i,j}h(a^0_{ij},c^0_{ij})=C+M/n\), completing
+the square with \(\zeta=(2n+1)/(2(n+2))\) and applying
+Lemma~\ref{lem:tracefree} yields
+\[
+ -\tfrac12\partial_t I-\beta_N I
+ \ge\frac{n}{n-1}\E\sum_{i,j}\|a_{ij}^0+\zeta c_{ij}^0\|^2_{g_t}
+    +\frac{4n-1}{8(n+2)^2}W\ge0.
+\]
+Integration along the heat flow, which converges to the mean,
+gives the lower bound on \(SU(N)\).
+
+Pull a smooth positive matrix field \(g\) on \(U(N)\) back to the
+circle cover \((\theta,V)\mapsto e^{i\theta}V\) with \(V\in SU(N)\).
+Its product metric is \(N\,d\theta^2+\mathsf g_{SU(N)}\).
+Let \(m(\theta)\) be the \(SU(N)\)-average and \(\Sigma=\E g\).
+Entropy splits into
+\[
+ D(g\|\Sigma)
+ =\int D(g(\theta,\cdot)\|m(\theta))\,\frac{d\theta}{2\pi}
+  +D(m\|\Sigma).
+\]
+The first term is bounded by \(\cI_{SU(N)}(g)/(2\beta_N)\).
+Since \(e^{2\pi i/N}I_N\in SU(N)\), the function \(m\) has period
+\(2\pi/N\). Hence the sharp unit-circle inequality
+\cite[Theorem~1]{Zhao2026Tori}, under the rescaling
+\(\varphi=N\theta\), bounds the second term by
+\(\cI_{-(1/N)\partial_\theta^2}(m)/(2N)\).
+Joint BKM convexity shows
+\(\cI_{-(1/N)\partial_\theta^2}(m)
+\le \cI_{-(1/N)\partial_\theta^2}(g)\).
+Since \(\beta_N\le N\), the sum is bounded by
+\(\cI_{\cL_N}(g)/(2\beta_N)\).
+\end{proof}
+
+\begin{proof}[Proof of the gap and strict upper bound]
+For a highest weight
+\(\lambda_1\ge\cdots\ge\lambda_N\) of \(U(N)\) with integer entries,
+the Casimir eigenvalue is \(\|\lambda+\rho\|^2-\|\rho\|^2\), where
+\(\rho_i=(N+1-2i)/2\). Thus
+\[
+ c(\lambda)=\sum_i\lambda_i^2+\sum_{i<j}(\lambda_i-\lambda_j).
+\]
+If exactly \(j\ge1\) entries are positive, their squares and
+the pairs joining positive and nonpositive entries contribute
+at least \(j+j(N-j)=j(N-j+1)\ge N\). If all entries are
+nonpositive and the weight is nonzero, apply the argument to
+the dual weight, which has the same eigenvalue. The defining
+and determinant representations attain \(N\).
+
+For \(N=2\), set \(f(U)=\operatorname{Re}\tr U+\operatorname{Re}\det U\).
+Orthogonality of characters and the central \(U(1)\)-action give
+\(\E f=0\), \(\E f^2=1\), and \(\E f^3=3/4\).
+For the last identity, the only cubic terms of central weight
+zero come from \((\tr U)^2\overline{\det U}\) and its conjugate.
+Their integrals are \(1\), by the multiplicity of the alternating
+square in the tensor square of the defining representation.
+Since \(|f|\le3\), \(g_\varepsilon=1+\varepsilon f\) is positive
+for \(0<\varepsilon<1/3\). Using \(\cL_2f=2f\), the deficit from
+the gap bound is the integral of
+\(4s-(4+2s)\log(1+s)\) at \(s=\varepsilon f\). Its cubic
+coefficient is \(-1/3\), and all higher coefficients have
+absolute value at most \(1/3\). Because \(\E f^4\le9\),
+\[
+ \cI_{\cL_2}(g_\varepsilon)-4D(g_\varepsilon\|1)
+ \le -\frac{\varepsilon^3}{4}
+     +\frac{3\varepsilon^4}{1-3\varepsilon},\qquad
+ D(g_\varepsilon\|1)\le \frac{\varepsilon^2}{2(1-3\varepsilon)}.
+\]
+The second estimate is Taylor's theorem for
+\((1+s)\log(1+s)-s\), whose second derivative is \(1/(1+s)\).
+At \(\varepsilon=1/30\), division gives
+\(\cI_{\cL_2}(g_\varepsilon)/(2D(g_\varepsilon\|1))\le479/240\).
+
+For \(N\ge3\), take \(f=\operatorname{Re}\tr U\), so
+\(\cL_N f=Nf\). The nonconstant spectral components \(h_s\)
+of \(f^2\) have the following eigenvalues and squared norms.
+\begin{center}
+ \begin{tabular}{lccc}
+ \toprule
+ \(s\) & \(2N+2\) & \(2N-2\) & \(2N\) \\
+ \midrule
+ \(\|h_s\|_2^2\) & \(1/8\) & \(1/8\) & \(1/4\) \\
+ \bottomrule
+ \end{tabular}
+\end{center}
+In fact, writing \(t=\tr U\), the two components from
+\(\tfrac12\operatorname{Re}(t^2)\) are one-half the real parts
+of the characters of \(\operatorname{Sym}^2\C^N\) and
+\(\bigwedge^2\C^N\). The third component is
+\((|t|^2-1)/2\), half the character of the traceless adjoint
+representation. Orthogonality gives the tabulated norms and
+\(\E f^4=3/4\). Put
+\(u=\sum_s s h_s/(4(s-N))\) and \(g_\varepsilon=1+\varepsilon f+
+\varepsilon^2u\), a positive mean-one function for all sufficiently
+small \(|\varepsilon|\). The deficit is even in \(\varepsilon\)
+by \(U\mapsto-U\), and its second-order term vanishes by the
+eigenfunction equation. Expanding the logarithm gives
+\begin{align*}
+ \cI_{\cL_N}(g_\varepsilon)-2ND(g_\varepsilon\|1)
+ &=\varepsilon^4\left(
+   \langle u,(\cL_N-N)u\rangle
+   -\frac12\langle\cL_N(f^2),u\rangle+\frac N6\E f^4\right)
+   +O(\varepsilon^6)\\
+ &=\varepsilon^4\left(\frac N8
+       -\sum_s\frac{s^2\|h_s\|_2^2}{16(s-N)}\right)+O(\varepsilon^6)\\
+ &=-\frac{N\varepsilon^4}{16(N^2-4)}+O(\varepsilon^6).
+\end{align*}
+The deficit is negative for small nonzero \(\varepsilon\).
+\end{proof}

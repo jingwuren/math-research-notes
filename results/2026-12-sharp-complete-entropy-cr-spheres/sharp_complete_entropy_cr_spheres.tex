@@ -1,0 +1,146 @@
+\documentclass[12pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,mathrsfs,booktabs,array,xurl}
+\usepackage[hmargin=.9in,vmargin=.82in]{geometry}
+\usepackage{microtype,etoolbox,needspace}
+\usepackage[hidelinks]{hyperref}
+
+% Allow clean page breaks between bibliography entries.
+\apptocmd{\thebibliography}{\interlinepenalty=10000\relax}{}{%
+  \PackageWarning{main}{Could not set bibliography break penalties}%
+}
+
+\hypersetup{
+  pdftitle={Sharp Complete Entropy Inequalities on CR Spheres, Unitary Quotients, and Quantum Rotational Noise},
+  pdfauthor={Li Gao and Long Zhao}
+}
+
+% Theorem-like environment font roles (plain for statements/definitions; definition for remarks/examples).
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+% Standard operator and notation macros.
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Hess}{Hess}
+\DeclareMathOperator{\Ric}{Ric}
+\DeclareMathOperator{\Div}{div}
+\DeclareMathOperator{\Gr}{Gr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\Sym}{Sym}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cI}{\mathcal{I}}
+\newcommand{\I}{\mathcal I}
+\newcommand{\Tr}{\tr}
+\newcommand{\Ent}{\operatorname{Ent}}
+\DeclareMathOperator{\grad}{grad}
+\newcommand{\one}{1}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\normA}[2]{\left\|#1\right\|_{#2}}
+\newcommand{\J}{\mathcal J}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cX}{\mathcal{X}}
+\newcommand{\D}[2]{D\bigl(#1\big\|#2\bigr)}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\sa}{\mathrm{sa}}
+
+\numberwithin{equation}{section}
+\setlength{\parindent}{1.4em}
+\setlength{\emergencystretch}{1.5em}
+
+\title[Sharp complete entropy inequalities on CR spheres]
+{Sharp Complete Entropy Inequalities on CR Spheres, Unitary Quotients, and Quantum Rotational Noise}
+
+\author{Li Gao}
+\address{School of Mathematics and Statistics, Wuhan University, Wuhan 430072, China}
+\address{Wuhan Institute of Quantum Technology, Wuhan 430075, China}
+\email{gao.li@whu.edu.cn}
+\author{Long Zhao}
+\address{School of Mathematics and Statistics, Wuhan University, Wuhan 430072, China}
+\email{zhaolong@whu.edu.cn}
+\date{December 2, 2026}
+\subjclass[2020]{Primary 46L57, 47D07; Secondary 58J65, 81P45, 32V05}
+\keywords{complete modified logarithmic Sobolev inequality, CR sphere, unitary Casimir quotient, Berger sphere, auxiliary heat flow, quantum rotational noise}
+
+\begin{document}
+
+\begin{abstract}
+For the horizontal sub-Laplacian on the standard CR sphere \(S^{2m+1}\),
+we prove that the sharp modified logarithmic Sobolev constant \(2m\)
+persists at every finite matrix size and every prescribed positive
+definite mean, giving the optimal horizontal entropy-decay exponent
+\(4m\). The proof estimates horizontal Fisher information along round
+heat, using harmonic filling into the positive matrix cone on \(S^3\)
+and averaging over complex two-plane sections in higher dimensions.
+A weighted Hopf identity gives the complete constant \(N\) for the
+unitary Casimir on \(U(N)/U(N-1)\) and an explicit interval
+\(0\le r\le R_{2m}\) of spectrally sharp Berger deformations for
+\(m\ge2\). Positive mixtures yield a cone of sharp generators in
+Clifford frames and produce nonround metrics on \(S^7\).
+The full unitary group \(U(N)\) has ordinary entropy constant strictly
+below its spectral gap \(N\). Orbit transference gives the optimal
+entropy-decay exponents \(6\) and \(4\) for round and horizontal
+\(SU(2)\) quantum rotational noise, uniformly over representations
+and finite references.
+\end{abstract}
+
+\maketitle
+
+\input{sections/01_introduction}
+\input{sections/02_preliminaries_and_tensors}
+\input{sections/03_cr_spheres}
+\input{sections/04_unitary_quotients_and_berger}
+\input{sections/05_mixtures_and_full_group}
+\input{sections/06_quantum_rotational_noise}
+\input{sections/07_open_problems}
+
+
+\appendix
+\input{sections/appendix_a_boundary}
+\input{sections/appendix_b_domains}
+
+\subsection*{Acknowledgments}
+The authors were partially supported by the National Natural Science
+Foundation of China (grant no.~12401163) and the Department of Science
+and Technology of Hubei Province (project nos.~2025EHA041 and
+2025AFA044).
+
+\subsection*{Statements and Declarations}
+
+\paragraph{Competing interests}
+The authors declare no competing interests.
+
+\paragraph{Data availability}
+No datasets were generated or analyzed in this study.
+
+\paragraph{Use of generative AI}
+The authors used generative AI tools to organize the source material,
+check selected algebraic computations, and revise the exposition.
+The authors independently verified the mathematical statements, proofs,
+calculations, and citations and take responsibility for the final
+manuscript.
+
+\bibliographystyle{abbrv}
+\bibliography{sharp_complete_entropy_cr_spheres}
+
+\end{document}

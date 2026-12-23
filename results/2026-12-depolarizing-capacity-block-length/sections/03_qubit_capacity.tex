@@ -1,0 +1,542 @@
+\section{Capacity near antidegradability}\label{sec:qubit-capacity}
+
+We prove Theorem~\ref{thm:qubit-collapse} by estimating the difference of relative entropies in \eqref{eq:complete-square}. At the antidegradable threshold $q=1/4$, left multiplication by the Pauli matrices gives an explicit lift from the receiver to the environment. For $q=1/4-\Delta$, we perturb this lift. If the relative entropy at the receiver exceeds that at the environment, \eqref{eq:complete-square} bounds the remainder by the change in the quadratic terms. We derive two consequences of this bound in Section~\ref{subsec:quad-forms} and use them in the Fourier estimates of Sections~\ref{subsec:fourier}--\ref{subsec:proof-thm1}.
+
+Throughout this section, write $q=1/4-\Delta$, $p_0=1-q$, $p=q/3$, and $\lambda=1-4q/3=p_0-p$. For any finite-dimensional reference space $\cH_R$ and any operator $X\in\cB(\cH_R\otimes\bC^2)$, write its Pauli expansion as
+\[
+X=X_0\otimes I_2+\sum_{j=1}^3 X_j\otimes\sigma_j,
+\]
+and denote its Pauli coefficient triple by $\Psi X=(X_1,X_2,X_3)\in\cB(\cH_R)^3$ (so that $\Psi I=0$). We equip $\cB(\cH_R)^3$ with the Hilbert--Schmidt inner product
+\[
+\langle x,y\rangle=\sum_{j=1}^3\tr(X_j^\dagger Y_j)
+\]
+and norm $\|x\|=\langle x,x\rangle^{1/2}$ for $x=(X_1,X_2,X_3)$ and $y=(Y_1,Y_2,Y_3)$.
+
+\subsection{Comparison of the quadratic forms}\label{subsec:quad-forms}
+
+Let $\rho=\rho_{RA}$ and $\sigma=\sigma_{RA}$ be faithful bipartite states on $\cH_R\otimes\bC^2$ with reference marginals $\rho_R=\tr_A\rho_{RA}$ and $\sigma_R=\tr_A\sigma_{RA}$, expanded as
+\[
+\rho_{RA}=\frac{1}{2}\Bigl(\rho_R\otimes I_2+\sum_{j=1}^3 A_j\otimes\sigma_j\Bigr),\qquad
+\sigma_{RA}=\frac{1}{2}\Bigl(\sigma_R\otimes I_2+\sum_{j=1}^3 B_j\otimes\sigma_j\Bigr).
+\]
+For $s>0$, let $X_s=\cJ_{\cD_q,s}^{-1}(\cD_q(\rho)-\cD_q(\sigma))$ be the maximizer for $\cD_q$ in Lemma~\ref{lem:var-compare}, where $\cJ_{\cM,s}=L_{\cM(\rho)}+sR_{\cM(\sigma)}$ for $\cM\in\{\cD_q,\cD_q^c\}$. Expand $X_s=X_{s,0}\otimes I_2+\sum_{j=1}^3 X_{s,j}\otimes\sigma_j$ and write $x_s=\Psi X_s=(X_{s,1},X_{s,2},X_{s,3})$. On $\cB(\cH_R)^3$, define the self-adjoint left and right operators
+\[
+P_L=L_{\rho_R},\qquad P_R=R_{\sigma_R},\qquad
+S_L=\sum_{j=1}^3 J_j L_{A_j},\qquad S_R=-\sum_{j=1}^3 J_j R_{B_j},
+\]
+and set $P=P_L+sP_R$ and $S=S_L+sS_R$.
+
+We first record the operator bounds relating $S_L,S_R$ to $P_L,P_R$. Let $J=\sum_{j=1}^3 J_j\otimes\sigma_j$ on $\bC^3\otimes\bC^2$, where $(J_j)_{hl}=-\mathrm{i}\varepsilon_{jhl}$. By direct multiplication, $(J_j J_k)_{hl}=\delta_{jk}\delta_{hl}-\delta_{jl}\delta_{hk}$. Combining this with $\sigma_l\sigma_h=\delta_{hl}I_2+\sum_{j=1}^3(J_j)_{hl}\sigma_j$ gives
+\[
+(J^2)_{hl}=3\delta_{hl}I_2-\sigma_l\sigma_h=2\delta_{hl}I_2-J_{hl},
+\]
+so $J^2=2I_3\otimes I_2-J$ and $J$ has spectrum $\{-2,1\}$. Because each $J_j$ is skew-symmetric ($J_j^\top=-J_j$), taking the full transpose yields $-J^\top=\sum_{j=1}^3 J_j\otimes\sigma_j^\top$, which has spectrum $\{-1,2\}$ and satisfies
+\[
+-I_3\otimes I_2\preceq\sum_{j=1}^3 J_j\otimes\sigma_j^\top\preceq 2\,I_3\otimes I_2.
+\]
+The map $\Phi_\rho\colon M_2(\bC)\to\cB(\cH_R)$ defined by $\Phi_\rho(Y)=\tr_A(2\rho_{RA}(I_R\otimes Y^\top))$ is completely positive (its Choi matrix is $2\rho_{RA}\succeq 0$) and satisfies $\Phi_\rho(I_2)=2\rho_R$ and $\Phi_\rho(\sigma_j^\top)=2A_j$. Applying $\id_{M_3}\otimes\Phi_\rho$ to the preceding inequality yields $-I_3\otimes\rho_R\preceq\sum_{j=1}^3 J_j\otimes A_j\preceq 2\,I_3\otimes\rho_R$, and left multiplication on $\cB(\cH_R)^3$ gives $-P_L\preceq S_L\preceq 2P_L$. For right multiplication, putting $y=(X_1^\dagger,X_2^\dagger,X_3^\dagger)$ and using $J_j^\top=-J_j$ gives $\langle x,P_R x\rangle=\langle y,L_{\sigma_R}y\rangle$ and $\langle x,S_R x\rangle=\langle y,(\sum_{j=1}^3 J_j L_{B_j})y\rangle$, so the same argument applied to $\sigma_{RA}$ gives
+\begin{equation}\label{eq:spin-bounds}
+-P_L\preceq S_L\preceq 2P_L,\qquad -P_R\preceq S_R\preceq 2P_R.
+\end{equation}
+
+We construct the matched lift and the two kernel directions starting from the antidegradable threshold $q=1/4$. In the Pauli basis $\{\sigma_0,\sigma_1,\sigma_2,\sigma_3\}$ of $M_2(\bC)$ (with normalized trace inner product), left multiplication by $\sigma_j$ is represented by the $4\times 4$ matrix
+\begin{equation}\label{eq:Tj-def}
+T_j=N_j+J_j^0,\qquad (T_j)_{hl}=\frac{1}{2}\tr(\sigma_h\sigma_j\sigma_l)\qquad (j=1,2,3),
+\end{equation}
+where $e_j=|0\rangle\langle j|$, $N_j=e_j+e_j^\dagger$, and $J_j^0=0\oplus J_j$ from Section~\ref{sec:prelim}. In particular, the assignment $I_2\mapsto I_4$, $\sigma_j\mapsto T_j$ extends to a unital $*$-representation of $M_2(\bC)$. By \eqref{eq:qubit-complement}, $(\cD_q^c)^*e_j=(\cD_q^c)^*e_j^\dagger=\sqrt{p_0 p}\,\sigma_j$ and $(\cD_q^c)^*J_j^0=2p\sigma_j$, so
+\[
+(\cD_q^c)^*(T_j)=2(\sqrt{p_0 p}+p)\sigma_j,
+\]
+which coincides with $\cD_q^*(\sigma_j)=\lambda\sigma_j$ at $q=1/4$ (where $p_0=3/4$, $p=1/12$, and $\lambda=2/3$).
+
+To obtain a matched lift for $q=1/4-\Delta<1/4$, we perturb $T_j=N_j+J_j^0$ by setting
+\begin{equation}\label{eq:qubit-lift}
+Z_j=zN_j+yJ_j^0\qquad (j=1,2,3),
+\end{equation}
+where $z=1+a\Delta$ for a fixed constant $a\in\bR$ to be chosen after Lemma~\ref{lem:qubit-identities} so that the first-order quadratic excess is proportional to the reference metric $H$ below. Imposing the matching condition $(\cD_q^c)^*Z_j=(2\sqrt{p_0 p}\,z+2py)\sigma_j=\lambda\sigma_j$ uniquely determines
+\[
+y=\frac{\lambda-2\sqrt{p_0 p}\,z}{2p}.
+\]
+Similarly, the relations $(\cD_q^c)^*e_j=(\cD_q^c)^*e_j^\dagger=\sqrt{p_0 p}\,\sigma_j$ and $(\cD_q^c)^*J_j^0=2p\sigma_j$ immediately produce two independent kernel directions in $\ker(\cD_q^c)^*$:
+\begin{equation}\label{eq:qubit-null}
+U_j=e_j-e_j^\dagger,\qquad
+V_j=N_j-\sqrt{\frac{p_0}{p}}\,J_j^0\qquad (j=1,2,3).
+\end{equation}
+We associate to $Z_j,U_j,V_j$ the linear maps from $\cB(\cH_R)^3$ to $\cB(\cH_R\otimes\bC^4)$ given by
+\[
+Zx=\sum_{j=1}^3 X_j\otimes Z_j,\qquad
+Ux=\sum_{j=1}^3 X_j\otimes U_j,\qquad
+Vx=\sum_{j=1}^3 X_j\otimes V_j.
+\]
+
+Our aim is to compute the quadratic term in \eqref{eq:complete-square} and to estimate the residual by testing it against the two families $U$ and $V$. The relevant operators are
+\[
+Z^*\cJ_{\cD_q^c,s}Z,\qquad U^*\cJ_{\cD_q^c,s}Z,\qquad V^*\cJ_{\cD_q^c,s}Z.
+\]
+To compute the quadratic forms in \eqref{eq:complete-square}, put
+\begin{equation}\label{eq:qubit-uv}
+u=(p_0+p)z^2+2py^2,\qquad
+v=2\sqrt{p_0 p}\,zy+p(z^2+y^2).
+\end{equation}
+For the mixed terms involving $U$ and $V$, we also need
+\begin{equation}\label{eq:qubit-pencils}
+\begin{gathered}
+\eta=\frac{\sqrt{p_0 p}\,y-pz}{\lambda z},\\
+H_L=P_L+\eta S_L,\qquad H_R=P_R+\eta S_R,\qquad
+H=H_L+sH_R,\qquad W=H_L-sH_R.
+\end{gathered}
+\end{equation}
+We shall use the following decomposition coefficients for $\cK:=U^*\cJ_{\cD_q^c,s}U$:
+\begin{equation}\label{eq:qubit-wmk}
+w_*=(p_0+p)z-2\sqrt{p_0 p}\,y,\qquad
+\mu_*=\frac{\eta(p_0+p)-p}{\lambda z+\eta w_*},\qquad
+\kappa_*=p_0+p-\mu_* w_*.
+\end{equation}
+As $\Delta\downarrow 0$, since $z=1+O(\Delta)$ and $y=1+O(\Delta)$, direct expansion gives
+\begin{equation}\label{eq:asymp-params}
+\begin{aligned}
+\lambda z &=\frac{2}{3}+O(\Delta),\qquad &
+\eta &=\frac{1}{4}+O(\Delta),\qquad &
+w_* &=\frac{1}{3}+O(\Delta),\\
+\mu_* &=\frac{1}{6}+O(\Delta),\qquad &
+\kappa_* &=\frac{7}{9}+O(\Delta), &
+\lambda z+\eta w_* &=\frac{3}{4}+O(\Delta).
+\end{aligned}
+\end{equation}
+In particular, $\lambda z+\eta w_*>0$ and $\eta\in(0,1/2)$ for all sufficiently small $\Delta>0$. By \eqref{eq:spin-bounds}, $(1-\eta)P_i\preceq H_i\preceq (1+2\eta)P_i$ ($i=L,R$), so for all sufficiently small $\Delta>0$,
+\begin{equation}\label{eq:H-equiv-P}
+\frac{1}{2}P_L\preceq H_L\preceq 2P_L,\qquad
+\frac{1}{2}P_R\preceq H_R\preceq 2P_R,
+\end{equation}
+and hence $H_L,H_R\succ 0$ whenever $\rho,\sigma$ are faithful. The pair $(\kappa_*,\mu_*)$ is the unique solution of
+\[
+\kappa_*+\mu_* w_*=p_0+p,\qquad \eta\kappa_*-\mu_*\lambda z=p.
+\]
+
+\begin{lemma}\label{lem:qubit-identities}
+With the lifted operator $\widetilde{X}_s=X_{s,0}\otimes I_4+Zx_s$, the maps in \eqref{eq:qubit-lift}--\eqref{eq:qubit-null} satisfy $(\cD_q^c)^*Z_j=\cD_q^*\sigma_j=\lambda\sigma_j$, $(\cD_q^c)^*U_j=(\cD_q^c)^*V_j=0$, and the exact compressions
+\begin{equation}\label{eq:qubit-compressions}
+\begin{aligned}
+Z^*\cJ_{\cD_q^c,s}Z &= uP+vS, &
+U^*\cJ_{\cD_q^c,s}Z &= \lambda z\,W,\\
+V^*\cJ_{\cD_q^c,s}Z &= w_*P-\lambda z\,S, &
+V^*\cJ_{\cD_q^c,s}V &= (3p_0+p)P-\lambda S,
+\end{aligned}
+\end{equation}
+together with the decomposition
+\begin{equation}\label{eq:K-decomp}
+\cK:=U^*\cJ_{\cD_q^c,s}U=(p_0+p)P+pS=\kappa_* H+\mu_*(w_*P-\lambda z\,S).
+\end{equation}
+Putting $R_s=\cD_q^c(\rho-\sigma)-\cJ_{\cD_q^c,s}\widetilde{X}_s$ and
+\[
+\Gamma:=\int_0^\infty\bigl\langle R_s,\cJ_{\cD_q^c,s}^{-1}R_s\bigr\rangle_{\HS}\,d\nu(s),
+\]
+it follows from Lemma~\ref{lem:var-compare} that
+\begin{equation}\label{eq:qubit-balance}
+\begin{aligned}
+&D\bigl(\cD_q(\rho)\,\|\,\cD_q(\sigma)\bigr)-D\bigl(\cD_q^c(\rho)\,\|\,\cD_q^c(\sigma)\bigr)\\
+&\qquad=\int_0^\infty\bigl\langle x_s,\bigl[(u-1)P+(v-\lambda)S\bigr]x_s\bigr\rangle\,d\nu(s)-\Gamma,
+\end{aligned}
+\end{equation}
+and the dual test pairings obey
+\begin{equation}\label{eq:dual-pairings}
+U^*R_s=-\lambda z\,Wx_s,\qquad V^*R_s=-(w_*P-\lambda z\,S)x_s.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The matching and kernel identities $(\cD_q^c)^*Z_j=\lambda\sigma_j$ and $(\cD_q^c)^*U_j=(\cD_q^c)^*V_j=0$ follow immediately from the construction above.
+
+To compute all five compressions in \eqref{eq:qubit-compressions}--\eqref{eq:K-decomp} simultaneously, consider any real triple $a=(a_1,a_2,a_3)\in\bR^3$ and the matrices $T_j(a)=a_1 e_j+a_2 e_j^\dagger+a_3 J_j^0$ ($j=1,2,3$), with $T(a)x=\sum_{j=1}^3 X_j\otimes T_j(a)$. Put $D_0=\diag(p_0,p,p,p)$ and $M_k=\sqrt{p_0 p}\,N_k+pJ_k^0$. By direct $4\times 4$ matrix multiplication, for any $a,b\in\bR^3$ and $h,l,k\in\{1,2,3\}$,
+\[
+\tr\bigl(T_h(a)^\dagger D_0 T_l(b)\bigr)=\delta_{hl}\,A(a,b),\qquad
+\tr\bigl(T_h(a)^\dagger M_k T_l(b)\bigr)=(J_k)_{hl}\,B(a,b),
+\]
+where
+\[
+\begin{aligned}
+A(a,b) &= p_0 a_1 b_1+p a_2 b_2+2p a_3 b_3,\\
+B(a,b) &= p(a_2 b_2+a_3 b_3)+\sqrt{p_0 p}\,(a_1 b_3+a_3 b_1).
+\end{aligned}
+\]
+By \eqref{eq:qubit-block-action}, this gives $T(a)^*L_{\cD_q^c(\rho)}T(b)=A(a,b)P_L+B(a,b)S_L$. For right multiplication $R_{\cD_q^c(\sigma)}$, cyclicity of the trace yields $\tr(T_h(a)^\dagger T_l(b)D_0)=\delta_{hl}A(\tilde{a},\tilde{b})$ and $\tr(T_h(a)^\dagger T_l(b)M_k)=-(J_k)_{hl}B(\tilde{a},\tilde{b})$ with $\tilde{a}=(a_2,a_1,a_3)$, so
+\[
+T(a)^*R_{\cD_q^c(\sigma)}T(b)=A(\tilde{a},\tilde{b})P_R+B(\tilde{a},\tilde{b})S_R.
+\]
+
+The maps $Z,U,V$ correspond to $a_Z=(z,z,y)$, $a_U=(1,-1,0)$, and $a_V=(1,1,-\sqrt{p_0/p})$. Since $\tilde{a}_Z=a_Z$ and $\tilde{a}_V=a_V$ whereas $\tilde{a}_U=-a_U$, the left and right coefficients coincide for $(Z,Z)$, $(V,Z)$, $(V,V)$, and $(U,U)$, while they have opposite signs for $(U,Z)$. Evaluating $A$ and $B$ on these five pairs yields all identities in \eqref{eq:qubit-compressions} and the first equality in \eqref{eq:K-decomp}; the second equality in \eqref{eq:K-decomp} holds because $(\kappa_*,\mu_*)$ solves $\kappa_*+\mu_* w_*=p_0+p$ and $\eta\kappa_*-\mu_*\lambda z=p$.
+
+Next, let $X_{s,\mathrm{tr}}=\sum_{j=1}^3 X_{s,j}\otimes\sigma_j$ be the traceless part of $X_s=X_{s,0}\otimes I_2+X_{s,\mathrm{tr}}$. On the receiver side, \eqref{eq:qubit-block-action} gives
+\[
+\langle X_{s,\mathrm{tr}},\cJ_{\cD_q,s}X_{s,\mathrm{tr}}\rangle_{\HS}=\langle x_s,(P+\lambda S)x_s\rangle.
+\]
+Because $\cD_q$ and $\cD_q^c$ are trace preserving, the scalar blocks match:
+\[
+\langle X_{s,0}\otimes I_4,L_{\cD_q^c(\rho)}(X_{s,0}\otimes I_4)\rangle_{\HS}
+=\tr(X_{s,0}^\dagger\rho_R X_{s,0})
+=\langle X_{s,0}\otimes I_2,L_{\cD_q(\rho)}(X_{s,0}\otimes I_2)\rangle_{\HS}.
+\]
+Similarly, the scalar--Pauli cross terms cancel by first-moment matching $(\id_R\otimes(\cD_q^c)^*)(Zx_s)=(\id_R\otimes\cD_q^*)(X_{s,\mathrm{tr}})$: since $X_{s,0}^\dagger\otimes I_4$ acts trivially on the environment register,
+\[
+\begin{aligned}
+\langle X_{s,0}\otimes I_4,L_{\cD_q^c(\rho)}Zx_s\rangle_{\HS}
+&=\tr\bigl(\cD_q^c(\rho)\,(Zx_s)(X_{s,0}^\dagger\otimes I_4)\bigr)\\
+&=\tr\bigl(\rho\,[(\id_R\otimes(\cD_q^c)^*)(Zx_s)](X_{s,0}^\dagger\otimes I_2)\bigr)\\
+&=\tr\bigl(\rho\,[(\id_R\otimes\cD_q^*)(X_{s,\mathrm{tr}})](X_{s,0}^\dagger\otimes I_2)\bigr)
+=\langle X_{s,0}\otimes I_2,L_{\cD_q(\rho)}X_{s,\mathrm{tr}}\rangle_{\HS},
+\end{aligned}
+\]
+and the conjugate cross term and right-multiplication terms cancel in the same way. Substituting into \eqref{eq:complete-square} yields \eqref{eq:qubit-balance}.
+
+Finally, because $(\cD_q^c)^*U_j=(\cD_q^c)^*V_j=0$, both $U^*$ and $V^*$ annihilate $\cD_q^c(\rho-\sigma)$ as well as $\cJ_{\cD_q^c,s}(X_{s,0}\otimes I_4)$: indeed, for any coefficient triple $Y\in\cB(\cH_R)^3$,
+\[
+\langle UY,\cD_q^c(\rho)(X_{s,0}\otimes I_4)\rangle_{\HS}
+=\tr\bigl[\rho(X_{s,0}\otimes I_2)\,(\id_R\otimes(\cD_q^c)^*)((UY)^\dagger)\bigr]=0,
+\]
+and similarly for $V$ and right multiplication. Hence $U^*R_s=-U^*\cJ_{\cD_q^c,s}Zx_s=-\lambda z\,Wx_s$ and $V^*R_s=-V^*\cJ_{\cD_q^c,s}Zx_s=-(w_*P-\lambda z\,S)x_s$.
+\end{proof}
+
+We fix the parameter $a$ in $z=1+a\Delta$. Expanding \eqref{eq:qubit-uv} as $\Delta\downarrow 0$ gives
+\[
+u-1=\Bigl(\frac{16}{3}+\frac{2a}{3}\Bigr)\Delta+O(\Delta^2),\qquad
+v-\lambda=\Bigl(8-\frac{4a}{3}\Bigr)\Delta+O(\Delta^2).
+\]
+Since $\eta(0)=1/4$, making the leading term of $(u-1)P+(v-\lambda)S$ proportional to $H=P+\eta S$ requires
+\[
+8-\frac{4a}{3}=\frac{1}{4}\Bigl(\frac{16}{3}+\frac{2a}{3}\Bigr),
+\]
+whose unique solution is $a=40/9$. With $z=1+(40/9)\Delta$ fixed henceforth, we have $u-1=\Lambda_0\Delta+O(\Delta^2)$ and $v-\lambda=\eta\Lambda_0\Delta+O(\Delta^2)$ with $\Lambda_0:=224/27$. Combining these expansions with \eqref{eq:spin-bounds} and \eqref{eq:H-equiv-P} gives
+\begin{equation}\label{eq:gain-bound}
+(u-1)P+(v-\lambda)S=\Lambda_0\Delta H+O(\Delta^2)P\preceq \bigl(\Lambda_0\Delta+O(\Delta^2)\bigr)H
+\end{equation}
+uniformly over all finite reference spaces $\cH_R$ and faithful input pairs $(\rho,\sigma)$. Moreover, by \eqref{eq:spin-bounds} and \eqref{eq:H-equiv-P}, there is a constant $C>0$ independent of $\dim\cH_R$, $\rho$, $\sigma$, and $s$ such that
+\begin{equation}\label{eq:KV-dom-H}
+\cK=(p_0+p)P+pS\preceq CH,\qquad
+V^*\cJ_{\cD_q^c,s}V=(3p_0+p)P-\lambda S\preceq CH
+\end{equation}
+for all sufficiently small $\Delta>0$.
+
+\begin{remark}\label{rem:null-tests-role}
+By \eqref{eq:dual-pairings},
+\[
+U^*R_s=-\lambda z(H_L-sH_R)x_s.
+\]
+Thus a small residual restricts the possible values of $s$ for each spectral component of $x_s$. On the other hand, \eqref{eq:K-decomp} and \eqref{eq:dual-pairings} give
+\[
+(\cK-\kappa_* H)x_s=-\mu_* V^*R_s.
+\]
+Hence $\cK x_s$ is close to $\kappa_* Hx_s$ whenever the residual is small in the corresponding norm.
+\end{remark}
+
+We record the dual testing inequalities obtained from \eqref{eq:dual-pairings}. For any measurable family $Y_s\in\cB(\cH_R)^3$ ($s>0$) for which the quadratic integral on the right-hand side is finite, writing $\langle UY_s,R_s\rangle_{\HS}=\langle\cJ_{\cD_q^c,s}^{1/2}UY_s,\cJ_{\cD_q^c,s}^{-1/2}R_s\rangle_{\HS}$ and applying Cauchy--Schwarz in both $\cB(\cH_R\otimes\bC^4)$ and $L^2((0,\infty),d\nu)$ yields
+\begin{equation}\label{eq:general-U-test}
+(\lambda z)^2\left|\int_0^\infty\langle Y_s,Wx_s\rangle\,d\nu(s)\right|^2
+\le \Gamma\int_0^\infty\langle Y_s,\cK Y_s\rangle\,d\nu(s),
+\end{equation}
+and the same argument for $V$ yields
+\begin{equation}\label{eq:general-V-test}
+\left|\int_0^\infty\langle Y_s,(w_*P-\lambda z\,S)x_s\rangle\,d\nu(s)\right|^2
+\le \Gamma\int_0^\infty\bigl\langle Y_s,(V^*\cJ_{\cD_q^c,s}V)Y_s\bigr\rangle\,d\nu(s).
+\end{equation}
+Define the integrated quadratic forms
+\[
+I_*:=\int_0^\infty\langle x_s,Hx_s\rangle\,d\nu(s),\qquad
+J_*:=\int_0^\infty\langle Wx_s,H^{-1}Wx_s\rangle\,d\nu(s).
+\]
+Suppose $D(\cD_q(\rho)\|\cD_q(\sigma))-D(\cD_q^c(\rho)\|\cD_q^c(\sigma))>0$ for a faithful pair $(\rho,\sigma)$. By \eqref{eq:qubit-balance} and \eqref{eq:gain-bound}, this forces $I_*>0$ and
+\begin{equation}\label{eq:gamma-upper}
+\Gamma\le \bigl(\Lambda_0+O(\Delta)\bigr)\Delta I_*.
+\end{equation}
+Choosing $Y_s=H^{-1}Wx_s$ in \eqref{eq:general-U-test} and using \eqref{eq:KV-dom-H} gives $(\lambda z)^2 J_*^2\le C\Gamma J_*$, hence $J_*\le C'\Gamma$. Similarly, choosing $Y_s=H^{-1}(w_*P-\lambda z\,S)x_s$ in \eqref{eq:general-V-test}, using \eqref{eq:KV-dom-H}, and recalling $(\cK-\kappa_* H)x_s=\mu_*(w_*P-\lambda z\,S)x_s$ from \eqref{eq:K-decomp} yields
+\begin{equation}\label{eq:qubit-near-eq}
+J_*+\int_0^\infty\bigl\langle(\cK-\kappa_* H)x_s,H^{-1}(\cK-\kappa_* H)x_s\bigr\rangle\,d\nu(s)
+\le C_1\Gamma\le C_2\Delta I_*
+\end{equation}
+for constants $C_1,C_2>0$ independent of $\dim\cH_R$ and $(\rho,\sigma)$.
+
+\subsection{Fourier estimates}\label{subsec:fourier}
+
+To convert \eqref{eq:gamma-upper}--\eqref{eq:qubit-near-eq} into a stretched-exponential capacity bound, we pass to spectral coordinates that diagonalize $H_L$ and $H_R$ simultaneously. Because $H_L,H_R\succ 0$ on $\cB(\cH_R)^3$, the Hermitian operator $H_L^{-1/2}H_R H_L^{-1/2}$ is positive definite and admits an orthonormal eigenbasis with eigenvalues $r_j>0$; letting $U_0$ be the unitary matrix of eigenvectors and setting $C=H_L^{-1/2}U_0$, we obtain an invertible operator $C$ such that
+\[
+C^*H_L C=I,\qquad C^*H_R C=\diag(r_j)\qquad (r_j>0).
+\]
+
+Substitute $s=e^t$ ($t\in\bR$), so that $d\nu(s)=(e^t/(1+e^t))^2\,dt$, and define
+\[
+\cV(s)=\bigl(L_{\cD_q(\rho)}+sR_{\cD_q(\sigma)}\bigr)^{-1}\cD_q(\rho).
+\]
+Since $(L_{\cD_q(\rho)}+sR_{\cD_q(\sigma)})I=\cD_q(\rho)+s\cD_q(\sigma)=(1+s)\cD_q(\rho)-s(\cD_q(\rho)-\cD_q(\sigma))$, we have $\cV(s)=(I+sX_s)/(1+s)$. Applying $\Psi$ and using $\Psi I=0$ gives
+\[
+\Psi\cV(s)=\frac{s}{1+s}\,x_s.
+\]
+In these coordinates, put
+\begin{equation}\label{eq:F-coords}
+\begin{gathered}
+L(t)=\diag\bigl(\sqrt{1+e^t r_j}\bigr)C^{-1},\qquad
+F(t)=L(t)\Psi\cV(e^t)=\frac{e^t}{1+e^t}L(t)x_{e^t},\\
+h(t)=\diag\bigl(h_j(t)\bigr),\qquad
+h_j(t)=\frac{1-e^t r_j}{1+e^t r_j}=-\tanh\!\left(\frac{t-t_j}{2}\right),\qquad t_j=-\ln r_j,\\
+\overline{\cK}(t)=L(t)^{-*}\cK L(t)^{-1}.
+\end{gathered}
+\end{equation}
+The diagonal entries of $h(t)$ vanish at the corresponding spectral centers $t_j$. By construction, $L(t)^*L(t)=H$ and $L(t)^{-*}WL(t)^{-1}=h(t)$, so
+\[
+I_*=\int_{\bR}\|F(t)\|_2^2\,dt,\qquad
+J_*=\int_{\bR}\|h(t)F(t)\|_2^2\,dt.
+\]
+For a faithful pair $(\rho,\sigma)$ with positive relative-entropy difference, \eqref{eq:gamma-upper} and the preceding argument give $I_*>0$. We may therefore normalize $F$ by setting $g=F/\sqrt{I_*}$ (so $\|g\|_{L^2(\bR)}=1$). Then \eqref{eq:qubit-near-eq} reads
+\begin{equation}\label{eq:g-small}
+\|hg\|_{L^2(\bR)}+\|(\overline{\cK}-\kappa_* I)g\|_{L^2(\bR)}=O(\sqrt{\Delta}).
+\end{equation}
+Since $\tanh^2(u/2)\asymp\min\{1,u^2\}$, the first term in \eqref{eq:g-small} gives
+\[
+\sum_j\int_{\bR}\min\{1,|t-t_j|^2\}\,|g_j(t)|^2\,dt=O(\Delta).
+\]
+Thus each spectral component of $g$ is concentrated near its own center $t_j$ on the scale $\sqrt{\Delta}$, in this weighted $L^2$ sense. Moreover, substituting $Y_s=((1+s)/s)L(t)^{-1}\phi(t)$ into \eqref{eq:general-U-test} yields the Fourier-coordinate residual inequality
+\begin{equation}\label{eq:fourier-U-test}
+(\lambda z)^2\bigl|\langle\phi,hg\rangle_{L^2(\bR)}\bigr|^2
+\le \frac{\Gamma}{I_*}\langle\phi,\overline{\cK}\phi\rangle_{L^2(\bR)}
+\end{equation}
+for every $\phi\in L^2(\bR,\bC^N)$, where $N=3(\dim\cH_R)^2$.
+
+We also verify that $\overline{\cK}(t)$ is uniformly bounded and Lipschitz in $t$, independently of $\dim\cH_R$ and $(\rho,\sigma)$. Since $0\preceq\cK\preceq CH$ by \eqref{eq:KV-dom-H}, we have $0\preceq\overline{\cK}(t)\preceq CI$. Differentiating $\overline{\cK}(t)=L(t)^{-*}\cK L(t)^{-1}$ with respect to $t$ gives
+\[
+\partial_t\overline{\cK}(t)
+=-\frac{1}{2}D(t)\overline{\cK}(t)-\frac{1}{2}\overline{\cK}(t)D(t)+L(t)^{-*}(\partial_t\cK)L(t)^{-1},
+\]
+where $D(t)=\diag(e^t r_j/(1+e^t r_j))$ satisfies $0\preceq D(t)\preceq I$ and $0\preceq\partial_t\cK=e^t((p_0+p)P_R+pS_R)\preceq\cK\preceq CH$. Hence $\|\partial_t\overline{\cK}(t)\|_\infty\le 2C$ for all $t\in\bR$.
+
+We adopt the unitary angular Fourier transform
+\[
+\widehat{F}(\omega)=\frac{1}{\sqrt{2\pi}}\int_{\bR}e^{-\mathrm{i}\omega t}F(t)\,dt.
+\]
+The next lemma establishes a uniform exponential Fourier tail bound on $F$ that depends neither on $\dim\cH_R$ nor on the smallest eigenvalues of $\rho$ and $\sigma$.
+
+\begin{lemma}\label{lem:F-tail}
+Let $\Delta>0$ be sufficiently small that \eqref{eq:H-equiv-P} holds, and set $M_{\mathrm{tail}}=(1+2\eta)/(4p)$. Then for every $0<\phi<\pi$, every finite reference dimension $\dim\cH_R$, every faithful input pair $(\rho,\sigma)$ on $\cH_R\otimes\bC^2$, and every $k>0$,
+\begin{equation}\label{eq:F-strip-tail}
+\int_{|\omega|>k}\|\widehat{F}(\omega)\|_2^2\,d\omega
+\le \frac{3M_{\mathrm{tail}}}{k^2\cos^4(\phi/2)}\,e^{-2\phi k}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We first establish the full-matrix domination bounds
+\begin{equation}\label{eq:full-mat-dom}
+\langle\Psi X,H_L\Psi X\rangle\le M_{\mathrm{tail}}\langle X,L_{\cD_q(\rho)}X\rangle_{\HS},\qquad
+\langle\Psi X,H_R\Psi X\rangle\le M_{\mathrm{tail}}\langle X,R_{\cD_q(\sigma)}X\rangle_{\HS}
+\end{equation}
+for all $X\in\cB(\cH_R\otimes\bC^2)$. Indeed, \eqref{eq:depol-def} gives $\cD_q(\rho)=\lambda\rho+2p(\rho_R\otimes I_2)\succeq 2p(\rho_R\otimes I_2)$. Expanding $X=X_0\otimes I_2+\sum_{j=1}^3 X_j\otimes\sigma_j$ and using Pauli orthogonality yields
+\[
+\langle X,L_{\rho_R\otimes I_2}X\rangle_{\HS}
+=2\tr(X_0^\dagger\rho_R X_0)+2\sum_{j=1}^3\tr(X_j^\dagger\rho_R X_j)
+\ge 2\langle\Psi X,P_L\Psi X\rangle.
+\]
+Combining this with $H_L=P_L+\eta S_L\preceq (1+2\eta)P_L$ from \eqref{eq:spin-bounds} gives the first inequality in \eqref{eq:full-mat-dom}, and the same calculation for right multiplication gives the second.
+
+Next, with principal square roots, $F(t)=L(t)\Psi\cV(e^t)$ extends holomorphically to the strip $|\Im t|<\pi$. Because $\cD_q(\rho)$ and $\cD_q(\sigma)$ are faithful, $\cV(e^t)=O(e^{-t})$ as $\Re t\to+\infty$, while $\cV(e^t)=I+O(e^t)$ and $\Psi I=0$ give $\Psi\cV(e^t)=O(e^t)$ as $\Re t\to-\infty$; hence $F$ and $\partial_t F$ decay exponentially as $\Re t\to\pm\infty$ on each horizontal line $\Im t=\pm\phi$ ($0<\phi<\pi$).
+
+Fix $0<\phi<\pi$, put $c_\phi=\cos(\phi/2)>0$, and write $t_\pm=t\pm\mathrm{i}\phi$ and $\zeta=e^{t_\pm}=se^{\pm\mathrm{i}\phi}$ ($s=e^t>0$). For any $a,b>0$,
+\[
+|a+\zeta b|^2=a^2+2ab s\cos\phi+s^2 b^2
+\ge (a+sb)^2\cos^2(\phi/2)=c_\phi^2(a+sb)^2,
+\]
+while $|a+\zeta b|\le a+sb$. Consequently, for every vector $y\in\cB(\cH_R)^3$,
+\[
+\|L(t_\pm)y\|_2^2=\sum_j|1+\zeta r_j|\,\bigl|[C^{-1}y]_j\bigr|^2
+\le \sum_j(1+sr_j)\bigl|[C^{-1}y]_j\bigr|^2=\langle y,(H_L+sH_R)y\rangle,
+\]
+and since $L'(t_\pm)=\diag(\zeta r_j/(2\sqrt{1+\zeta r_j}))C^{-1}$,
+\[
+\|L'(t_\pm)y\|_2^2
+=\sum_j\frac{s^2 r_j^2}{4|1+\zeta r_j|}\bigl|[C^{-1}y]_j\bigr|^2
+\le \frac{1}{4c_\phi}\sum_j\frac{s^2 r_j^2}{1+sr_j}\bigl|[C^{-1}y]_j\bigr|^2
+\le \frac{s}{4c_\phi}\langle y,H_R y\rangle.
+\]
+
+Now differentiate $\partial_t F(t_\pm)=L'(t_\pm)\Psi\cV(\zeta)+L(t_\pm)\Psi\partial_t\cV(\zeta)$ and apply \eqref{eq:full-mat-dom}. Let $\cD_q(\rho)=\sum_\alpha a_\alpha|e_\alpha\rangle\langle e_\alpha|$ and $\cD_q(\sigma)=\sum_\beta b_\beta|f_\beta\rangle\langle f_\beta|$ be spectral decompositions, and set $w_{\alpha\beta}=|\langle e_\alpha,f_\beta\rangle|^2$. In the mixed eigenbasis $\{|e_\alpha\rangle\langle f_\beta|\}$, the $(\alpha,\beta)$-entries of $\cV(\zeta)$ and $\partial_t\cV(\zeta)$ are
+\[
+\bigl\langle e_\alpha,\cV(\zeta)f_\beta\bigr\rangle=\frac{a_\alpha}{a_\alpha+\zeta b_\beta}\langle e_\alpha,f_\beta\rangle,\qquad
+\bigl\langle e_\alpha,\partial_t\cV(\zeta)f_\beta\bigr\rangle=-\frac{a_\alpha\zeta b_\beta}{(a_\alpha+\zeta b_\beta)^2}\langle e_\alpha,f_\beta\rangle.
+\]
+Using $|a_\alpha+\zeta b_\beta|\ge c_\phi(a_\alpha+sb_\beta)$ and substituting $u=sb_\beta/a_\alpha$ (with $dt=ds/s$), we obtain
+\[
+\begin{aligned}
+\int_{\bR}\|L'(t_\pm)\Psi\cV(\zeta)\|_2^2\,dt
+&\le \frac{M_{\mathrm{tail}}}{4c_\phi^3}\sum_{\alpha,\beta}w_{\alpha\beta}\int_0^\infty\frac{a_\alpha^2 sb_\beta}{(a_\alpha+sb_\beta)^2}\,\frac{ds}{s}
+=\frac{M_{\mathrm{tail}}}{4c_\phi^3}\sum_{\alpha,\beta}w_{\alpha\beta}a_\alpha
+=\frac{M_{\mathrm{tail}}}{4c_\phi^3},\\
+\int_{\bR}\|L(t_\pm)\Psi\partial_t\cV(\zeta)\|_2^2\,dt
+&\le \frac{M_{\mathrm{tail}}}{c_\phi^4}\sum_{\alpha,\beta}w_{\alpha\beta}\int_0^\infty\frac{a_\alpha^2 s^2 b_\beta^2}{(a_\alpha+sb_\beta)^3}\,\frac{ds}{s}
+=\frac{M_{\mathrm{tail}}}{2c_\phi^4}\sum_{\alpha,\beta}w_{\alpha\beta}a_\alpha
+=\frac{M_{\mathrm{tail}}}{2c_\phi^4},
+\end{aligned}
+\]
+since $\sum_{\alpha,\beta}w_{\alpha\beta}a_\alpha=\tr\cD_q(\rho)=1$. By $\|u+v\|_2^2\le 2\|u\|_2^2+2\|v\|_2^2$ and $0<c_\phi\le 1$,
+\begin{equation}\label{eq:F-deriv-strip}
+\int_{\bR}\|\partial_t F(t\pm\mathrm{i}\phi)\|_2^2\,dt
+\le \frac{M_{\mathrm{tail}}}{2c_\phi^3}+\frac{M_{\mathrm{tail}}}{c_\phi^4}
+\le \frac{3M_{\mathrm{tail}}}{2c_\phi^4}.
+\end{equation}
+
+Finally, shifting the contour in $\widehat{\partial_t F}(\omega)=\mathrm{i}\omega\widehat{F}(\omega)$ to $\Im t=-\phi$ for $\omega>0$ gives $\mathrm{i}\omega\widehat{F}(\omega)=e^{-\phi\omega}\widehat{\partial_t F(\cdot-\mathrm{i}\phi)}(\omega)$. By Plancherel and \eqref{eq:F-deriv-strip},
+\[
+\int_{\omega>k}\|\widehat{F}(\omega)\|_2^2\,d\omega
+\le \frac{e^{-2\phi k}}{k^2}\int_{\bR}\|\partial_t F(t-\mathrm{i}\phi)\|_2^2\,dt
+\le \frac{3M_{\mathrm{tail}}}{2k^2 c_\phi^4}\,e^{-2\phi k}.
+\]
+Shifting to $\Im t=+\phi$ for $\omega<-k$ yields the same bound on $(-\infty,-k)$, and adding the two tails proves \eqref{eq:F-strip-tail}.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:qubit-collapse}}\label{subsec:proof-thm1}
+
+We combine the localization estimates of Section~\ref{subsec:quad-forms} and the Fourier tail bound of Lemma~\ref{lem:F-tail} through a smooth Fourier multiplier adapted to the residual inequality \eqref{eq:fourier-U-test}.
+
+\begin{proof}
+Recall from Section~\ref{subsec:quad-forms} that $\Lambda_0=224/27$ and $\kappa_*(0)=7/9$, so
+\[
+\frac{\pi^2}{3\sqrt{\Lambda_0\kappa_*(0)}}
+=\frac{\pi^2}{3\sqrt{(224/27)(7/9)}}
+=\frac{3\sqrt{6}\,\pi^2}{56}=C_*.
+\]
+By \eqref{eq:qss-mi}, it suffices to prove that for every $0<c_0<C_*$, there exists $\Delta_0>0$ depending only on $c_0$ such that
+\begin{equation}\label{eq:qubit-uniform-re}
+\begin{aligned}
+&D\bigl((\id_R\otimes\cD_q)(\rho)\,\|\,(\id_R\otimes\cD_q)(\sigma)\bigr)\\
+&\qquad-D\bigl((\id_R\otimes\cD_q^c)(\rho)\,\|\,(\id_R\otimes\cD_q^c)(\sigma)\bigr)
+\le e^{-c_0/\sqrt{\Delta}}
+\end{aligned}
+\end{equation}
+uniformly over all finite-dimensional reference spaces $\cH_R$, all faithful pairs $(\rho,\sigma)$ on $\cH_R\otimes\bC^2$, and all $0<\Delta\le\Delta_0$.
+
+Suppose for contradiction that \eqref{eq:qubit-uniform-re} fails for some $0<c_0<C_*$. Then there exist sequences $\Delta_m\downarrow 0$, finite-dimensional reference spaces $\cH_{R,m}$, and faithful pairs $(\rho_m,\sigma_m)$ on $\cH_{R,m}\otimes\bC^2$ along which
+\[
+D\bigl(\cD_{q_m}(\rho_m)\,\|\,\cD_{q_m}(\sigma_m)\bigr)
+-D\bigl(\cD_{q_m}^c(\rho_m)\,\|\,\cD_{q_m}^c(\sigma_m)\bigr)
+>e^{-c_0/\sqrt{\Delta_m}},
+\]
+where $q_m=1/4-\Delta_m$. We suppress the subscript $m$ below; all $o(1)$ and $O(\cdot)$ terms are as $\Delta\downarrow 0$, uniformly in $\dim\cH_R$ and $(\rho,\sigma)$. By \eqref{eq:qubit-balance} and \eqref{eq:gain-bound}, the relative-entropy excess is bounded above by $(\Lambda_0\Delta+O(\Delta^2))I_*-\Gamma$, which forces $I_*>0$,
+\begin{equation}\label{eq:Istar-lower}
+I_*\ge \frac{e^{-c_0/\sqrt{\Delta}}}{2\Lambda_0\Delta},
+\end{equation}
+together with $\Gamma\le(\Lambda_0+O(\Delta))\Delta I_*$ and $\|hg\|_{L^2(\bR)}+\|(\overline{\cK}-\kappa_* I)g\|_{L^2(\bR)}=O(\sqrt{\Delta})$.
+
+Since
+\[
+\sup_{0<\phi<\pi,\;0<\alpha<\pi/2}\frac{2\phi\alpha}{3\sqrt{\Lambda_0\kappa_*(0)}}=C_*>c_0,
+\]
+we may choose fixed constants $0<\phi<\pi$ and $0<\alpha<\pi/2$ such that
+\[
+\frac{c_0}{2\phi}<\frac{\alpha}{3\sqrt{\Lambda_0\kappa_*(0)}},
+\]
+and then pick a fixed $\omega_0$ in this open interval, so that
+\begin{equation}\label{eq:omega0-choice}
+c_0<2\phi\omega_0,\qquad
+\Lambda_0\omega_0^2<\frac{\alpha^2}{9\kappa_*(0)}.
+\end{equation}
+Set $k=\omega_0/\sqrt{\Delta}$. Because $M_{\mathrm{tail}}=(1+2\eta)/(4p)=9/2+O(\Delta)$ is bounded, dividing \eqref{eq:F-strip-tail} by \eqref{eq:Istar-lower} shows that the normalized vector $g=F/\sqrt{I_*}$ satisfies
+\begin{equation}\label{eq:g-tail}
+\int_{|\omega|>k}\|\widehat{g}(\omega)\|_2^2\,d\omega
+\le \frac{6\Lambda_0 M_{\mathrm{tail}}}{\omega_0^2\cos^4(\phi/2)}\,\Delta^2\exp\!\left(-\frac{2\phi\omega_0-c_0}{\sqrt{\Delta}}\right)
+=o(1).
+\end{equation}
+Thus the Fourier mass of $g$ is asymptotically concentrated on $[-k,k]$.
+
+We choose a multiplier adapted to the residual estimate \eqref{eq:fourier-U-test}. For a skew-adjoint Fourier multiplier $M_k$ with symbol $\mathrm{i}m(\omega/k)$, the commutator with $h$ introduces the derivative $m'$, whereas the quadratic form on the right-hand side of \eqref{eq:fourier-U-test} involves $m^2$. We therefore require
+\[
+m'(u)=\alpha\bigl(1+m(u)^2\bigr),\qquad |u|\le 1.
+\]
+The odd solution is $m(u)=\tan(\alpha u)$. Since $0<\alpha<\pi/2$, we may extend this function to a real, odd function $m\in C_c^\infty(\bR)$. Let $M_k$ and $N_k$ be the bounded Fourier multipliers given by $\widehat{M_k\varphi}(\omega)=\mathrm{i}m(\omega/k)\widehat{\varphi}(\omega)$ and $\widehat{N_k\varphi}(\omega)=m'(\omega/k)\widehat{\varphi}(\omega)$. In position space, $M_k$ acts as convolution with the real odd Schwartz kernel $K_k(t)=kK_1(kt)$, where $K_1$ has Fourier transform
+\[
+\int_{\bR}e^{-\mathrm{i}ut}K_1(t)\,dt=\mathrm{i}m(u).
+\]
+Put $v=\|M_k g\|_{L^2(\bR)}\le\|m\|_\infty$. Applying \eqref{eq:fourier-U-test} to $\phi=M_k g$, we obtain
+\begin{equation}\label{eq:applied-U-test}
+(\lambda z)^2\bigl|\langle M_k g,hg\rangle_{L^2(\bR)}\bigr|^2
+\le \frac{\Gamma}{I_*}\langle M_k g,\overline{\cK}M_k g\rangle_{L^2(\bR)}.
+\end{equation}
+We estimate the two sides separately.
+
+\emph{Step 1. The commutator.}
+For any $\varphi\in L^2(\bR,\bC^N)$,
+\[
+\bigl([h,M_k]\varphi\bigr)(t)=\int_{\bR}\bigl(h(t)-h(t-u)\bigr)K_k(u)\varphi(t-u)\,du.
+\]
+Since $h_j(t)=-\tanh((t-t_j)/2)$ has $\|h_j''\|_\infty\le 1/2$ uniformly in $j$, Taylor's theorem gives $h(t)-h(t-u)=h'(t)u+O(u^2)$. Differentiating the identity
+\[
+\int_{\bR}e^{-\mathrm{i}\omega u}K_k(u)\,du=\mathrm{i}m(\omega/k)
+\]
+with respect to $\omega$ yields
+\[
+\int_{\bR}e^{-\mathrm{i}\omega u}uK_k(u)\,du=-\frac{1}{k}m'(\omega/k),
+\]
+so the linear term equals $-k^{-1}h'N_k\varphi$. Moreover,
+\[
+\int_{\bR}u^2|K_k(u)|\,du=\frac{1}{k^2}\int_{\bR}s^2|K_1(s)|\,ds=O(k^{-2}),
+\]
+so Young's convolution inequality yields
+\[
+\left\|[h,M_k]+\frac{1}{k}h'N_k\right\|_\infty=O(k^{-2}).
+\]
+
+\emph{Step 2. The left-hand side of \eqref{eq:applied-U-test}.}
+Because $h$ is self-adjoint and $M_k$ is skew-adjoint,
+\[
+2\Re\langle hg,M_k g\rangle_{L^2}
+=\langle g,[h,M_k]g\rangle_{L^2}
+=-\frac{1}{k}\langle g,h'N_k g\rangle_{L^2}+O(k^{-2}).
+\]
+Using $h'=-(I-h^2)/2$, $\|h\|_\infty\le 1$, $\|N_k\|_\infty=\|m'\|_\infty$, and $\|hg\|_{L^2}=o(1)$ from \eqref{eq:g-small}, we have $|\langle g,h^2 N_k g\rangle_{L^2}|\le\|hg\|_{L^2}\|m'\|_\infty=o(1)$ and hence
+\[
+4k\Re\langle hg,M_k g\rangle_{L^2}=\langle g,N_k g\rangle_{L^2}+o(1).
+\]
+On $[-1,1]$, $m'(u)=\alpha(1+m(u)^2)$. By Plancherel,
+\[
+\langle g,N_k g\rangle_{L^2}
+=\int_{\bR}m'(\omega/k)\|\widehat{g}(\omega)\|_2^2\,d\omega.
+\]
+Splitting this integral at $|\omega|=k$ and using the vanishing tail \eqref{eq:g-tail} together with boundedness of $m$ and $m'$ gives
+\[
+\int_{|\omega|\le k}\|\widehat{g}(\omega)\|_2^2\,d\omega=1+o(1),\qquad
+\int_{|\omega|\le k}m(\omega/k)^2\|\widehat{g}(\omega)\|_2^2\,d\omega=v^2+o(1),
+\]
+whence
+\begin{equation}\label{eq:Re-hg-Mkg}
+4k\Re\langle hg,M_k g\rangle_{L^2}=\alpha(1+v^2)+o(1).
+\end{equation}
+
+\emph{Step 3. The quadratic form in \eqref{eq:applied-U-test}.}
+Decompose
+\[
+(\overline{\cK}-\kappa_* I)M_k g=M_k(\overline{\cK}-\kappa_* I)g+[\overline{\cK},M_k]g.
+\]
+By \eqref{eq:g-small}, $\|M_k(\overline{\cK}-\kappa_* I)g\|_{L^2}\le\|m\|_\infty\|(\overline{\cK}-\kappa_* I)g\|_{L^2}=o(1)$. Because $\|\partial_t\overline{\cK}(t)\|_\infty\le 2C$ uniformly in $t$, $\dim\cH_R$, and $(\rho,\sigma)$, Young's inequality gives
+\[
+\|[\overline{\cK},M_k]\|_\infty
+\le 2C\int_{\bR}|u|\,|K_k(u)|\,du
+=\frac{2C}{k}\int_{\bR}|s|\,|K_1(s)|\,ds=O(k^{-1})=o(1).
+\]
+Hence $\|(\overline{\cK}-\kappa_* I)M_k g\|_{L^2}=o(1)$, and since $v=\|M_k g\|_{L^2}\le\|m\|_\infty$,
+\begin{equation}\label{eq:K-Mkg}
+\langle M_k g,\overline{\cK}M_k g\rangle_{L^2}
+=\kappa_* v^2+\langle M_k g,(\overline{\cK}-\kappa_* I)M_k g\rangle_{L^2}
+=\kappa_* v^2+o(1).
+\end{equation}
+
+\emph{Step 4. Conclusion.}
+Taking square roots in \eqref{eq:applied-U-test}, multiplying by $k$, and substituting \eqref{eq:Re-hg-Mkg}--\eqref{eq:K-Mkg} gives
+\[
+\sqrt{k^2\frac{\Gamma}{I_*}}\,\sqrt{\kappa_* v^2+o(1)}
+\ge \frac{\lambda z\,\alpha}{4}(1+v^2)+o(1).
+\]
+By \eqref{eq:gamma-upper}, $k^2\Gamma/I_*=\omega_0^2\Delta^{-1}(\Gamma/I_*)\le(\Lambda_0+o(1))\omega_0^2$ is bounded. Since $\lambda z=2/3+O(\Delta)$ and $\alpha>0$, any subsequence with $v\to 0$ would make the left-hand side tend to $0$ while the right-hand side tends to $\alpha/6>0$, which is impossible. Thus $\liminf v>0$. Dividing by $v$ and using $(1+v^2)/v\ge 2$ together with $\kappa_*\to\kappa_*(0)$ and $\lambda z\to 2/3$ yields
+\[
+\Lambda_0\omega_0^2
+\ge \limsup\Bigl(k^2\frac{\Gamma}{I_*}\Bigr)
+\ge \liminf\Bigl(k^2\frac{\Gamma}{I_*}\Bigr)
+\ge \frac{\alpha^2}{9\kappa_*(0)},
+\]
+contradicting \eqref{eq:omega0-choice}. This proves \eqref{eq:qubit-uniform-re}.
+
+Finally, evaluating \eqref{eq:qubit-uniform-re} on capacity pairs $\rho=\rho_{RUA}$ and $\sigma=\rho_R\otimes\rho_{UA}$ and applying \eqref{eq:qss-mi} with continuity on each fixed finite-dimensional space gives $Q(\cD_q)\le\Qss(\cD_q)\le e^{-c_0/\sqrt{\Delta}}/(2\ln 2)$ for all $0<\Delta\le\Delta_0$. Choosing $c<c_0<C_*$ yields \eqref{eq:qubit-asymp} and \eqref{eq:qubit-liminf}.
+\end{proof}

@@ -1,0 +1,660 @@
+\section{Relative entropy comparison for tensor powers}\label{sec:block-barrier}
+
+In this section we prove Theorem~\ref{thm:block-barrier} for the $n$-use qubit depolarizing channel $\cD_q^{\otimes n}$ and its complementary channel $(\cD_q^c)^{\otimes n}$. Fix $0<b<C_*$ and let $\Delta>0$ be sufficiently small. For faithful $n$-qubit input states $\rho,\sigma$, applying the single-use amplification bound \eqref{eq:qubit-uniform-re} from Section~\ref{sec:qubit-capacity} one copy at a time along the hybrid channels $(\cD_q^c)^{\otimes k}\otimes\cD_q^{\otimes(n-k)}$ (treating the remaining $n-1$ registers as an external reference system) yields
+\[
+D\bigl(\cD_q^{\otimes n}(\rho)\,\|\,\cD_q^{\otimes n}(\sigma)\bigr)
+-D\bigl((\cD_q^c)^{\otimes n}(\rho)\,\|\,(\cD_q^c)^{\otimes n}(\sigma)\bigr)
+\le n e^{-b/\sqrt{\Delta}}.
+\]
+This estimate still allows a positive difference. By \eqref{eq:bkm-taylor}, it suffices to prove that
+\[
+\gamma_{(\cD_q^c)^{\otimes n}(\rho)}\bigl((\cD_q^c)^{\otimes n}(K)\bigr)
+\ge \gamma_{\cD_q^{\otimes n}(\rho)}\bigl(\cD_q^{\otimes n}(K)\bigr)
+\]
+for every faithful $n$-qubit state $\rho$ and every traceless Hermitian operator $K$, recalling from \eqref{eq:bkm-int} that
+\[
+\gamma_\rho(K)=\int_0^\infty\langle K,\cJ_s(\rho)^{-1}K\rangle_{\HS}\,\frac{ds}{1+s}.
+\]
+We separate the qubit Pauli algebra and complex-analytic contour estimates (Sections~\ref{subsec:test-ops}--\ref{subsec:amps}) from the metric comparison itself, which we formulate as a general domination criterion for finite-dimensional channel pairs (Section~\ref{subsec:abstract-criterion}).
+
+Throughout the qubit constructions in Sections~\ref{subsec:test-ops}, \ref{subsec:amps}, and~\ref{subsec:proof-thm2}, write $q=1/4-\Delta$ with $x=\sqrt{\Delta}>0$, retain $p_0=1-q$, $p=q/3$, and $\lambda=p_0-p$ from \eqref{eq:qubit-prob-params}, and put $\mu=2(\sqrt{p_0 p}+p)$.
+
+\subsection{Test operators for tensor powers}\label{subsec:test-ops}
+
+Recall from \eqref{eq:Tj-def} and \eqref{eq:qubit-null} the threshold representation matrices $T_j=N_j+J_j^0$ and the two kernel directions
+\[
+U_j=e_j-e_j^\dagger,\qquad V_j=N_j-\sqrt{\frac{p_0}{p}}\,J_j^0\qquad (j=1,2,3),
+\]
+which satisfy $(\cD_q^c)^*T_j=\mu\sigma_j$ and $(\cD_q^c)^*U_j=(\cD_q^c)^*V_j=0$. For any real $\theta$, define the single-site linear test map $W_\theta\colon M_2(\bC)\to M_4(\bC)$ by
+\begin{equation}\label{eq:Wtheta-def}
+W_\theta(I_2)=I_4,\qquad
+W_\theta(\sigma_j)=\frac{\lambda}{\mu}\bigl(T_j+2\mathrm{i}\theta U_j+h(\theta)V_j\bigr),\qquad
+h(\theta)=\frac{4}{9}x^2-\frac{1}{3}\theta^2.
+\end{equation}
+Because $(\cD_q^c)^*T_j=\mu\sigma_j$ and $(\cD_q^c)^*U_j=(\cD_q^c)^*V_j=0$, we have $(\cD_q^c)^*W_\theta=\cD_q^*$ for every real $\theta$. At $\theta=0$, the test map $W_\theta$ agrees with the lift of Section~\ref{sec:qubit-capacity} up to second-order terms in $\Delta$. Indeed, since
+\[
+Z_j=\frac{\lambda}{\mu}T_j+\Bigl(z-\frac{\lambda}{\mu}\Bigr)V_j
+\]
+and $\lambda/\mu=1+4\Delta+O(\Delta^2)$, we have
+\[
+W_0(\sigma_j)=Z_j+O(\Delta^2),\qquad
+W_\theta(\sigma_j)-W_0(\sigma_j)=\frac{\lambda}{\mu}\Bigl(2\mathrm{i}\theta U_j-\frac{\theta^2}{3}V_j\Bigr).
+\]
+Given a symmetric, compactly supported probability law on $\theta$ with variance $V_\theta=\bE[\theta^2]>0$, put
+\begin{equation}\label{eq:AO-def}
+\cA=\bE\bigl[W_\theta^{\otimes n}\bigr],\qquad
+\cO=\bE\left[\frac{-\mathrm{i}\theta}{V_\theta}W_\theta^{\otimes n}\right].
+\end{equation}
+We use the same value of $\theta$ in all $n$ tensor factors. Since $(\cD_q^c)^*W_\theta=\cD_q^*$ for every $\theta$, averaging gives
+\[
+\bigl[(\cD_q^c)^*\bigr]^{\otimes n}\cA=(\cD_q^*)^{\otimes n}.
+\]
+Symmetry of the law implies $\bE[\theta]=0$, and hence
+\[
+\bigl[(\cD_q^c)^*\bigr]^{\otimes n}\cO=0.
+\]
+
+To compare the quadratic forms associated with these two maps, we first decompose the single-site Pauli Gram matrix. As verified in Section~\ref{subsec:quad-forms}, $J=\sum_{j=1}^3 J_j\otimes\sigma_j$ on $\bC^3\otimes\bC^2$ satisfies $J^2=2I-J$, so $J$ has eigenvalues $1$ and $-2$ (labeled $+$ and $-$) with spectral projections $\Pi_+,\Pi_-$, extended by zero on index $0$ to $M_4(\bC)\otimes M_2(\bC)$. For $\xi\in[0,1]$, set
+\[
+v_{\xi,+}=1-\xi,\qquad v_{\xi,-}=(1-\xi)(1+3\xi),
+\]
+and define the $4\times 4$ operator-valued matrices on $\bC^2$
+\[
+(Q_0)_{hl}=\cD_q^*(\sigma_h)^\dagger\cD_q^*(\sigma_l),\qquad
+Q_+=v_{\lambda,+}\Pi_+,\qquad
+Q_-=v_{\lambda,-}\Pi_-.
+\]
+Put
+\[
+\begin{aligned}
+d_+ &= \frac{2\sqrt{p_0}}{\sqrt{p_0}-\sqrt{p}}, &
+m_+ &= d_+, &
+R_+ &= \frac{\lambda}{\mu}\sqrt{\frac{v_{\mu,+}}{v_{\lambda,+}}},\\
+d_- &= \frac{2}{(\sqrt{p_0}-\sqrt{p})(\sqrt{p_0}+3\sqrt{p})}, &
+m_- &= -\frac{d_-}{2}, &
+R_- &= \frac{\lambda}{\mu}\sqrt{\frac{v_{\mu,-}}{v_{\lambda,-}}}.
+\end{aligned}
+\]
+For a word $\omega\in\{0,+,-\}^n$, write $n_\pm(\omega)=\#\{i:\omega_i=\pm\}$, $|\omega|=n_+(\omega)+n_-(\omega)$, and $\varnothing=(0,\ldots,0)$. Set $Q_\omega=\bigotimes_{i=1}^n Q_{\omega_i}$, and define the sector polynomials
+\begin{equation}\label{eq:Fz-Pomega}
+F_\pm(\theta)=R_\pm\bigl(1-\mathrm{i}d_\pm\theta+m_\pm h(\theta)\bigr),\qquad
+P_\omega(\theta)=F_+(\theta)^{n_+(\omega)}F_-(\theta)^{n_-(\omega)},
+\end{equation}
+together with the amplitudes
+\[
+A_\omega=\bE[P_\omega(\theta)],\qquad
+O_\omega=\bE\left[\frac{\mathrm{i}\theta}{V_\theta}P_\omega(\theta)\right]
+\]
+(so $A_\varnothing=1$ and $O_\varnothing=0$). Since $P_\omega(-\theta)=\overline{P_\omega(\theta)}$ and the law of $\theta$ is symmetric, both amplitudes are real. We choose the sign of $O_\omega$ so that the left-multiplication term in the mixed Gram identity \eqref{eq:tensor-gram} has coefficient $A_\omega O_\omega$.
+
+The use of a common random parameter in \eqref{eq:AO-def} is important. The linear phases of the factors in $P_\omega$ add before averaging, so the second-order contribution from these phases is proportional to
+\[
+\bigl(n_+(\omega)d_++n_-(\omega)d_-\bigr)^2 V_\theta.
+\]
+This produces the quadratic dependence on the degree in \eqref{eq:amp-bounds}.
+
+\begin{lemma}\label{lem:local-gram}
+For every $0<\Delta<1/4$ and every integer $n\ge 1$:
+\begin{enumerate}[label=(\alph*)]
+\item The test maps \eqref{eq:AO-def} satisfy $[(\cD_q^c)^*]^{\otimes n}\cA=(\cD_q^*)^{\otimes n}$ and $[(\cD_q^c)^*]^{\otimes n}\cO=0$; $\cA$ preserves adjoints and $\cO$ reverses their sign.
+\item Let $\rho$ be any full-rank density operator on $(\bC^2)^{\otimes n}$, and put $\rho_B=\cD_q^{\otimes n}(\rho)$ and $\rho_E=(\cD_q^c)^{\otimes n}(\rho)$. For receiver operators $X=\sum_e x_e\sigma_e$ and $W=\sum_h w_h\sigma_h$ expanded in the $n$-qubit Pauli basis, the sesquilinear forms
+\[
+R_\omega(X,W)=\sum_{e,h}\overline{x_e}w_h\tr\bigl(\rho(Q_\omega)_{eh}\bigr),\qquad
+L_\omega(X,W)=\overline{R_\omega(X^\dagger,W^\dagger)}
+\]
+are positive semidefinite for every word $\omega\in\{0,+,-\}^n$, including for arbitrary entangled $\rho$. Writing $p_\omega(X,s)=L_\omega(X,X)+sR_\omega(X,X)$, we have $\|X\|_{\rho_B,s}^2=\sum_{\omega}p_\omega(X,s)$ and the exact tensor Gram identities
+\begin{equation}\label{eq:tensor-gram}
+\begin{aligned}
+\|\cA X\|_{\rho_E,s}^2 &= \sum_\omega A_\omega^2 p_\omega(X,s),\\
+\|\cO W\|_{\rho_E,s}^2 &= \sum_\omega O_\omega^2 p_\omega(W,s),\\
+\langle\cA X,\cJ_s(\rho_E)\cO W\rangle_{\HS} &= \sum_\omega A_\omega O_\omega\bigl(L_\omega(X,W)-sR_\omega(X,W)\bigr).
+\end{aligned}
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (a), the two intertwining identities follow from the discussion after \eqref{eq:AO-def}. Because $T_j,V_j$ are Hermitian and $U_j$ is skew-Hermitian, $W_\theta$ maps each Pauli matrix $\sigma_0,\ldots,\sigma_3$ to a Hermitian matrix, hence preserves adjoints. Taking $n$-fold tensor powers and averaging over a symmetric law shows that $\cA(X^\dagger)=\cA(X)^\dagger$ and $\cO(X^\dagger)=-\cO(X)^\dagger$.
+
+For (b), consider first a single qubit ($n=1$). On the nonidentity Pauli indices $\{1,2,3\}$, direct multiplication gives the $3\times 3$ block matrices
+\[
+\bigl[\cD_q^*(\sigma_h^\dagger\sigma_l)\bigr]_{h,l=1}^3=I_3\otimes I_2-\lambda J,\qquad
+\bigl[(Q_0)_{hl}\bigr]_{h,l=1}^3=\lambda^2(I_3\otimes I_2-J),
+\]
+while the $0$-th row and column of $[\cD_q^*(\sigma_h^\dagger\sigma_l)]_{h,l=0}^3$ coincide with $Q_0$. Hence $[\cD_q^*(\sigma_h^\dagger\sigma_l)]=Q_0+Q_++Q_-$, where $Q_0=L^\dagger L$ is the Gram matrix of $L=[\cD_q^*\sigma_0,\ldots,\cD_q^*\sigma_3]$ and $Q_\pm=v_{\lambda,\pm}\Pi_\pm\succeq 0$ are positive semidefinite block matrices on $\bC^4\otimes\bC^2$.
+
+For the environment maps in \eqref{eq:Wtheta-def}, the $0$-th row and column of $[(\cD_q^c)^*(W_\theta(\sigma_h)^\dagger W_\xi(\sigma_l))]$ again coincide with $Q_0$ since $W_\theta(I_2)=I_4$ and $(\cD_q^c)^*W_\theta=\cD_q^*$. On the nonidentity indices $\{1,2,3\}$, writing $I=I_3\otimes I_2$ and evaluating on the triple $(B_1,B_2,B_3)=(T,2U,V)$, direct Pauli multiplication gives
+\begin{align*}
+\bigl[(\cD_q^c)^*(T_h^\dagger T_l)\bigr] &= \mu^2(I-J)+v_{\mu,+}\Pi_++v_{\mu,-}\Pi_-,\\
+\bigl[(\cD_q^c)^*((2U_h)^\dagger T_l)\bigr] &= -2\lambda I+2(\sqrt{p_0 p}-p)J, &
+\bigl[(\cD_q^c)^*((2U_h)^\dagger (2U_l))\bigr] &= 4(p_0+p)I-4pJ,\\
+\bigl[(\cD_q^c)^*(V_h^\dagger T_l)\bigr] &= (1-\mu)I+\lambda J, &
+\bigl[(\cD_q^c)^*(V_h^\dagger V_l)\bigr] &= (3p_0+p)I+\lambda J,\\
+\bigl[(\cD_q^c)^*((2U_h)^\dagger V_l)\bigr] &= -2\lambda I-2(p_0+p)J.
+\end{align*}
+For any $r,c\in\{1,2,3\}$, the adjoint of the block matrix satisfies
+\[
+\bigl[(\cD_q^c)^*(B_{c,h}^\dagger B_{r,l})\bigr]_{h,l}
+=\bigl[(\cD_q^c)^*(B_{r,h}^\dagger B_{c,l})\bigr]_{h,l}^\dagger.
+\]
+Since every block matrix listed above is a real linear combination of the Hermitian matrices $I$ and $J$, the right-hand side is Hermitian, so reversing the order of any two basis elements $(T,2U,V)$ yields the same block matrix. Put $a=\sqrt{p_0}$ and $b=\sqrt{p}$, so $a^2+3b^2=1$, $1-\mu=(a-b)^2$, and $1+3\mu=(a+3b)^2$. After subtracting $\mu^2(I-J)$ from the $(T,T)$ block, the resulting $3\times 3$ coefficient matrix of $(T,2U,V)$ is rank-one on each spin sector: on $J=1$ ($\Pi_+$) it equals
+\[
+\begin{pmatrix} a-b \\ -2a \\ 2a \end{pmatrix}
+\begin{pmatrix} a-b & -2a & 2a \end{pmatrix}
+=v_{\mu,+}\begin{pmatrix} 1 \\ -d_+ \\ m_+ \end{pmatrix}
+\begin{pmatrix} 1 & -d_+ & m_+ \end{pmatrix},
+\]
+and on $J=-2$ ($\Pi_-$) it equals
+\[
+\begin{pmatrix} (a-b)(a+3b) \\ -2 \\ -1 \end{pmatrix}
+\begin{pmatrix} (a-b)(a+3b) & -2 & -1 \end{pmatrix}
+=v_{\mu,-}\begin{pmatrix} 1 \\ -d_- \\ m_- \end{pmatrix}
+\begin{pmatrix} 1 & -d_- & m_- \end{pmatrix}.
+\]
+Contracting with $\overline{(1,\mathrm{i}\theta,h(\theta))}$ on the left and $(1,\mathrm{i}\xi,h(\xi))$ on the right and multiplying by $(\lambda/\mu)^2$ gives the single-site cross Gram matrix
+\[
+\bigl[(\cD_q^c)^*(W_\theta(\sigma_h)^\dagger W_\xi(\sigma_l))\bigr]
+=Q_0+\overline{F_+(\theta)}F_+(\xi)\,Q_++\overline{F_-(\theta)}F_-(\xi)\,Q_-.
+\]
+
+For arbitrary $n\ge 1$ and any word $\omega\in\{0,+,-\}^n$, each single-site factor $Q_{\omega_i}$ is positive semidefinite in $M_4(\bC)\otimes M_2(\bC)$, so the tensor product $Q_\omega\in M_{4^n}(\bC)\otimes M_{2^n}(\bC)$ is positive semidefinite. For any $n$-qubit density operator $\rho\succeq 0$ (entangled or not), tracing out the physical register against $\rho$ preserves positivity on $M_{4^n}(\bC)$, proving $R_\omega(X,X)\ge 0$ and $L_\omega(X,X)\ge 0$. Tensoring the single-site receiver Gram decomposition gives $\langle X,R_{\rho_B}X\rangle_{\HS}=\sum_\omega R_\omega(X,X)$ and, via adjoints, $\langle X,L_{\rho_B}X\rangle_{\HS}=\sum_\omega L_\omega(X,X)$, so $\|X\|_{\rho_B,s}^2=\sum_\omega p_\omega(X,s)$. Similarly, tensoring the single-site environment cross Gram matrix and collecting factors according to $n_+(\omega)$ and $n_-(\omega)$ gives
+\[
+\langle W_\theta^{\otimes n}X,R_{\rho_E}W_\xi^{\otimes n}W\rangle_{\HS}
+=\sum_{\omega\in\{0,+,-\}^n}\overline{P_\omega(\theta)}P_\omega(\xi)\,R_\omega(X,W).
+\]
+Taking independent expectations over $\theta,\xi$ yields
+\begin{align*}
+\langle\cA X,R_{\rho_E}\cA X\rangle_{\HS} &= \sum_\omega A_\omega^2 R_\omega(X,X),\\
+\langle\cO W,R_{\rho_E}\cO W\rangle_{\HS} &= \sum_\omega O_\omega^2 R_\omega(W,W),\\
+\langle\cA X,R_{\rho_E}\cO W\rangle_{\HS} &= -\sum_\omega A_\omega O_\omega R_\omega(X,W),
+\end{align*}
+because $A_\omega=\bE[P_\omega(\theta)]$ is real and $\bE[(-\mathrm{i}\xi/V_\theta)P_\omega(\xi)]=-O_\omega$ is real. Replacing $X,W$ by $X^\dagger,W^\dagger$ yields the corresponding left-multiplication inner products; since $\cA$ preserves adjoints whereas $\cO$ reverses their sign, the cross term flips sign on $L_\omega$, establishing all three identities in \eqref{eq:tensor-gram}.
+\end{proof}
+
+\subsection{Estimates on the amplitudes}\label{subsec:amps}
+
+We now choose the probability law of $\theta$ in \eqref{eq:AO-def} so that the sector amplitudes $A_\omega$ contract strictly for all sufficiently high degrees up to $n\le\exp(c/x)$, while the odd amplitudes $O_\omega$ stay controlled and bounded away from zero on low degrees.
+
+\begin{lemma}\label{lem:contour-amps}
+For every $0<c<C_*$, there exist constants $x_0>0$, $b_*>0$, $C<\infty$, and an integer $K_0\ge 2$---depending only on $c$, and independent of $n$ and the word $\omega$---together with a symmetric, compactly supported probability law on $\theta$ for each $0<x<x_0$, such that for every integer $n\le \exp(c/x)$ and every word $\omega\in\{0,+,-\}^n$ of degree $k=|\omega|\ge 1$, the amplitudes $A_\omega,O_\omega$ satisfy
+\begin{equation}\label{eq:amp-bounds}
+A_\omega^2\le
+\begin{cases}
+1+Cx^2, & 1\le k<K_0,\\[2pt]
+1-b_*\min\{k^2 x^2,1\}, & k\ge K_0,
+\end{cases}
+\qquad
+|O_\omega|\le C\min\{k,x^{-1}\},
+\end{equation}
+and for every fixed $k\ge 1$,
+\[
+A_\omega O_\omega=3n_+(\omega)+2n_-(\omega)+O_k(x)\qquad (x\downarrow 0).
+\]
+In particular, $3n_+(\omega)+2n_-(\omega)\ge 2k\ge 2$.
+\end{lemma}
+
+\begin{proof}
+Recall from \eqref{eq:Fz-Pomega} that
+\[
+F_\pm(\theta)=R_\pm\bigl(1-\mathrm{i}d_\pm\theta+m_\pm h(\theta)\bigr),\qquad
+P_\omega(\theta)=F_+(\theta)^{n_+(\omega)}F_-(\theta)^{n_-(\omega)},
+\]
+and
+\[
+A_\omega=\bE[P_\omega(\theta)],\qquad
+O_\omega=\frac{\mathrm{i}}{V_\theta}\bE[\theta P_\omega(\theta)],\qquad
+V_\theta=\bE[\theta^2].
+\]
+As $x=\sqrt{\Delta}\downarrow 0$, direct expansion of the single-site coefficients gives
+\[
+\begin{aligned}
+d_+ &= 3+O(x^2), & d_- &= 2+O(x^2),\\
+m_+ &= 3+O(x^2), & m_- &= -1+O(x^2),\\
+\ln R_+ &= 8x^2+O(x^4), & \ln R_- &= \frac{20}{3}x^2+O(x^4).
+\end{aligned}
+\]
+We first examine $\ln|F_\pm(xz)|$ for $z=y-\mathrm{i}xv$ in a bounded region, with a general even quadratic $h(\theta)=ax^2+b\theta^2$. Expanding to order $x^2$ and dividing by the leading linear slopes $3$ and $2$ gives
+\[
+\begin{aligned}
+\frac{1}{3}\ln|F_+(xz)| &= x^2\left[\frac{8}{3}+a+\Bigl(\frac{3}{2}+b\Bigr)y^2-v\right]+O(x^3),\\
+\frac{1}{2}\ln|F_-(xz)| &= x^2\left[\frac{10}{3}-\frac{a}{2}+\Bigl(1-\frac{b}{2}\Bigr)y^2-v\right]+O(x^3).
+\end{aligned}
+\]
+Setting $h\equiv 0$ would leave the two spin sectors with mismatched growth rates ($8/3$ versus $10/3$) and mismatched $y^2$-coefficients ($3/2$ versus $1$). Equalizing both terms between the two sectors uniquely selects
+\[
+\frac{8}{3}+a=\frac{10}{3}-\frac{a}{2},\qquad
+\frac{3}{2}+b=1-\frac{b}{2},
+\]
+yielding $a=4/9$ and $b=-1/3$, which is $h(\theta)=(4/9)x^2-\theta^2/3$ in \eqref{eq:Wtheta-def}. With $A_0=28/9$ and $B_0=7/6$, both spin sectors obey the common estimate
+\begin{equation}\label{eq:equalized-quad}
+\frac{1}{3}\ln|F_+(xz)|=x^2(A_0+B_0 y^2-v)+O(x^3),\qquad
+\frac{1}{2}\ln|F_-(xz)|=x^2(A_0+B_0 y^2-v)+O(x^3).
+\end{equation}
+
+To make $|F_\pm(xz)|$ decay along a deformed contour $z(y)=y-\mathrm{i}xv(y)$ in the lower half-plane, we choose $v(y)=(1+\varepsilon)(A_0+B_0 y^2)$ for a small $\varepsilon>0$. On this curved arc, \eqref{eq:equalized-quad} gives $|F_\pm(xz(y))|\le e^{-\varepsilon A_0 x^2}$ for all sufficiently small $x$, while on the vertical segments closing the contour at $\Re z=\pm T$ we have $|F_\pm(xz)|\le e^{C_0 x^2}$ for a constant $C_0$ depending only on $T$ and $\varepsilon$.
+
+We next select a holomorphic function $\phi$ whose imaginary part stays nearly constant along the curved arc $z(y)$, namely $\Im\phi(z(y))=-(1+\varepsilon)x+O(x^2)$. Since $\Im\phi(y-\mathrm{i}xv(y))=-\phi'(y)xv(y)+O(x^3)$, this requires $\phi'(y)=(A_0+B_0 y^2)^{-1}$, so we define
+\[
+\phi(y)=\int_0^y\frac{dt}{A_0+B_0 t^2}=\frac{1}{\sqrt{A_0B_0}}\arctan\!\left(y\sqrt{\frac{B_0}{A_0}}\right).
+\]
+Then
+\[
+\frac{\pi}{2}\phi(+\infty)=\frac{\pi^2}{4\sqrt{A_0 B_0}}=\frac{3\sqrt{6}\,\pi^2}{56}=C_*.
+\]
+Now fix $0<c<C_*$. Choose constants $T>0$, $\varepsilon>0$, $0<\kappa<\pi/[2(1+\varepsilon)]$, $0<\tau<T$, and $c'$ depending only on $c$ such that
+\[
+c<c'<\kappa\bigl(\phi(T)-\phi(\tau)\bigr).
+\]
+For a word $\omega$ with $k\le n\le e^{c/x}$ active sites, \eqref{eq:equalized-quad} gives $|P_\omega(xz)|\le e^{C_0 kx^2}\le\exp(C_0 x^2 e^{c/x})$ on the vertical segments $\Re z=\pm T$. We need a holomorphic weight $w_x$ satisfying $|w_x(z)|\le 1$ between the two contours and $|w_x(z)|\le\exp(-e^{c'/x})$ on the vertical segments, where $c'>c$. We therefore take the law of $y=\theta/x$ on $[-T,T]$ to have even density proportional to
+\[
+w_x(y)=\exp\bigl[-e^{-\kappa\phi(\tau)/x}\cosh(\kappa\phi(y)/x)\bigr].
+\]
+As $x\downarrow 0$, $w_x(y)$ converges pointwise on $[-T,T]\setminus\{\pm\tau\}$ to $\mathbf{1}_{(-\tau,\tau)}(y)$ while $0\le w_x\le 1$, so the normalizing constant $Z_x$ of $w_x$ on $[-T,T]$ satisfies $Z_x\to 2\tau$ and $x^2/V_\theta\to 3/\tau^2$. In terms of $w_x$, the two amplitudes take the integral forms
+\begin{equation}\label{eq:AO-integrals}
+A_\omega=\frac{1}{Z_x}\int_{-T}^T P_\omega(xy)w_x(y)\,dy,\qquad
+xO_\omega=\frac{\mathrm{i}x^2}{V_\theta Z_x}\int_{-T}^T yP_\omega(xy)w_x(y)\,dy,
+\end{equation}
+so the same contour estimates apply to both $A_\omega$ and $xO_\omega$.
+
+Deform $[-T,T]$ to the lower curved arc $z(y)=y-\mathrm{i}x(1+\varepsilon)(A_0+B_0 y^2)$ ($-T\le y\le T$) closed by the two vertical segments at $\Re z=\pm T$. By Taylor expansion of the holomorphic function $\phi$ on a fixed compact neighborhood of $[-T,T]$, we have
+\begin{equation}\label{eq:swept-region}
+|\Im\phi(z)|\le (1+\varepsilon)x+O(x^2),\qquad
+\Re\phi(z)=\phi(\Re z)+O(x^2)
+\end{equation}
+throughout the swept region, and $\Im\phi(z(y))=-(1+\varepsilon)x+O(x^2)$ on the lower arc. Writing
+\[
+|w_x(z)|=\exp\!\left[-e^{-\kappa\phi(\tau)/x}\cosh\!\left(\frac{\kappa\Re\phi(z)}{x}\right)\cos\!\left(\frac{\kappa\Im\phi(z)}{x}\right)\right],
+\]
+the condition $\kappa(1+\varepsilon)<\pi/2$ and \eqref{eq:swept-region} ensure that $\cos(\kappa\Im\phi(z)/x)$ is bounded below by a positive constant depending only on $c$ for all sufficiently small $x$. Hence $|w_x(z)|\le 1$ throughout the swept region. On the vertical segments ($\Re z=\pm T$), $\cosh(\kappa\Re\phi(z)/x)\ge (1/2)e^{\kappa\phi(T)/x-O(x)}$ yields $|w_x(z)|\le\exp(-e^{c'/x})$ for all sufficiently small $x$.
+
+We verify \eqref{eq:amp-bounds} across three degree regimes. In the estimates below, $k=|\omega|$, and all implied constants depend only on $c$ and are independent of $n$ and $\omega$ in the range $1\le k\le n\le e^{c/x}$.
+
+\emph{Case 1 (Large degrees: $kx^2\ge M$).}
+Because $w_x$ is holomorphic on the swept region and $P_\omega$ is a polynomial, Cauchy's theorem deforms the integrals \eqref{eq:AO-integrals} to the lower curved arc plus the two vertical segments. On the vertical segments, $k\le e^{c/x}$ and $c<c'$ give
+\[
+|w_x(z)P_\omega(xz)|\le\exp\bigl(C_0 x^2 e^{c/x}-e^{c'/x}\bigr)=o(1).
+\]
+This is where the restriction on the block length enters. Since the curved arc has bounded length and $|w_x(z)|\le 1$ on it, \eqref{eq:equalized-quad} yields
+\[
+|A_\omega|+x|O_\omega|\le C_1 e^{-\varepsilon A_0 k x^2}+o(1).
+\]
+In particular, $|O_\omega|\le C'_1/x$ for every $1\le k\le e^{c/x}$, and choosing $M$ large enough guarantees $|A_\omega|\le 1/2$ whenever $kx^2\ge M$.
+
+\emph{Case 2 (Intermediate degrees: $u_0\le kx\le M/x$).}
+On the real segment $[-T,T]$, write $P_\omega(xy)=e^{-\mathrm{i}xD_\omega y}H_\omega(y)$ with $D_\omega=n_+(\omega)d_++n_-(\omega)d_-\ge 1.9k$ for small $x$. Because $\ln F_j(xy)+\mathrm{i}xd_j y$ and its $y$-derivative are $O(x^2)$ uniformly for $y\in[-T,T]$, summing over the $k$ active sites gives $|H_\omega(y)|+|H_\omega'(y)|\le C_M$ whenever $kx^2\le M$. Integrating $e^{-\mathrm{i}xD_\omega y}$ by parts in \eqref{eq:AO-integrals} gives
+\[
+|A_\omega|\le \frac{1}{Z_x xD_\omega}\Bigl(2C_M+\int_{-T}^T\bigl(|H_\omega'(y)|w_x(y)+|H_\omega(y)|\,|w_x'(y)|\bigr)\,dy\Bigr).
+\]
+Because $w_x$ increases on $[-T,0]$ and decreases on $[0,T]$ with $0\le w_x\le 1$, its total variation on $[-T,T]$ is at most $2$, whence $|A_\omega|\le C'_M/(kx)$. Choosing $M_1$ sufficiently large ensures $|A_\omega|\le 1/2$ for $M_1\le kx\le M/x$. On the remaining range $u_0\le kx\le M_1$ (for any fixed $u_0>0$), $\ln H_\omega(y)=O(kx^2)=O(M_1 x)$ gives $H_\omega(y)=1+O_{c,M_1}(x)$ uniformly in $y\in[-T,T]$, and $L^1$-convergence of $w_x/Z_x$ to $(2\tau)^{-1}\mathbf{1}_{(-\tau,\tau)}$ yields
+\[
+\sup_{\omega:\,u_0\le |\omega|x\le M_1}\left|A_\omega-\frac{\sin(\tau xD_\omega)}{\tau xD_\omega}\right|\longrightarrow 0\qquad (x\downarrow 0),
+\]
+at a rate depending only on $(c,u_0,M_1)$. Since $\tau xD_\omega$ lies in a fixed compact subinterval of $(0,\infty)$, there exists $r\in(0,1)$ depending only on $(c,u_0,M_1)$ such that $|A_\omega|\le r$ on $u_0\le kx\le M_1$ for all sufficiently small $x$.
+
+\emph{Case 3 (Small degrees: $kx\le u_0$).}
+On $[-T,T]$ with $kx\le u_0$, summing $\ln F_j(xy)+\mathrm{i}xd_j y=O(x^2)$ over the $k$ active sites yields $H_\omega(y)=1+O(kx^2)$ uniformly for $y\in[-T,T]$. Expanding $e^{-\mathrm{i}xD_\omega y}$ to fourth order gives
+\[
+P_\omega(xy)=1-\mathrm{i}xD_\omega y-\frac{1}{2}x^2 D_\omega^2 y^2+\frac{\mathrm{i}}{6}x^3 D_\omega^3 y^3+O\bigl((kx)^4+kx^2\bigr).
+\]
+Integrating against the even density $w_x/Z_x$ cancels the odd powers and gives
+\[
+\left|A_\omega-1+\frac{1}{2}D_\omega^2 V_\theta\right|\le C_{\mathrm{sm}}\bigl((kx)^4+kx^2\bigr).
+\]
+
+Since $V_\theta/x^2\to\tau^2/3$ and $1.9k\le D_\omega\le 3.1k$ for small $x$, we have $(\tau^2/2)k^2 x^2\le D_\omega^2 V_\theta/2\le 2\tau^2 k^2 x^2$. Choose $u_0>0$ small enough that $C_{\mathrm{sm}}u_0^2\le\tau^2/12$ and $3\tau^2 u_0^2\le 1/2$, and then choose an integer $K_0\ge 2$ such that $C_{\mathrm{sm}}/K_0\le\tau^2/12$. For $K_0\le k\le u_0/x$, this gives $1/2\le A_\omega\le 1-(\tau^2/3)k^2 x^2$, and therefore
+\[
+A_\omega^2\le A_\omega\le 1-\frac{\tau^2}{3}k^2 x^2,
+\]
+whereas for $1\le k<K_0$ it gives $A_\omega^2\le 1+Cx^2$. Setting $b_*=\min\{\tau^2/3,1-r^2,3/4\}>0$ combines all three cases into the first bound of \eqref{eq:amp-bounds}.
+
+For $O_\omega$, subtracting $1$ from $P_\omega(xy)$ in \eqref{eq:AO-integrals} leaves the integral unchanged because $yw_x(y)$ is odd; on $kx\le u_0$, $|P_\omega(xy)-1|=O(kx)$ uniformly on $[-T,T]$, giving $|O_\omega|\le C'_3 k$. Together with the bound $|O_\omega|\le C'_1/x$ proved in Case~1 for all $1\le k\le e^{c/x}$ (noting $1/x<k/u_0$ whenever $kx>u_0$), this establishes $|O_\omega|\le C\min\{k,x^{-1}\}$. Finally, for each fixed degree $k\ge 1$, $P_\omega(\theta)=1-\mathrm{i}D_\omega\theta+O_k(x^2)$ gives $A_\omega=1+O_k(x^2)$ and $O_\omega=D_\omega+O_k(x)=3n_+(\omega)+2n_-(\omega)+O_k(x)$.
+\end{proof}
+
+\subsection{A criterion for relative entropy comparison}\label{subsec:abstract-criterion}
+
+The estimate \eqref{eq:amp-bounds} provides contraction for all degrees $k\ge K_0$, whereas for $1\le k<K_0$ the squared amplitude $A_\omega^2$ may exceed $1$. To rule out a low-degree violation of BKM domination, we use the second map $\cO$. The mixed term in \eqref{eq:tensor-gram} involves the difference $L_\omega-sR_\omega$, whereas the weighted norm involves the sum $L_\omega+sR_\omega$. Evaluating the mixed term at two nearby parameters $s$ and $t=(1+h)s$ allows us to separate the two forms. We first estimate how the maximizer $X_s$ changes under this perturbation of $s$, formulating both the stability lemma and the resulting domination criterion for a general finite-dimensional channel pair $(\cN,\cN^c)$.
+
+Recall from Section~\ref{sec:prelim} that $\|X\|_{\rho,s}^2=\langle X,\cJ_s(\rho)X\rangle_{\HS}=\tr(\rho XX^\dagger)+s\tr(\rho X^\dagger X)$.
+
+\begin{lemma}\label{lem:resolvent-stability}
+Let $\cN\colon\cB(\cH_A)\to\cB(\cH_B)$ be a finite-dimensional quantum channel with complementary channel $\cN^c\colon\cB(\cH_A)\to\cB(\cH_E)$, let $\rho$ be a full-rank state on $\cH_A$ with faithful outputs $\rho_B=\cN(\rho)$ and $\rho_E=\cN^c(\rho)$, and let $K$ be a traceless Hermitian operator on $\cH_A$. Suppose $\cA\colon\cB(\cH_B)\to\cB(\cH_E)$ satisfies $(\cN^c)^*\cA=\cN^*$ and there is a constant $C_0\ge 0$ such that
+\begin{equation}\label{eq:channel-excess-dom}
+\|\cA X\|_{\rho_E,s}^2-\|\cN^*(X)\|_{\rho,s}^2
+\le C_0^2\bigl(\|X\|_{\rho_B,s}^2-\|\cN^*(X)\|_{\rho,s}^2\bigr)
+\end{equation}
+for all $X\in\cB(\cH_B)$ and $s>0$. For $s>0$ and $0<h<1$, set
+\[
+X_s=\cJ_s(\rho_B)^{-1}\cN(K),\qquad t=(1+h)s,\qquad c_s=\frac{1+s}{1+t}.
+\]
+Then
+\begin{equation}\label{eq:score-stability}
+\int_0^\infty\|X_t-c_s X_s\|_{\rho_B,s}^2\,\frac{ds}{1+s}
+\le 2(1+C_0^2)h^2\int_0^\infty\bigl(\|X_s\|_{\rho_B,s}^2-\|\cN^*(X_s)\|_{\rho,s}^2\bigr)\,\frac{ds}{1+s}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $V\colon\cH_A\to\cH_B\otimes\cH_E$ be a Stinespring isometry realizing $\cN$ and $\cN^c$, let $|\phi\rangle\in\cH_A\otimes\cH_{\mathrm{pur}}$ purify $\rho$, and put $|\psi\rangle=(V\otimes I_{\mathrm{pur}})|\phi\rangle\in\cH_B\otimes\cH_E\otimes\cH_{\mathrm{pur}}$, which purifies $V\rho V^\dagger$. Let $P=(VV^\dagger)\otimes I_{\mathrm{pur}}$ be the orthogonal projection onto $\ran V\otimes\cH_{\mathrm{pur}}$, and set $F_s=(X_s)_B-(\cA X_s)_E$, where $(X_s)_B=X_s\otimes I_E\otimes I_{\mathrm{pur}}$ and $(\cA X_s)_E=I_B\otimes\cA X_s\otimes I_{\mathrm{pur}}$. Because $(\cN^c)^*\cA=\cN^*$,
+\[
+P(X_s)_B|\psi\rangle=(V\cN^*(X_s)\otimes I_{\mathrm{pur}})|\phi\rangle
+=(V(\cN^c)^*(\cA X_s)\otimes I_{\mathrm{pur}})|\phi\rangle=P(\cA X_s)_E|\psi\rangle,
+\]
+with common squared norm $\tr(\rho\,\cN^*(X_s)^\dagger\cN^*(X_s))$. Hence $F_s|\psi\rangle=(I-P)((X_s)_B-(\cA X_s)_E)|\psi\rangle$. Because $(\cN^c)^*$ and $\cN^*$ preserve adjoints, we also have $(\cN^c)^*((\cA X_s)^\dagger)=\cN^*(X_s^\dagger)$, so $F_s^\dagger|\psi\rangle=(I-P)((X_s^\dagger)_B-((\cA X_s)^\dagger)_E)|\psi\rangle$, where the common projections onto $\ran P$ have squared norm $\tr(\rho\,\cN^*(X_s)\cN^*(X_s)^\dagger)$. Combining the left and right terms gives
+\[
+\begin{aligned}
+\|(I-P)(X_s^\dagger)_B|\psi\rangle\|^2+s\|(I-P)(X_s)_B|\psi\rangle\|^2
+&=\|X_s\|_{\rho_B,s}^2-\|\cN^*(X_s)\|_{\rho,s}^2,\\
+\|(I-P)((\cA X_s)^\dagger)_E|\psi\rangle\|^2+s\|(I-P)(\cA X_s)_E|\psi\rangle\|^2
+&=\|\cA X_s\|_{\rho_E,s}^2-\|\cN^*(X_s)\|_{\rho,s}^2.
+\end{aligned}
+\]
+Applying $\|u-v\|^2\le 2\|u\|^2+2\|v\|^2$ and \eqref{eq:channel-excess-dom} yields
+\begin{equation}\label{eq:Fs-bound}
+\|F_s^\dagger|\psi\rangle\|^2+s\|F_s|\psi\rangle\|^2
+\le 2(1+C_0^2)\bigl(\|X_s\|_{\rho_B,s}^2-\|\cN^*(X_s)\|_{\rho,s}^2\bigr).
+\end{equation}
+
+Next, for any $U\in\cB(\cH_B)$, writing $U_B=U\otimes I_E\otimes I_{\mathrm{pur}}$, commutativity $[U_B^\dagger,(\cA X_s)_E]=0$ yields
+\[
+\langle U,[\rho_B,X_s]\rangle_{\HS}
+=\tr\bigl(U^\dagger(\rho_B X_s-X_s\rho_B)\bigr)
+=\langle\psi|(X_s)_B U_B^\dagger-U_B^\dagger(X_s)_B|\psi\rangle
+=\langle\psi|F_s U_B^\dagger-U_B^\dagger F_s|\psi\rangle.
+\]
+Applying Cauchy--Schwarz first in $\cH_B\otimes\cH_E\otimes\cH_{\mathrm{pur}}$ and then in $\bR^2$ gives
+\[
+\begin{aligned}
+\bigl|\langle U,[\rho_B,X_s]\rangle_{\HS}\bigr|
+&\le \|F_s^\dagger|\psi\rangle\|\,\|U_B^\dagger|\psi\rangle\|+\|F_s|\psi\rangle\|\,\|U_B|\psi\rangle\|\\
+&\le \bigl(\|F_s^\dagger|\psi\rangle\|^2+s^{-1}\|F_s|\psi\rangle\|^2\bigr)^{1/2}
+\bigl(\|U_B^\dagger|\psi\rangle\|^2+s\|U_B|\psi\rangle\|^2\bigr)^{1/2}\\
+&=\bigl(\|F_s^\dagger|\psi\rangle\|^2+s^{-1}\|F_s|\psi\rangle\|^2\bigr)^{1/2}\|U\|_{\rho_B,s}.
+\end{aligned}
+\]
+By the weighted duality identity
+\[
+\bigl\|\cJ_s(\rho_B)^{-1/2}Y\bigr\|_2=\sup_{U\ne 0}\frac{|\langle U,Y\rangle_{\HS}|}{\|U\|_{\rho_B,s}},
+\]
+applied to $Y=[\rho_B,X_s]$, it follows that
+\[
+\bigl\|\cJ_s(\rho_B)^{-1/2}[\rho_B,X_s]\bigr\|_2^2
+\le \|F_s^\dagger|\psi\rangle\|^2+s^{-1}\|F_s|\psi\rangle\|^2.
+\]
+
+Finally, since $\cJ_t(\rho_B)X_t=\cN(K)=\cJ_s(\rho_B)X_s$, $1-c_s=(t-s)/(1+t)$, and $s-c_s t=-(t-s)/(1+t)$, we have the resolvent identity
+\[
+\cJ_t(\rho_B)(X_t-c_s X_s)
+=(1-c_s)L_{\rho_B}X_s+(s-c_s t)R_{\rho_B}X_s
+=\frac{t-s}{1+t}[\rho_B,X_s].
+\]
+Because $t=(1+h)s>s$, we have $\cJ_s(\rho_B)\preceq\cJ_t(\rho_B)$ and $(t-s)^2/(1+t)^2=h^2 s^2/(1+t)^2\le h^2\min\{1,s^2\}$. Therefore
+\[
+\begin{aligned}
+\|X_t-c_s X_s\|_{\rho_B,s}^2
+&\le \|X_t-c_s X_s\|_{\rho_B,t}^2
+=\frac{(t-s)^2}{(1+t)^2}\bigl\langle[\rho_B,X_s],\cJ_t(\rho_B)^{-1}[\rho_B,X_s]\bigr\rangle_{\HS}\\
+&\le h^2\min\{1,s^2\}\bigl\|\cJ_s(\rho_B)^{-1/2}[\rho_B,X_s]\bigr\|_2^2
+\le h^2\bigl(\|F_s^\dagger|\psi\rangle\|^2+s\|F_s|\psi\rangle\|^2\bigr).
+\end{aligned}
+\]
+Combining this with \eqref{eq:Fs-bound} and integrating against $(1+s)^{-1}\,ds$ proves \eqref{eq:score-stability}.
+\end{proof}
+
+\begin{theorem}\label{thm:abstract-domination}
+Fix constants $b_*>0$, $C<\infty$, $\gamma_0>0$, and an integer $K_0\ge 2$. There exist an integer $M_2\ge K_0$ and a threshold $x_*>0$---depending only on $(b_*,C,K_0,\gamma_0)$---such that the following holds. Let $\cN\colon\cB(\cH_A)\to\cB(\cH_B)$ be any finite-dimensional quantum channel with complementary channel $\cN^c\colon\cB(\cH_A)\to\cB(\cH_E)$ such that $\cN(I)$ and $\cN^c(I)$ are faithful, and let $0<x<x_*$. Suppose there exist linear maps $\cA,\cO\colon\cB(\cH_B)\to\cB(\cH_E)$ satisfying $(\cN^c)^*\cA=\cN^*$ and $(\cN^c)^*\cO=0$, a finite degree-graded index set $\Omega$ with unique degree-$0$ element $\varnothing$, and real amplitudes $A_\omega,O_\omega$ ($A_\varnothing=1$, $O_\varnothing=0$) such that:
+\begin{enumerate}[label=(\roman*)]
+\item For every full-rank state $\rho$ on $\cH_A$ with faithful outputs $\rho_B=\cN(\rho)$ and $\rho_E=\cN^c(\rho)$, there exist positive semidefinite sesquilinear forms $L_\omega,R_\omega$ on $\cB(\cH_B)$ such that $p_\omega(X,s):=L_\omega(X,X)+sR_\omega(X,X)$ satisfies
+\[
+R_\varnothing(X,X)=\tr\bigl(\rho\,\cN^*(X)^\dagger\cN^*(X)\bigr),\qquad
+L_\omega(X,W)=\overline{R_\omega(X^\dagger,W^\dagger)},\qquad
+\|X\|_{\rho_B,s}^2=\sum_\omega p_\omega(X,s),
+\]
+together with the Gram identities
+\begin{equation}\label{eq:abstract-gram}
+\begin{aligned}
+\|\cA X\|_{\rho_E,s}^2 &= \sum_\omega A_\omega^2 p_\omega(X,s),\qquad
+\|\cO W\|_{\rho_E,s}^2 = \sum_\omega O_\omega^2 p_\omega(W,s),\\
+\langle\cA X,\cJ_s(\rho_E)\cO W\rangle_{\HS} &= \sum_\omega A_\omega O_\omega\bigl(L_\omega(X,W)-sR_\omega(X,W)\bigr).
+\end{aligned}
+\end{equation}
+\item For all $|\omega|\ge 1$ (writing $k=|\omega|$), the amplitudes satisfy
+\begin{equation}\label{eq:abstract-amp-cond}
+A_\omega^2\le
+\begin{cases}
+1+Cx^2, & 1\le k<K_0,\\[2pt]
+1-b_*\min\{k^2 x^2,1\}, & k\ge K_0,
+\end{cases}
+\qquad
+|O_\omega|\le C\min\{k,x^{-1}\},
+\end{equation}
+and $A_\omega O_\omega\ge\gamma_0$ whenever $1\le |\omega|\le M_2$.
+\end{enumerate}
+Then, independently of $\dim\cH_A,\dim\cH_B,\dim\cH_E$ and $|\Omega|$,
+\begin{equation}\label{eq:abstract-dom}
+D\bigl(\cN(\rho)\,\|\,\cN(\sigma)\bigr)\le D\bigl(\cN^c(\rho)\,\|\,\cN^c(\sigma)\bigr)
+\end{equation}
+for all density operators $\rho,\sigma$ on $\cH_A$, and consequently $I_p(\cN)=I_c(\cN)=0$.
+\end{theorem}
+
+\begin{proof}
+We first prove the BKM metric inequality
+\begin{equation}\label{eq:bkm-dom}
+\gamma_{\cN^c(\rho)}\bigl(\cN^c(K)\bigr)\ge \gamma_{\cN(\rho)}\bigl(\cN(K)\bigr)
+\end{equation}
+for every full-rank state $\rho$ on $\cH_A$ with faithful outputs $\rho_B=\cN(\rho)$, $\rho_E=\cN^c(\rho)$ and every traceless Hermitian operator $K$ on $\cH_A$. Write $K_B=\cN(K)$, $K_E=\cN^c(K)$, $X_s=\cJ_s(\rho_B)^{-1}K_B$, and $Y_s=\cJ_s(\rho_E)^{-1}K_E-\cA X_s$. By \eqref{eq:bkm-int},
+\[
+\gamma_{\rho_B}(K_B)=\int_0^\infty\|X_s\|_{\rho_B,s}^2\,\frac{ds}{1+s}.
+\]
+Set
+\[
+P_k=\sum_{|\omega|=k}\int_0^\infty p_\omega(X_s,s)\,\frac{ds}{1+s},\qquad
+P_{\ge 1}=\sum_{k\ge 1}P_k,\qquad
+\Gamma=\int_0^\infty\|Y_s\|_{\rho_E,s}^2\,\frac{ds}{1+s}.
+\]
+
+Assume for contradiction that $\gamma_{\rho_E}(K_E)<\gamma_{\rho_B}(K_B)$. Because $(\cN^c)^*\cA=\cN^*$,
+\[
+\langle\cA X_s,K_E\rangle_{\HS}=\langle X_s,K_B\rangle_{\HS}=\|X_s\|_{\rho_B,s}^2.
+\]
+Completing the square in \eqref{eq:bkm-int} around $\cA X_s$ and substituting \eqref{eq:abstract-gram} yields
+\[
+\gamma_{\rho_E}(K_E)-\gamma_{\rho_B}(K_B)
+=\Gamma+\sum_\omega(1-A_\omega^2)\int_0^\infty p_\omega(X_s,s)\,\frac{ds}{1+s}<0.
+\]
+Since $A_\varnothing=1$, hypothesis \eqref{eq:abstract-amp-cond} forces $P_{\ge 1}>0$ and
+\begin{equation}\label{eq:bkm-defect}
+\Gamma+b_*\sum_{k\ge K_0}\min\{k^2 x^2,1\}P_k\le Cx^2 P_{\ge 1}.
+\end{equation}
+Dividing the sum in \eqref{eq:bkm-defect} by $b_* x^2$ and combining it with the trivial bound on low degrees gives
+\[
+\sum_{k\ge K_0}\min\{k^2,x^{-2}\}P_k\le \frac{C}{b_*}P_{\ge 1},\qquad
+\sum_{1\le k<K_0}\min\{k^2,x^{-2}\}P_k\le K_0^2 P_{\ge 1}.
+\]
+Setting $C_1=K_0^2+C/b_*$ and $C_2=C^2 C_1$ (and using $O_\varnothing=0$ together with $|O_\omega|\le C\min\{k,x^{-1}\}$ in \eqref{eq:abstract-gram}), we obtain
+\begin{equation}\label{eq:high-deg-odd}
+\begin{aligned}
+\sum_{k\ge 1}\min\{k^2,x^{-2}\}P_k &\le C_1 P_{\ge 1},\\
+\int_0^\infty\|\cO X_s\|_{\rho_E,s}^2\,\frac{ds}{1+s} &\le C_2 P_{\ge 1}.
+\end{aligned}
+\end{equation}
+Thus a violation of \eqref{eq:bkm-dom} would force the residual to be small and most of the positive-degree contribution to lie in bounded degrees. We will use the positivity of $A_\omega O_\omega$ on these degrees to derive incompatible upper and lower bounds for the same integral.
+
+Throughout the remainder of the proof of \eqref{eq:bkm-dom}, we assume $0<x<1$ and write $C'$ for a positive constant depending only on $(b_*,C,K_0)$ whose value may change from line to line. Let $0<h<1$ (to be chosen below), and put $t=(1+h)s$ and $c_s=(1+s)/(1+t)\ge (1+h)^{-1}$. For any quadratic form $q(X,s)=q_L(X)+s\,q_R(X)$ with $q_L,q_R\ge 0$ independent of $s$, substituting $u=(1+h)s$ yields
+\begin{equation}\label{eq:subst-bound}
+\begin{aligned}
+\int_0^\infty q(X_t,s)\,\frac{ds}{1+s}
+&=\int_0^\infty\Bigl(q_L(X_u)+\frac{u}{1+h}q_R(X_u)\Bigr)\frac{du}{1+h+u}
+\le \int_0^\infty q(X_u,u)\,\frac{du}{1+u},\\
+\int_0^\infty q(X_s,t)\,\frac{ds}{1+s}
+&\le (1+h)\int_0^\infty q(X_s,s)\,\frac{ds}{1+s}.
+\end{aligned}
+\end{equation}
+By hypothesis~(i), $p_\varnothing(X,s)=\|\cN^*(X)\|_{\rho,s}^2$, so
+\[
+\sum_{|\omega|\ge 1}p_\omega(X,s)=\|X\|_{\rho_B,s}^2-\|\cN^*(X)\|_{\rho,s}^2,
+\]
+and \eqref{eq:abstract-amp-cond} gives $A_\omega^2\le 1+C$, so \eqref{eq:channel-excess-dom} holds with $C_0=\sqrt{1+C}$. Lemma~\ref{lem:resolvent-stability} therefore yields
+\begin{equation}\label{eq:applied-stability}
+\int_0^\infty\|X_t-c_s X_s\|_{\rho_B,s}^2\,\frac{ds}{1+s}\le 2(2+C)h^2 P_{\ge 1}.
+\end{equation}
+
+To recover the sum $L_\omega+sR_\omega$ from the difference $L_\omega-sR_\omega$ in \eqref{eq:abstract-gram}, put
+\[
+M_s=\Re\sum_\omega A_\omega O_\omega\bigl(L_\omega(X_s,X_t)+sR_\omega(X_s,X_t)\bigr),\qquad
+J(s,t)=\Re\langle\cA X_s,\cJ_s(\rho_E)\cO X_t\rangle_{\HS}.
+\]
+Setting $L=\Re\sum_\omega A_\omega O_\omega L_\omega(X_s,X_t)$ and $R=\Re\sum_\omega A_\omega O_\omega R_\omega(X_s,X_t)$, equation \eqref{eq:abstract-gram} and the Hermitian symmetry $\Re L_\omega(X_t,X_s)=\Re L_\omega(X_s,X_t)$ (and similarly for $R_\omega$) give the $2\times 2$ linear system
+\[
+J(s,t)=L-sR,\qquad J(t,s)=L-(1+h)sR.
+\]
+Solving for $sR=(J(s,t)-J(t,s))/h$ yields
+\[
+M_s=L+sR=(L-sR)+2sR=\frac{(2+h)J(s,t)-2J(t,s)}{h}.
+\]
+
+We first estimate
+\[
+I_M:=\int_0^\infty M_s\,\frac{ds}{1+s}.
+\]
+Because $(\cN^c)^*\cO=0$, we have
+\[
+\langle\cJ_s(\rho_E)^{-1}K_E,\cJ_s(\rho_E)\cO X_t\rangle_{\HS}
+=\langle K_E,\cO X_t\rangle_{\HS}=0,
+\]
+so $J(s,t)=-\Re\langle Y_s,\cJ_s(\rho_E)\cO X_t\rangle_{\HS}$ and similarly $J(t,s)=-\Re\langle Y_t,\cJ_t(\rho_E)\cO X_s\rangle_{\HS}$. Applying Cauchy--Schwarz together with \eqref{eq:subst-bound}, \eqref{eq:bkm-defect}, and \eqref{eq:high-deg-odd} yields
+\[
+\begin{aligned}
+\int_0^\infty|J(s,t)|\,\frac{ds}{1+s}
+&\le \Bigl(\int_0^\infty\|Y_s\|_{\rho_E,s}^2\,\frac{ds}{1+s}\Bigr)^{1/2}
+\Bigl(\int_0^\infty\|\cO X_t\|_{\rho_E,s}^2\,\frac{ds}{1+s}\Bigr)^{1/2}\\
+&\le \Gamma^{1/2}(C_2 P_{\ge 1})^{1/2}\le \sqrt{CC_2}\,x P_{\ge 1}.
+\end{aligned}
+\]
+For $J(t,s)$, substituting $u=(1+h)s$ gives
+\[
+\int_0^\infty\|Y_t\|_{\rho_E,t}^2\,\frac{ds}{1+s}
+=\int_0^\infty\|Y_u\|_{\rho_E,u}^2\,\frac{du}{1+h+u}\le\Gamma,
+\]
+and combining this with the second inequality of \eqref{eq:subst-bound} for $\|\cO X_s\|_{\rho_E,t}^2$ yields
+\[
+\begin{aligned}
+\int_0^\infty|J(t,s)|\,\frac{ds}{1+s}
+&\le \Bigl(\int_0^\infty\|Y_t\|_{\rho_E,t}^2\,\frac{ds}{1+s}\Bigr)^{1/2}
+\Bigl(\int_0^\infty\|\cO X_s\|_{\rho_E,t}^2\,\frac{ds}{1+s}\Bigr)^{1/2}\\
+&\le \Gamma^{1/2}\bigl((1+h)C_2 P_{\ge 1}\bigr)^{1/2}\le \sqrt{2CC_2}\,x P_{\ge 1}.
+\end{aligned}
+\]
+Since $0<h<1$, we obtain
+\begin{equation}\label{eq:overlap-upper}
+|I_M|\le C'\frac{x}{h}P_{\ge 1}.
+\end{equation}
+
+For the lower bound, we replace $X_t$ by $c_s X_s$ in $I_M$. Denote the resulting integral by
+\[
+\widetilde{I}_M:=\sum_\omega A_\omega O_\omega\int_0^\infty c_s p_\omega(X_s,s)\,\frac{ds}{1+s}.
+\]
+The error in this replacement is controlled by \eqref{eq:applied-stability}. Applying Cauchy--Schwarz to each positive semidefinite form $L_\omega+sR_\omega$ yields
+\[
+\begin{aligned}
+|I_M-\widetilde{I}_M|
+&\le \Bigl(\sum_{|\omega|\ge 1}A_\omega^2 O_\omega^2\int_0^\infty p_\omega(X_s,s)\,\frac{ds}{1+s}\Bigr)^{1/2}
+\Bigl(\sum_{|\omega|\ge 1}\int_0^\infty p_\omega(X_t-c_s X_s,s)\,\frac{ds}{1+s}\Bigr)^{1/2}\\
+&\le C' h P_{\ge 1},
+\end{aligned}
+\]
+using $O_\varnothing=0$, $A_\omega^2\le 1+C$, \eqref{eq:high-deg-odd}, and \eqref{eq:applied-stability}.
+
+Let $M_2\ge K_0$ and suppose $0<x<1/M_2$. For $k>M_2$, we have $\min\{k^2,x^{-2}\}\ge M_2^2$, so \eqref{eq:high-deg-odd} gives
+\[
+\sum_{k>M_2}P_k\le \frac{1}{M_2^2}\sum_{k>M_2}\min\{k^2,x^{-2}\}P_k\le \frac{C_1}{M_2^2}P_{\ge 1}.
+\]
+In $\widetilde{I}_M$, the degree-$0$ term vanishes because $O_\varnothing=0$. On the low degrees $1\le k\le M_2$, the hypotheses $A_\omega O_\omega\ge\gamma_0$ and $c_s\ge (1+h)^{-1}$ yield a lower bound of
+\[
+\frac{\gamma_0}{1+h}\sum_{k=1}^{M_2}P_k
+\ge \frac{\gamma_0}{1+h}\Bigl(1-\frac{C_1}{M_2^2}\Bigr)P_{\ge 1}.
+\]
+
+On the high degrees $k>M_2$, we have $c_s\le 1$ and $|A_\omega O_\omega|\le\sqrt{1+C}\,C\min\{k,x^{-1}\}$. By Cauchy--Schwarz and \eqref{eq:high-deg-odd}, the total contribution of degrees $k>M_2$ to $\widetilde{I}_M$ is bounded in absolute value by
+\[
+\sqrt{1+C}\,C\Bigl(\sum_{k>M_2}\min\{k^2,x^{-2}\}P_k\Bigr)^{1/2}\Bigl(\sum_{k>M_2}P_k\Bigr)^{1/2}
+\le \frac{C'}{M_2}P_{\ge 1}.
+\]
+Combining the low- and high-degree estimates with $|I_M-\widetilde{I}_M|\le C'hP_{\ge 1}$ and \eqref{eq:overlap-upper} and dividing by $P_{\ge 1}>0$ yields
+\[
+\frac{\gamma_0}{1+h}\Bigl(1-\frac{C_1}{M_2^2}\Bigr)
+\le C'\Bigl(\frac{x}{h}+h+\frac{1}{M_2}\Bigr),
+\]
+for a single constant $C'$ depending only on $(b_*,C,K_0)$. Fix $M_2\ge K_0$ large enough (depending only on $C_1,C',\gamma_0$) that $C_1/M_2^2\le 1/4$ and $C'/M_2\le\gamma_0/8$. Setting $h=\sqrt{x}$ and choosing $x_*\in(0,\min\{1,1/M_2\})$ small enough that $(1+\sqrt{x_*})^{-1}\ge 2/3$ and $2C'\sqrt{x_*}<\gamma_0/4$, the left-hand side is at least $\gamma_0/2$ while the right-hand side is strictly less than $3\gamma_0/8$, a contradiction. Thus \eqref{eq:bkm-dom} holds.
+
+Finally, for any pair of full-rank states $\rho,\sigma$ on $\cH_A$ with faithful outputs under $\cN$ and $\cN^c$, put $\sigma_u=\sigma+u(\rho-\sigma)$ ($0\le u\le 1$). By \eqref{eq:bkm-taylor},
+\[
+D\bigl(\cM(\rho)\,\|\,\cM(\sigma)\bigr)
+=\int_0^1(1-u)\,\gamma_{\cM(\sigma_u)}\bigl(\cM(\rho-\sigma)\bigr)\,du
+\qquad (\cM\in\{\cN,\cN^c\}).
+\]
+Integrating \eqref{eq:bkm-dom} over $u\in[0,1]$ proves \eqref{eq:abstract-dom} for all such faithful pairs. For arbitrary (possibly singular) states $\rho,\sigma$ on $\cH_A$, put $\tau=I/\dim\cH_A$, $\rho_\varepsilon=(1-\varepsilon)\rho+\varepsilon\tau$, and $\sigma_\varepsilon=(1-\varepsilon)\sigma+\varepsilon\tau$ ($0<\varepsilon<1$). Because $\cN(\tau)$ and $\cN^c(\tau)$ are faithful, all outputs at $\rho_\varepsilon,\sigma_\varepsilon$ are faithful. Lower semicontinuity of relative entropy on $\cN$ and joint convexity on $\cN^c$ give
+\begin{align*}
+D\bigl(\cN(\rho)\,\|\,\cN(\sigma)\bigr)
+&\le \liminf_{\varepsilon\downarrow 0}D\bigl(\cN(\rho_\varepsilon)\,\|\,\cN(\sigma_\varepsilon)\bigr)\\
+&\le \liminf_{\varepsilon\downarrow 0}D\bigl(\cN^c(\rho_\varepsilon)\,\|\,\cN^c(\sigma_\varepsilon)\bigr)
+\le D\bigl(\cN^c(\rho)\,\|\,\cN^c(\sigma)\bigr),
+\end{align*}
+establishing \eqref{eq:abstract-dom} for all input pairs. Lemma~\ref{lem:dom-implies-zero} then yields $I_p(\cN)=I_c(\cN)=0$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:block-barrier}}\label{subsec:proof-thm2}
+
+\begin{proof}
+Fix $0<c<C_*$. Take $x_0,b_*,C,K_0$ from Lemma~\ref{lem:contour-amps} and apply Theorem~\ref{thm:abstract-domination} with $\gamma_0=3/2$; this fixes $M_2\ge K_0$ and $x_*>0$ independently of $n$.
+
+By \eqref{eq:Fz-Pomega}, the amplitudes depend on $\omega$ only through $n_+(\omega)$ and $n_-(\omega)$. Since there are only finitely many such pairs with $1\le |\omega|\le M_2$, Lemma~\ref{lem:contour-amps} gives
+\[
+A_\omega O_\omega=3n_+(\omega)+2n_-(\omega)+O_{M_2}(x)\ge 2-C_{M_2}x
+\]
+uniformly in this range, where $C_{M_2}$ depends only on $c$ and $M_2$. Choose $\Delta_c>0$ small enough that $x=\sqrt{\Delta}<\min\{x_0,x_*,1/(2C_{M_2})\}$ whenever $0<\Delta\le\Delta_c$; then $A_\omega O_\omega\ge 3/2=\gamma_0$ on $1\le |\omega|\le M_2$, so hypothesis~(ii) of Theorem~\ref{thm:abstract-domination} holds.
+
+For $q=1/4-\Delta\in(0,1/4)$, \eqref{eq:qubit-block-action} gives $\cD_q(I_2)=I_2\succ 0$ and $\cD_q^c(I_2)=2\diag(p_0,p,p,p)\succ 0$, so both $\cD_q^{\otimes n}(I)$ and $(\cD_q^c)^{\otimes n}(I)$ are faithful for every $n\ge 1$. For every integer $1\le n\le\exp(c/\sqrt{\Delta})$, Lemma~\ref{lem:local-gram} verifies hypothesis~(i) of Theorem~\ref{thm:abstract-domination} on $\Omega=\{0,+,-\}^n$ with the test maps $\cA,\cO$ from \eqref{eq:AO-def}. Applying Theorem~\ref{thm:abstract-domination} gives \eqref{eq:block-domination} and $I_p(\cD_q^{\otimes n})=I_c(\cD_q^{\otimes n})=0$ for all $0<\Delta\le\Delta_c$ and $1\le n\le\exp(c/\sqrt{\Delta})$. Letting $c\uparrow C_*$ yields \eqref{eq:nfirst}.
+\end{proof}
+
+\subsection{Matrix amplification}\label{subsec:matrix-amp}
+
+The relative entropy comparison \eqref{eq:block-domination} holds on the $n$-use input algebra without an external reference system, whereas it fails in the presence of a suitable finite-dimensional reference system already at $n=1$. To compare the two settings quantitatively, for any finite-dimensional reference space $\cH_R$ and integer $n\ge 1$ define the hybrid channels
+\[
+\cM_k=\id_R\otimes(\cD_q^c)^{\otimes k}\otimes\cD_q^{\otimes(n-k)},\qquad 0\le k\le n,
+\]
+and the complete relative-entropy excess
+\[
+G_n(q):=\sup_{R,\rho,\sigma}\Bigl\{
+D\bigl(\cM_0(\rho)\,\|\,\cM_0(\sigma)\bigr)
+-D\bigl(\cM_n(\rho)\,\|\,\cM_n(\sigma)\bigr)
+\Bigr\},
+\]
+where the supremum runs over all finite-dimensional reference spaces $\cH_R$ and faithful input pairs $(\rho,\sigma)$ on $\cH_R\otimes(\bC^2)^{\otimes n}$.
+
+\begin{proposition}\label{prop:ordinary-vs-complete}
+For every $q\in(0,1/4)$ and every integer $n\ge 1$,
+\[
+G_n(q)=nG_1(q).
+\]
+Moreover, for any $0<a<b<C_*$, all sufficiently small $\Delta=1/4-q>0$, and every integer $1\le n\le e^{a/\sqrt{\Delta}}$,
+\[
+0<2n\ln(2)\,\Qss(\cD_q)\le G_n(q)\le e^{-(b-a)/\sqrt{\Delta}}.
+\]
+\end{proposition}
+
+\begin{proof}
+Taking $n$-fold tensor products of faithful pairs on $\cH_{R_1}\otimes\bC^2$ approaching the supremum $G_1(q)$ (with reference space $\cH_{R_1}^{\otimes n}$) gives $G_n(q)\ge nG_1(q)$ by additivity of Umegaki relative entropy. Conversely, for any finite-dimensional reference space $\cH_R$ and faithful pair $(\rho,\sigma)$ on $\cH_R\otimes(\bC^2)^{\otimes n}$, telescoping along $\cM_0,\ldots,\cM_n$ yields
+\[
+D\bigl(\cM_0(\rho)\,\|\,\cM_0(\sigma)\bigr)-D\bigl(\cM_n(\rho)\,\|\,\cM_n(\sigma)\bigr)
+=\sum_{k=1}^n\Bigl[D\bigl(\cM_{k-1}(\rho)\,\|\,\cM_{k-1}(\sigma)\bigr)-D\bigl(\cM_k(\rho)\,\|\,\cM_k(\sigma)\bigr)\Bigr].
+\]
+For each $1\le k\le n$, because $\cD_q$ and $\cD_q^c$ map faithful states to faithful states, applying $(\cD_q^c)^{\otimes(k-1)}$ to the first $k-1$ qubits and $\cD_q^{\otimes(n-k)}$ to the last $n-k$ qubits produces a faithful pair on $\widetilde{\cH}_R\otimes\bC^2$, where $\widetilde{\cH}_R=\cH_R\otimes(\bC^4)^{\otimes(k-1)}\otimes(\bC^2)^{\otimes(n-k)}$ is an admissible finite-dimensional reference system for the $k$-th qubit. Hence the $k$-th summand is at most $G_1(q)$, giving $G_n(q)\le nG_1(q)$ and thus $G_n(q)=nG_1(q)$.
+
+Taking $\rho=\rho_{RUA}$ and $\sigma=\rho_R\otimes\rho_{UA}$, with $RU$ as the reference system in the definition of $G_1(q)$, gives
+\[
+G_1(q)\ge 2\ln(2)\,\Qss(\cD_q)
+\]
+by \eqref{eq:qss-mi}, and $\Qss(\cD_q)>0$ for every $q\in(0,1/4)$ by \cite{IGAMS26}. On the other hand, \eqref{eq:qubit-uniform-re} gives $G_1(q)\le e^{-b/\sqrt{\Delta}}$ for all sufficiently small $\Delta>0$. Multiplying by $n\le e^{a/\sqrt{\Delta}}$ completes the proof.
+\end{proof}
+
+By Theorem~\ref{thm:block-barrier}, restricting the supremum in $G_n(q)$ to a trivial reference system gives zero throughout this range of $n$.
