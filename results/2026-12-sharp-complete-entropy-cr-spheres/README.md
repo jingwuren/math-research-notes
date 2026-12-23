@@ -13,3 +13,7 @@ The proof estimates horizontal Fisher information along round heat flow. On $S^3
 For comparison, Gao and Gordina proved a positive complete bound for the canonical horizontal diffusion on $SU(2)$. The round-sphere result of Gao and Zhao treats the full gradient. [Gao and Gordina](https://arxiv.org/abs/2203.12731) · [Gao and Zhao](https://arxiv.org/abs/2611.21704)
 
 Build with `latexmk -pdf sharp_complete_entropy_cr_spheres.tex`. The [section files](./sections/) are part of the source.
+
+## Citation
+
+Li Gao and Long Zhao. *Sharp Complete Entropy Inequalities on CR Spheres, Unitary Quotients, and Quantum Rotational Noise*. Manuscript, December 2, 2026. [Versioned PDF](https://github.com/jingwuren/math-research-notes/blob/c79631cd1003f8215a3da80aee2ed61a4bdcaa42/results/2026-12-sharp-complete-entropy-cr-spheres/sharp_complete_entropy_cr_spheres.pdf)

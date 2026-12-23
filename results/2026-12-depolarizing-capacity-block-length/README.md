@@ -16,3 +16,7 @@ Theorem 1.2 considers the unassisted channel. For $n\le\exp(c/\sqrt\Delta)$, its
 The capacity argument uses the single-letter expression for symmetric-side assistance and quantitative comparison tests for the complementary channel. [Smith, Smolin and Winter](https://arxiv.org/abs/quant-ph/0607039) · [Iyer et al.](https://arxiv.org/abs/2612.21041)
 
 Build with `latexmk -pdf stretched_exponential_depolarizing_capacity.tex`. The [section files](./sections/) are part of the source.
+
+## Citation
+
+Long Zhao. *Stretched-Exponential Bounds on Quantum Capacity and Block Length for the Qubit Depolarizing Channel*. Manuscript, December 23, 2026. [Versioned PDF](https://github.com/jingwuren/math-research-notes/blob/c79631cd1003f8215a3da80aee2ed61a4bdcaa42/results/2026-12-depolarizing-capacity-block-length/stretched_exponential_depolarizing_capacity.pdf)

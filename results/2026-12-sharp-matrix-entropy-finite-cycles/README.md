@@ -19,3 +19,7 @@ where $m>0$ is the mass of the mean.
 Frank and Ivanisvili computed the scalar log-Sobolev constant for squared functions on the same cycles. This note treats continuous-time entropy production for positive fields, with an arbitrary reference algebra. [Frank and Ivanisvili, *The sharp log Sobolev inequality on finite cycles*](https://arxiv.org/abs/2605.29035)
 
 Build with `latexmk -pdf sharp_matrix_entropy_finite_cycles.tex`. The [verification scripts](./verification/) require NumPy, SciPy and mpmath. Run `python verification/shared_cycle.py` to replay the finite checks.
+
+## Citation
+
+Long Zhao (curator). *Sharp Complete Modified Logarithmic Sobolev Inequalities on Finite Cycles*. Proof note, December 12, 2026. [Versioned PDF](https://github.com/jingwuren/math-research-notes/blob/c79631cd1003f8215a3da80aee2ed61a4bdcaa42/results/2026-12-sharp-matrix-entropy-finite-cycles/sharp_matrix_entropy_finite_cycles.pdf)

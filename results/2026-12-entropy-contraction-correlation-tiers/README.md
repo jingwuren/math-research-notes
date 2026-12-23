@@ -20,3 +20,7 @@ For a fixed channel $T_p=p\,\mathrm{id}+(1-p)(\operatorname{Tr}_B\otimes\tau_5)$
 The manuscript also treats classical kernels with quantum reference systems and a separate optimization over invariant reference states. For definitions and background on integral Rényi divergences and index-based reset estimates, see the following sources. [Hirche and Tomamichel](https://arxiv.org/abs/2306.12343) · [Gao and Zhao](https://arxiv.org/abs/2608.19685)
 
 Build with `latexmk -pdf entropy_contraction_correlation_tiers.tex`. The [figures](./figures/) accompany the source. The [verification folder](./verification/) checks selected PPT indices and separation examples.
+
+## Citation
+
+*Entropy Contraction Across Correlation Tiers: Matrix-Cone Geometry, Bound Entanglement, and Reference Optimization*. Research draft, December 4, 2026. [Versioned PDF](https://github.com/jingwuren/math-research-notes/blob/c79631cd1003f8215a3da80aee2ed61a4bdcaa42/results/2026-12-entropy-contraction-correlation-tiers/entropy_contraction_correlation_tiers.pdf)

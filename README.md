@@ -9,21 +9,24 @@
 
 ## 1. Results Index
 
-| Date | Title / Main Result | Status | Folder / PDF | Release / DOI |
-| :--- | :--- | :--- | :--- | :--- |
-| 2026-12-23 | Stretched-exponential bounds on quantum capacity and block length for the qubit depolarizing channel | Manuscript | [Folder](./results/2026-12-depolarizing-capacity-block-length/) · [PDF](./results/2026-12-depolarizing-capacity-block-length/stretched_exponential_depolarizing_capacity.pdf) | — |
-| 2026-12-12 | Sharp complete modified logarithmic Sobolev inequalities on spheres | Extended manuscript | [Folder](./results/2026-12-sharp-matrix-entropy-spheres/) · [PDF](./results/2026-12-sharp-matrix-entropy-spheres/sharp_matrix_entropy_spheres.pdf) | — |
-| 2026-12-12 | Sharp complete modified logarithmic Sobolev inequalities on finite cycles | Proof note | [Folder](./results/2026-12-sharp-matrix-entropy-finite-cycles/) · [PDF](./results/2026-12-sharp-matrix-entropy-finite-cycles/sharp_matrix_entropy_finite_cycles.pdf) | — |
-| 2026-12-04 | Entropy contraction across correlation tiers, including PPT inputs | Research draft | [Folder](./results/2026-12-entropy-contraction-correlation-tiers/) · [PDF](./results/2026-12-entropy-contraction-correlation-tiers/entropy_contraction_correlation_tiers.pdf) | — |
-| 2026-12-02 | Sharp complete entropy inequalities on CR spheres and unitary quotients | Coauthored manuscript | [Folder](./results/2026-12-sharp-complete-entropy-cr-spheres/) · [PDF](./results/2026-12-sharp-complete-entropy-cr-spheres/sharp_complete_entropy_cr_spheres.pdf) | — |
+Dates below are taken from the PDFs. Each result folder gives the source, research status, verification record, and a citation with a permanent version link.
+
+| Manuscript date | Title / Main Result | Status | Folder / PDF |
+| :--- | :--- | :--- | :--- |
+| 2026-12-23 | Stretched-exponential bounds on quantum capacity and block length for the qubit depolarizing channel | Manuscript | [Folder](./results/2026-12-depolarizing-capacity-block-length/) · [PDF](./results/2026-12-depolarizing-capacity-block-length/stretched_exponential_depolarizing_capacity.pdf) |
+| 2026-12-12 | Sharp complete modified logarithmic Sobolev inequalities on finite cycles | Proof note | [Folder](./results/2026-12-sharp-matrix-entropy-finite-cycles/) · [PDF](./results/2026-12-sharp-matrix-entropy-finite-cycles/sharp_matrix_entropy_finite_cycles.pdf) |
+| 2026-12-05 | Sharp complete modified logarithmic Sobolev inequalities on spheres | Extended manuscript | [Folder](./results/2026-12-sharp-matrix-entropy-spheres/) · [PDF](./results/2026-12-sharp-matrix-entropy-spheres/sharp_matrix_entropy_spheres.pdf) |
+| 2026-12-04 | Entropy contraction across correlation tiers, including PPT inputs | Research draft | [Folder](./results/2026-12-entropy-contraction-correlation-tiers/) · [PDF](./results/2026-12-entropy-contraction-correlation-tiers/entropy_contraction_correlation_tiers.pdf) |
+| 2026-12-02 | Sharp complete entropy inequalities on CR spheres, unitary quotients, and quantum rotational noise | Coauthored manuscript | [Folder](./results/2026-12-sharp-complete-entropy-cr-spheres/) · [PDF](./results/2026-12-sharp-complete-entropy-cr-spheres/sharp_complete_entropy_cr_spheres.pdf) |
 
 ---
 
-## 2. Priority, Credit & Citation Policy
-- This repository documents timestamped mathematical results, partial progress, and computational/formal verifications.
-- To cite this repository or a specific result, please use the **"Cite this repository"** button on the right sidebar, or cite the exact Release tag / commit hash / Zenodo DOI.
-- **License:** Mathematical text and proofs are licensed under **CC BY 4.0** (attribution required); code/scripts are licensed under **MIT**.
+## 2. Credit, citation, and licensing
 
-## 3. AI Assistance & Verification Policy
-- Every item in `results/` explicitly records the AI models used, dates, human mathematical guidance, and verification method in its `ai-provenance/` subfolder.
-- **Correctness responsibility** rests solely with the human author. Items marked `Unverified` are exploratory drafts and should not be cited as proven theorems.
+Use [CITATION.cff](./CITATION.cff) or GitHub's **Cite this repository** button when citing the collection. For individual results, use the **Citation** section in the result folder. It gives the credit shown in the manuscript or record, the manuscript date, and a link to the exact PDF at the collection snapshot.
+
+The mathematical text, figures, and documentation use [CC BY 4.0](./LICENSE). The verification code uses the [MIT License](./LICENSE-CODE).
+
+## 3. AI assistance and verification
+
+Each result links to its AI assistance and verification record. The record gives the available model names and dates, the manuscript authors' disclosure where applicable, and the scope of the checks. The status in the index applies to the version linked there.

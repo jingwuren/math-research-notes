@@ -1,6 +1,6 @@
 cff-version: 1.2.0
-message: "If you use results, proofs, ideas, or verification code from this repository, please cite it as below."
-title: "Personal Public Repository of AI-Assisted Mathematical Research"
+message: "Cite this record for the collection. Cite individual manuscripts using the credit, date, and version link in their result folders."
+title: "AI-Assisted Mathematical Research Repository"
 type: dataset
 authors:
   - family-names: "Zhao"
@@ -8,11 +8,16 @@ authors:
     orcid: "https://orcid.org/0009-0002-2784-9795"
     affiliation: "Wuhan University"
 repository-code: "https://github.com/jingwuren/math-research-notes"
-license: CC-BY-4.0
-version: "v0.1.0"
-date-released: "2026-12-12"
+url: "https://github.com/jingwuren/math-research-notes"
+commit: "c79631cd1003f8215a3da80aee2ed61a4bdcaa42"
+date-released: "2026-12-23"
+abstract: >-
+  A collection of dated manuscripts, proof notes, and verification scripts on
+  entropy inequalities, geometric diffusion, and quantum information.
+  Manuscripts and documentation use CC BY 4.0. Verification code uses MIT.
 keywords:
   - mathematics
   - AI-assisted research
-  - formal verification
-#doi: "10.5281/zenodo.xxxxxxx"
+  - entropy inequalities
+  - modified logarithmic Sobolev inequalities
+  - quantum information
