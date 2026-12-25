@@ -20,4 +20,4 @@ Build with `latexmk -pdf qubit_depolarizing_output_majorization.tex`. The [secti
 
 ## Citation
 
-*Output Majorization for Tensor Powers of Qubit Depolarizing Channels*. Unverified research manuscript, December 25, 2026. [PDF](./qubit_depolarizing_output_majorization.pdf)
+*Output Majorization for Tensor Powers of Qubit Depolarizing Channels*. Unverified research manuscript, December 25, 2026. [Versioned PDF](https://github.com/jingwuren/math-research-notes/blob/1e5a59eb5edeb1586a399b5a7fa2371726a4256f/results/2026-12-qubit-depolarizing-output-majorization/qubit_depolarizing_output_majorization.pdf)

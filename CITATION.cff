@@ -9,6 +9,7 @@ authors:
     affiliation: "Wuhan University"
 repository-code: "https://github.com/jingwuren/math-research-notes"
 url: "https://github.com/jingwuren/math-research-notes"
+commit: "1e5a59eb5edeb1586a399b5a7fa2371726a4256f"
 date-released: "2026-12-25"
 abstract: >-
   A collection of dated manuscripts, proof notes, and verification scripts on
