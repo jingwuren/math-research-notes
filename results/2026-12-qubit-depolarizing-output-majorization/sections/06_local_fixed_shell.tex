@@ -1,0 +1,329 @@
+\section{Uniform local majorization}\label{sec:local-shell}
+
+This section proves Theorem~\ref{thm:fixed-shell}. Throughout the section we fix $p = 1/2$, put $r := 1/3$, and work with the normalized output map
+\[
+\cN(\rho) := \Bigl(\frac{4}{3}\Bigr)^n \Omega_{1/2}^{\otimes n}(\rho)
+= \sum_{J \subseteq [n]} \Bigl(\frac{2}{3}\Bigr)^{|J|} \Bigl(\frac{1}{3}\Bigr)^{n - |J|} \bigl(\rho_J \otimes I_{J^c}\bigr).
+\]
+Because $0 \preceq \rho_J \preceq I_J$ for every density operator $\rho$ and $\sum_{J \subseteq [n]} (2/3)^{|J|}(1/3)^{n - |J|} = 1$, we have the dimension-independent bound
+\begin{equation}\label{eq:norm-channel-bound}
+0 \preceq \cN(\rho) \preceq I \qquad \text{for every } n\text{-qubit density operator } \rho.
+\end{equation}
+On $\prodst = |0^n\rangle\langle 0^n|$, the normalized output is diagonal in the computational basis $\{|E\rangle : E \subseteq [n]\}$ (identifying subsets $E \subseteq [n]$ with binary strings):
+\[
+G_0 := \cN(\prodst) = \diag\bigl(r^{|E|}\bigr)_{E \subseteq [n]}.
+\]
+The $q$-th Hamming-weight shell consists of the $\binom{n}{q}$ basis vectors $|E\rangle$ with $|E| = q$, carrying unperturbed eigenvalue $r^q$.
+
+\subsection{Second-order perturbation near product states}
+
+Let $|\psi\rangle \in (\bC^2)^{\otimes n}$ be a unit vector with closest-product infidelity $e^2 = e(\psi)^2 = 1 - \max_{|v\rangle \text{ product}} |\langle v, \psi\rangle|^2$. By compactness of the pure product manifold, local-unitary covariance of $\cN$, and phase freedom, we expand near an optimal product state assumed to be $|0^n\rangle$ with $\langle 0^n, \psi\rangle = \sqrt{1 - e^2}$. When $e = 0$, Theorem~\ref{thm:fixed-shell} holds with equality. Assume $0 < e < 1$ and write
+\[
+|\psi\rangle = \sqrt{1 - e^2}\,|0^n\rangle + e|\eta\rangle, \qquad \|\eta\| = 1, \quad \langle 0^n, \eta\rangle = 0.
+\]
+Varying the $i$-th product factor to $\cos(t)|0\rangle + e^{i\theta}\sin(t)|1\rangle$ and differentiating $|\langle v, \psi\rangle|^2$ at $t = 0$ gives $2\sqrt{1 - e^2}\,e\operatorname{Re}(e^{-i\theta}\eta_{\{i\}}) = 0$ for all $\theta \in \bR$, so $\eta_{\{i\}} = 0$ for every $i \in [n]$. Thus $|\eta\rangle$ is supported exclusively on Hamming weights $j \ge 2$.
+
+Expanding $\cN(|\psi\rangle\langle\psi|)$ yields
+\begin{equation}\label{eq:Y-expansion}
+Y := \cN(|\psi\rangle\langle\psi|) = G_0 + e\sqrt{1 - e^2}\,B_1 + e^2 B_2,
+\end{equation}
+where $B_1 := \cN(|0^n\rangle\langle\eta| + |\eta\rangle\langle 0^n|)$ and $B_2 := \cN(|\eta\rangle\langle\eta| - \prodst)$. By \eqref{eq:norm-channel-bound}, $-I \preceq B_2 \preceq I$, so $\|B_2\| \le 1$; writing $|0^n\rangle\langle\eta| + |\eta\rangle\langle 0^n| = |\phi_+\rangle\langle\phi_+| - |\phi_-\rangle\langle\phi_-|$ with $|\phi_\pm\rangle = 2^{-1/2}(|0^n\rangle \pm |\eta\rangle)$ similarly yields $\|B_1\| \le 1$ (in particular $\|B_1\| \le 2$). Because $|\eta\rangle$ has weights $j \ge 2$, the operator $B_1$ maps shell $q$ only to shells $q \pm j$ ($j \ge 2$), so every diagonal shell block $(B_1)_{qq}$ vanishes.
+
+For each shell $q \in \{0, 1, \dots, n\}$, let $R := \{E \subseteq [n] : |E| \ne q\}$ be its complement and define the second-order effective shell operator
+\begin{equation}\label{eq:effective-shell-def}
+\cE_q(\eta) := (B_2)_{qq} + (B_1)_{qR}\bigl(r^q I_R - (G_0)_{RR}\bigr)^{-1}(B_1)_{Rq}.
+\end{equation}
+Our main quadratic objective for a fixed shell $s \ge 1$ is to establish the inequality
+\begin{equation}\label{eq:second-order-goal}
+\sum_{\ell = 0}^{q - 1} \Tr\bigl(\cE_\ell(\eta)\bigr) + K_k\bigl(\cE_q(\eta)\bigr) \le -c_s m,
+\qquad m = \sum_{\ell = 0}^{q - 1}\binom{n}{\ell} + k,
+\end{equation}
+for all $0 \le q \le s$, $1 \le k \le \binom{n}{q}$, and $n \ge n_0(s)$. For a rank $m$ terminating in shell $q$, the second-order correction to $K_m(Y) - K_m(G_0)$ consists of the traces of the preceding shells together with the top $k$ eigenvalues of $\cE_q(\eta)$. An estimate on $\cE_q(\eta)$ alone does not suffice, because $\cE_q(\eta)$ itself can have positive eigenvalues; we therefore use the negative traces of the preceding shells to control the positive contributions from shell $q$.
+
+To evaluate \eqref{eq:effective-shell-def}, first take a unit vector $|\eta\rangle$ of homogeneous Hamming weight $j \ge 2$, and set
+\begin{equation}\label{eq:tcl-def}
+t := r^j, \qquad c := \frac{(4/9)^j}{1 - r^j}, \qquad L := 1 - t - c.
+\end{equation}
+For each $1 \le h \le j$, define the $h$-body lowering Gram matrix $\Gamma_h$ indexed by $h$-subsets $A, B \subseteq [n]$ by
+\[
+\Gamma_h(A, B) := \sum_{\substack{|T| = j - h \\ T \cap (A \cup B) = \varnothing}} \eta_{A \cup T}\,\overline{\eta_{B \cup T}},
+\]
+and for $1 \le h \le \min(q, j)$ and $0 \le a \le h$, define the shell-$q$ matrix $M_{q, h}^{(a)}$ by
+\begin{equation}\label{eq:lifted-gram-def}
+M_{q, h}^{(a)}(E, F) := \sum_{\substack{Q \subseteq E \cap F \\ |Q| = q - h}} \binom{|(E \cap F) \setminus Q|}{a}\,\Gamma_h(E \setminus Q, F \setminus Q) \qquad (|E| = |F| = q).
+\end{equation}
+The following lemma expresses $\cE_q(\eta)$ as a real linear combination of the positive semidefinite matrices $M_{q, h}^{(a)}$.
+
+\begin{lemma}\label{lem:effective-shell}
+Let $2 \le j \le n$ and let $|\eta\rangle$ be a unit vector supported on Hamming weight $j$.
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2.2em]
+\item For all $1 \le h \le \min(q, j)$ and $0 \le a \le h$, the matrix $M_{q, h}^{(a)}$ is positive semidefinite with trace
+\begin{equation}\label{eq:lift-trace}
+\Tr\bigl(M_{q, h}^{(a)}\bigr) = \binom{h}{a}\binom{n - h}{q - h}\binom{j}{h}.
+\end{equation}
+\item On every shell $q \in \{0, 1, \dots, n\}$, the second-order effective operator satisfies $\cE_q(\eta) = r^q F_{q, j}(\eta)$, where
+\begin{equation}\label{eq:Fqj-formula}
+F_{q, j}(\eta) = -L I + \sum_{h = 1}^{\min(q, j)} \sum_{a = 0}^h g_{h, a}\, M_{q, h}^{(a)}, \qquad
+g_{h, a} := 4^h t + (-2)^a c - \1_{h = j,\, a = 0}\, r^{-j} c.
+\end{equation}
+\item For a general unit vector $|\eta\rangle = \sum_{j = 2}^n \sqrt{w_j}\,|\eta^{(j)}\rangle$ decomposed into homogeneous weight-$j$ unit components with $\sum_{j=2}^n w_j = 1$,
+\[
+\cE_q(\eta) = \sum_{j = 2}^n w_j\, r^q F_{q, j}(\eta^{(j)}).
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (i), $\Gamma_h$ is the Gram matrix of the vectors $v_A$ indexed by $(j - h)$-subsets $T$ with $(v_A)_T = \eta_{A \cup T}\1_{T \cap A = \varnothing}$, so $\Gamma_h \succeq 0$. For each fixed $Q$ of size $q - h$, the mask $\binom{|A \cap B|}{a} = \sum_{|C| = a} \1_{C \subseteq A}\1_{C \subseteq B}$ on $h$-subsets $A, B \subseteq [n] \setminus Q$ is a sum of rank-one positive semidefinite matrices. By the Schur product theorem, its entrywise product with $\Gamma_h$ is positive semidefinite; summing the embedded blocks over $Q$ yields $M_{q, h}^{(a)} \succeq 0$. On the diagonal ($E = F$), each $h$-subset $A = E \setminus Q$ appears for $\binom{n - h}{q - h}$ choices of $Q \subseteq [n] \setminus A$ with factor $\binom{h}{a}$, and $\sum_{|A| = h} \Gamma_h(A, A) = \binom{j}{h}\sum_{|S| = j} |\eta_S|^2 = \binom{j}{h}$, proving \eqref{eq:lift-trace}.
+
+For (ii), conjugate the single-qubit normalized output map $\cN_1(X) = \frac{2}{3} X + \frac{1}{3}\Tr(X) I_2$ by the inverse square root $G_{0,1}^{-1/2} = \diag(1, r^{-1/2})$. The conjugated map $\widetilde{\cN}_1(X) := G_{0,1}^{-1/2}\cN_1(X)G_{0,1}^{-1/2}$ acts on matrix units as
+\[
+\begin{aligned}
+\widetilde{\cN}_1(|0\rangle\langle 0|) &= I_2, &\qquad
+\widetilde{\cN}_1(|1\rangle\langle 1|) &= \diag(r, r^{-1}), \\
+\widetilde{\cN}_1(|1\rangle\langle 0|) &= \frac{2}{\sqrt{3}}|1\rangle\langle 0|, &\qquad
+\widetilde{\cN}_1(|0\rangle\langle 1|) &= \frac{2}{\sqrt{3}}|0\rangle\langle 1|.
+\end{aligned}
+\]
+Setting $\widetilde{B}_1 = G_0^{-1/2} B_1 G_0^{-1/2}$ and $\widetilde{B}_2 = G_0^{-1/2} B_2 G_0^{-1/2}$, \eqref{eq:effective-shell-def} becomes
+\[
+r^{-q}\cE_q(\eta) = (\widetilde{B}_2)_{qq} + \sum_{E' \in R} \frac{r^{|E'|}}{r^q - r^{|E'|}} (\widetilde{B}_1)_{q, E'}(\widetilde{B}_1)_{E', q}.
+\]
+Fix two subsets $E, F$ of size $q$ and let $d := |E \setminus F| = |F \setminus E|$.
+
+In the direct term $\widetilde{\cN}(|\eta\rangle\langle\eta|)_{E, F}$, a basis pair $|S\rangle\langle T|$ ($|S| = |T| = j$) contributes only if $S = (E \setminus F) \cup W$ and $T = (F \setminus E) \cup W$ for some subset $W$ of size $j - d$ disjoint from $E \triangle F$. The sites in $E \triangle F$ contribute $(4/3)^d = (4r)^d$, while each site of $W$ contributes $r$ if outside $E \cap F$ and $r^{-1} = 9r$ if inside $E \cap F$, giving the factor
+\[
+4^d r^j \cdot 9^{|W \cap E \cap F|} = t\,4^d (1 + 8)^{|W \cap E \cap F|} = t\,4^d \sum_{K \subseteq W \cap E \cap F} 8^{|K|}.
+\]
+Interchanging the sums over $W$ and $K \subseteq E \cap F$ and setting $h = d + |K|$, $Q = (E \cap F) \setminus K$ (so $|Q| = q - h$ and $|(E \cap F) \setminus Q| = h - d$) turns the factor into $t\,4^h 2^{h - d}$. Expanding $2^{h - d} = \sum_{a = 0}^h \binom{h - d}{a}$ yields the $h = 0$ scalar contribution $t I$ plus $\sum_{h = 1}^{\min(q, j)}\sum_{a = 0}^h 4^h t\,M_{q, h}^{(a)}$. Subtracting $\widetilde{\cN}(\prodst)_{qq} = I$ gives $-I$ on the scalar part.
+
+In the off-diagonal second-order contribution, $\widetilde{B}_1$ couples shell $q$ only to shells $q + j$ (upward) and $q - j$ (downward, when $q \ge j$). On shell $q + j$, the prefactor is
+\[
+\frac{r^{q + j}}{r^q - r^{q + j}}\Bigl(\frac{4}{3}\Bigr)^j = \frac{(4/9)^j}{1 - r^j} = c,
+\]
+and the intermediate subset is $E' = E \cup S = F \cup T$ with $S = (F \setminus E) \cup W$, $T = (E \setminus F) \cup W$, $|W| = j - d$, and $W \cap (E \cup F) = \varnothing$. Removing the exclusion $W \cap (E \cap F) = \varnothing$ by inclusion--exclusion over $K \subseteq E \cap F$ and setting $h = d + |K|$, $Q = (E \cap F) \setminus K$ yields the coefficient $c(-1)^{h - d}$. Expanding $(-1)^{h - d} = (1 - 2)^{h - d} = \sum_{a = 0}^h \binom{h - d}{a}(-2)^a$ gives the $h = 0$ scalar contribution $+c I$ together with $\sum_{h = 1}^{\min(q, j)}\sum_{a = 0}^h (-2)^a c\,M_{q, h}^{(a)}$. On shell $q - j$ (when $q \ge j$), the intermediate subset is $Q = E \setminus S = F \setminus T \subseteq E \cap F$ of size $q - j$ with prefactor
+\[
+\frac{r^{q - j}}{r^q - r^{q - j}}\Bigl(\frac{4}{3}\Bigr)^j = -r^{-j} c,
+\]
+contributing $-r^{-j} c\,M_{q, j}^{(0)}$. Combining $(-1 + t + c)I = -L I$ with the $h \ge 1$ terms yields \eqref{eq:Fqj-formula}.
+
+For (iii), distinct input weights $j \ne j'$ contribute zero to $(B_2)_{qq}$ because $\cN$ preserves the weight difference $|E| - |F| = |S| - |T|$. In the off-diagonal second-order contribution, the intermediate shells $q \pm j$ and $q \pm j'$ are disjoint whenever $j \ne j'$ and $j, j' \ge 2$, so all cross terms between distinct input weights vanish.
+\end{proof}
+
+Before treating general shells, the first shell $q = 1$ illustrates directly how the preceding shell absorbs positive terms inside the current shell. For a homogeneous unit vector $|\eta\rangle$ of weight $j \ge 2$, Lemma~\ref{lem:effective-shell}(ii) gives $\cE_0(\eta) = -L$ and, since $M_{1, 1}^{(0)} = \Gamma_1$ and $M_{1, 1}^{(1)} = \diag(\Gamma_1)$,
+\[
+r^{-1}\cE_1(\eta) = -L I + (4t + c)\Gamma_1 + (4t - 2c)\diag(\Gamma_1).
+\]
+For every $j \ge 2$, one checks directly that $4t - 2c \le 0$, $\Tr\Gamma_1 = j$, $j(4t + c) \le 4/3$, and $L \ge 2/3$. Dropping the nonpositive diagonal term and bounding $K_k(\Gamma_1)$ by $\Tr\Gamma_1 = j$ therefore yields, for every $1 \le k \le n$,
+\[
+\cE_0(\eta) + K_k\bigl(\cE_1(\eta)\bigr)
+\le -r L k - L + r j(4t + c)
+\le -r L k - \frac{2}{3} + \frac{4}{9}
+= -r L k - \frac{2}{9}.
+\]
+Although $\cE_1(\eta)$ alone may have positive eigenvalues, combining it with the negative shell-$0$ trace $\cE_0(\eta) = -L$ produces a strictly negative bound for all $n \ge 2$. Higher shells require the combinatorial trace comparison developed next.
+
+\subsection{Quadratic estimates for Ky Fan sums}
+
+Observe that in \eqref{eq:Fqj-formula}, the $h = j, a = 0$ coefficient vanishes identically:
+\[
+g_{j, 0} = 4^j t + c - r^{-j} c = \Bigl(\frac{4}{3}\Bigr)^j - \frac{(4/9)^j}{1 - r^j}\cdot\frac{1 - r^j}{r^j} = 0.
+\]
+For a homogeneous weight $j \ge 2$, define the positive trace coefficients
+\[
+C_h := \sum_{a = 0}^h \binom{h}{a} (g_{h, a})_+ \quad (1 \le h \le j), \qquad
+U_u := \binom{j}{u}\sum_{h = 1}^u \binom{u}{h} C_h \quad (1 \le u \le j).
+\]
+Also set $b_0 := L = 1 - r^j - c$, $b_l := \binom{j}{l}(r^l - r^{j - l})$ for $1 \le l < j/2$, and
+\[
+V_u := r^{-u} \sum_{l = 0}^{\min(u - 1,\, j - u)} b_l \qquad (1 \le u \le j).
+\]
+Since $r^j$ and $c = (4/9)^j/(1 - r^j)$ both decrease with $j \ge 2$, $L$ increases strictly with $j \ge 2$, with $L = 2/3$ at $j = 2$; hence $b_0 \ge 2/3 > 0$ and $b_l > 0$ for all $1 \le l < j/2$.
+
+\begin{lemma}\label{lem:vandermonde}
+Fix an integer $j \ge 2$ and let $|\eta\rangle$ be a unit vector of Hamming weight $j$. Adopt the convention $\binom{M}{k} = 0$ whenever $k < 0$ or $k > M$.
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2.2em]
+\item For every shell $q \in \{1, \dots, n\}$ and every $1 \le k \le \binom{n}{q}$,
+\begin{equation}\label{eq:vandermonde-envelope}
+\sum_{\ell = 0}^{q - 1} r^\ell \Tr\bigl(F_{\ell, j}(\eta)\bigr) + K_k\bigl(r^q F_{q, j}(\eta)\bigr)
+\le -r^q L k + r^q \sum_{u = 1}^j (U_u - V_u) \binom{n - j}{q - u}.
+\end{equation}
+\item The scalar coefficients satisfy $U_u \le V_u$ for every $1 \le u \le j - 1$, and $U_{j - 1} + U_j \le V_{j - 1} + V_j$.
+\item Consequently, for every integer $n \ge 2q - 1$ (with $q \ge 1$) and every $1 \le k \le \binom{n}{q}$,
+\begin{equation}\label{eq:minimal-n-curvature}
+\sum_{\ell = 0}^{q - 1} r^\ell \Tr\bigl(F_{\ell, j}(\eta)\bigr) + K_k\bigl(r^q F_{q, j}(\eta)\bigr) \le -r^q L k \le -\frac{2}{3} r^q k.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+Notice that the final two coefficients $u = j - 1$ and $u = j$ cannot be compared individually: already at $j = 2$, direct evaluation gives $U_1 = 4/3 < 2 = V_1$ and $U_2 = 20/3 > 6 = V_2$, while the sum satisfies $U_1 + U_2 = 8 = V_1 + V_2$. Pairing the last two terms in \eqref{eq:vandermonde-envelope} via the monotonicity $\binom{n - j}{q - j + 1} \ge \binom{n - j}{q - j}$ is precisely what requires $n \ge 2q - 1$.
+
+\begin{proof}[Proof of Lemma~\ref{lem:vandermonde}]
+For (i), dropping the nonpositive terms in \eqref{eq:Fqj-formula} and bounding the $k$-th Ky Fan sum of the remaining positive operators by their trace via \eqref{eq:lift-trace} gives
+\[
+K_k\bigl(F_{q, j}(\eta)\bigr)
+\le -L k + \sum_{h = 1}^j C_h \binom{j}{h}\binom{n - h}{q - h}.
+\]
+Expanding $\binom{n - h}{q - h} = \sum_{u = h}^j \binom{j - h}{u - h}\binom{n - j}{q - u}$ by Vandermonde's identity and using $\binom{j}{h}\binom{j - h}{u - h} = \binom{j}{u}\binom{u}{h}$ yields
+\[
+\sum_{h = 1}^j C_h \binom{j}{h}\binom{n - h}{q - h} = \sum_{u = 1}^j U_u \binom{n - j}{q - u}.
+\]
+To evaluate the preceding-shell trace, sum $\binom{h}{a} g_{h, a}$ over $a = 0, \dots, h$ to obtain $8^h t + (-1)^h c - \1_{h = j} r^{-j} c$. Using $\sum_{\ell = 0}^n \binom{n - h}{\ell - h}(rz)^\ell = (rz)^h (1 + rz)^{n - h}$ and $-L = -1 + t + c$, the generating polynomial of the full-shell traces is
+\begin{align*}
+\sum_{\ell = 0}^n r^\ell \Tr\bigl(F_{\ell, j}(\eta)\bigr) z^\ell
+&= -L(1 + rz)^n + \sum_{h = 1}^j \binom{j}{h}\bigl(8^h t + (-1)^h c\bigr)(rz)^h (1 + rz)^{n - h} - c z^j (1 + rz)^{n - j} \\
+&= (1 + rz)^{n - j}\bigl[t(1 + 3z)^j - (1 + rz)^j + c(1 - z^j)\bigr],
+\end{align*}
+since $1 + 9rz = 1 + 3z$. Expanding $t(1 + 3z)^j - (1 + rz)^j = \sum_{l = 0}^j \binom{j}{l}(r^{j - l} - r^l) z^l$ and pairing $l$ with $j - l$ writes the bracketed polynomial as
+\[
+\sum_{0 \le l < j/2} b_l\bigl(z^{j - l} - z^l\bigr)
+= -(1 - z)\sum_{0 \le l < j/2} b_l \sum_{u = l + 1}^{j - l} z^{u - 1}
+= -(1 - z)\sum_{u = 1}^j \Bigl(\sum_{l = 0}^{\min(u - 1,\, j - u)} b_l\Bigr) z^{u - 1}.
+\]
+Dividing by $1 - z$ and extracting the coefficient of $z^{q - 1}$ yields
+\[
+\sum_{\ell = 0}^{q - 1} r^\ell \Tr\bigl(F_{\ell, j}(\eta)\bigr)
+= -\sum_{u = 1}^j \Bigl(\sum_{l = 0}^{\min(u - 1,\, j - u)} b_l\Bigr) r^{q - u}\binom{n - j}{q - u}
+= -r^q \sum_{u = 1}^j V_u \binom{n - j}{q - u}.
+\]
+Adding the two expressions proves \eqref{eq:vandermonde-envelope}.
+
+Part (ii) is proved by elementary scalar estimates in Appendix~\ref{app:coefficients}.
+
+For (iii), every term $1 \le u \le j - 2$ in \eqref{eq:vandermonde-envelope} is nonpositive by (ii). For the final pair $u = j - 1, j$, if $q < j$ then $\binom{n - j}{q - j} = 0$ and the pair is nonpositive since $U_{j - 1} \le V_{j - 1}$. If $q \ge j$, then $n \ge 2q - 1$ implies $n - j \ge 2(q - j) + 1$ (since $j \ge 2$), whence $\binom{n - j}{q - j + 1} \ge \binom{n - j}{q - j}$. Rewriting the pair as
+\[
+(U_{j - 1} - V_{j - 1})\Bigl(\binom{n - j}{q - j + 1} - \binom{n - j}{q - j}\Bigr)
++ \bigl(U_{j - 1} + U_j - V_{j - 1} - V_j\bigr)\binom{n - j}{q - j} \le 0
+\]
+yields \eqref{eq:minimal-n-curvature}.
+\end{proof}
+
+Lemma~\ref{lem:vandermonde}(iii) provides a deficit proportional to the rank $k$ within the current shell. To control the higher-order perturbation remainder uniformly in $n$, we need a quadratic Ky Fan deficit proportional to the total rank $m = \sum_{\ell < q} \binom{n}{\ell} + k$, as stated in \eqref{eq:second-order-goal}.
+
+\begin{proposition}\label{prop:uniform-curvature}
+Fix $s \ge 1$ and let $n_0(s) = \max(2, 2s - 1)$, $N_s = 256 s$, and $c_s$ be as in \eqref{eq:fixed-shell-constants}. For every integer $n \ge n_0(s)$, every unit direction $|\eta\rangle$ supported on Hamming weights $j \ge 2$, and every rank $m = \sum_{\ell = 0}^{q - 1}\binom{n}{\ell} + k$ with $0 \le q \le s$ and $1 \le k \le \binom{n}{q}$,
+\begin{equation}\label{eq:uniform-curvature}
+\sum_{\ell = 0}^{q - 1} \Tr\bigl(\cE_\ell(\eta)\bigr) + K_k\bigl(\cE_q(\eta)\bigr) \le -c_s m.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:effective-shell}(iii) and Ky Fan subadditivity over the squared weight masses $w_j$, assume $|\eta\rangle$ is homogeneous of weight $j \ge 2$. When $q = 0$ ($m = 1$), $\cE_0(\eta) = -L \le -2/3 \le -c_s$, since $\sum_{\ell = 0}^s \binom{N_s - 1}{\ell} \ge 1 + (256 s - 1) = 256 s$. Assume $1 \le q \le s$.
+
+\medskip
+\noindent\emph{Case 1: $n_0(s) \le n < N_s$.}
+Since $n \ge 2s - 1 \ge 2q - 1$, Lemma~\ref{lem:vandermonde}(iii) gives an upper bound of $-(2/3) r^q k \le -(2/3) r^s$. Because $m \le \sum_{\ell = 0}^s \binom{n}{\ell} \le \sum_{\ell = 0}^s \binom{N_s - 1}{\ell}$, we obtain $-(2/3) r^s \le -c_s m$.
+
+\medskip
+\noindent\emph{Case 2: $n \ge N_s = 256 s$.}
+First bound $\binom{j}{h} C_h$ uniformly over all $j \ge 2$. For $h = 1$, we have $j C_1 = j(4t + c) \le 4/3$ (checked in Appendix~\ref{app:coefficients}). For $h \ge 2$, using $C_h \le 8^h r^j + 3^h c$, $(1 - r^j)^{-1} \le 9/8$, and the series $\sum_{j \ge h} \binom{j}{h} a^j = a^h / (1 - a)^{h + 1}$ gives
+\[
+\binom{j}{h} C_h \le 8^h \sum_{j = h}^\infty \binom{j}{h}\Bigl(\frac{1}{3}\Bigr)^j + \frac{9}{8}\cdot 3^h \sum_{j = h}^\infty \binom{j}{h}\Bigl(\frac{4}{9}\Bigr)^j
+= \frac{3}{2}\cdot 4^h + \frac{81}{40}\Bigl(\frac{12}{5}\Bigr)^h \le 4 \cdot 4^h.
+\]
+Put $B := \binom{n}{q - 1}$ and $\beta := q/(n - q)$. Since $n \ge 256 s \ge 256 q$, we have $\beta \le 1/255$. For all integers $d \ge 0$ and $h \ge 1$ with $d + h \le q$, successive binomial ratios give
+\[
+\frac{\binom{n - h}{q - d - h}}{\binom{n}{q - 1}}
+= \frac{\binom{n - h}{q - d - h}}{\binom{n - h}{q - h}} \cdot \frac{\binom{n - h}{q - h}}{\binom{n - h + 1}{q - h}} \cdot \frac{\binom{n - h + 1}{q - h}}{\binom{n}{q - 1}}
+\le \beta^d \cdot 1 \cdot \beta^{h - 1} = \beta^{d + h - 1},
+\]
+using $r'/(n - h - r' + 1) \le (q - h)/(n - q + 1) < \beta$ for $r' \le q - h$ and $(q - 1 - a)/(n - a) < \beta$ for $a \ge 0$.
+
+Dropping negative $g_{h, a}$ terms in \eqref{eq:Fqj-formula} on all shells $\ell \le q$ and retaining only the negative scalar contributions on shells $q - 1$ and $q$, we bound the left-hand side of \eqref{eq:uniform-curvature} divided by $r^q B$ by
+\[
+-3L - \frac{L k}{B}
++ \frac{1}{B}\sum_{h = 1}^q \binom{j}{h} C_h \binom{n - h}{q - h}
++ \frac{1}{B}\sum_{d = 1}^{q - 1} 3^d \sum_{h = 1}^{q - d} \binom{j}{h} C_h \binom{n - h}{q - d - h}.
+\]
+Using $L \ge 2/3$, $\binom{n - 1}{q - 1} \le B$, and the uniform coefficient bounds, the current-shell $h = 1$ term is at most $4/3$, the current-shell $h \ge 2$ sum is at most
+\[
+\sum_{h = 2}^q 4 \cdot 4^h \beta^{h - 1} < \frac{64\beta}{1 - 4\beta} =: T,
+\]
+and the preceding-shell sum over $d \ge 1$ is at most $\sum_{d = 1}^\infty (3\beta)^d(4/3 + T) = \frac{3\beta}{1 - 3\beta}(4/3 + T)$. At $\beta \le 1/255$, we have $T \le 64/251$ and $T + \frac{3\beta}{1 - 3\beta}(4/3 + T) < 1/3$. Thus the normalized upper bound is at most
+\[
+-2 - \frac{2k}{3B} + \frac{4}{3} + \frac{1}{3} = -\frac{1}{3} - \frac{2k}{3B},
+\]
+so the left-hand side of \eqref{eq:uniform-curvature} is at most $-r^q(B + 2k)/3$. Since $q - 1 < n/2$, $\binom{n}{\ell} \le B$ for every $0 \le \ell \le q - 1$, whence $m = \sum_{\ell = 0}^{q - 1} \binom{n}{\ell} + k \le q B + k \le s(B + 2k)$. Therefore
+\[
+-\frac{1}{3} r^q(B + 2k) \le -\frac{r^s}{3s} m \le -c_s m,
+\]
+since $\sum_{\ell = 0}^s \binom{N_s - 1}{\ell} \ge 256 s > 2s$.
+\end{proof}
+
+\subsection{Uniform perturbation estimates}\label{subsec:uniform-pert}
+
+To transfer Proposition~\ref{prop:uniform-curvature} from the second-order effective matrices $\cE_q(\eta)$ to the actual spectrum of $Y = G_0 + e\sqrt{1 - e^2}\,B_1 + e^2 B_2$ uniformly in $n$, we use a Schur-complement inertia reduction that preserves eigenvalue ordering including multiplicities.
+
+\begin{lemma}\label{lem:schur-perturbation}
+Fix $s \ge 1$, set $\delta_s := (1 - r)r^s = 2 \cdot 3^{-(s + 1)}$, and suppose $n \ge s$ and $0 < e < \delta_s / 100$. Let $Y$ be as in \eqref{eq:Y-expansion}. Then:
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2.2em]
+\item For each $q \in \{0, \dots, s\}$, the $d_q := \binom{n}{q}$ eigenvalues of $Y$ arising from shell $q$ lie in $(r^q - \delta_s/2, r^q + \delta_s/2)$ and remain strictly separated and ordered by shell.
+\item Writing these $d_q$ eigenvalues in nonincreasing order as $\lambda_{q, j} = r^q + z_{q, j}$ ($1 \le j \le d_q$), we have
+\begin{equation}\label{eq:shell-eig-error}
+\bigl|z_{q, j} - e^2 \lambda_j^\downarrow\bigl(\cE_q(\eta)\bigr)\bigr| \le \frac{40 e^3}{\delta_s^2}
+\qquad (0 \le q \le s,\; 1 \le j \le d_q).
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Put $f := \sqrt{1 - e^2}$. Recall from \eqref{eq:Y-expansion} that $\|B_1\| \le 2$, $\|B_2\| \le 1$, and $(B_1)_{qq} = 0$ for every shell $q$. For each $q \in \{0, \dots, s\}$, the unperturbed eigenvalue $r^q$ of $G_0$ is separated from all other shells by at least $\delta_s = r^s - r^{s + 1}$. Since $\|Y - G_0\| \le 2e + e^2 < 3e < \delta_s / 2$, Weyl's perturbation theorem yields (i) together with $|z_{q, j}| \le 2e + e^2$.
+
+For (ii), fix $q \in \{0, \dots, s\}$, let $R$ be the complement of shell $q$, and put $D_q := r^q I_R - (G_0)_{RR}$. Every diagonal entry of $D_q$ satisfies $|(D_q)_{EE}| \ge \delta_s$. Define the diagonal matrices $W := |D_q|^{-1/2}$ ($\|W\|^2 \le \delta_s^{-1}$) and $J := \sgn(D_q)$, so $W^{-1} J W^{-1} = D_q$ and $W J W = D_q^{-1}$. For any real shift $z$ with $|z| \le 2e + e^2$, partition $(r^q + z)I - Y$ across shell $q$ and $R$:
+\[
+(r^q + z)I - Y = \begin{pmatrix} z I_q - e^2 (B_2)_{qq} & -e X \\ -e X^* & W^{-1}\bigl(J + K(z)\bigr)W^{-1} \end{pmatrix},
+\]
+where
+\[
+X := f (B_1)_{qR} + e (B_2)_{qR}, \qquad
+K(z) := W\bigl(z I_R - e f (B_1)_{RR} - e^2 (B_2)_{RR}\bigr)W.
+\]
+Using $|z| \le 2e + e^2$ and $e < \delta_s / 100$ gives $\|K(z)\| \le (|z| + 2e + e^2)/\delta_s \le 6e / \delta_s < 1/4$. In particular, $J + K(z)$ is invertible and, by homotopy $t \mapsto J + t K(z)$ ($t \in [0, 1]$), has the same inertia as $J$: the number of negative eigenvalues of $W^{-1}(J + K(z))W^{-1}$ equals $M_{< q} := \sum_{\ell = 0}^{q - 1} \binom{n}{\ell}$, independent of $z$. Defining the normalized Schur effective operator
+\[
+S_q(z) := (B_2)_{qq} + X W\bigl(J + K(z)\bigr)^{-1} W X^*,
+\]
+Haynsworth's inertia additivity formula \cite{Hay68} yields
+\begin{equation}\label{eq:haynsworth}
+\In\bigl((r^q + z)I - Y\bigr) = \In(J) + \In\bigl(z I_q - e^2 S_q(z)\bigr).
+\end{equation}
+
+Take $z = z_{q, j}$ for any $1 \le j \le d_q$. Because $(r^q + z_{q, j})I - Y$ is singular, $z_{q, j} / e^2$ is an eigenvalue of $S_q(z_{q, j})$, yielding the improved shift bound
+\[
+\frac{|z_{q, j}|}{e^2} \le \|S_q(z_{q, j})\| \le 1 + \frac{\|X\|^2}{\delta_s(1 - \|K(z_{q, j})\|)} \le 1 + \frac{4(2 + e)^2}{3\delta_s} \le \frac{13}{\delta_s}.
+\]
+Substituting $|z_{q, j}| \le 13 e^2 / \delta_s$ back into $K(z_{q, j})$ and using $e < \delta_s / 100$ gives
+\[
+\|K(z_{q, j})\| \le \frac{e}{\delta_s}\Bigl(2 + e\Bigl(1 + \frac{13}{\delta_s}\Bigr)\Bigr) \le \frac{3e}{\delta_s},
+\]
+and therefore $\|(J + K(z_{q, j}))^{-1} - J\| \le \|K(z_{q, j})\|/(1 - \|K(z_{q, j})\|) \le 4e / \delta_s$. Comparing $S_q(z_{q, j})$ with $\cE_q(\eta) = (B_2)_{qq} + (B_1)_{qR} W J W (B_1)_{Rq}$ via $X = f(B_1)_{qR} + e(B_2)_{qR}$ gives
+\[
+\|S_q(z_{q, j}) - \cE_q(\eta)\|
+\le \frac{4e + 5e^2}{\delta_s} + \frac{(2 + e)^2}{\delta_s}\cdot\frac{4e}{\delta_s}
+= \frac{e}{\delta_s^2}\bigl(\delta_s(4 + 5e) + 4(2 + e)^2\bigr)
+\le \frac{40 e}{\delta_s^2}.
+\]
+
+Finally, let $n_-(A)$ and $n_{\le 0}(A)$ denote the numbers of strictly negative and nonpositive eigenvalues of a Hermitian matrix $A$. By (i), all $M_{< q}$ eigenvalues of $Y$ in shells below $q$ strictly exceed $r^q + z_{q, j}$, so
+\[
+n_-\bigl((r^q + z_{q, j})I - Y\bigr) \le M_{< q} + j - 1 \qquad \text{and} \qquad
+n_{\le 0}\bigl((r^q + z_{q, j})I - Y\bigr) \ge M_{< q} + j.
+\]
+Since $n_-(J) = n_{\le 0}(J) = M_{< q}$, \eqref{eq:haynsworth} gives $n_-(z_{q, j} I_q - e^2 S_q(z_{q, j})) \le j - 1$ and $n_{\le 0}(z_{q, j} I_q - e^2 S_q(z_{q, j})) \ge j$. Hence $z_{q, j} = e^2 \lambda_j^\downarrow(S_q(z_{q, j}))$ exactly, and Weyl's inequality between $S_q(z_{q, j})$ and $\cE_q(\eta)$ establishes \eqref{eq:shell-eig-error}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:fixed-shell}]
+Recall from \eqref{eq:fixed-shell-constants} the constants $r = 1/3$, $n_0(s) = \max(2, 2s - 1)$, $N_s = 256 s$, and
+\[
+\delta_s = (1 - r)r^s, \qquad c_s = \frac{2 r^s}{3\sum_{q=0}^s \binom{N_s - 1}{q}}, \qquad e_s = \frac{c_s \delta_s^2}{80}.
+\]
+Since $c_s < 1/384$ and $\delta_s \le 2/9$, we have $e_s < \delta_s / 100$. Take $n \ge n_0(s)$ and a pure state $|\psi\rangle$ with $0 < e = e(\psi) \le e_s$, and write $m = \sum_{\ell = 0}^{q - 1}\binom{n}{\ell} + k$ with $0 \le q \le s$ and $1 \le k \le \binom{n}{q}$. By Lemma~\ref{lem:schur-perturbation}, the shells of $Y$ remain strictly ordered, and summing \eqref{eq:shell-eig-error} over all eigenvalues in shells $0, \dots, q - 1$ together with the top $k$ eigenvalues in shell $q$ yields
+\[
+K_m(Y) - K_m(G_0)
+\le e^2\Bigl(\sum_{\ell = 0}^{q - 1} \Tr\bigl(\cE_\ell(\eta)\bigr) + K_k\bigl(\cE_q(\eta)\bigr)\Bigr) + \frac{40 m e^3}{\delta_s^2}.
+\]
+Applying Proposition~\ref{prop:uniform-curvature} and $40 e / \delta_s^2 \le 40 e_s / \delta_s^2 = c_s / 2$ gives
+\[
+K_m(Y) - K_m(G_0) \le \Bigl(-c_s + \frac{40 e}{\delta_s^2}\Bigr) m e^2 \le -\frac{c_s}{2} m e^2,
+\]
+proving \eqref{eq:fixed-shell-deficit}.
+\end{proof}

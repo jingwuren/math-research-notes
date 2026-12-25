@@ -1,0 +1,78 @@
+\section{Preliminaries}\label{sec:prelim}
+
+This section collects the basic properties of Ky Fan sums, spin-flip reflection, and embedded marginal layers used throughout the paper. Throughout, $I_d$ denotes the $d \times d$ identity matrix on $\bC^d$, $I_2^{\otimes k}$ denotes the identity on $k$ qubits when the subsystem size is displayed, and $I$ denotes the identity on the ambient space when no ambiguity arises.
+
+\subsection{Ky Fan sums and positive-part trace bounds}
+
+For a Hermitian matrix $A \in M_d(\bC)$, let $\lambda_1^\uparrow(A) \le \dots \le \lambda_d^\uparrow(A)$ denote its eigenvalues in nondecreasing order. By Ky Fan's variational principle \cite{Fan51} (see also \cite[Chapter~II]{Bha97}), the $m$-th Ky Fan sum ($1 \le m \le d$) satisfies
+\begin{equation}\label{eq:kyfan-var}
+\begin{aligned}
+K_m(A) &= \max\bigl\{\Tr(PA) : P \text{ orthogonal projection of rank } m\bigr\} \\
+&= \max\bigl\{\Tr(EA) : 0 \preceq E \preceq I,\; \Tr(E) = m\bigr\}.
+\end{aligned}
+\end{equation}
+Consequently, $K_m$ is convex, positively homogeneous, unitarily invariant, and subadditive:
+\begin{equation}\label{eq:kyfan-subadd}
+K_m(A + B) \le K_m(A) + K_m(B),
+\end{equation}
+with equality whenever $A$ and $B$ share an $m$-dimensional spectral subspace corresponding to their $m$ largest eigenvalues. Moreover, majorization is preserved under direct sums: if $A_r \prec B_r$ for $r = 1, \dots, M$, then $\bigoplus_{r=1}^M A_r \prec \bigoplus_{r=1}^M B_r$ \cite[Chapter~5]{MOA11}.
+
+For any Hermitian matrix $A \in M_d(\bC)$ and threshold $t \in \bR$, denote by $(A - tI)_+$ the positive part of $A - tI$. From \eqref{eq:kyfan-var} we obtain the positive-part trace identity
+\begin{equation}\label{eq:hinge-var}
+\Tr(A - tI)_+ = \max_{0 \preceq E \preceq I} \Tr\bigl(E(A - tI)\bigr) = \max_{0 \le m \le d}\bigl(K_m(A) - mt\bigr).
+\end{equation}
+Thus an inequality $\Tr(A - tI)_+ \le C$ is equivalent to $K_m(A) \le mt + C$ for every $0 \le m \le d$. In particular, whenever $Z \succeq 0$ satisfies $Z \succeq A - tI$, we have $\Tr(A - tI)_+ \le \Tr(Z)$.
+
+\subsection{Local-unitary covariance, reflection, and marginal layers}
+
+A linear map $\Phi$ on $n$-qubit operators is local-unitary covariant if
+\[
+\Phi(U \rho U^*) = U \Phi(\rho) U^*
+\]
+for every product unitary $U = U_1 \otimes \dots \otimes U_n$ with $U_i \in U(2)$. The depolarizing power $\Omega_p^{\otimes n}$, every embedded marginal layer $H_k$ in \eqref{eq:layer-expansion}, and every correlated replacement map $\Lambda_w$ in \eqref{eq:correlated-replacement} are local-unitary covariant, since $\Tr_E(U \rho U^*) = U_{E^c} \rho_{E^c} U_{E^c}^*$. By unitary invariance and convexity of $K_m$, whenever a local-unitary covariant linear map $\Phi$ satisfies $\Phi(\rho) \prec \Phi(\prodst)$ on a class of pure states, the same majorization extends automatically to all convex combinations of local-unitary images of states in that class.
+
+The parameter interval $p \in (1, 4/3]$ reduces to $[2/3, 1)$ by the following reflection identity.
+
+\begin{lemma}\label{lem:reflection}
+The linear map $R(X) := \Tr(X)I_2 - X$ on $M_2(\bC)$ satisfies $R(X) = \sigma_y X^\T \sigma_y$ and $R \circ \Omega_{2 - p} = \Omega_p$ for all $p \in \bR$. Consequently, for every $n \ge 1$, every $n$-qubit density operator $\rho$, and every $p \in [2/3, 4/3]$, the operators $\Omega_p^{\otimes n}(\rho)$ and $\Omega_{2 - p}^{\otimes n}(\rho)$ are isospectral.
+\end{lemma}
+
+\begin{proof}
+Evaluating on $\{I_2, \sigma_x, \sigma_y, \sigma_z\}$ gives $R(I_2) = I_2 = \sigma_y I_2^\T \sigma_y$ and $R(\sigma_\alpha) = -\sigma_\alpha = \sigma_y \sigma_\alpha^\T \sigma_y$, proving $R(X) = \sigma_y X^\T \sigma_y$. For any $X \in M_2(\bC)$,
+\[
+R\bigl(\Omega_{2 - p}(X)\bigr) = \Tr(X)I_2 - \Bigl((p - 1)X + \frac{2 - p}{2}\Tr(X)I_2\Bigr) = \Omega_p(X).
+\]
+Hence $\Omega_p^{\otimes n}(\rho) = \sigma_y^{\otimes n} \bigl(\Omega_{2 - p}^{\otimes n}(\rho)\bigr)^\T \sigma_y^{\otimes n}$, which has the same spectrum as $\Omega_{2 - p}^{\otimes n}(\rho)$.
+\end{proof}
+
+We next record the common diagonal ordering of the reference layers $H_k(\prodst)$ and dispose of the elementary layers $k = 0, 1, n$.
+
+\begin{lemma}\label{lem:layer-ordering}
+Let $n \ge 1$, and denote by $|x\rangle$ ($x \in \{0, 1\}^n$) the computational basis of $(\bC^2)^{\otimes n}$, with Hamming weight $|x| = \sum_{i=1}^n x_i$.
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2.2em]
+\item For every $k \in \{0, 1, \dots, n\}$, $H_k(\prodst)$ is diagonal in the computational basis with entries
+\[
+\langle x | H_k(\prodst) | x \rangle = \binom{n - |x|}{k},
+\]
+which are nonincreasing in $|x|$. Consequently, if an $n$-qubit state $\rho$ satisfies $H_k(\rho) \prec H_k(\prodst)$ for every $k \in \{0, 1, \dots, n\}$, then
+\[
+\sum_{k=0}^n c_k H_k(\rho) \prec \sum_{k=0}^n c_k H_k(\prodst)
+\]
+for all $c_0, \dots, c_n \ge 0$, and hence $\Omega_p^{\otimes n}(\rho) \prec \Omega_p^{\otimes n}(\prodst)$ for all $p \in [0, 4/3]$.
+\item For every $n$-qubit density operator $\rho$, the layers $k = 0, 1, n$ satisfy $H_k(\rho) \prec H_k(\prodst)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (i), a $k$-subset $J \subseteq [n]$ contributes $1$ to $\langle x | (|0^J\rangle\langle 0^J| \otimes I_{J^c}) | x \rangle$ precisely when $x_i = 0$ for all $i \in J$, giving $\binom{n - |x|}{k}$ in total. Since this quantity is nonincreasing in $|x|$ for every $k$, all operators $H_k(\prodst)$ share the same maximizing $m$-dimensional computational subspaces for every $1 \le m \le 2^n$. Ky Fan subadditivity \eqref{eq:kyfan-subadd} with $c_k \ge 0$ therefore yields
+\[
+K_m\Bigl(\sum_{k=0}^n c_k H_k(\rho)\Bigr) \le \sum_{k=0}^n c_k K_m(H_k(\rho)) \le \sum_{k=0}^n c_k K_m\bigl(H_k(\prodst)\bigr) = K_m\Bigl(\sum_{k=0}^n c_k H_k(\prodst)\Bigr).
+\]
+Equality of traces holds since $\Tr H_k(\rho) = \binom{n}{k} 2^{n - k}$ is independent of $\rho$. The depolarizing inequality follows on $[0, 1]$ from \eqref{eq:layer-expansion} and on $(1, 4/3]$ from Lemma~\ref{lem:reflection}.
+
+For (ii), $H_0(\rho) = I = H_0(\prodst)$ and $H_n(\rho) = \rho \prec \prodst$. For $k = 1$, by local-unitary covariance we may diagonalize each one-qubit marginal as $\rho_i = (1 - d_i)|0\rangle\langle 0| + d_i |1\rangle\langle 1|$ with $d_i \in [0, 1/2]$. Writing $\sigma_x^s = \bigotimes_{i=1}^n \sigma_x^{s_i}$ for $s \in \{0, 1\}^n$ and setting $p_i(0) = 1 - d_i$, $p_i(1) = d_i$, we obtain
+\[
+H_1(\rho) = \sum_{s \in \{0,1\}^n} \Bigl(\prod_{i=1}^n p_i(s_i)\Bigr) \sigma_x^s H_1(\prodst) \sigma_x^s,
+\]
+so convexity and unitary invariance of $K_m$ give $H_1(\rho) \prec H_1(\prodst)$.
+\end{proof}

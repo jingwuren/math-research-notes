@@ -1,0 +1,140 @@
+\section{Stabilizer inputs}\label{sec:stabilizer}
+
+In this section we prove Theorem~\ref{thm:stabilizer}. By local-unitary covariance of $\Lambda_w$ and convexity of Ky Fan sums, it suffices to consider an $n$-qubit pure stabilizer state $|s\rangle$.
+
+\subsection{Symplectic syndrome distribution}
+
+Identify the $n$-qubit Pauli group modulo phases $\{\pm 1, \pm i\}$ with the $2n$-dimensional symplectic vector space $V := \bF_2^{2n}$ equipped with the standard nondegenerate alternating bilinear form
+\[
+\omega\bigl((x, z), (x', z')\bigr) := x \cdot z' + z \cdot x' \pmod 2, \qquad x, z, x', z' \in \bF_2^n.
+\]
+For each $v = (x, z) \in V$, choose the Hermitian representative Pauli operator
+\[
+P(v) := \bigotimes_{i=1}^n \bigl(i^{x_i z_i} \sigma_x^{x_i} \sigma_z^{z_i}\bigr),
+\]
+so that $P(v)^2 = I$ and $P(u) P(v) = (-1)^{\omega(u, v)} P(v) P(u)$. For any subset $E \subseteq [n]$, let $V_E \subseteq V$ denote the $2|E|$-dimensional symplectic subspace of vectors supported on the coordinates of $E$. Since the single-qubit uniform Pauli twirl satisfies $(X + \sigma_x X \sigma_x + \sigma_y X \sigma_y + \sigma_z X \sigma_z)/4 = \Tr(X) I_2/2$, replacing the qubits in $E$ by the maximally mixed state admits the representation
+\begin{equation}\label{eq:pauli-twirl}
+\rho_{E^c} \otimes \frac{I_2^{\otimes |E|}}{2^{|E|}} = \frac{1}{4^{|E|}} \sum_{v \in V_E} P(v) \rho P(v).
+\end{equation}
+
+Recall \cite{Got97} that an $n$-qubit pure stabilizer state $|s\rangle \in (\bC^2)^{\otimes n}$ is the unique unit vector (up to global phase) fixed by an abelian stabilizer group $\cS$ of order $2^n$ in the $n$-qubit Pauli group with $-I \notin \cS$. Choose independent generators $g_1, \dots, g_n \in \cS$ with $g_j = \pm P(s_j)$. Their binary images $s_1, \dots, s_n \in V$ span the associated binary Lagrangian subspace $S := \operatorname{span}_{\bF_2}\{s_1, \dots, s_n\} \subset V$, which satisfies $\dim_{\bF_2} S = n$ and $S^\perp = S$ with respect to $\omega$. Define the linear syndrome map $\sigma \colon V \to \bF_2^n$ by
+\[
+\sigma(v)_j := \omega(s_j, v) \qquad (j = 1, \dots, n),
+\]
+and put $L_i := \sigma(V_{\{i\}})$ for $i \in [n]$ and $L_E := \sigma(V_E) = \sum_{i \in E} L_i \subseteq \bF_2^n$ for $E \subseteq [n]$. For any subspace $L \subseteq \bF_2^n$, denote by $\Unif(L)$ the uniform probability measure on $L$, viewed as a function $\bF_2^n \to [0, 1]$ assigning mass $|L|^{-1}$ to each $y \in L$ and $0$ outside $L$.
+
+\begin{lemma}\label{lem:stabilizer-syndrome}
+Let $|s\rangle$ be an $n$-qubit pure stabilizer state and let $w = (w_E)_{E \subseteq [n]}$ be nonnegative real weights. Then the eigenvalues of $\Lambda_w(|s\rangle\langle s|)$ coincide (with multiplicities) with the values of
+\begin{equation}\label{eq:syndrome-mixture}
+\mu(y) := \sum_{E \subseteq [n]} w_E\,\Unif(L_E)(y), \qquad y \in \bF_2^n.
+\end{equation}
+Moreover, $\dim_{\bF_2} L_E \ge |E|$ for every subset $E \subseteq [n]$.
+\end{lemma}
+
+\begin{proof}
+Since $s_1, \dots, s_n$ are linearly independent and $\omega$ is nondegenerate, $\ker(\sigma) = S^\perp = S$ has dimension $n$, so $\sigma \colon V \to \bF_2^n$ is surjective. For every $v \in V$ and $j \in \{1, \dots, n\}$,
+\[
+g_j P(v)|s\rangle = (-1)^{\omega(s_j, v)} P(v) g_j |s\rangle = (-1)^{\sigma(v)_j} P(v)|s\rangle.
+\]
+The $2^n$ sign patterns $\{(-1)^y : y \in \bF_2^n\}$ therefore label mutually orthogonal nonzero joint eigenspaces of $(g_1, \dots, g_n)$ in $(\bC^2)^{\otimes n}$, so each joint eigenspace is one-dimensional, spanned by a unit vector $|s_y\rangle$. Thus $P(v)|s\rangle\langle s|P(v) = |s_{\sigma(v)}\rangle\langle s_{\sigma(v)}|$ for every $v \in V$.
+
+For each $E \subseteq [n]$, the surjective linear map $\sigma|_{V_E} \colon V_E \to L_E$ has fibers of constant size $|V_E| / |L_E|$. Substituting this into \eqref{eq:pauli-twirl} and summing with weights $w_E$ gives
+\[
+\Lambda_w(|s\rangle\langle s|) = \sum_{y \in \bF_2^n} \Bigl(\sum_{E \subseteq [n]} w_E\,\Unif(L_E)(y)\Bigr) |s_y\rangle\langle s_y|,
+\]
+proving \eqref{eq:syndrome-mixture}. Finally, because $\omega$ restricts to a nondegenerate symplectic form on the $2|E|$-dimensional subspace $V_E$, the subspace $S \cap V_E$ is isotropic in $V_E$, so $\dim_{\bF_2}(S \cap V_E) \le |E|$. By rank--nullity, $\dim_{\bF_2} L_E = \dim_{\bF_2} V_E - \dim_{\bF_2}(S \cap V_E) \ge |E|$.
+\end{proof}
+
+By contrast, on the product reference state $\prodst = |0^n\rangle\langle 0^n|$,
+\[
+(\prodst)_{E^c} \otimes \frac{I_2^{\otimes |E|}}{2^{|E|}} = \sum_{x \in C_E} \frac{1}{2^{|E|}} |x\rangle\langle x|,
+\qquad C_E := \operatorname{span}_{\bF_2}\{e_i : i \in E\},
+\]
+where $\{e_1, \dots, e_n\}$ is the standard basis of $\bF_2^n$. Hence $\Lambda_w(\prodst) = \diag(\mu_{\mathrm{prod}})$ in the computational basis, with reference weight function
+\begin{equation}\label{eq:mu-prod-def}
+\mu_{\mathrm{prod}}(x) := \sum_{E \subseteq [n]} w_E\,\Unif(C_E)(x), \qquad x \in \bF_2^n.
+\end{equation}
+The majorization \eqref{eq:stabilizer-correlated} therefore reduces to the classical comparison
+\begin{equation}\label{eq:stabilizer-target}
+\sum_{E \subseteq [n]} w_E\,\Unif(L_E) \prec \sum_{E \subseteq [n]} w_E\,\Unif(C_E),
+\end{equation}
+where we write $f \prec g$ for nonnegative functions on $\bF_2^n$ if $\diag(f) \prec \diag(g)$.
+
+\subsection{Independent representatives and simultaneous compression}
+
+To compare the general subspaces $L_E$ with the coordinate cubes $C_E$ in \eqref{eq:stabilizer-target}, we first choose a common basis of $\bF_2^n$ so that $C_E \subseteq L_E$ holds simultaneously for every $E \subseteq [n]$. The dimension bound $\dim_{\bF_2}(\sum_{i \in E} L_i) \ge |E|$ of Lemma~\ref{lem:stabilizer-syndrome} is precisely the hypothesis of Rado's linear transversal theorem \cite{Rad42}; we include its short inductive proof for completeness.
+
+\begin{lemma}\label{lem:rado}
+Let $L_1, \dots, L_n$ be subspaces of a finite-dimensional vector space $W$ over $\bF_2$ satisfying $\dim(\sum_{i \in E} L_i) \ge |E|$ for every $E \subseteq [n]$. Then there exist linearly independent vectors $v_1, \dots, v_n \in W$ with $v_i \in L_i$ for each $i = 1, \dots, n$.
+\end{lemma}
+
+\begin{proof}
+We induct on $n$, the case $n = 1$ being immediate from $\dim L_1 \ge 1$. Assume $n \ge 2$ and that the claim holds for fewer than $n$ subspaces in any $\bF_2$-vector space.
+
+\medskip
+\noindent\emph{Case 1: some nonempty proper subset $J \subsetneq [n]$ satisfies $\dim(\sum_{j \in J} L_j) = |J|$.}
+Set $U := \sum_{j \in J} L_j$. By induction inside $U$, choose linearly independent $v_j \in L_j$ ($j \in J$), forming a basis of $U$. In $W / U$, put $\bar{L}_i := (L_i + U)/U$ for $i \in [n] \setminus J$. Every $T \subseteq [n] \setminus J$ satisfies
+\[
+\dim\Bigl(\sum_{i \in T} \bar{L}_i\Bigr) = \dim\Bigl(\sum_{k \in J \cup T} L_k\Bigr) - |J| \ge |J \cup T| - |J| = |T|.
+\]
+Choosing linearly independent cosets $\bar{v}_i \in \bar{L}_i$ ($i \notin J$) by induction and lifting them to representatives $v_i \in L_i$ yields a linearly independent family $\{v_1, \dots, v_n\}$.
+
+\medskip
+\noindent\emph{Case 2: every nonempty proper subset $J \subsetneq [n]$ satisfies $\dim(\sum_{j \in J} L_j) \ge |J| + 1$.}
+Pick any nonzero $v_n \in L_n$, set $U := \operatorname{span}\{v_n\}$, and put $\bar{L}_i := (L_i + U)/U$ for $i = 1, \dots, n - 1$. Every nonempty $J \subseteq \{1, \dots, n - 1\}$ satisfies $\dim(\sum_{j \in J} \bar{L}_j) \ge \dim(\sum_{j \in J} L_j) - 1 \ge |J|$, so induction in $W / U$ and lifting representatives $v_i \in L_i$ again yields linearly independent vectors $v_1, \dots, v_n$.
+\end{proof}
+
+Applying Lemma~\ref{lem:rado} to $L_1, \dots, L_n \subseteq \bF_2^n$ supplies a basis $(v_1, \dots, v_n)$ with $v_i \in L_i$. Passing to coordinates in this basis permutes $\bF_2^n$ without changing the spectrum of $\mu$, and ensures $C_E \subseteq L_E$ for every $E \subseteq [n]$.
+
+Next we compress all component subspaces $L_E$ simultaneously onto coordinate cubes containing $C_E$. Recall by the Hardy--Littlewood--P\'olya characterization \cite[Chapter~2]{MOA11} that for real vectors $x, y \in \bR^d$, $x \prec y$ holds if and only if $x = Dy$ for some doubly stochastic matrix $D$. For each coordinate $i \in [n]$, let $\pi_i \colon \bF_2^n \to \bF_2^n$ denote the projection setting coordinate $i$ to $0$, and define the coordinate compression operator $\cC_i$ on subspaces $L \subseteq \bF_2^n$ by
+\[
+\cC_i(L) := \begin{cases}
+L, & \text{if } e_i \in L,\\
+\pi_i(L), & \text{if } e_i \notin L.
+\end{cases}
+\]
+
+\begin{lemma}\label{lem:coord-compress}
+Let $\{L_E\}_{E \subseteq [n]}$ be subspaces of $\bF_2^n$ with $C_E \subseteq L_E$ for every $E \subseteq [n]$, and let $\mu = \sum_{E \subseteq [n]} w_E\,\Unif(L_E)$ with $w_E \ge 0$.
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2.2em]
+\item For each $i \in [n]$, the compressed mixture $\mu^{(i)} := \sum_{E \subseteq [n]} w_E\,\Unif(\cC_i(L_E))$ satisfies $\mu \prec \mu^{(i)}$.
+\item Applying $\cC_1, \dots, \cC_n$ sequentially produces coordinate subspaces $\cC_n \cdots \cC_1(L_E) = C_{F_E}$ with $E \subseteq F_E \subseteq [n]$ for every $E \subseteq [n]$, and $\tilde{\mu} := \sum_{E \subseteq [n]} w_E\,\Unif(C_{F_E})$ satisfies $\mu \prec \tilde{\mu}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (i), fix $i \in [n]$ and partition $\bF_2^n$ into the $2^{n - 1}$ disjoint pairs $\{x, x + e_i\}$ with $x_i = 0$. For any subspace $L \subseteq \bF_2^n$, set $a_L = \Unif(L)(x)$ and $b_L = \Unif(L)(x + e_i)$. If $e_i \in L$, then $a_L = b_L$ and $\cC_i(L) = L$ leaves the pair unchanged. If $e_i \notin L$, then $\ker(\pi_i) \cap L = \{0\}$, so $|\cC_i(L)| = |L|$; at most one of $x, x + e_i$ belongs to $L$, and if either does, its image under $\pi_i$ is $x \in \cC_i(L)$ while $x + e_i \notin \cC_i(L)$. Thus $\cC_i$ sorts every component pair into nonincreasing order:
+\[
+\bigl(\Unif(\cC_i(L))(x),\, \Unif(\cC_i(L))(x + e_i)\bigr)
+= \bigl(\max(a_L, b_L),\, \min(a_L, b_L)\bigr).
+\]
+Summing with weights $w_E \ge 0$, the mixture pair $(A, B) = (\mu(x), \mu(x + e_i))$ and the compressed pair $(A', B') = (\mu^{(i)}(x), \mu^{(i)}(x + e_i))$ satisfy
+\[
+A' + B' = A + B \qquad \text{and} \qquad A' = \sum_E w_E \max(a_{L_E}, b_{L_E}) \ge \max(A, B).
+\]
+Hence $(A, B) = D_x (A', B')$ for a $2 \times 2$ doubly stochastic matrix $D_x$. Taking the direct sum of $D_x$ over all $x$ with $x_i = 0$ produces a $2^n \times 2^n$ doubly stochastic matrix mapping $\mu^{(i)}$ to $\mu$, so $\mu \prec \mu^{(i)}$.
+
+For (ii), fix $E \subseteq [n]$ and put $L^{(0)} := L_E$ and $L^{(k)} := \cC_k(L^{(k - 1)})$ for $k = 1, \dots, n$. We verify by induction on $k \in \{0, \dots, n\}$ that: (a) for every $j \le k$, either $e_j \in L^{(k)}$ or every $v \in L^{(k)}$ has $v_j = 0$; and (b) $e_j \in L^{(k)}$ for every $j \in E$. Both hold at $k = 0$ since $C_E \subseteq L_E$. At step $k$, if $e_k \in L^{(k - 1)}$, then $L^{(k)} = L^{(k - 1)}$ and both properties persist. If $e_k \notin L^{(k - 1)}$, then $L^{(k)} = \pi_k(L^{(k - 1)})$, so every $v \in L^{(k)}$ has $v_k = 0$; for $j < k$, $\pi_k$ fixes $e_j$ and preserves $v_j = 0$, maintaining (a); and for $j \in E$, we have $e_j \in L^{(k - 1)}$ by induction, forcing $j \ne k$ and hence $e_j = \pi_k(e_j) \in L^{(k)}$, maintaining (b). At $k = n$, setting $F_E := \{j \in [n] : e_j \in L^{(n)}\}$ yields $E \subseteq F_E$ by (b) and $L^{(n)} = C_{F_E}$ by (a). Transitivity of majorization from (i) gives $\mu \prec \tilde{\mu}$.
+\end{proof}
+
+\subsection{Downset coupling and proof of Theorem~\ref{thm:stabilizer}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:stabilizer}]
+By Lemma~\ref{lem:stabilizer-syndrome}, \eqref{eq:mu-prod-def}, Lemma~\ref{lem:rado}, and Lemma~\ref{lem:coord-compress}, it suffices to prove $\tilde{\mu} \prec \mu_{\mathrm{prod}}$, where $\tilde{\mu} = \sum_{E \subseteq [n]} w_E\,\Unif(C_{F_E})$ with $E \subseteq F_E \subseteq [n]$.
+
+Equip $\{0, 1\}^n$ with the coordinatewise partial order: $x \le y$ if $x_i \le y_i$ for all $i \in [n]$. For every coordinate subspace $C_F$, $y \in C_F$ and $x \le y$ imply $x \in C_F$, so $\Unif(C_F)$ is coordinatewise nonincreasing on $\{0, 1\}^n$. Since $w_E \ge 0$, $\tilde{\mu}$ is also coordinatewise nonincreasing.
+
+Fix $m \in \{1, \dots, 2^n\}$. Order $\{0, 1\}^n$ by decreasing values of $\tilde{\mu}(x)$, breaking ties by increasing Hamming weight $|x|$ (and arbitrarily among ties in both), and let $A \subset \{0, 1\}^n$ consist of the first $m$ points. Then $A$ is a downset: if $y \in A$ and $x < y$ coordinatewise, then $\tilde{\mu}(x) \ge \tilde{\mu}(y)$ and $|x| < |y|$, so $x$ strictly precedes $y$ and hence $x \in A$.
+
+For each $E \subseteq [n]$, couple a random vector $X \sim \Unif(C_{F_E})$ to $Y \in C_E$ by setting all coordinates of $X$ outside $E$ to $0$. Because $E \subseteq F_E$, we have $Y \sim \Unif(C_E)$ and $Y \le X$ coordinatewise. Since $A$ is a downset, $\{X \in A\} \subseteq \{Y \in A\}$, so
+\[
+\Unif(C_{F_E})(A) = \bP(X \in A) \le \bP(Y \in A) = \Unif(C_E)(A).
+\]
+Multiplying by $w_E \ge 0$ and summing over $E \subseteq [n]$ gives
+\[
+K_m(\tilde{\mu}) = \sum_{x \in A} \tilde{\mu}(x) \le \sum_{x \in A} \mu_{\mathrm{prod}}(x) \le K_m(\mu_{\mathrm{prod}}).
+\]
+As $\sum_x \tilde{\mu}(x) = \sum_E w_E = \sum_x \mu_{\mathrm{prod}}(x)$, we obtain $\mu \prec \tilde{\mu} \prec \mu_{\mathrm{prod}}$, establishing \eqref{eq:stabilizer-target} and hence \eqref{eq:stabilizer-correlated}.
+
+For $p \in [0, 1]$, writing $\Omega_p(X) = (1 - p)X + p\bigl(\Tr(X)I_2/2\bigr)$ gives $\Omega_p^{\otimes n} = \Lambda_w$ with $w_E = p^{|E|}(1 - p)^{n - |E|} \ge 0$, proving \eqref{eq:stabilizer-depol} on $[0, 1]$. For $p \in (1, 4/3]$, Lemma~\ref{lem:reflection} reduces $\Omega_p^{\otimes n}$ to $\Omega_{2 - p}^{\otimes n}$ with $2 - p \in [2/3, 1)$, completing the proof.
+\end{proof}

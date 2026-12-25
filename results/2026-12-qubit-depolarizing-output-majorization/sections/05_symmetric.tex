@@ -1,0 +1,92 @@
+\section{Inputs supported on the symmetric subspace}\label{sec:symmetric}
+
+This section proves Theorem~\ref{thm:symmetric}. By local-unitary covariance of $H_k$ and convexity of Ky Fan sums, it suffices to consider a density operator $\rho$ with $\supp(\rho) \subseteq \Sym^n(\bC^2)$.
+
+\subsection{Schur--Weyl decomposition and singlet compression}
+
+Let $S_n$ act on $(\bC^2)^{\otimes n}$ by permuting tensor factors, and let $\mathrm{SU}(2)$ act diagonally by $U \mapsto U^{\otimes n}$. By Schur--Weyl duality, $(\bC^2)^{\otimes n}$ decomposes as a representation of $\mathrm{SU}(2) \times S_n$ into isotypic sectors
+\begin{equation}\label{eq:schur-weyl}
+(\bC^2)^{\otimes n} \cong \bigoplus_{\ell = 0}^{\lfloor n/2 \rfloor} \cU_{n - 2\ell} \otimes \cM_{n, \ell},
+\end{equation}
+where $\cU_r := \Sym^r(\bC^2)$ carries the $(r + 1)$-dimensional irreducible spin-$r/2$ representation of $\mathrm{SU}(2)$ ($r = n - 2\ell$), and $\cM_{n, \ell}$ carries the irreducible representation of $S_n$ associated with the two-row partition $(n - \ell, \ell)$, of dimension
+\[
+d_{n, \ell} := \binom{n}{\ell} - \binom{n}{\ell - 1},
+\]
+with $\binom{n}{-1} = 0$. Denote by $P_r$ the orthogonal projection of $(\bC^2)^{\otimes r}$ onto $\Sym^r(\bC^2)$, and by $|\psi^-\rangle := 2^{-1/2}(|01\rangle - |10\rangle)$ the two-qubit singlet vector, with orthogonal projection $P_- := |\psi^-\rangle\langle\psi^-|$.
+
+When $\supp(\rho) \subseteq \Sym^n(\bC^2)$, the marginal layer $H_k(\rho)$ commutes with $S_n$ and therefore decomposes under \eqref{eq:schur-weyl} into scalar multiples of the identity on each multiplicity space $\cM_{n, \ell}$. To identify the operator on each spin component, we select one copy of the corresponding irreducible representation by adjoining $\mathrm{SU}(2)$-invariant singlets.
+
+\begin{lemma}\label{lem:sym-singlet-compression}
+Let $n \ge 1$, and let $\rho$ be a density operator on $(\bC^2)^{\otimes n}$ with $\supp(\rho) \subseteq \Sym^n(\bC^2)$. For each $u \in \{0, 1, \dots, n\}$, denote by $\rho_u$ the common $u$-qubit reduced state of $\rho$ (supported on $\Sym^u(\bC^2)$). Then for every $k \in \{0, 1, \dots, n\}$,
+\begin{equation}\label{eq:Hk-block-decomp}
+H_k(\rho) \cong \bigoplus_{\ell = 0}^{\lfloor n/2 \rfloor} \bigl(H_{k, \ell}(\rho) \otimes I_{\cM_{n, \ell}}\bigr),
+\end{equation}
+where for $r = n - 2\ell$ the spin-$r/2$ block $H_{k, \ell}(\rho) \in \cB(\Sym^r(\bC^2))$ is given by
+\begin{equation}\label{eq:Hk-spin-block}
+H_{k, \ell}(\rho) = \sum_{u = \max(0, k - \ell)}^{\min(r, k)} \binom{\ell}{k - u} \binom{r}{u} P_r\bigl(\rho_u \otimes I_2^{\otimes (r - u)}\bigr) P_r.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since $\supp(\rho) \subseteq \Sym^n(\bC^2)$, $\rho$ commutes with $S_n$ and every $u$-qubit reduced state $\rho_J$ ($|J| = u$) equals $\rho_u$. By permutation covariance, $H_k(\rho)$ also commutes with $S_n$, so Schur's lemma applied to \eqref{eq:schur-weyl} yields \eqref{eq:Hk-block-decomp} for unique operators $H_{k, \ell}(\rho) \in \cB(\Sym^r(\bC^2))$.
+
+Fix $\ell \in \{0, \dots, \lfloor n/2 \rfloor\}$, set $r = n - 2\ell$, and define the isometric embedding
+\[
+V_\ell \colon \Sym^r(\bC^2) \hookrightarrow (\bC^2)^{\otimes n}, \qquad
+V_\ell |\phi\rangle := |\psi^-\rangle^{\otimes \ell} \otimes |\phi\rangle,
+\]
+placing the $\ell$ singlets on the disjoint pairs $e_1 = \{1, 2\}, \dots, e_\ell = \{2\ell - 1, 2\ell\}$ and $|\phi\rangle$ on the remaining $r$ qubits. Because $|\psi^-\rangle$ is $\mathrm{SU}(2)$-invariant, $V_\ell$ is an $\mathrm{SU}(2)$-equivariant isometry from the irreducible representation $\cU_r$ into $(\bC^2)^{\otimes n}$. By Schur's lemma for $\mathrm{SU}(2)$, its image lies in $\cU_r \otimes \cM_{n, \ell}$ and takes the form $\cU_r \otimes \bC|m_0\rangle$ for some unit vector $|m_0\rangle \in \cM_{n, \ell}$. Compressing \eqref{eq:Hk-block-decomp} by $V_\ell$ therefore recovers the spin block:
+\[
+H_{k, \ell}(\rho) = V_\ell^* H_k(\rho) V_\ell.
+\]
+
+Each embedded marginal map $X \mapsto X_J \otimes I_{J^c}$ is self-adjoint with respect to the Hilbert--Schmidt inner product, since $\Tr\bigl(B(X_J \otimes I_{J^c})\bigr) = \Tr(B_J X_J) = \Tr\bigl((B_J \otimes I_{J^c}) X\bigr)$. For any $|\phi_1\rangle, |\phi_2\rangle \in \Sym^r(\bC^2)$, moving each summand of $H_k$ onto $V_\ell |\phi_2\rangle\langle\phi_1| V_\ell^* = P_-^{\otimes \ell} \otimes |\phi_2\rangle\langle\phi_1|$ gives
+\[
+\langle \phi_1 | H_{k, \ell}(\rho) | \phi_2 \rangle
+= \sum_{\substack{J \subseteq [n] \\ |J| = k}} \Tr\Bigl(\Bigl(\bigl(P_-^{\otimes \ell} \otimes |\phi_2\rangle\langle\phi_1|\bigr)_J \otimes I_{J^c}\Bigr) \rho\Bigr).
+\]
+Consider the action of a $k$-subset $J$ on each singlet pair $e_m$ ($1 \le m \le \ell$):
+\begin{itemize}[leftmargin=2em]
+\item If $|J \cap e_m| = 2$, the factor on $e_m$ remains $P_-$. Because $P_-$ projects onto the antisymmetric subspace of $(\bC^2)^{\otimes 2}$ while $\supp(\rho) \subseteq \Sym^n(\bC^2)$, this factor annihilates $\rho$ and $J$ contributes $0$.
+\item If $|J \cap e_m| = 1$, tracing out the other qubit of $P_-$ yields $I_2/2$, and tensoring back the identity on the erased qubit gives $I_4/2$.
+\item If $|J \cap e_m| = 0$, tracing out both qubits yields $\Tr(P_-) = 1$ and tensoring back gives $I_4$.
+\end{itemize}
+Hence only subsets $J$ satisfying $|J \cap e_m| \le 1$ for every $m = 1, \dots, \ell$ can contribute. Let $t$ be the number of pairs with $|J \cap e_m| = 1$, and put $u = k - t$ for the size of $J_0 := J \cap \{2\ell + 1, \dots, n\}$, so $\max(0, k - \ell) \le u \le \min(r, k)$. Each of the $t$ pairs retaining a single qubit offers two choices of qubit and contributes a factor $1/2$; these factors cancel identically across all $2^t$ choices, leaving the combinatorial weight $\binom{\ell}{t} = \binom{\ell}{k - u}$ multiplying $I_2^{\otimes 2\ell}$ on the first $2\ell$ qubits. Summing over $t$ and $J_0$ therefore gives
+\[
+\langle \phi_1 | H_{k, \ell}(\rho) | \phi_2 \rangle
+= \sum_{u = \max(0, k - \ell)}^{\min(r, k)} \binom{\ell}{k - u} \sum_{\substack{J_0 \subseteq [r] \\ |J_0| = u}} \Tr\Bigl(\bigl((|\phi_2\rangle\langle\phi_1|)_{J_0} \otimes I_{J_0^c}\bigr)\rho_r\Bigr).
+\]
+Moving the $r$-qubit marginal map back onto $\rho_r$ and using permutation invariance of $\rho_r$ and $P_r$, each of the $\binom{r}{u}$ subsets $J_0$ produces $\langle \phi_1 | P_r(\rho_u \otimes I_2^{\otimes (r - u)}) P_r | \phi_2 \rangle$, establishing \eqref{eq:Hk-spin-block}.
+\end{proof}
+
+\subsection{Cloning majorization and proof of Theorem~\ref{thm:symmetric}}
+
+For integers $0 \le u \le r$, the completely positive map $\Phi_{u \to r} \colon \cB(\Sym^u(\bC^2)) \to \cB(\Sym^r(\bC^2))$ defined by
+\[
+\Phi_{u \to r}(\sigma) := \frac{u + 1}{r + 1} P_r\bigl(\sigma \otimes I_2^{\otimes (r - u)}\bigr) P_r
+\]
+is trace preserving (by Schur's lemma, $P_u \Tr_{r - u}(P_r) P_u = \frac{r+1}{u+1}\,P_u$) and coincides with Werner's universal $u \to r$ symmetric quantum cloning channel \cite{Wer98} (with $\Phi_{0 \to r}(1) = (r + 1)^{-1} P_r$). By the coherent-state majorization theorem of Lieb and Solovej---proved for $\mathrm{SU}(2)$ in \cite{LS14} and formulated for symmetric tensor representations of $\mathrm{SU}(N)$ in \cite[Theorem~4.2]{LS16}---every density operator $\sigma$ supported on $\Sym^u(\bC^2)$ satisfies $\Phi_{u \to r}(\sigma) \prec \Phi_{u \to r}(|0^u\rangle\langle 0^u|)$, or equivalently
+\begin{equation}\label{eq:lieb-solovej-cloning}
+P_r\bigl(\sigma \otimes I_2^{\otimes (r - u)}\bigr) P_r \prec P_r\bigl(|0^u\rangle\langle 0^u| \otimes I_2^{\otimes (r - u)}\bigr) P_r.
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:symmetric}]
+Assume $\supp(\rho) \subseteq \Sym^n(\bC^2)$, fix $k \in \{0, 1, \dots, n\}$, and fix an isotypic sector $\ell \in \{0, \dots, \lfloor n/2 \rfloor\}$ with $r = n - 2\ell$. By Lemma~\ref{lem:sym-singlet-compression},
+\[
+H_{k, \ell}(\rho) = \sum_{u = \max(0, k - \ell)}^{\min(r, k)} \binom{\ell}{k - u} \binom{r}{u} P_r\bigl(\rho_u \otimes I_2^{\otimes (r - u)}\bigr) P_r,
+\]
+and the same identity holds for $\prodst$ (since $|0^n\rangle \in \Sym^n(\bC^2)$) with $\rho_u = |0^u\rangle\langle 0^u|$.
+
+Majorization inequalities cannot in general be summed. Here, however, the reference cloning outputs share a common eigenvalue ordering in the orthonormal Dicke basis of $\Sym^r(\bC^2)$,
+\[
+|D_r^w\rangle := \binom{r}{w}^{-1/2} \sum_{\substack{x \in \{0, 1\}^r \\ |x| = w}} |x\rangle, \qquad w = 0, 1, \dots, r.
+\]
+Indeed, $|0^u\rangle\langle 0^u| \otimes I_2^{\otimes (r - u)}$ is diagonal in the computational basis and preserves Hamming weight, so each reference operator $P_r(|0^u\rangle\langle 0^u| \otimes I_2^{\otimes (r - u)}) P_r$ is diagonal in $\{|D_r^w\rangle\}_{w = 0}^r$ with diagonal entries
+\[
+\langle D_r^w | P_r\bigl(|0^u\rangle\langle 0^u| \otimes I_2^{\otimes (r - u)}\bigr) P_r | D_r^w \rangle
+= \frac{\binom{r - u}{w}}{\binom{r}{w}} = \frac{\binom{r - w}{u}}{\binom{r}{u}}.
+\]
+For every $0 \le u \le r$, this expression is nonincreasing in $w \in \{0, 1, \dots, r\}$, so all reference summands share the same maximizing spectral subspaces $\operatorname{span}\{|D_r^0\rangle, \dots, |D_r^{m - 1}\rangle\}$ for every $1 \le m \le r + 1$.
+
+Applying Ky Fan subadditivity \eqref{eq:kyfan-subadd} together with \eqref{eq:lieb-solovej-cloning} (each $\rho_u$ being supported on $\Sym^u(\bC^2)$) gives $H_{k, \ell}(\rho) \prec H_{k, \ell}(\prodst)$ for every $\ell = 0, \dots, \lfloor n/2 \rfloor$. Taking the direct sum over $\ell$ with multiplicities $d_{n, \ell}$ in \eqref{eq:Hk-block-decomp} yields $H_k(\rho) \prec H_k(\prodst)$ for every $k \in \{0, 1, \dots, n\}$. Lemma~\ref{lem:layer-ordering}(i) then establishes \eqref{eq:symmetric-layers} and \eqref{eq:symmetric-depol}.
+\end{proof}

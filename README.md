@@ -9,10 +9,11 @@
 
 ## 1. Results Index
 
-Dates below are taken from the PDFs. Each result folder gives the source, research status, verification record, and a citation with a permanent version link.
+Dates below are taken from the PDFs. Each result folder gives the source, research status, verification record, and citation for the manuscript.
 
 | Manuscript date | Title / Main Result | Status | Folder / PDF |
 | :--- | :--- | :--- | :--- |
+| 2026-12-25 | Output majorization for tensor powers of qubit depolarizing channels | Unverified research manuscript | [Folder](./results/2026-12-qubit-depolarizing-output-majorization/) · [PDF](./results/2026-12-qubit-depolarizing-output-majorization/qubit_depolarizing_output_majorization.pdf) |
 | 2026-12-23 | Stretched-exponential bounds on quantum capacity and block length for the qubit depolarizing channel | Manuscript | [Folder](./results/2026-12-depolarizing-capacity-block-length/) · [PDF](./results/2026-12-depolarizing-capacity-block-length/stretched_exponential_depolarizing_capacity.pdf) |
 | 2026-12-12 | Sharp complete modified logarithmic Sobolev inequalities on finite cycles | Proof note | [Folder](./results/2026-12-sharp-matrix-entropy-finite-cycles/) · [PDF](./results/2026-12-sharp-matrix-entropy-finite-cycles/sharp_matrix_entropy_finite_cycles.pdf) |
 | 2026-12-05 | Sharp complete modified logarithmic Sobolev inequalities on spheres | Extended manuscript | [Folder](./results/2026-12-sharp-matrix-entropy-spheres/) · [PDF](./results/2026-12-sharp-matrix-entropy-spheres/sharp_matrix_entropy_spheres.pdf) |

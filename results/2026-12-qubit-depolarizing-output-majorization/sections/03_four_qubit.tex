@@ -1,0 +1,185 @@
+\section{Exact majorization for four qubits}\label{sec:four-qubit}
+
+This section proves Theorem~\ref{thm:four-qubit}. By Lemma~\ref{lem:layer-ordering}, the theorem reduces to proving $H_3(\rho) \prec H_3(\prodst)$ and $H_2(\rho) \prec H_2(\prodst)$ for every four-qubit pure state $\rho$. We begin by showing how the three-site layer $H_3$ reduces to a bipartite positive-part trace inequality and, through an off-diagonal Lie-algebra embedding, to a sharp commutator inequality on complex skew-symmetric matrices. We then prove the two-site layer inequality and assemble Theorem~\ref{thm:four-qubit}.
+
+\subsection{Reduction to the three-site layer}\label{subsec:n4-reduction}
+
+By Lemma~\ref{lem:layer-ordering}(i), the reference operator $H_3(\prodst)$ has eigenvalues $(4, 1^{\times 4}, 0^{\times 11})$ and trace $8$. For any four-qubit state $\rho$, we have $0 \preceq H_3(\rho) \preceq 4I$ and $\Tr H_3(\rho) = 8$, which immediately settle rank $m = 1$ ($K_1(H_3(\rho)) \le 4$) and all ranks $5 \le m \le 16$ ($K_m(H_3(\rho)) \le 8$). The remaining three ranks $m = 2, 3, 4$ ask for $K_m(H_3(\rho)) \le m + 3$, which by \eqref{eq:hinge-var} follow from the positive-part trace bound
+\[
+\Tr\bigl(H_3(\rho) - I\bigr)_+ \le 3.
+\]
+
+To analyze $H_3(\rho)$, expand each single-qubit partial trace in Pauli operators via $\rho_{i^c} \otimes I_i = \frac{1}{2}\bigl(\rho + \sum_{\alpha \in \{x, y, z\}} \sigma_i^\alpha \rho \sigma_i^\alpha\bigr)$ and sum over $i = 1, 2, 3, 4$:
+\begin{equation}\label{eq:h3-pauli}
+H_3(\rho) = 2\rho + \frac{1}{2}\sum_{i = 1}^4 \sum_{\alpha \in \{x, y, z\}} \sigma_i^\alpha \rho \sigma_i^\alpha.
+\end{equation}
+In particular, since every summand $\sigma_i^\alpha \rho \sigma_i^\alpha$ is positive semidefinite, \eqref{eq:h3-pauli} immediately yields $H_3(\rho) \succeq 2\rho$.
+
+The Pauli expansion \eqref{eq:h3-pauli} suggests grouping the four qubits into two pairs $A = \{1, 2\}$ and $B = \{3, 4\}$. On a two-qubit Hilbert space $\bC^4$, the antiunitary spin-flip operator $\Theta_2(v) := (\sigma_y \otimes \sigma_y)\bar{v}$ satisfies $\Theta_2^2 = (\sigma_y \bar{\sigma}_y)^{\otimes 2} = I_4$, so $\bC^4$ admits an orthonormal basis $\{|b_\mu\rangle\}_{\mu=1}^4$ fixed by $\Theta_2$ (such as the magic Bell basis). By Lemma~\ref{lem:reflection}, every weight-one Pauli operator $P$ on a qubit pair obeys $\Theta_2 P \Theta_2 = R^{\otimes 2}(P) = -P$, so its matrix elements in $\{|b_\mu\rangle\}$ satisfy $\overline{\langle b_\mu | P | b_\nu \rangle} = -\langle b_\mu | P | b_\nu \rangle$. The six weight-one Pauli operators on a pair are therefore purely imaginary Hermitian---hence skew-symmetric---in $\{|b_\mu\rangle\}$, and their action can be expressed through the unnormalized transpose-reduction map
+\begin{equation}\label{eq:W-def}
+\cW_d(X) := \Tr(X) I_d - X^\T \qquad (X \in M_d(\bC)),
+\end{equation}
+where $X^\T$ denotes transposition in a fixed orthonormal basis of $\bC^d$.
+
+\begin{lemma}\label{lem:h3-reduction}
+Partition the four qubits into two pairs $A = \{1, 2\}$ and $B = \{3, 4\}$, each equipped with a $\Theta_2$-invariant orthonormal basis. Then every four-qubit density operator $\rho$ satisfies
+\begin{equation}\label{eq:h3-as-M}
+H_3(\rho) = 2\rho + M_\rho, \qquad
+M_\rho := (\cW_4 \otimes \id)(\rho) + (\id \otimes \cW_4)(\rho).
+\end{equation}
+In particular, if $\Tr(M_\rho - I)_+ \le 1$ holds for every four-qubit pure state $\rho$, then $\Tr(H_3(\rho) - I)_+ \le 3$ for every pure state $\rho$, and $H_3(\rho) \prec H_3(\prodst)$ for every four-qubit density operator $\rho$.
+\end{lemma}
+
+\begin{proof}
+In a $\Theta_2$-invariant basis $\{|b_\mu\rangle\}_{\mu=1}^4$ of $\bC^4$, the six normalized weight-one Pauli operators $\{P/2\}$ form an orthonormal basis of the six-dimensional space of complex $4 \times 4$ skew-symmetric matrices with respect to the Frobenius inner product. Because the completely positive map $X \mapsto \sum_r S_r X S_r^*$ is independent of the choice of orthonormal basis $\{S_r\}$ of that subspace, evaluating it in the standard basis $\{2^{-1/2} i (E_{\mu\nu} - E_{\nu\mu}) : 1 \le \mu < \nu \le 4\}$ gives, for every $X \in M_4(\bC)$,
+\[
+\sum_{\substack{i \in A \\ \alpha \in \{x, y, z\}}} \sigma_i^\alpha X \sigma_i^\alpha
+= 4 \sum_{1 \le \mu < \nu \le 4} \frac{1}{2}(E_{\mu\nu} - E_{\nu\mu}) X (E_{\nu\mu} - E_{\mu\nu})
+= 2\bigl(\Tr(X) I_4 - X^\T\bigr) = 2\cW_4(X).
+\]
+Substituting this identity on pairs $A$ and $B$ into \eqref{eq:h3-pauli} yields \eqref{eq:h3-as-M}.
+
+If $\rho$ is pure and $\Tr(M_\rho - I)_+ \le 1$, then the positive operator $Z := 2\rho + (M_\rho - I)_+$ satisfies $Z \succeq 2\rho + (M_\rho - I) = H_3(\rho) - I$, so \eqref{eq:hinge-var} gives
+\[
+\Tr\bigl(H_3(\rho) - I\bigr)_+ \le \Tr(Z) = 2\Tr(\rho) + \Tr(M_\rho - I)_+ \le 3.
+\]
+Hence $K_m(H_3(\rho)) \le m + 3$ for $m = 2, 3, 4$. Together with the bounds for $m = 1$ and $5 \le m \le 16$, this yields $H_3(\rho) \prec H_3(\prodst)$ for pure states, and hence for all four-qubit density operators by convexity of $K_m$.
+\end{proof}
+
+\subsection{A bipartite transpose-reduction inequality}
+
+The bound $\Tr(M_\rho - I)_+ \le 1$ required in Lemma~\ref{lem:h3-reduction} holds in arbitrary bipartite dimensions.
+
+\begin{theorem}[Bipartite transpose-reduction inequality]\label{thm:bipartite-transpose}
+Let $d_A, d_B \ge 2$, and let $\sigma$ be any density operator on $\bC^{d_A} \otimes \bC^{d_B}$. With $\cW_d$ defined in \eqref{eq:W-def} relative to fixed orthonormal bases of $\bC^{d_A}$ and $\bC^{d_B}$, set
+\begin{equation}\label{eq:bipartite-M}
+M_\sigma := (\cW_{d_A} \otimes \id)(\sigma) + (\id \otimes \cW_{d_B})(\sigma)
+= I_{d_A} \otimes \sigma_B - \sigma^{\T_A} + \sigma_A \otimes I_{d_B} - \sigma^{\T_B}.
+\end{equation}
+Then
+\begin{equation}\label{eq:bipartite-hinge}
+\Tr(M_\sigma - I)_+ \le 1.
+\end{equation}
+\end{theorem}
+
+Theorem~\ref{thm:bipartite-transpose} is proved by embedding the bipartite state coefficient matrix into the complex orthogonal Lie algebra $\fg := \so(N, \bC) = \{X \in M_N(\bC) : X^\T = -X\}$ with $N = d_A + d_B$, endowed with the Frobenius inner product $\langle A, B \rangle = \Tr(A^* B)$ and norm $\|A\|_\F = \Tr(A^* A)^{1/2}$. For $X \in \fg$, define the inner derivation $D_X \colon \fg \to \fg$ by $D_X(Y) = [X, Y] = XY - YX$ and set $T_X := D_X^* D_X$. Because $(A^*)^\T = \bar{A} = -A^*$ whenever $A \in \fg$, the algebra $\fg$ is adjoint-closed and $D_X^* = D_{X^*}$ on $\fg$. The proof below invokes the commutator inequality of Theorem~\ref{thm:skew-commutator}, stated in the next subsection.
+
+\begin{proof}[Proof of Theorem~\ref{thm:bipartite-transpose}]
+By convexity of $A \mapsto \Tr(A - I)_+$ and linearity of $\sigma \mapsto M_\sigma$, it suffices to treat a pure state $\sigma = |\psi\rangle\langle\psi|$. Represent $|\psi\rangle = \sum_{r=1}^{d_A}\sum_{s=1}^{d_B} \Psi_{rs} |r\rangle_A \otimes |s\rangle_B$ by its $d_A \times d_B$ coefficient matrix $\Psi$ ($\|\Psi\|_\F = 1$), and represent any test vector $|\phi\rangle \in \bC^{d_A} \otimes \bC^{d_B}$ by its $d_A \times d_B$ coefficient matrix $\Phi$. Since $\sigma_A = \Psi\Psi^*$ and $\sigma_B = (\Psi^*\Psi)^\T$, entrywise computation gives
+\[
+\langle \phi | (I_{d_A} \otimes \sigma_B) | \phi \rangle = \|\Phi \Psi^*\|_\F^2, \qquad
+\langle \phi | \sigma^{\T_A} | \phi \rangle = \langle (\Phi \Psi^*)^\T, \Phi \Psi^* \rangle,
+\]
+whence
+\[
+\langle \phi | (I_{d_A} \otimes \sigma_B - \sigma^{\T_A}) | \phi \rangle = \frac{1}{2}\bigl\|\Phi \Psi^* - (\Phi \Psi^*)^\T\bigr\|_\F^2.
+\]
+By the same calculation on subsystem $B$,
+\[
+\langle \phi | (\sigma_A \otimes I_{d_B} - \sigma^{\T_B}) | \phi \rangle = \frac{1}{2}\bigl\|\Psi^* \Phi - (\Psi^* \Phi)^\T\bigr\|_\F^2.
+\]
+
+Set $N = d_A + d_B \ge 4$ and decompose $\fg = \so(N, \bC) = \fg_{\mathrm{diag}} \oplus \fg_{\mathrm{off}}$ orthogonally according to the $d_A + d_B$ block partition. Embed $\Psi$ and $\Phi$ isometrically into $\fg_{\mathrm{off}}$ via
+\[
+X := \frac{1}{\sqrt{2}} \begin{pmatrix} 0 & \bar{\Psi} \\ -\Psi^* & 0 \end{pmatrix}, \qquad
+Y := \frac{1}{\sqrt{2}} \begin{pmatrix} 0 & \Phi \\ -\Phi^\T & 0 \end{pmatrix},
+\]
+so $\|X\|_\F = 1$ and $\|Y\|_\F = \|\Phi\|_\F$. Block multiplication gives
+\[
+[X, Y] = \frac{1}{2} \begin{pmatrix} \Phi \Psi^* - (\Phi \Psi^*)^\T & 0 \\ 0 & (\Psi^* \Phi)^\T - \Psi^* \Phi \end{pmatrix},
+\]
+and therefore
+\[
+\langle Y, T_X Y \rangle = \|[X, Y]\|_\F^2 = \frac{1}{4}\bigl\|\Phi \Psi^* - (\Phi \Psi^*)^\T\bigr\|_\F^2 + \frac{1}{4}\bigl\|\Psi^* \Phi - (\Psi^* \Phi)^\T\bigr\|_\F^2 = \frac{1}{2}\langle \phi | M_\sigma | \phi \rangle.
+\]
+Hence $T_X|_{\fg_{\mathrm{off}}}$ is unitarily equivalent to $\frac{1}{2} M_\sigma$.
+
+Because $X, X^* \in \fg_{\mathrm{off}}$, both $D_X$ and $D_X^*$ exchange $\fg_{\mathrm{off}}$ and $\fg_{\mathrm{diag}}$, so $T_X = D_X^* D_X$ preserves each subspace. For any $W \in \fg$, the identities $D_X^*(W^*) = -(D_X W)^*$ and $D_X((D_X W)^*) = -(T_X W)^*$ give $T_X((D_X W)^*) = (D_X(T_X W))^*$. Since $W \mapsto W^*$ preserves both $\fg_{\mathrm{off}}$ and $\fg_{\mathrm{diag}}$, for every eigenvalue $\lambda > 0$ of $T_X$, the antilinear isometry $W \mapsto \lambda^{-1/2}(D_X W)^*$ maps the $\lambda$-eigenspace of $T_X|_{\fg_{\mathrm{off}}}$ bijectively onto the $\lambda$-eigenspace of $T_X|_{\fg_{\mathrm{diag}}}$. The positive spectra of $T_X|_{\fg_{\mathrm{off}}}$ and $T_X|_{\fg_{\mathrm{diag}}}$ therefore coincide with multiplicities. Applying Theorem~\ref{thm:skew-commutator} gives
+\[
+\Tr(M_\sigma - I)_+ = 2 \Tr_{\fg_{\mathrm{off}}}\Bigl(T_X - \frac{1}{2} I\Bigr)_+ = \Tr_{\fg}\Bigl(T_X - \frac{1}{2} I\Bigr)_+ \le 1. \qedhere
+\]
+\end{proof}
+
+\begin{remark}
+Since $M_\sigma \succeq 0$ and $\Tr(M_\sigma) = d_A + d_B - 2$, Theorem~\ref{thm:bipartite-transpose} implies that $M_\sigma$ is majorized by $(2, 1^{\times(d_A + d_B - 4)}, 0, \dots, 0)$, which is attained by any product state $|u \otimes v\rangle$ with isotropic local vectors $u^\T u = v^\T v = 0$.
+\end{remark}
+
+\subsection{A sharp commutator inequality}
+
+The remaining ingredient in the proof of Theorem~\ref{thm:bipartite-transpose} is the following positive-part trace inequality on $\fg = \so(N, \bC)$.
+
+\begin{theorem}[Skew-matrix commutator inequality]\label{thm:skew-commutator}
+For every integer $N \ge 4$ and every $X \in \so(N, \bC)$ with $\|X\|_\F = 1$,
+\begin{equation}\label{eq:skew-commutator}
+\Tr_{\fg}\Bigl(T_X - \frac{1}{2} I\Bigr)_+ \le 1.
+\end{equation}
+\end{theorem}
+
+The bound \eqref{eq:skew-commutator} is sharp for every $N \ge 4$: taking
+\[
+X = \frac{1}{2}\diag(J, J, 0), \qquad J = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix},
+\]
+with an $(N - 4) \times (N - 4)$ zero block, we have $\|X\|_\F = 1$ and $X$ has eigenvalues $\pm i/2$ (each with multiplicity $2$) and $0$ (with multiplicity $N - 4$). Under the isometric identification $\fg \cong \Lambda^2 \bC^N$ (where $D_X$ acts as $X \otimes I + I \otimes X$), the eigenvalues of $T_X$ are $|\mu_r + \mu_s|^2$ over unordered pairs of eigenvalues of $X$. Thus $T_X$ has eigenvalue $1$ with multiplicity $2$, eigenvalue $1/4$ with multiplicity $4(N - 4)$, and all remaining eigenvalues $0$, giving $\Tr_{\fg}(T_X - \frac{1}{2}I)_+ = 2(1 - 1/2) = 1$.
+
+To prove Theorem~\ref{thm:skew-commutator}, we study a maximizer of $G(X) = \Tr_{\fg}(T_X - \frac{1}{2} I)_+$ on the unit sphere $S \subset \fg$ and, among all such maximizers, choose one minimizing $\|[X^*, X]\|_\F^2$. Adapting Tang's differential-geometric method for the Lu--Wenzel conjecture \cite{Tan26} together with Bony's maximum propagation principle \cite{Bon69}, we reduce the problem to two cases in which the singular values of the commutator map $D_X$ can be determined explicitly: a normal matrix ($[X^*, X] = 0$) and a nonnormal matrix of rank two. The complete proof is given in Appendix~\ref{app:commutator}.
+
+\subsection{The two-site layer and proof of Theorem~\ref{thm:four-qubit}}\label{subsec:n4-h2}
+
+The two-site layer comparison $H_2(\rho) \prec H_2(\prodst)$ was proved by Zhang \cite{Zha26} via a scalar estimate for the lower spectral tail. We include a short self-contained proof and then assemble Theorem~\ref{thm:four-qubit}.
+
+\begin{proposition}\label{prop:n4-h2}
+For every four-qubit density operator $\rho$,
+\[
+H_2(\rho) \prec H_2(\prodst).
+\]
+\end{proposition}
+
+\begin{proof}
+By convexity of $K_m$, assume $\rho = |\psi\rangle\langle\psi|$ is pure. By Lemma~\ref{lem:layer-ordering}(i), $H_2(\prodst)$ has spectrum $(6, 3^{\times 4}, 1^{\times 6}, 0^{\times 5})$ and trace $24$. Its Ky Fan sums are $3(m + 1)$ for $1 \le m \le 5$, $13 + m$ for $6 \le m \le 10$ (equivalently, bottom $(16 - m)$-eigenvalue sum $11 - m$), and $24$ for $11 \le m \le 16$.
+
+\medskip
+\noindent\emph{Ranks $1 \le m \le 5$.}
+Partition the six unordered pairs of $\{1, 2, 3, 4\}$ into three perfect matchings: $\{\{1, 2\}, \{3, 4\}\}$, $\{\{1, 3\}, \{2, 4\}\}$, and $\{\{1, 4\}, \{2, 3\}\}$. For any bipartition $A \sqcup B$ into two pairs, writing $\rho_A$ and $\rho_B$ as convex mixtures of pure two-qubit states expresses $\rho_A \otimes I_4 + I_4 \otimes \rho_B$ as a convex mixture of $(U_A \otimes U_B)$-conjugates of $|00\rangle\langle 00|_A \otimes I_4 + I_4 \otimes |00\rangle\langle 00|_B$ with $U_A, U_B \in U(4)$. The latter operator has spectrum $(2, 1^{\times 6}, 0^{\times 9})$, whose $m$-th Ky Fan sum is $m + 1$ for $1 \le m \le 7$. Ky Fan subadditivity \eqref{eq:kyfan-subadd} over the three matchings yields $K_m(H_2(\rho)) \le 3(m + 1)$ for $1 \le m \le 5$.
+
+\medskip
+\noindent\emph{Ranks $11 \le m \le 16$.}
+Since $H_2(\rho) \succeq 0$ and $\Tr H_2(\rho) = 24$, we have $K_m(H_2(\rho)) \le 24$.
+
+\medskip
+\noindent\emph{Ranks $6 \le m \le 10$.}
+Expanding the global spin flip $\bar{\rho} := R^{\otimes 4}(\rho) = (\Tr(\cdot)I_2 - \id)^{\otimes 4}(\rho)$ gives
+\begin{equation}\label{eq:four-qubit-flip}
+\bar{\rho} = I - H_1(\rho) + H_2(\rho) - H_3(\rho) + \rho,
+\end{equation}
+or equivalently $H_2(\rho) - (H_1(\rho) - I) = H_3(\rho) - \rho + \bar{\rho}$. The Pauli expansion \eqref{eq:h3-pauli} gives $H_3(\rho) \succeq 2\rho \succeq \rho$. Since $\bar{\rho} \succeq 0$, \eqref{eq:four-qubit-flip} implies $H_2(\rho) \succeq H_1(\rho) - I$. Combining this with $H_2(\rho) \succeq 0$, Weyl monotonicity yields the eigenvalue-wise lower bound $\lambda_r^\uparrow(H_2(\rho)) \ge (\lambda_r^\uparrow(H_1(\rho) - I))_+$ for every $r = 1, \dots, 16$.
+
+In local eigenbases of the four one-qubit marginals, write $\rho_i = I_2/2 + u_i \sigma_z$ with $u_i \in [0, 1/2]$. Then $H_1(\rho) - I = I + \sum_{i=1}^4 u_i \sigma_z^{(i)}$ has eigenvalues $1 + \sum_{i=1}^4 \varepsilon_i u_i$ ($\varepsilon \in \{\pm 1\}^4$). Pairing antipodal sign vectors $\pm\varepsilon$ partitions these sixteen eigenvalues into eight pairs $\{1 - a_j, 1 + a_j\}_{j=1}^8$, where $a_j \ge 0$ runs over the moduli of the eight signed sums with $\varepsilon_1 = +1$. We claim the scalar lower-tail bound
+\begin{equation}\label{eq:clipped-pair}
+\sum_{j=1}^8 (1 - a_j)_+ \ge 3, \qquad \text{equivalently} \qquad \sum_{j=1}^8 \min(a_j, 1) \le 5.
+\end{equation}
+Relabel the sites so that $1/2 \ge h_1 \ge h_2 \ge h_3 \ge h_4 \ge 0$, and put $x := h_1 + h_2 + h_3 \in [0, 3/2]$. The eight numbers $a_j$ consist of $x \pm h_4$ together with
+\[
+h_1 + h_2 - h_3 \pm h_4, \qquad h_1 - h_2 + h_3 \pm h_4, \qquad |(2h_1 - x) \pm h_4|.
+\]
+Each of the latter six quantities lies in $[0, 1]$ by $1/2 \ge h_1 \ge h_2 \ge h_3 \ge h_4 \ge 0$, and their sum is $4h_1 + 2\max(|2h_1 - x|, h_4)$. Using $\min(t, 1) = (t + 1 - |t - 1|)/2$ on $x \pm h_4$ gives
+\[
+\min(x + h_4, 1) + \min(x - h_4, 1) = x + 1 - \max(|x - 1|, h_4),
+\]
+whence
+\[
+\sum_{j=1}^8 \min(a_j, 1) = 4h_1 + x + 1 + 2\max(|2h_1 - x|, h_4) - \max(|x - 1|, h_4).
+\]
+We check the three possibilities for $\max(|2h_1 - x|, h_4)$:
+\begin{itemize}[leftmargin=2em]
+\item If it equals $h_4$, then $-\max(|x - 1|, h_4) \le -h_4$ gives at most $4h_1 + x + 1 + h_4 \le 2 + 3/2 + 1 + 1/2 = 5$.
+\item If it equals $2h_1 - x$, then $-\max(|x - 1|, h_4) \le 0$ and $x \ge h_1$ give at most $8h_1 - x + 1 \le 7h_1 + 1 \le 9/2 < 5$.
+\item If it equals $x - 2h_1$, then $-\max(|x - 1|, h_4) \le -|x - 1|$ gives at most $3x + 1 - |x - 1|$, which equals $4x \le 4$ on $x \le 1$ and $2x + 2 \le 5$ on $1 \le x \le 3/2$.
+\end{itemize}
+This proves \eqref{eq:clipped-pair}.
+
+The sixteen eigenvalues of $(H_1(\rho) - I)_+$ consist of the eight numbers $(1 - a_j)_+ \in [0, 1]$ followed by the eight numbers $1 + a_j \ge 1$. For $m \in \{6, 7, 8\}$, the $16 - m$ smallest eigenvalues include all eight values $(1 - a_j)_+$ and $8 - m$ values $1 + a_j \ge 1$, giving a sum of at least $3 + (8 - m) = 11 - m$. For $m \in \{9, 10\}$, they omit $m - 8$ values $(1 - a_j)_+ \le 1$, again giving at least $3 - (m - 8) = 11 - m$. Hence the $16 - m$ smallest eigenvalues of $H_2(\rho)$ sum to at least $11 - m$, so $K_m(H_2(\rho)) \le 24 - (11 - m) = 13 + m$ for $6 \le m \le 10$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:four-qubit}]
+Let $\rho$ be any four-qubit density operator. Lemma~\ref{lem:layer-ordering}(ii) gives $H_k(\rho) \prec H_k(\prodst)$ for $k \in \{0, 1, 4\}$, Proposition~\ref{prop:n4-h2} gives $k = 2$, and Lemma~\ref{lem:h3-reduction} together with Theorem~\ref{thm:bipartite-transpose} gives $k = 3$. Applying Lemma~\ref{lem:layer-ordering}(i) establishes both \eqref{eq:four-qubit-channel} and \eqref{eq:four-qubit-layers}.
+\end{proof}

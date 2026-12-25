@@ -1,0 +1,167 @@
+\section{Proof of the commutator inequality}\label{app:commutator}
+
+This appendix provides the complete proof of Theorem~\ref{thm:skew-commutator} on $\fg = \so(N, \bC)$ ($N \ge 4$), equipped with the Frobenius inner product $\langle A, B \rangle = \Tr(A^* B)$ and norm $\|A\|_\F = \Tr(A^* A)^{1/2}$. Recall that $D_X(Y) = [X, Y]$, $D_X^* = D_{X^*}$, and $T_X = D_X^* D_X$ on $\fg$. As noted in the proof of Theorem~\ref{thm:bipartite-transpose}, for every eigenvalue $\lambda > 0$ of $T_X$, the antilinear map $Y \mapsto \lambda^{-1/2}(D_X Y)^*$ preserves the $\lambda$-eigenspace of $T_X$ isometrically and squares to $-I$ there.
+
+Let $S := \{X \in \fg : \|X\|_\F = 1\}$ be the unit sphere, and let $U \subset S$ be an open subset on which the $r$ largest eigenvalues of $T_X$ (counted with multiplicity) remain strictly positive and strictly separated from the remaining eigenvalues. On $U$, let $P(X)$ be the orthogonal spectral projection of $T_X$ onto the span of its $r$ largest eigenvectors, and define the smooth real-valued function $F(X) := \Tr_{\fg}(P(X) T_X)$.
+
+Fix $X \in U$, write $D = D_X$ and $P = P(X)$, and choose an orthonormal eigenbasis $\{q_k\}$ of $T_X$ on $\fg$ partitioned into selected indices $I$ ($q_i \in \ran P$, eigenvalues $\alpha_i > 0$) and omitted indices $O$ ($q_j \in \ker P$, eigenvalues $\beta_j \ge 0$, with $\alpha_i > \beta_j$ for all $i \in I$, $j \in O$). Define the complex orthogonal projection $\Pi Y := Y - \langle X, Y \rangle X$ onto $X^\perp \subset \fg$, together with
+\[
+L := \sum_{i \in I} D_{q_i}^* D_{q_i}, \qquad
+J := L X - F(X) X, \qquad
+B := D P D^*,
+\]
+and the bracket coefficients
+\[
+u_{aij} := \Tr\bigl((D q_a)[q_i, q_j]\bigr), \qquad
+\cS := \sum_{a, i \in I,\, j \in O} \left(|u_{aij} - u_{iaj}|^2 + \frac{\beta_j |u_{aij}|^2}{\alpha_i - \beta_j} + \frac{\beta_j |u_{iaj}|^2}{\alpha_a - \beta_j}\right).
+\]
+Fix an orthonormal basis $\{f_m\}$ of $\fg$ and define smooth tangent vector fields on $U$ by $Z_m(X) := \Pi(X) D_X P(X) f_m$. Since $Z_m \perp_{\bC} X$, both $Z_m$ and $i Z_m$ are tangent to $S$. The following differential identity adapts \cite[Sections~2--4]{Tan26} to the adjoint-closed skew-symmetric Lie algebra $\fg$.
+
+\begin{lemma}\label{lem:skew-diff-id}
+At every $X \in U$, the Riemannian gradient of $F$ on $S$ is $\nabla_S F = 2J$, and the spherical Hessian satisfies
+\begin{equation}\label{eq:skew-diff-id}
+\sum_{m} \bigl(\Hess_S F(Z_m, Z_m) + \Hess_S F(i Z_m, i Z_m)\bigr) + 4\,dF(\Pi B X)
+= 4\bigl(\cS + \|J\|_\F^2\bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $Y \in \fg$ satisfy $\langle X, Y \rangle = 0$, so both $Y$ and $iY$ are tangent to $S$ at $X$. Consider the curve
+\[
+X(t) = (X + tY)\bigl(1 + t^2\|Y\|_\F^2\bigr)^{-1/2} = X + tY - \frac{1}{2}t^2\|Y\|_\F^2 X + O(t^3)
+\]
+on $S$. Since $X'(0) = Y$ and $X''(0) = -\|Y\|_\F^2 X$ is normal to $T_X S$, we have $(F \circ X)'(0) = dF(Y)$ and $(F \circ X)''(0) = \Hess_S F(Y, Y)$. Expanding $T_{X(t)} = T_0 + t T_1 + \frac{1}{2} t^2 T_2 + O(t^3)$ gives
+\[
+T_1 = D_Y^* D + D^* D_Y, \qquad T_2 = 2 D_Y^* D_Y - 2\|Y\|_\F^2 T_X.
+\]
+By Rayleigh--Schr\"odinger perturbation theory for the isolated spectral sum $F(X(t))$,
+\[
+dF(Y) = \Tr_{\fg}(P T_1) = 2\operatorname{Re}\sum_{i \in I} \langle D_Y q_i, D q_i \rangle = 2\operatorname{Re}\sum_{i \in I} \langle D_{q_i} Y, D_{q_i} X \rangle = 2\operatorname{Re}\langle Y, L X \rangle.
+\]
+Since $\langle X, L X \rangle = \sum_{i \in I} \|[q_i, X]\|_\F^2 = F(X)$, we have $J = LX - F(X)X \perp_{\bC} X$ and $dF(Y) = 2\operatorname{Re}\langle Y, J \rangle$ for all $Y \in T_X S$, proving $\nabla_S F = 2J$.
+
+For the second derivative along $X(t)$, internal couplings inside $I$ cancel pairwise, leaving
+\[
+\Hess_S F(Y, Y) = \Tr_{\fg}(P T_2) + 2\sum_{i \in I,\, j \in O} \frac{|\langle q_j, T_1 q_i \rangle|^2}{\alpha_i - \beta_j}.
+\]
+Here $\Tr_{\fg}(P T_2) = 2\langle Y, (L - F(X)I)Y \rangle$ is invariant under $Y \mapsto iY$. In the perturbation sum, $\langle q_j, T_1 q_i \rangle = \langle D_Y q_j, D q_i \rangle + \langle D q_j, D_Y q_i \rangle$; replacing $Y$ by $iY$ multiplies the first summand by $-i$ and the second by $+i$, so the parallelogram law cancels the cross terms:
+\[
+\Hess_S F(Y, Y) + \Hess_S F(iY, iY)
+= 4\langle Y, (L - F(X)I)Y \rangle + 4\sum_{i \in I,\, j \in O} \frac{|\langle D_Y q_j, D q_i \rangle|^2 + |\langle D q_j, D_Y q_i \rangle|^2}{\alpha_i - \beta_j}.
+\]
+By the antilinear spectral pairing, $\tilde{q}_i := \alpha_i^{-1/2}(D q_i)^*$ ($i \in I$) form an orthonormal eigenbasis of $\ran P$ with eigenvalues $\alpha_i$, and $\tilde{q}_j := \beta_j^{-1/2}(D q_j)^*$ ($j \in O$, $\beta_j > 0$) form an orthonormal eigenbasis of the positive omitted subspace with eigenvalues $\beta_j$. Using $\langle D_Y q_j, W \rangle = \Tr([q_j^*, Y^*]W) = \langle Y, [W, q_j^*] \rangle$ with $W = D q_i = \alpha_i^{1/2}\tilde{q}_i^*$ gives $|\langle D_Y q_j, D q_i \rangle|^2 = \alpha_i |\langle Y, [\tilde{q}_i^*, q_j^*] \rangle|^2$. Likewise, $|\langle D q_j, D_Y q_i \rangle|^2 = \beta_j |\langle Y, [q_i^*, \tilde{q}_j^*] \rangle|^2$ for all $j \in O$ (both sides vanishing when $\beta_j = 0$). Summing over $i \in I$ and $j \in O$ in the paired eigenbases yields
+\begin{equation}\label{eq:paired-hessian}
+\Hess_S F(Y, Y) + \Hess_S F(iY, iY) = 4\langle Y, \cL Y \rangle,
+\end{equation}
+where
+\[
+\cL := L - F(X)I + \sum_{i \in I,\, j \in O} \frac{\alpha_i + \beta_j}{\alpha_i - \beta_j}\bigl|[q_i^*, q_j^*]\bigr\rangle\bigl\langle [q_i^*, q_j^*]\bigr|.
+\]
+
+Contracting \eqref{eq:paired-hessian} over $Z_m = \Pi D P f_m$ and using $\sum_m |D P f_m\rangle\langle D P f_m| = D P D^* = B$ gives
+\[
+\sum_m \bigl(\Hess_S F(Z_m, Z_m) + \Hess_S F(iZ_m, iZ_m)\bigr) = 4\Tr_{\fg}(\Pi B \Pi \cL).
+\]
+For every $i \in I$ and $j \in O$,
+\[
+\langle [q_i^*, q_j^*], X \rangle = \Tr([q_j, q_i] X) = -\langle q_j^*, D q_i \rangle = -\alpha_i^{1/2}\langle \tilde{q}_i, q_j \rangle = 0.
+\]
+Hence $\cL X = (L - F(X)I)X = J$ and $\langle X, \cL X \rangle = \langle X, J \rangle = 0$. Expanding $\Pi = I - |X\rangle\langle X|$ gives
+\[
+\Tr_{\fg}(\Pi B \Pi \cL) = \Tr_{\fg}(B \cL) - 2\operatorname{Re}\langle J, B X \rangle = \Tr_{\fg}(B \cL) - dF(\Pi B X),
+\]
+so \eqref{eq:skew-diff-id} is equivalent to $\Tr_{\fg}(B \cL) = \cS + \|J\|_\F^2$.
+
+Writing $B = \sum_{a \in I} |D q_a\rangle\langle D q_a|$, we have $\Tr_{\fg}(B) = F(X)$, and Parseval's identity in the orthonormal basis $\{q_j^* : j \in I \cup O\}$ of $\fg$ (using $[q_i, D q_a] \in \fg$ and $\langle q_j^*, [q_i, D q_a] \rangle = -u_{aij}$) yields $\Tr_{\fg}(B L) = \sum_{a, i \in I}\sum_{j \in I \cup O} |u_{aij}|^2$. Together with $\langle [q_i^*, q_j^*], D q_a \rangle = -u_{aij}$, this gives
+\begin{equation}\label{eq:tr-BL}
+\Tr_{\fg}(B \cL)
+= \sum_{a, i, j \in I} |u_{aij}|^2 + 2\sum_{a, i \in I,\, j \in O} \frac{\alpha_i}{\alpha_i - \beta_j}|u_{aij}|^2 - F(X)^2.
+\end{equation}
+Since $u_{aij} = \Tr(X[q_a, [q_i, q_j]])$ and $u_{aij} = -u_{aji}$, the Jacobi identity gives
+\begin{equation}\label{eq:jacobi-u}
+u_{aij} - u_{iaj} + u_{jai} = u_{aij} + u_{ija} + u_{jai} = 0 \qquad (a, i, j \in I \cup O).
+\end{equation}
+Squaring $|u_{aij} - u_{iaj}| = |u_{jai}|$ and summing over $(a, i, j) \in I^3$ yields
+\begin{equation}\label{eq:I3-identity}
+2\operatorname{Re}\sum_{a, i, j \in I} u_{aij}\overline{u_{iaj}} = \sum_{a, i, j \in I} |u_{aij}|^2.
+\end{equation}
+Next set $B_i := D q_i$ and $A_i := q_i^*$ for $i \in I$. Evaluating the basis-independent tensor $\sum_{i \in I} D q_i \otimes q_i^*$ in the paired eigenbasis $\{\tilde{q}_i\}$ (which satisfies $D \tilde{q}_i = -\alpha_i^{1/2} A_i$ and $\tilde{q}_i^* = \alpha_i^{-1/2} B_i$) gives the swap antisymmetry $\sum_{i \in I} B_i \otimes A_i = -\sum_{i \in I} A_i \otimes B_i$. In particular, $LX = \sum_{i \in I} [B_i, A_i] = 2\sum_{i \in I} B_i A_i$. Since $u_{aij} = \langle q_j^*, [B_a, A_i^*] \rangle$, Parseval's identity over $j \in I \cup O$ gives
+\[
+\sum_{a, i \in I} \sum_{j \in I \cup O} u_{aij}\overline{u_{iaj}}
+= \sum_{a, i \in I} \Tr\bigl([A_a, B_i^*][B_a, A_i^*]\bigr).
+\]
+Expanding the product of commutators, the swap antisymmetry $\sum_a A_a \otimes B_a = -\sum_a B_a \otimes A_a$ and trace cyclicity yield
+\[
+\sum_{a, i \in I} \Tr\bigl(A_a B_i^* B_a A_i^* + B_i^* A_a A_i^* B_a\bigr)
+= \sum_{a, i \in I} \Tr\bigl(-B_a B_i^* A_a A_i^* + A_a A_i^* B_a B_i^*\bigr) = 0,
+\]
+while the remaining two terms sum to $\|\sum_{a \in I} B_a A_a\|_\F^2 + \|\sum_{a \in I} A_a B_a\|_\F^2 = \frac{1}{2}\|LX\|_\F^2$. Therefore
+\begin{equation}\label{eq:parseval-LX}
+2\operatorname{Re}\sum_{a, i \in I} \sum_{j \in I \cup O} u_{aij}\overline{u_{iaj}} = \|LX\|_\F^2 = \|J\|_\F^2 + F(X)^2.
+\end{equation}
+Subtracting \eqref{eq:parseval-LX} from \eqref{eq:tr-BL}, cancelling the $I^3$ sums by \eqref{eq:I3-identity}, symmetrizing in $(a, i)$, and writing $\alpha_i/(\alpha_i - \beta_j) = 1 + \beta_j/(\alpha_i - \beta_j)$ yields $\Tr_{\fg}(B \cL) - \|J\|_\F^2 = \cS$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:skew-commutator}]
+Set $G(X) := \Tr_{\fg}(T_X - \frac{1}{2} I)_+$ and $E(X) := \|[X^*, X]\|_\F^2$ on the compact sphere $S \subset \fg$. Among all global maximizers of $G$ on $S$, choose $X_0$ minimizing $E(X)$. If $G(X_0) = 0$, then \eqref{eq:skew-commutator} holds trivially; assume $G(X_0) > 0$. Let $r \ge 1$ be the number of eigenvalues of $T_{X_0}$ strictly greater than $1/2$, and choose an open neighborhood $U \subset S$ of $X_0$ on which the top $r$ eigenvalues of $T_X$ remain strictly above $1/2$ and strictly separated from the rest of the spectrum. Let $P(X)$ and $F(X) = \Tr_{\fg}(P(X)T_X)$ be as in Lemma~\ref{lem:skew-diff-id}. By \eqref{eq:hinge-var}, every $X \in U$ satisfies
+\[
+F(X) - \frac{r}{2} = \Tr_{\fg}\Bigl(P(X)\Bigl(T_X - \frac{1}{2}I\Bigr)\Bigr) \le G(X) \le G(X_0) = F(X_0) - \frac{r}{2},
+\]
+so $X_0$ maximizes $F$ on $U$, and $M := \{X \in U : F(X) = F(X_0)\}$ is contained in the global maximum set of $G$ on $S$.
+
+At $X_0$, maximality of $F$ gives $dF = 0$ and $\Hess_S F(Z, Z) \le 0$ for all $Z \in T_{X_0} S$. Hence the left-hand side of \eqref{eq:skew-diff-id} is nonpositive at $X_0$, forcing $\cS = 0$ and $J = 0$. From $\cS = 0$ and \eqref{eq:jacobi-u}, we obtain $u_{jai} = u_{iaj} - u_{aij} = 0$ for all $a, i \in I$ and $j \in O$. Writing $C_0 := D_{X_0}^* X_0 = [X_0^*, X_0]$, for every omitted eigenvector $q_j$ ($j \in O$) the stationarity relation $F(X_0) X_0 = L X_0 = \sum_{i \in I}[D_{X_0} q_i, q_i^*]$ and $D_{X_0} q_i = \alpha_i^{1/2}\tilde{q}_i^*$ give
+\[
+F(X_0)\langle q_j, C_0 \rangle = \langle D_{X_0} q_j, F(X_0) X_0 \rangle = \sum_{i \in I} \alpha_i^{1/2} \overline{\Tr\bigl((D_{X_0} q_j)[q_i, \tilde{q}_i]\bigr)} = 0,
+\]
+since each $\tilde{q}_i \in \ran P(X_0) = \operatorname{span}\{q_a : a \in I\}$ and every $u_{jia} = 0$ (including omitted eigenvalues $\beta_j = 1/2$). Because $F(X_0) > 0$, we conclude that $C_0 \in \ran P(X_0)$.
+
+Rewriting $\Hess_S F(V, V) = V^2 F - dF(\nabla_V V)$ turns \eqref{eq:skew-diff-id} into the degenerate elliptic inequality
+\[
+\sum_{m} \bigl(Z_m^2 F + (i Z_m)^2 F\bigr) + Y F = 4\bigl(\cS + \|J\|_\F^2\bigr) \ge 0 \qquad \text{on } U,
+\]
+where $Y = 4\Pi B X - \sum_m (\nabla_{Z_m} Z_m + \nabla_{i Z_m}(i Z_m))$ is a smooth tangent vector field on $U$. By Bony's maximum propagation theorem \cite[Theorem~2.1 and Corollary~2.1]{Bon69} (see also \cite[Appendix~A]{Tan26}), every integral curve in $U$ starting in $M$ of any smooth real linear combination of $\{Z_m, i Z_m\}$ remains in $M$. Expanding $-C(X) = -[X^*, X]$ in $\{f_m\}$ shows that
+\[
+V(X) := -\Pi(X) D_X P(X) C(X)
+\]
+is such a smooth real linear combination on $U$. Let $\gamma(t)$ be the integral curve of $V$ with $\gamma(0) = X_0$. Then $\gamma(t) \in M$ for small $|t|$, so $E(\gamma(t)) \ge E(X_0)$. At $t = 0$, since $P(X_0) C_0 = C_0$ and $\langle X_0, D_{X_0} C_0 \rangle = \|C_0\|_\F^2 = E(X_0)$, we have $V(X_0) = -D_{X_0} C_0 + E(X_0) X_0$. Using Hermiticity of $C_0$,
+\begin{align*}
+\left.\frac{d}{dt} E(\gamma(t))\right|_{t=0}
+&= 2\operatorname{Re}\bigl\langle C_0, [V(X_0)^*, X_0] + [X_0^*, V(X_0)] \bigr\rangle \\
+&= 4\operatorname{Re}\bigl\langle D_{X_0} C_0, V(X_0) \bigr\rangle
+= -4\|D_{X_0} C_0 - E(X_0) X_0\|_\F^2.
+\end{align*}
+Minimality of $E$ along $\gamma$ forces $[X_0, C_0] = E(X_0) X_0$. If $C_0 \ne 0$, applying $D_{X_0}^*$ gives $T_{X_0} C_0 = E(X_0) C_0$; since $C_0 \in \ran P(X_0)$ is nonzero, we obtain $E(X_0) > 1/2$. We now evaluate $G(X_0)$ in the two remaining cases.
+
+\medskip
+\noindent\emph{Case 1: normal endpoint ($C_0 = 0$).}
+Write $X = X_0 = A + i B$ with $A, B \in \so(N, \bR)$. Since $[X^*, X] = 2i[B, A] = 0$, the real skew-symmetric matrices $A$ and $B$ commute and are simultaneously block-diagonalizable over $O(N)$ into $m = \lfloor N/2 \rfloor$ blocks $z_p \bigl(\begin{smallmatrix} 0 & 1 \\ -1 & 0 \end{smallmatrix}\bigr)$ ($p = 1, \dots, m$, $z_p \in \bC$), plus a $1 \times 1$ zero block when $N$ is odd. Here $2\sum_{p=1}^m |z_p|^2 = 1$, and the eigenvalues of $X$ on $\bC^N$ are $\{i z_p, -i z_p\}_{p=1}^m$ (plus $0$ when $N$ is odd). Under the isometric identification $\Lambda^2 \bC^N \xrightarrow{\sim} \so(N, \bC)$ sending $u \wedge v \mapsto 2^{-1/2}(u v^\T - v u^\T)$, the derivation $D_X$ acts by $u \wedge v \mapsto (Xu)\wedge v + u \wedge (Xv)$ because $X^\T = -X$. The eigenvalues of $T_X$ on $\fg$ are therefore $|\mu_r + \mu_s|^2$ over unordered pairs of eigenvalues of $X$: $0$ with multiplicity $m$; $|z_p + z_q|^2$ and $|z_p - z_q|^2$, each with multiplicity $2$, for $1 \le p < q \le m$; and, if $N$ is odd, $|z_p|^2$ with multiplicity $2$ for each $p$.
+
+Because $|z_p|^2 \le 1/2$, the odd-$N$ eigenvalues contribute zero to $G(X)$. Setting $w_p := \sqrt{2}\,z_p$ gives $\sum_{p=1}^m |w_p|^2 = 1$ and
+\[
+G(X) = \sum_{1 \le p < q \le m} \Bigl(\bigl(|w_p + w_q|^2 - 1\bigr)_+ + \bigl(|w_p - w_q|^2 - 1\bigr)_+\Bigr).
+\]
+By the parallelogram law, $|w_p + w_q|^2 + |w_p - w_q|^2 = 2(|w_p|^2 + |w_q|^2) \le 2$, so at most one sign strictly exceeds $1$ for each pair. Let $\cE$ be the set of $k$ pairs $e = \{p, q\}$ ($p < q$) having a unique sign $\sigma_e \in \{+1, -1\}$ with $|w_p + \sigma_e w_q|^2 > 1$, and put $v_e = e_p + \sigma_e e_q \in \bR^m$. Then
+\[
+\sum_{e \in \cE} |w_p + \sigma_e w_q|^2 = \sum_{e \in \cE} |\langle v_e, w \rangle|^2 \le \Bigl\|\sum_{e \in \cE} v_e v_e^\T\Bigr\| = \|G_{\cE}\|,
+\]
+where $(G_{\cE})_{e, f} = \langle v_e, v_f \rangle$ is the $k \times k$ Gram matrix of $\{v_e : e \in \cE\}$. Every diagonal entry of $G_{\cE}$ is $2$ and every off-diagonal entry has modulus at most $1$, so Gershgorin's bound gives $\|G_{\cE}\| \le k + 1$, and hence $G(X) \le (k + 1) - k = 1$.
+
+\medskip
+\noindent\emph{Case 2: nonnormal endpoint ($C_0 \ne 0$, $[X_0, C_0] = E_0 X_0$, $E_0 = \|C_0\|_\F^2 > 1/2$).}
+Write $X = X_0$, $C = C_0$, and $E = E_0$. Diagonalize the Hermitian matrix $C$ in an orthonormal basis of $\bC^N$ with eigenvalues $\lambda_1, \dots, \lambda_N$. Then $[X, C] = E X$ reads $(\lambda_t - \lambda_r) X_{rt} = E X_{rt}$, so every nonzero entry $X_{rt}$ satisfies $\lambda_t - \lambda_r = E$. Let $s = \operatorname{rank}(X)$, which is a positive even integer since $X^\T = -X$. A nonzero term in the determinant of an invertible $s \times s$ submatrix of $X$ gives $s$ distinct row indices $r_k$ and $s$ distinct column indices $c_k$ with $\lambda_{c_k} - \lambda_{r_k} = E$. Summing over $k = 1, \dots, s$ expresses $sE = \sum_{r=1}^N \alpha_r \lambda_r$ with $\alpha_r \in \{-1, 0, 1\}$ and $\sum_{r=1}^N \alpha_r^2 \le 2s$. By Cauchy--Schwarz, $(sE)^2 \le 2s \|C\|_\F^2 = 2s E$, so $sE \le 2$. Since $E > 1/2$, we obtain $s < 4$, hence $s = 2$.
+
+Choosing an orthonormal basis $\{u, v\}$ of $W := \ran X$ and absorbing a phase into $u$, we write $X = 2^{-1/2}(u v^\T - v u^\T)$. Then $X X^* = \frac{1}{2} P_W$ and $X^* X = \frac{1}{2} P_{\bar{W}}$ with $\bar{W} = \operatorname{span}\{\bar{u}, \bar{v}\}$, so $C = \frac{1}{2}(P_{\bar{W}} - P_W)$. From $C X = X(C - E I)$, the range $W$ is $C$-invariant, so $P_W$ commutes with $C$ and hence with $P_{\bar{W}}$. Consequently,
+\[
+E = \|C\|_\F^2 = \frac{1}{4}\Tr\bigl((P_{\bar{W}} - P_W)^2\bigr) = 1 - \frac{1}{2}\dim(W \cap \bar{W}).
+\]
+Since $E > 1/2$, we must have $W \perp \bar{W}$.
+
+Decompose $\bC^N = \bar{W} \oplus W \oplus U$ orthogonally, with $\dim U = N - 4$. The operator $X$ maps the orthonormal basis $\{\bar{v}, \bar{u}\}$ of $\bar{W}$ to $2^{-1/2}\{u, -v\}$ in $W$ and kills $W \oplus U$. Under $\fg \cong \Lambda^2 \bC^N$, the action of $D_X$ decomposes orthogonally across the six subspaces of $\Lambda^2(\bar{W} \oplus W \oplus U)$:
+\begin{itemize}[leftmargin=2em]
+\item on $\Lambda^2 \bar{W}$ (dimension $1$), $D_X(\bar{u} \wedge \bar{v}) = 2^{-1/2}(\bar{u}\wedge u - v\wedge \bar{v}) \in \bar{W}\wedge W$, of squared norm $1$;
+\item on $\bar{W}\wedge W$ (dimension $4$), $D_X$ sends $\bar{u}\wedge u$ and $\bar{v}\wedge v$ to $2^{-1/2} u\wedge v \in \Lambda^2 W$ and kills $\bar{u}\wedge v$ and $\bar{v}\wedge u$, giving one squared singular value $1$ and three zeros;
+\item on $\bar{W}\wedge U$ (dimension $2(N - 4)$), $D_X$ maps $\bar{u}\wedge e_k \mapsto -2^{-1/2} v\wedge e_k$ and $\bar{v}\wedge e_k \mapsto 2^{-1/2} u\wedge e_k$ into $W\wedge U$, giving $2(N - 4)$ squared singular values $1/2$;
+\item on $W\wedge U$, $\Lambda^2 W$, and $\Lambda^2 U$, $D_X$ vanishes.
+\end{itemize}
+Because the ranges on the first three subspaces lie in the mutually orthogonal spaces $\bar{W}\wedge W$, $\Lambda^2 W$, and $W\wedge U$, the nonzero spectrum of $T_X$ consists of $1$ (multiplicity $2$) and $1/2$ (multiplicity $2(N - 4)$). Thus $G(X) = 2(1 - 1/2) = 1$.
+\end{proof}

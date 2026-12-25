@@ -9,11 +9,11 @@ authors:
     affiliation: "Wuhan University"
 repository-code: "https://github.com/jingwuren/math-research-notes"
 url: "https://github.com/jingwuren/math-research-notes"
-commit: "c79631cd1003f8215a3da80aee2ed61a4bdcaa42"
-date-released: "2026-12-23"
+date-released: "2026-12-25"
 abstract: >-
   A collection of dated manuscripts, proof notes, and verification scripts on
-  entropy inequalities, geometric diffusion, and quantum information.
+  entropy inequalities, geometric diffusion, and quantum information, including
+  spectral majorization for quantum channels.
   Manuscripts and documentation use CC BY 4.0. Verification code uses MIT.
 keywords:
   - mathematics
@@ -21,3 +21,4 @@ keywords:
   - entropy inequalities
   - modified logarithmic Sobolev inequalities
   - quantum information
+  - spectral majorization

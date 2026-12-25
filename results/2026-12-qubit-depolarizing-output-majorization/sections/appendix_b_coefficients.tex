@@ -1,0 +1,79 @@
+\section{Auxiliary coefficient estimates}\label{app:coefficients}
+
+This appendix supplies the scalar coefficient inequalities of Lemma~\ref{lem:vandermonde}(ii). Recall that $r = 1/3$, $j \ge 2$, and
+\[
+t = r^j, \qquad c = \frac{(4/9)^j}{1 - r^j}, \qquad L = 1 - t - c, \qquad
+g_{h, a} = 4^h t + (-2)^a c - \1_{h = j,\, a = 0}\, r^{-j} c,
+\]
+with $C_h = \sum_{a = 0}^h \binom{h}{a} (g_{h, a})_+$, $U_u = \binom{j}{u}\sum_{h = 1}^u \binom{u}{h} C_h$, $b_0 = L$, $b_l = \binom{j}{l}(r^l - r^{j - l})$ ($1 \le l < j/2$), and $V_u = r^{-u}\sum_{l = 0}^{\min(u - 1,\, j - u)} b_l$ for $1 \le u \le j$.
+
+\begin{proof}[Proof of Lemma~\ref{lem:vandermonde}\textup{(ii)}]
+For every $1 \le h \le j$, keeping every even-$a$ term in $g_{h, a}$ and bounding each odd-$a$ positive part by $4^h t$ gives
+\[
+C_h \le 8^h t + \frac{c}{2}\bigl(3^h + (-1)^h\bigr) - \1_{h = j}(4^j t + c),
+\]
+where the final subtraction accounts for the exact cancellation $g_{j, 0} = 0$. Summing $\binom{u}{h} C_h$ over $1 \le h \le u$ (and dropping the negative $h = 0$ correction $-(t + c)$) yields, for every $1 \le u \le j - 1$,
+\begin{equation}\label{eq:ruUu-bound}
+r^u U_u \le \binom{j}{u}\Bigl(r^{j - u} + \frac{c}{2}\Bigl(\frac{4}{3}\Bigr)^u\Bigr)
+= \binom{j}{u} r^{j - u}(1 + \gamma), \qquad
+\gamma := \frac{(4/3)^j (4/9)^u}{2(1 - r^j)}.
+\end{equation}
+We verify $U_u \le V_u$ ($1 \le u \le j - 1$) and $U_{j - 1} + U_j \le V_{j - 1} + V_j$ by cases on $u$.
+
+\medskip
+\noindent\emph{Case 1: $u = 1$ ($j \ge 2$).}
+Since $c/t = (4/3)^j/(1 - 3^{-j}) \ge 2$ for all $j \ge 2$, we have $g_{1, 1} = 4t - 2c \le 0$. Thus $C_1 = 4t + c$ and $r U_1 = j(4t + c)/3$. Because the successive ratios satisfy $(j + 1)t_{j + 1}/(j t_j) \le 1/2$ and $(j + 1)c_{j + 1}/(j c_j) \le (3/2)(4/9) = 2/3$, the quantity $j C_1 = j(4t + c)$ decreases strictly with $j \ge 2$, attaining $4/3$ at $j = 2$. Hence $r U_1 \le 4/9 < 2/3 \le L = r V_1$.
+
+\medskip
+\noindent\emph{Case 2: $2 \le u \le j/2$ ($j \ge 4$).}
+Put $d := j - 2u \ge 0$. Since $\min(u - 1, j - u) = u - 1$, we have $r^u V_u \ge b_{u - 1} = \binom{j}{u - 1} r^{u - 1}(1 - r^{d + 2})$. Dividing \eqref{eq:ruUu-bound} by $\binom{j}{u - 1} r^{u - 1}$, using $(j - u + 1)/u = 1 + (d + 1)/u \le (d + 3)/2$, and noting that
+\[
+3^{-d}\gamma = \frac{(64/81)^u}{2(1 - r^j)}\Bigl(\frac{4}{9}\Bigr)^d \le \frac{(64/81)^2}{2(1 - 3^{-4})}\Bigl(\frac{4}{9}\Bigr)^d = \frac{128}{405}\Bigl(\frac{4}{9}\Bigr)^d,
+\]
+we obtain
+\[
+\frac{r^u U_u}{\binom{j}{u - 1} r^{u - 1}}
+\le \frac{d + 3}{6}\Bigl(3^{-d} + \frac{128}{405}\Bigl(\frac{4}{9}\Bigr)^d\Bigr).
+\]
+Both $(d + 3)3^{-d}$ and $(d + 3)(4/9)^d$ decrease for $d \ge 0$ (since $(4/3)(4/9) < 1$), so evaluating at $d = 0$ bounds the right-hand side by $(1 + 128/405)/2 = 533/810 < 8/9 = 1 - r^2 \le 1 - r^{d + 2}$. Thus $U_u < V_u$.
+
+\medskip
+\noindent\emph{Case 3: $j/2 < u \le j - 2$ ($j \ge 5$).}
+Put $h := j - u \ge 2$ and $d := j - 2h = 2u - j \ge 1$. Because $\min(u - 1, j - u) = h$ and $h < j/2$, both $b_h$ and $b_{h - 1}$ appear in $r^u V_u$, so $r^u V_u \ge b_h + b_{h - 1}$. Subtracting $b_h = \binom{j}{h} r^h(1 - r^d)$ from \eqref{eq:ruUu-bound} yields
+\[
+\frac{r^u U_u - b_h}{\binom{j}{h} r^h} \le 3^{-d} + \gamma
+= 3^{-d} + \frac{(64/81)^h}{2(1 - r^j)}\Bigl(\frac{16}{27}\Bigr)^d
+\le 3^{-d} + \frac{8}{25}\Bigl(\frac{16}{27}\Bigr)^d,
+\]
+since $(64/81)^h / [2(1 - r^j)] \le (64/81)^2 / [2(1 - 3^{-5})] = 1024/3267 < 8/25$. On the other hand, since $h \ge 2$ and $d \ge 1$,
+\[
+\frac{b_{h - 1}}{\binom{j}{h} r^h} = \frac{3h}{h + d + 1}(1 - r^{d + 2}) \ge \frac{6}{d + 3}(1 - r^3) = \frac{52}{9(d + 3)}.
+\]
+Because $(d + 3)\bigl(3^{-d} + (8/25)(16/27)^d\bigr)$ decreases for $d \ge 1$ (as $(5/4)(16/27) < 1$), its value at $d = 1$ is $4(1/3 + 128/675) = 1412/675 < 52/9$. Hence $r^u U_u - b_h < b_{h - 1}$, proving $U_u < V_u$.
+
+\medskip
+\noindent\emph{Case 4: $u = j - 1$ and $u = j$.}
+For $j = 2$ and $j = 3$, direct evaluation gives
+\[
+(U_1, U_2) = \Bigl(\frac{4}{3}, \frac{20}{3}\Bigr), \quad (V_1, V_2) = (2, 6) \qquad (j = 2),
+\]
+and
+\[
+(U_2, U_3) = \Bigl(\frac{344}{39}, \frac{956}{39}\Bigr), \quad (V_2, V_3) = \Bigl(\frac{540}{39}, \frac{918}{39}\Bigr) \qquad (j = 3),
+\]
+both satisfying $U_{j - 1} \le V_{j - 1}$ and $U_{j - 1} + U_j \le V_{j - 1} + V_j$. For $j \ge 4$, subtracting $4^j t + c$ from $C_j$ and using $r^j 9^j t = 1$, $r^j 4^j t = (4/9)^j$, and $c - (4/9)^j = ct$ yields
+\[
+r^j(U_j - V_j) \le \bigl(1 - (4/9)^j - t^2 + \tfrac{c}{2}(4/3)^j - 2ct\bigr) - (1 - t - c)
+= t - t^2 - ct + \frac{c}{2}\Bigl(\frac{4}{3}\Bigr)^j
+< t + \frac{c}{2}\Bigl(\frac{4}{3}\Bigr)^j.
+\]
+At $u = j - 1$, $r^{j - 1} V_{j - 1} = b_0 + b_1 = L + j(r - r^{j - 1})$, while \eqref{eq:ruUu-bound} gives $r^{j - 1} U_{j - 1} \le j r + \frac{jc}{2}(4/3)^{j - 1}$. Subtracting gives
+\[
+r^{j - 1}(V_{j - 1} - U_{j - 1}) \ge L - j r^{j - 1} - \frac{j c}{2}\Bigl(\frac{4}{3}\Bigr)^{j - 1}.
+\]
+Because $r^{j - 1}(U_j - V_j) = 3 r^j(U_j - V_j) < 3t + 2c(4/3)^{j - 1}$, both $U_{j - 1} \le V_{j - 1}$ and $U_{j - 1} + U_j \le V_{j - 1} + V_j$ follow from
+\[
+j r^{j - 1} + 3t + \frac{c}{2}\Bigl(\frac{4}{3}\Bigr)^{j - 1}(j + 4) \le L.
+\]
+At $j = 4$, the left-hand side equals $6121/10935 < 14/25$ while $L = 128/135 > 9/10$. Each term on the left decreases strictly with $j \ge 4$ (since $((j + 5)/(j + 4))(16/27) \le (9/8)(16/27) < 1$), whereas $L$ increases with $j$, completing the proof.
+\end{proof}
