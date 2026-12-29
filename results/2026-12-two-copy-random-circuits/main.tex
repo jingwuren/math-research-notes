@@ -1,0 +1,2196 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,hmargin=24mm,vmargin=23mm,headsep=5mm]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,booktabs,array}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,patterns}
+
+\definecolor{navy}{RGB}{25,66,109}
+\definecolor{teal}{RGB}{1,115,110}
+\definecolor{crimson}{RGB}{165,36,44}
+\definecolor{amber}{RGB}{184,115,18}
+
+\usepackage[colorlinks,bookmarksdepth=2,linkcolor=navy,citecolor=navy,urlcolor=navy,
+  pdftitle={Sharp Entropy Contraction and Cutoff Profiles for Two-Copy Random Quantum Circuits}]{hyperref}
+
+% Theorem-like environments (Zhao/Gao--Zhao font roles)
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\numberwithin{equation}{section}
+
+% Standard operators and macros
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Fix}{Fix}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\sgn}{sgn}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Ex}{\mathbb{E}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\proj}[1]{\lvert #1\rangle\langle #1\rvert}
+\newcommand{\cp}{\mathrm{cp}}
+\newcommand{\rel}{\mathrm{rel}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Dprof}{\mathcal{D}}
+\newcommand{\Iprod}{\mathcal{I}}
+
+\allowdisplaybreaks[1]
+
+\title[Sharp two-copy entropy contraction and cutoff]{Sharp Entropy Contraction and Cutoff Profiles for Two-Copy Random Quantum Circuits}
+\date{}
+
+\begin{document}
+
+\begin{abstract}
+For two copies of a nearest-neighbor Haar circuit, one alternating
+sweep retains at most $a^2$ of the relative entropy to equilibrium,
+where $a=2q/(q^2+1)$ and $q$ is the local dimension. The factor is
+optimal uniformly over paths and even cycles, with arbitrary quantum
+memory. For qubits it is $16/25$. The proof reduces a conditional
+entropy comparison to finite rational matrix inequalities.
+With unit-rate edge clocks the complete modified logarithmic Sobolev
+constant tends to $1-a$ on cycles. On paths its infimum $A_q$ and
+long-chain limit $B_q$ both equal $1-a$ for $2\le q\le4$.
+For $q\ge5$ only the two-site path attains $A_q$, and $A_q<B_q$.
+As $q\to\infty$, the two-site correction $A_q-1/2\sim1/(16\log q)$
+doubles uniformly on longer paths, so $(B_q-1/2)/(A_q-1/2)\to2$.
+An entangled endpoint gives the matching upper bound.
+At fixed accuracy the half diamond distance and each fixed finite
+R\'enyi order require $\log n/(4\log(1/a))+O(1)$ sweeps.
+Two-sided relative error takes twice as many to leading order.
+For the all-positive sign input, a log-normal likelihood ratio
+under equilibrium determines the path profile in the cutoff window.
+On cycles the two indistinguishable spin orientations give the even
+part of the same likelihood ratio.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and main results}\label{sec:intro}
+
+A two-site Haar twirl on two copies preserves the product
+$F_iF_{i+1}$ of the local swaps. For sites of dimension $q\ge2$,
+it redraws their two signs with odds $(q+1)^2:(q-1)^2$ for
+$(+,+)$ versus $(-,-)$ if the product is positive. If the product is
+negative, $(+,-)$ and $(-,+)$ are equally likely. Writing $s_i$ for
+the product of the first $i$ signs on a path, we obtain
+\begin{equation}\label{eq:intro-a}
+ \Ex[s_i^{\rm new}\mid s_{i-1},s_{i+1}]
+       =\tfrac a2(s_{i-1}+s_{i+1}),\qquad
+ a=\frac{2q}{q^2+1},\quad r=\frac1q .
+\end{equation}
+This linear rule suggests that a slowly varying perturbation should
+retain a factor $a$ in amplitude and $a^2$ in relative entropy after
+each change of matching. Does the same bound hold far from equilibrium
+for noncommuting conditional memory states? A second issue arises on a
+cycle. Writing each sign as the product of two adjacent spins
+leaves their common orientation undetermined. Only even functions of
+the spins are observable, which rules out this linear perturbation.
+
+We study independent Haar gates on an $n$-site path $P_n$ or cycle
+$C_n$. Write $E_e$ for the average of
+conjugation by $U^{\otimes2}$ with $U$ Haar on the two sites of $e$,
+and $E_G$ for the corresponding Haar average on all sites of $G$.
+We use natural logarithms and states of trace one.
+
+Spectral estimates for local circuits
+\cite{HL09,BHH16,Deneris25,BAC25,DF26} and collision statistics
+\cite{DHB20} identify slow modes. Logarithmic-depth design bounds
+are available for circuits assembled from local designs
+\cite{SHH24,LL24,Cui25} and for specific local architectures
+\cite{La25,Cho26}. In particular, Thabet et al.\
+\cite[Theorem~1]{Thabet26} prove a logarithmic-depth upper bound
+in relative error for two-copy brickwork circuits on an open chain.
+Their upper bound is $O_q(na^L)$ after $L$ layers when $na^L\le1$.
+We determine the optimal uniform entropy contraction, the change in
+continuous-time behavior at $q=5$, and the leading times and
+likelihood ratios for different errors. The entropy estimates use
+complete functional inequalities
+\cite{BGJ22,GR22,GJLL25,GG26,GZ26} and their connection to mixing
+\cite{KT13}.
+
+\subsection{Alternating layers}
+
+On a path $P_n$ ($n \ge 2$) of either parity or an even cycle $C_n$ ($n \ge 4$), partition the edges into two matchings $M_1, M_2$, form the parallel layers $L_j = \prod_{e \in M_j} E_e$, and define one alternating sweep $T_n = L_2 L_1$. The channel $T_n$ is completely positive, trace preserving, and unital, with fixed-point conditional expectation $E_n = E_G$. Its complete relative-entropy contraction coefficient is
+\[
+ \eta_c(T_n) = \sup_{R,\,\rho} \frac{D\big((T_n \otimes \id_R)\rho \,\big\|\, (E_n \otimes \id_R)\rho\big)}{D\big(\rho \,\big\|\, (E_n \otimes \id_R)\rho\big)},
+\]
+over all finite-dimensional memory spaces $\mathcal{H}_R$ and states $\rho$ with positive denominator.
+
+\begin{theorem}[Alternating layers]\label{thm:main-discrete}
+Let $q \ge 2$ and $a = 2q/(q^2+1)$. Let $T_n = L_2 L_1$ be an alternating two-copy Haar sweep on a path $P_n$ ($n \ge 2$, either parity and either first matching) or an even cycle $C_n$ ($n \ge 4$). For every finite-dimensional memory space $\mathcal{H}_R$ and every state $\rho$ on $(\C^q \otimes \C^q)^{\otimes n} \otimes \mathcal{H}_R$,
+\begin{equation}\label{eq:main-discrete}
+ D\big((T_n \otimes \id_R)\rho \,\big\|\, (E_n \otimes \id_R)\rho\big)
+ \ \le\ a^2\, D\big(\rho \,\big\|\, (E_n \otimes \id_R)\rho\big).
+\end{equation}
+Thus $\eta_c(T_n) \le a^2$, with uniform one-round deficit $1 - \eta_c(T_n) \ge (q^2-1)^2/(q^2+1)^2$ ($9/25$ for qubits). More generally, any $\ell \ge 1$ successive alternating layers $W_\ell$ satisfy $\eta_c(W_\ell) \le a^{2(\ell-1)}$, and for each fixed $\ell \ge 1$, $\lim_{n \to \infty} \eta_c(W_\ell) = a^{2(\ell-1)}$ along even lengths on both paths and cycles.
+\end{theorem}
+
+The first layer costs no factor in the uniform bound because an input can
+already be fixed by that layer. On even paths with a perfect first matching the lower bound
+$a^2\cos^2(\pi/n)$ follows by linearization. On cycles we obtain the
+same limiting entropy ratio by mixing two opposite magnetizations.
+
+\subsection{Continuous time}
+
+Suppose instead that independent Poisson clocks ring at rate $w>0$ on
+each edge. A site $v$ remains untouched up to time $t$ with
+probability $e^{-w t\deg(v)}$. This distinction between endpoints and interior
+sites affects entropy decay even in the infimum over all lengths.
+
+For $\mathcal L_G=w\sum_e(\id-E_e)$, the complete modified logarithmic
+Sobolev constant $\alpha_c(\mathcal L_G)$ is the largest constant
+satisfying, for every finite memory $R$ and faithful state $\rho$,
+\begin{equation}\label{eq:intro-cmlsi}
+ 2\alpha_c\, D\big(\rho \,\big\|\, (E_G \otimes \id_R)\rho\big)
+ \ \le\ \Iprod_{\mathcal{L}_G}(\rho)
+ \coloneqq -\left.\frac{d}{dt}\right|_{t=0} D\big((e^{-t\mathcal{L}_G} \otimes \id_R)\rho \,\big\|\, (E_G \otimes \id_R)\rho\big),
+\end{equation}
+equivalently $D((e^{-t\mathcal{L}_G}\otimes\id_R)\rho \| (E_G\otimes\id_R)\rho) \le e^{-2\alpha_c t} D(\rho \| (E_G\otimes\id_R)\rho)$ for all $t \ge 0$. Linearization gives $\alpha_c(\mathcal{L}_G) \le \lambda(\mathcal{L}_G)$, the spectral gap of $\mathcal{L}_G$.
+
+The single-edge answer is a binary quantity. Write
+$d(x\Vert y)$ for the relative entropy of the Bernoulli laws with
+parameters $x,y$, and set
+\begin{equation}\label{eq:binary-b}
+ b(K)=\inf_{\substack{0<x<1\\ x\ne1/K}}
+ \frac{d(1/K\Vert x)}{d(x\Vert1/K)},\qquad
+ K_j=\frac{q^{2j}(q^{2j}+1)}2 .
+\end{equation}
+
+\begin{theorem}[Unit edge rates]\label{thm:main-continuous}
+Let $q\ge2$ and $w=1$.
+
+\smallskip\noindent
+\textup{(i) Path infimum and long-chain limit.}
+Put $A_q=\inf_{n\ge2}\alpha_c(\mathcal L_{P_n})$.
+The limit $B_q=\lim_{n\to\infty}\alpha_c(\mathcal L_{P_n})$ exists, and
+\begin{equation}\label{eq:intro-Aq-phase}
+ A_q=
+ \begin{cases}
+  B_q=1-a, &2\le q\le4,\\
+  \alpha_c(\mathcal L_{P_2})=(1+b(K_2))/2, &q\ge5 .
+ \end{cases}
+\end{equation}
+At $q=5$ the two-site path becomes the unique minimizer, with a strict gap
+\begin{equation}\label{eq:path-separation}
+ A_q<\inf_{n\ge3}\alpha_c(\mathcal L_{P_n})\le B_q\le1-a
+ \qquad(q\ge5).
+\end{equation}
+For $q\ge6$ we also have $B_q<1-a$.
+
+\smallskip\noindent
+\textup{(ii) Cycles and the swap algebra.}
+On cycles, $\alpha_c(\mathcal L_{C_n})\ge1-a$ for $n\ge3$
+and $\lim_{n\to\infty}\alpha_c(\mathcal L_{C_n})=1-a$.
+The same $1-a$ is the sharp uniform path constant for inputs in
+the algebra generated by $F_1,\ldots,F_n$ with arbitrary finite
+quantum memory.
+
+\smallskip\noindent
+\textup{(iii) Large local dimension.}
+As $q\to\infty$,
+\begin{equation}\label{eq:long-large-q}
+ A_q=\frac12+\frac{1+o(1)}{16\log q},\qquad
+ \alpha_c(\mathcal L_{P_n})=\frac12+\frac{1+o(1)}{8\log q}
+ \quad\text{uniformly for } n\ge3 .
+\end{equation}
+Thus the first correction to $1/2$ doubles in the long-chain limit,
+\begin{equation}\label{eq:ratio-large-q}
+ \lim_{q\to\infty}\frac{B_q-1/2}{A_q-1/2}=2 .
+\end{equation}
+\end{theorem}
+
+All constants scale linearly with the common rate $w$.
+Gao and Zhao's binary comparison~\cite[Theorem~1.2]{GZ26}
+gives the two-site value with $K_2\sim q^8/2$.
+On every longer path, entangling an endpoint with a reference
+leads to a binary comparison with $q^4$ in place of $K_2$.
+This accounts for the factor two in~\eqref{eq:ratio-large-q}.
+Section~\ref{subsec:path-limit} proves existence of $B_q$ by
+enlarging an interval with low entropy production.
+
+\subsection{Design times}
+
+For the repeated sweep $T=T_n$ and $E=E_n$, suppress the identity on
+$R$ and put
+\[
+ d_\diamond(t)=\tfrac12\|T^t-E\|_\diamond,\qquad
+ \Dprof_p(t)=\sup_{R,\rho}D_p(T^t\rho\Vert E\rho).
+\]
+Here $D_1=D$ and $D_p$ is the sandwiched R\'enyi divergence for $p>1$.
+Write $\varepsilon_{\rel}(t)$ for the least $u$ such that
+$(1-u)E\le_{\cp}T^t\le_{\cp}(1+u)E$ in completely positive order.
+The first times at which these errors are at most $\epsilon$ are
+$t_\diamond(\epsilon)$, $t_p(\epsilon)$ and $t_{\rel}(\epsilon)$,
+respectively.
+
+\begin{theorem}[Design times]\label{thm:main-cutoff}
+Repeat either alternating sweep on $P_n$ ($n\ge3$, $e=1$) or $C_n$
+($n\ge4$ even, $e=2$) in dimension $q\ge2$. Write
+$\Lambda_n=\log(1/(a\cos(\pi/n)))$ and $h=\log(1/\epsilon)$.
+Fix $0<\epsilon_0<1$. The following estimates hold uniformly for
+$0<\epsilon\le\epsilon_0$.
+\begin{enumerate}
+\item For every fixed $1 \le p < \infty$,
+\begin{equation}\label{eq:intro-fixed-cutoff}
+ t_\diamond(\epsilon) = \frac{\log n + 2h/e}{4\Lambda_n} + O(1), \qquad
+ t_p(\epsilon) = \frac{\log n + h/e}{4\Lambda_n} + O(1), \qquad
+ t_{\rel}(\epsilon) = \frac{\log n + h/e}{2\Lambda_n} + O(1),
+\end{equation}
+with remainders depending only on $q, p, \epsilon_0$. The formula for $t_{\rel}(\epsilon)$ holds also for the upper CP inequality alone.
+\item Uniformly over all $1 \le p \le \infty$ and $0 < \epsilon \le \epsilon_0$,
+\begin{equation}\label{eq:intro-vary-cutoff}
+ t_p(\epsilon) = \frac{\log\big(n / Q_n(p,\epsilon)\big)}{4\Lambda_n} + O_{q,\epsilon_0}(1),
+\end{equation}
+where
+\begin{equation}\label{eq:intro-varyQ}
+ Q_n(p,\epsilon) =
+ \begin{cases}
+  \max\{\epsilon/p,\; \epsilon^2/n\} & \text{on a path } (e=1),\\[2pt]
+  \max\{\epsilon/n,\; \min(\sqrt{\epsilon/p},\, 1/p)\} & \text{on a cycle } (e=2).
+ \end{cases}
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+At fixed accuracy, two-sided relative error takes twice as many sweeps
+to leading order as half diamond distance or any fixed finite order.
+The transition is quantified by
+\[
+ t_p(\epsilon) = \frac{\log n + \log\min(p,n)}{4\log(1/a)} + O_{q,\epsilon}(1).
+\]
+At small tolerance $\epsilon \to 0$, global spin-reversal symmetry on cycles forces leading physical observables to have degree $e = 2$, halving the coefficient of $\log(1/\epsilon)$ relative to paths and creating the intermediate $1/p$ regime in~\eqref{eq:intro-varyQ}. Theorem~\ref{thm:main-cutoff} follows from a general reduction (Theorems~\ref{thm:pathgeneral} and~\ref{thm:vary-p}) valid for arbitrary, even time-varying, sweep orders.
+
+\subsection{Cutoff profiles}
+
+The time estimates locate the transition up to a bounded number of
+sweeps. To see which input realizes it and what error remains at a
+given integer time, we identify the limiting likelihood ratios.
+The path retains the signed linear fluctuation. On the cycle,
+averaging over the two indistinguishable orientations takes the even
+part of the path likelihood ratio.
+
+Let $Z \sim N(0, 1)$ have density $\varphi$ and distribution function $\Phi$. Define for $v, b > 0$,
+\begin{gather}
+ L_{1,v} = \exp(\sqrt{v}\,Z - v/2), \qquad L_{2,v} = e^{-v/2}\cosh(\sqrt{v}\,Z), \label{eq:intro-L}\\
+ T_e(v) = \tfrac{1}{2}\Ex|L_{e,v} - 1|, \qquad D_{e,1}(v) = \Ex[L_{e,v}\log L_{e,v}], \notag\\
+ D_{e,p}(v) = \frac{1}{p-1}\log\Ex[L_{e,v}^p] \quad (1 < p < \infty), \qquad C_1(b) = e^b - 1, \quad C_2(b) = \cosh b - 1. \notag
+\end{gather}
+
+\begin{theorem}[Alternating transition profiles]\label{thm:main-profile}
+Repeat either alternating sweep on $P_n$ ($e = 1$) or an even cycle $C_n$ ($e = 2$), and let $N$ count the edges in the first matching. Set $c_q = (q^2-1)/(q^2+1)$, $m = a^{2t-1}$, $V = c_q N m^2$, and $b = c_q N m$. As $n \to \infty$ with $t = o(n^2)$, for each fixed $1 \le p < \infty$,
+\begin{align*}
+ d_\diamond(t) &\sim T_e(V), \qquad \Dprof_p(t) \sim D_{e,p}(V) && (V = O(1)),\\
+ \varepsilon_{\rel}(t) &\sim C_e(b) && (b = O(1)).
+\end{align*}
+Each asymptotic is attained by the all-positive sign input, and the last holds also for the upper CP inequality alone. On paths, $T_1(v) = 2\Phi(\sqrt{v}/2) - 1$ and $D_{1,p}(v) = pv/2$. On cycles, as $v \downarrow 0$, $T_2(v) \sim \varphi(1)\,v$ and $D_{2,p}(v) \sim pv^2/4$.
+\end{theorem}
+
+The difference is already visible in relative entropy at small
+$v$. It is linear on a path and quadratic on a cycle. For
+$\log(1/\epsilon)=o(n^2)$ the profiles determine the integer
+times by~\eqref{eq:pathround}. Appendix~\ref{app:diffusive}
+treats the crossover at $t$ of order $n^2$.
+
+The proofs use the same conditional spin rule in two ways.
+For entropy contraction we expose one spin at a time and retain a
+matrix-valued correction that cancels at the next observation
+(Sections~\ref{sec:discrete} and~\ref{sec:continuous}).
+The local inequalities in these two proofs rely on exact rational
+certificates. Appendix~\ref{app:certificates} gives the finite
+reductions and the verification procedure.
+For the absolute errors we propagate products of spins backwards.
+The leading term is governed by one walk on a path and by two walks
+killed at collision on a cycle (Section~\ref{sec:cutoff}).
+\section{From gates to spins}\label{sec:setup}
+
+A sweep that visits every site has a classical transition matrix on swap
+signs. The role of memory depends on what we ask of this matrix. For
+an absolute error a single row suffices. For a contraction ratio, the
+initial relative entropy also varies with the state, so we must retain
+the conditional memory states.
+
+\subsection{Entropy and complete errors}
+
+Let $E$ be a trace-preserving conditional expectation on a finite-dimensional matrix algebra $\mathcal{M}$, and let $T \colon \mathcal{M} \to \mathcal{M}$ be a quantum channel (completely positive and trace preserving) satisfying $TE = ET = E$. When acting on a state $\rho$ on $\mathcal{M} \otimes \mathcal{B}(\mathcal{H}_R)$ carrying an arbitrary finite-dimensional memory $\mathcal{H}_R$, we write $T\rho = (T \otimes \id_R)\rho$ and $E\rho = (E \otimes \id_R)\rho$.
+
+For states $\rho,\sigma$ satisfying
+$\supp(\rho)\subseteq\supp(\sigma)$, the Umegaki divergence and
+the sandwiched R\'enyi divergences~\cite{MLDSFT13,WWY14} are
+\[
+ D_1(\rho \Vert \sigma) = \Tr\big[\rho(\log\rho - \log\sigma)\big], \qquad
+ D_p(\rho \Vert \sigma) = p' \log\big\|\sigma^{-1/(2p')}\rho\,\sigma^{-1/(2p')}\big\|_p \quad (1 < p \le \infty),
+\]
+where $p'=p/(p-1)$, with $p'=1$ at infinity. Powers and logarithms
+are taken on supports. Both divergences are infinite when support
+inclusion fails. We write $D=D_1$ and use data processing
+\cite[Theorem~1]{FL13} and monotonicity in the order
+\cite[Theorem~7]{MLDSFT13}. For blocks of equal positive trace we
+extend $D$ by homogeneity, with the zero block contributing zero.
+
+For any trace-preserving conditional expectation $P$, set $a_P(\rho) = D(\rho \Vert P\rho) = S(P\rho) - S(\rho)$, where $S(\rho) = -\Tr(\rho\log\rho)$. The trace-preserving bimodule property yields the chain rule
+\begin{equation}\label{eq:chain-rule}
+ D(\rho \Vert P\sigma) = a_P(\rho) + D(P\rho \Vert P\sigma).
+\end{equation}
+If a conditional expectation $F$ \emph{absorbs} $P$ (meaning $FP = PF = F$), then $a_F(\rho) = a_P(\rho) + a_F(P\rho)$.
+
+Table~\ref{tab:criteria} distinguishes the tests in
+Section~\ref{sec:intro}. In particular, the upper CP inequality alone
+is equivalent to $\Dprof_\infty(t)\le\log(1+\epsilon)$.
+The state characterization of the diamond norm and Pinsker's
+inequality give $2d_\diamond(t)^2\le\Dprof_1(t)$.
+The two-sided test implies $2d_\diamond(t)\le\epsilon$ by taking
+traces against the two spectral projections of $T^t\rho-E\rho$.
+
+\begin{table}[ht]
+\centering
+\caption{The complete tests. The supremum runs over states and finite memories.}\label{tab:criteria}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Test & Error after $t$ sweeps & First crossing \\
+\midrule
+Half diamond distance & $\sup_{R,\rho}\tfrac12\|T^t\rho-E\rho\|_1$ & $t_\diamond(\epsilon)$\\
+Relative entropy & $\sup_{R,\rho}D(T^t\rho\Vert E\rho)$ & $t_1(\epsilon)$\\
+Sandwiched R\'enyi & $\sup_{R,\rho}D_p(T^t\rho\Vert E\rho)$, $1<p\le\infty$ & $t_p(\epsilon)$\\
+Two-sided relative error & $\inf\{u\ge0:(1-u)E\le_{\cp} T^t\le_{\cp}(1+u)E\}$ & $t_{\rel}(\epsilon)$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Let $G = (V,\mathsf{E})$ be a connected simple graph on $n \ge 2$ vertices with minimum degree $d_*$. For positive edge rates $w_e > 0$ and $\mathcal{L}_G = \sum_{e \in \mathsf{E}} w_e(\id - E_e)$ with global expectation $E_G$ onto $\bigcap_e \Fix(E_e)$, differentiating $a_{E_G}(e^{-t\mathcal{L}_G}\rho)$ at $t = 0$ on faithful states $\rho$ yields
+\[
+ \Iprod_{\mathcal{L}_G}(\rho)
+ = \sum_{e \in \mathsf{E}} w_e \Tr\big[(\rho - E_e\rho)\log\rho\big]
+ = \sum_{e \in \mathsf{E}} w_e\,\Iprod_e(\rho), \qquad
+ \Iprod_e(\rho) = a_{E_e}(\rho) + D(E_e\rho \Vert \rho),
+\]
+using $\Tr[(\rho - E_e\rho)\log(E_e\rho)] = 0$. Hence~\eqref{eq:intro-cmlsi} is equivalent to
+\begin{equation}\label{eq:production}
+ \sum_{e \in \mathsf{E}} w_e\,\Iprod_e(\rho) \ge 2\alpha_c(\mathcal{L}_G)\, a_{E_G}(\rho)
+\end{equation}
+for all finite memories $R$ and faithful states $\rho$ (mixing with the maximally mixed state extends the integrated decay $a_{E_G}(e^{-t\mathcal{L}_G}\rho) \le e^{-2\alpha_c t} a_{E_G}(\rho)$ to all states). For a Hermitian $X\in\ker E_G$ and identity of rank $d_0$,
+$D((I+hX)/d_0\Vert I/d_0)=h^2\Tr(X^2)/(2d_0)+O(h^3)$.
+Taking the quadratic terms before and after a sweep, or in
+\eqref{eq:production}, yields
+\begin{equation}\label{eq:linearization}
+ \alpha_c(\mathcal{L}_G) \le \lambda(\mathcal{L}_G), \qquad
+ \eta_c(T_G) \ge \|T_G - E_G\|_{2\to 2}^2.
+\end{equation}
+
+\subsection{Swap signs and memory}
+
+Group the two replicas at each site $v \in V$ into $\mathcal{H}_v = \C^q \otimes \C^q$. For $X \subseteq V$, let $H_X$ average conjugation by $U^{\otimes 2}$ over Haar-random $U \in U(q^{|X|})$, extended by the identity elsewhere, and set $E_e = H_e$, $\Pi_v = H_{\{v\}}$, and $E = E_G = H_V$. By Schur--Weyl duality, $H_X$ depolarizes the symmetric and antisymmetric subspaces of $(\C^q)^{\otimes |X|} \otimes (\C^q)^{\otimes |X|}$ independently, with ranks
+\[
+ d_s(j) = \frac{q^j(q^j + s)}{2} \qquad (j = |X|,\; s \in \{-1, 1\}).
+\]
+Let $F_v$ exchange the two copies at site $v$. The commutative swap algebra $\mathcal{A}_{\mathrm{swap}}$ generated by $\{F_v : v \in V\}$ is spanned by the orthogonal projections $P_x = \prod_{v \in V}(I + x_v F_v)/2$ ($x \in \{-1, 1\}^V$) of traces $\Tr(P_x) = \prod_v d_{x_v}(1)$. On connected $G$, $\bigcap_e \Fix(E_e) = \operatorname{span}\{I, \prod_v F_v\} = \operatorname{ran}(E)$ because every $\Pi_v$ is absorbed by an incident $E_e$ and pair flips along paths generate all even sign flips.
+
+Under the normalized trace, the signs $(x_v)_{v \in V}$ are independent with mean $r = 1/q$. The global expectation $E$ conserves total parity $g = \prod_v x_v$ and redraws $x$ from this product law conditioned on $g$, denoted $\mu_g$. On $\mathcal{A}_{\mathrm{swap}}$, each gate $E_{uv}$ fixes all other signs and redraws $(x_u, x_v)$ conditional on $x_u x_v$. For $x_u x_v = +1$, outcomes $(+,+)$ and $(-,-)$ receive probabilities $(q+1)^2/(2(q^2+1))$ and $(q-1)^2/(2(q^2+1))$. For $x_u x_v = -1$, $(+,-)$ and $(-,+)$ each receive probability $1/2$. 
+
+We will use the following index bound for $d=q^n$.
+In the inclusion of the scalar algebra on each swap sector, a memory
+of dimension $m$ gives blocks of the form $I_{d_s(n)}\otimes M_m$.
+The finite-dimensional index formula
+\cite[Theorem~3.1 and Eq.~(14)]{GJL20} thus gives the order constant
+$\sum_s d_s(n)\min\{m,d_s(n)\}$. Taking $m\ge d_+(n)$ yields
+\begin{equation}\label{eq:C-d2-bound}
+ \rho\le C_{d,2}\,E\rho,\qquad
+ D(\rho\Vert E\rho)\le\log C_{d,2},\qquad
+ C_{d,2}=\sum_s d_s(n)^2=\frac{d^2(d^2+1)}2.
+\end{equation}
+
+Every $\Pi_v$ commutes with every $E_e$, so a word $W$ visiting vertex set $S \subseteq V$ factors on both sides through $\Pi_S^{\mathrm{loc}} = \prod_{v \in S} \Pi_v$. After $\Pi_S^{\mathrm{loc}}$, any state takes the block form
+\[
+ \Pi_S^{\mathrm{loc}}(\rho) = \sum_{x \in \{\pm 1\}^S} \frac{P_x^{(S)}}{\Tr P_x^{(S)}} \otimes \rho_x,
+\]
+where $\rho_x \ge 0$ acts on $\mathcal{H}_{V \setminus S} \otimes \mathcal{H}_R$ with $\sum_x \Tr(\rho_x) = 1$, and gates inside $S$ act classically on $x$. For each incident edge $e$ we have $\Pi_v E_e=E_e\Pi_v=E_e$.
+In particular the off-algebra component at site $v$ disappears at
+its first update. For any full-covering discrete word ($S = V$), projecting through $\Pi_V^{\mathrm{loc}}$ preserves $W(\rho)$ and $E(\rho)$ while decreasing $a_E(\rho)$, reducing $\eta_c(W)$ to the maximum over parities $g = \pm 1$ of the complete contraction on $\mathcal{A}_{\mathrm{swap}} \otimes \mathcal{B}(\mathcal{H}_R)$.
+
+The next proposition explains why memory drops out of all four
+absolute errors after a sweep. Keeping the unvisited sites in the
+calculation also determines the cost of stopping partway through
+a layer.
+
+\begin{proposition}[Exact tests at any layer]\label{prop:partial}
+Let $W$ be a word of two-copy Haar gates visiting $S \subseteq V$ of size $j = |S|$, leaving $u = n - j$ untouched sites. For each feasible sign product $s \in \{-1, 1\}$ on $S$, let $\nu_s$ be the stationary sign distribution on $S$ conditioned on $\prod_{v \in S} y_v = s$, and for each input row $x \in \{-1, 1\}^S$ of parity $s$, let $p_x$ be the output distribution on $S$. Put
+\[
+ K_s = \sum_{g = \pm 1} d_{sg}(n)\, d_g(u) = d_s(n + u), \qquad
+ \kappa_s = \frac{K_s}{d_s(j)},
+\]
+with $d_+(0) = 1$, $d_-(0) = 0$ (and $s = +1$ when $j = 0$). For $W$, write $d_\diamond$, $\Dprof_p$ and $\varepsilon_{\rel}$ for the errors in Table~\ref{tab:criteria}. These equal the maxima over feasible $s$ and $x$ (of parity $s$) of the following expressions, where $y$ ranges over parity-$s$ strings on $S$.
+\begin{align*}
+ d_\diamond\colon&\quad \sum_y \big(p_x(y) - \nu_s(y)/\kappa_s\big)_+,\\
+ \Dprof_p\colon&\quad D_p(p_x \Vert \nu_s) + \log\kappa_s \qquad (1 \le p \le \infty),\\
+ \varepsilon_{\rel}\colon&\quad \max\left\{\kappa_s \max_y \frac{p_x(y)}{\nu_s(y)} - 1,\;
+ \begin{cases}
+  1, & u > 0,\\
+  1 - \min_y p_x(y)/\nu_s(y), & u = 0.
+ \end{cases}\right\}
+\end{align*}
+In particular, for any full-covering word ($u = 0$), $\kappa_s = 1$ and the errors equal the maximal classical row total variation, row divergences, and pointwise relative error $\max_y |p_x(y)/\nu_s(y) - 1|$.
+\end{proposition}
+
+\begin{proof}
+The identity for $K_s$ follows by multiplying the ranks.
+For $u>0$ we have $\kappa_s>1$.
+
+Replacing $\rho$ by $\Pi_S^{\mathrm{loc}}(\rho)$ leaves $W(\rho)$ and $E(\rho)$ unchanged. Revealing $x$ via an auxiliary classical flag only increases these errors by data processing, and each metric on a flagged mixture is bounded above by the largest component error (for $1 < p < \infty$, by adding the weighted exponentials of $(p-1)D_p$). Fixing a single row $x$ of parity $s$ and purifying $\rho_x/\Tr(\rho_x)$ to $\psi = \proj{\psi}$ on $\mathcal{H}_{V \setminus S} \otimes \mathcal{H}_R$ (enlarging $\mathcal{H}_R$) again only increases these errors.
+
+Let $\tau_g$ be the unnormalized memory marginal of $\psi$ in untouched parity $g \in \{-1, 1\}$ (of dimension $d_g(u)$). On each block $y$ of parity $s$, the actual and reference outputs are
+\[
+ p_x(y)\,\frac{P_y^{(S)}}{\Tr P_y^{(S)}} \otimes \psi \qquad \text{and} \qquad
+ P_y^{(S)} \otimes B, \qquad
+ B = \bigoplus_{g = \pm 1} \frac{I_g^{(u)} \otimes \tau_g}{d_{sg}(n)},
+\]
+while $W$ puts zero mass on opposite-parity blocks $\prod y = -s$ where $E$ is positive semidefinite. By Schmidt decomposition in each untouched parity sector, $\ket{\psi} \in \supp(B)$ and
+\[
+ \bra{\psi} B^+ \ket{\psi} = \sum_{g = \pm 1} d_{sg}(n)\rank(\tau_g) \le \sum_{g = \pm 1} d_{sg}(n) d_g(u) = K_s,
+\]
+so $B \ge \psi/K_s$. Write $W_y=P_y^{(S)}\otimes\psi/\Tr P_y^{(S)}$. Since
+$\Tr(P_y^{(S)})/K_s=\nu_s(y)/\kappa_s$, the reference dominates
+$\sum_y (\nu_s(y)/\kappa_s)W_y$. The remainder has trace
+$1-1/\kappa_s$. Preparing $W_y$ on label $y$ and the normalized
+remainder on an extra label $\star$ therefore maps
+\[
+ (p_x,0),\qquad (\nu_s/\kappa_s,1-1/\kappa_s)
+\]
+to the two outputs. Omit $\star$ when the remainder vanishes.
+Data processing gives the stated upper bounds.
+
+For equality, let $\ket{\psi}$ purify $\bigoplus_g (d_{sg}(n)/K_s) I_g^{(u)}$ with orthogonal memory flags for $g = \pm 1$. Then $B\ket{\psi} = K_s^{-1}\ket{\psi}$, so the remainder is orthogonal to every block $P_y^{(S)} \otimes \psi$ ($\prod y = s$). Projective measurement onto these blocks and their orthogonal complement recovers both classical distributions exactly.
+\end{proof}
+\section{Contraction under alternating layers}\label{sec:discrete}
+
+One layer leaves a row of spins unchanged. The next row consists of
+observations, each depending on two neighbors in the first row. A direct
+sum of bounds for individual observations would charge an interior
+spin twice. We instead reveal the observations from left to right.
+The correction in Lemma~\ref{lem:path-local} records the part of the
+entropy at the shared spin that remains available for the next observation.
+It cancels when we sum over the row.
+
+\subsection{Conditional spin laws}
+
+Let $T_n = L_2 L_1$ be an alternating sweep on $P_n$ ($n \ge 2$) with either matching first. By Section~\ref{sec:setup}, projecting an input through $\Pi_V^{\mathrm{loc}}$ and then through $L_1$ leaves $T_n\rho$ and $E_n\rho$ unchanged while decreasing $D(\rho \Vert E_n\rho)$ (using absorption of every $\Pi_v$ into a full sweep, even when $L_1$ misses an endpoint). Fixing total parity $g = \prod_{j=1}^n z_j \in \{-1, 1\}$, introduce prefix spins $s_0 = 1$, $s_i = \prod_{j=1}^i z_j$ ($1 \le i \le n-1$), and $s_n = g$, so $z_i = s_{i-1} s_i$. The stationary distribution $\mu_g$ has weights proportional to $\prod_{i=1}^n (1 + r s_{i-1} s_i)$ ($r = 1/q$), and edge $e_i = (i, i+1)$ redraws $s_i$ given $(s_{i-1}, s_{i+1})$ with conditional mean
+\begin{equation}\label{eq:cond-mean}
+ \Ex[s_i \mid s_{i-1}, s_{i+1}] = \frac{a}{2}(s_{i-1} + s_{i+1}), \qquad a = \frac{2r}{1 + r^2} = \frac{2q}{q^2+1}.
+\end{equation}
+After either matching, updated spins follow their conditional stationary law given the unupdated spins and memory $R$, so the divergence equals that of the unupdated spins and memory.
+
+For any subset $X$ of spins, let $D_X$ denote the relative entropy of the $XR$ marginal from its stationary law on $X$ tensored with the actual memory marginal $\tau$ on $R$. Conditional divergences use the conditional stationary law and conditional memory state. Expanding direct sums shows that for any classical history $H$ and spin $X$, $D_{HX} - D_H$ is the average conditional divergence of $X$ given $H$. For $Q > 0$, set $S_v(Q) Z = (1-v)QZ + vZQ$ ($0 \le v \le 1$) and define the Bogoliubov--Kubo--Mori quadratic form on Hermitian $h$ by
+\begin{equation}\label{eq:bkm-form}
+ \mathfrak{b}(Q, h) = \Tr\big(h\, D\log_Q[h]\big) = \int_0^1 \big\langle h,\, S_v(Q)^{-1} h \big\rangle_{\HS}\, dv.
+\end{equation}
+
+\begin{lemma}\label{lem:binarycurve}
+Let $\tau > 0$, $m \in (-1, 1)$, and let $x$ be Hermitian with $A_\pm(1) \ge 0$, where $A_\pm(t) = ((1 \pm m)\tau \pm t x)/2$ ($t \in [0, 1]$) and $A(t) = A_+(t) \oplus A_-(t)$. The binary symmetric channel of mean attenuation $\alpha \in [0, 1]$ contracts $D(A(1) \Vert A(0))$ by a factor at most $\alpha^2$.
+\end{lemma}
+
+\begin{proof}
+Set $G(t) = D(A(t) \Vert A(0))$, $H_v = S_v(\tau)^{-1/2} x$, and $C_v = S_v(\tau)^{-1/2} S_v(x) S_v(\tau)^{-1/2}$. Assuming $A_\pm(1) > 0$, we have $-I < mI + C_v < I$, and differentiating twice via~\eqref{eq:bkm-form} gives
+\[
+ G''(t) = \int_0^1 \big\langle H_v,\, \big[I - (mI + t C_v)^2\big]^{-1} H_v \big\rangle_{\HS}\, dv.
+\]
+The binary symmetric channel scales $m, x, H_v, C_v$ by $\alpha$, reducing the integrand to at most $\alpha^2$ times $G''(t)$. Integrating via $D(A(1) \Vert A(0)) = \int_0^1 (1-t)G''(t)\, dt$ and taking limits to singular endpoints proves the lemma.
+\end{proof}
+
+\subsection{Sharp one-round contraction for qubits}\label{sec:qubit-discrete}
+
+For $P > 0$, $m \in (-1, 1)$, and Hermitian $h$ keeping both blocks below positive semidefinite, define the binary divergence
+\[
+ \mathfrak{d}(P, m, h)
+ = D\left(\bigoplus_{\epsilon = \pm 1} \frac{(1 + \epsilon m)P + \epsilon h}{2}
+ \,\middle\Vert\,
+ \bigoplus_{\epsilon = \pm 1} \frac{(1 + \epsilon m)P}{2}\right).
+\]
+For a given observation history write $\rho_\pm$ for the two
+unnormalized memory blocks of the current spin. We use
+$P=\rho_++\rho_-$ and $h=\rho_+-\rho_--mP$, where $m$ is its
+conditional reference mean. Both $\mathfrak{d}$ and $\mathfrak{b}$
+are homogeneous of degree one in $(P,h)$. Thus summing over histories
+automatically weights each term by its probability. Restricting to the
+support of the memory marginal and mixing in an arbitrarily small
+fraction of the reference state allows us to assume strict positivity.
+
+ For qubits ($q = 2$, $a^2 = 16/25$), put $\theta_2 = 8/9$. For a spin $X$ following an observed spin $\sigma \in \{-1, 1\}$ with signed right field $f = \pm 2^{-j}$ ($j \ge 1$), its reference mean is $m = (\sigma/2 + f)/(1 + \sigma f/2)$. Here $f$ is the factor left by the right endpoint after summing
+out $j-1$ intervening spins. Each further bond multiplies $f$ by $1/2$,
+so moving back two sites replaces $f$ by $f/4$.
+The positive coefficient $c(f)$ in Appendix~\ref{app:qubit-entropy}
+satisfies $c(f)\ge4/25$. For $|f|=2^{-j}$ we define the potential
+$Q(X)=\tfrac{16}{25}D_X-\Phi_{\sigma,f}(P,h)$ by
+\[
+ \Phi_{\sigma, f}(P, h) =
+ \begin{cases}
+  c(f)\,\mathfrak{b}(P - \sigma\theta_2 h,\, h), & |f| \le 1/8,\\
+  (16/25 - 1/5)\,\mathfrak{d}(P, m, h), & |f| = 1/4,\\
+  (16/25)\,\mathfrak{d}(P, m, h), & |f| = 1/2.
+ \end{cases}
+\]
+When $|f| \le 1/8$, we have $\sigma m \ge 2/5$ and $\sigma h \le (1 - \sigma m)P$, so $P - \sigma\theta_2 h \ge (7/15)P > 0$.
+
+\begin{lemma}[One observation with quantum memory]\label{lem:path-local}
+Let $X, Y \in \{-1, 1\}$ with memory $R$ have reference proportional to $(1 + x/2)(1 + xy/4)(1 + fy)$, where $f = \pm 2^{-j}$ ($j \ge 1$). Generate $Z \in \{-1, 1\}$ from $(X, Y)$ with conditional mean $2(X+Y)/5$, independently of $R$. Then
+\begin{equation}\label{eq:path-local}
+ D_Z + \sum_{\sigma = \pm 1} Q(Y \mid Z = \sigma) \ \le\ Q(X) + \frac{16}{25}(D_{XY} - D_X),
+\end{equation}
+where $Q(X)$ uses $(+1, f/4)$ and $Q(Y \mid Z = \sigma)$ uses $(\sigma, f)$ on the subnormalized block at $Z = \sigma$.
+\end{lemma}
+
+\begin{proof}
+Splitting $1 + xy/4$ into two bonds of coupling $1/2$ makes $(X, Z, Y)$ Markov under the reference, and $D_{XY} = D_{XZY} \ge D_{XZ} + D_{YZ} - D_Z$ by strong subadditivity~\cite{LR73}. Thus~\eqref{eq:path-local} reduces to
+\begin{equation}\label{eq:path-certgoal}
+ \frac{16}{25}(D_{XZ} - D_Z) + \sum_{\sigma = \pm 1} \Phi_{\sigma, f}(P_\sigma, h_{Y,\sigma})
+ \ \ge\ \frac{9}{25} D_Z + c(f/4)\,\mathfrak{b}(P - \theta_2 h_X,\, h_X),
+\end{equation}
+where $P_\sigma \ge P/10$ is the block of $P$ at $Z = \sigma$. Put $\mu = (1/2 + f/4)/(1 + f/8)$, $\nu = (1/4 + f/2)/(1 + f/8)$, $\omega = \frac{2}{5}(1 + \nu)$ for the reference means of $X, Z, XZ$, and let $G = (x, z, w)$ be their Hermitian deviations from $(\mu P, \nu P, \omega P)$ (so $h_X = x$, the $Y$-deviation is $5z/2 - x$, and the $YZ$-deviation is $w$). Then $D_Z = \mathfrak{d}(P, \nu, z)$, $D_{XZ} - D_Z = \sum_\sigma \mathfrak{d}(P_\sigma, l_\sigma, h_{X,\sigma})$, and
+\begin{align*}
+ P_\sigma &= \frac{(1 + \sigma\nu)P + \sigma z}{2}, &
+ l_\sigma &= \frac{2(1+\sigma)}{5}, &
+ m_\sigma &= \frac{\sigma/2 + f}{1 + \sigma f/2},\\
+ h_{X,\sigma} &= \frac{x + \sigma w - \sigma l_\sigma z}{2}, &
+ h_{Y,\sigma} &= \frac{(5/2 - \sigma m_\sigma)z - x + \sigma w}{2}.
+\end{align*}
+
+\emph{Rational quadrature bounds.}
+Taylor's formula gives $\mathfrak{d}(P, m, h) = \frac{1}{2}\sum_{\epsilon = \pm 1} \int_0^1 (1-t)\,\mathfrak{b}((1 + \epsilon m)P + \epsilon t h, h)\, dt$. Conjugating by $S_v((1+\epsilon m)P)^{-1/2}$ reduces operator lower and upper quadrature bounds to bounding $\int_0^1 (1-t)(1+tu)^{-1}\, dt$ for all $u > -1$.
+
+For each scalar rule, a term of weight $b$ at the node $t$
+and sign $\epsilon$ contributes
+\[
+ \frac b2\,\mathfrak b((1+\epsilon m)P+\epsilon t h,h).
+\]
+The rational rules proved in Appendix~\ref{app:qubit-entropy}
+have three nodes for $|f|\ge2^{-11}$ and two for $|f|\le2^{-12}$.
+The spectral theorem applies to the single normalized displacement,
+so these scalar bounds hold for the operator integrals.
+
+\emph{Reduction to real LMIs.}
+Applying the lower rule on the left of~\eqref{eq:path-certgoal} and the upper rule on the right strengthens~\eqref{eq:path-certgoal} to
+\begin{equation}\label{eq:bkm-sum-ineq}
+ \sum_i a_i\,\mathfrak{b}\big(U_i(G, P),\, A_i G\big) \ \ge\ \sum_j b_j\,\mathfrak{b}\big(V_j(G, P),\, B_j G\big),
+\end{equation}
+with positive rational weights $a_i, b_j$ and linear rows $U_i, V_j \in \R^{1\times 4}$, $A_i, B_j \in \R^{1\times 3}$ ($7$ right and $14$ or $24$ left terms for $|f|\ge2^{-11}$, and $5$ right and $10$ left terms for $|f| \le 2^{-12}$). For $v \in [0, 1]$, put $H_i = S_v(P)^{-1/2} G_i$ and $C_i = S_v(P)^{-1/2} S_v(G_i) S_v(P)^{-1/2}$ ($i = 1, 2, 3$). Form the test tuple $\mathbf{u}$ of $H_1, H_2, H_3$ together with the auxiliary maximizers $y_j = V_j(C, I)^{-1} B_j H$ (dimension $10$ for $|f| \ge 2^{-11}$), appending the nine vectors $C_i H_j$ in lexicographic order when $|f| \le 2^{-12}$ (dimension $17$). Let $P_0, Q_0, R_0$ select the first three, the auxiliary, and the nine quadratic vectors, respectively.
+
+At the four sign-pair vertices $\xi_{ij} = (i - \mu,\, 2(i+j)/5 - \nu,\, 2(1+ij)/5 - \omega,\, 1)^{\mathsf{T}}$ ($i, j = \pm 1$), specify a real trial matrix $L$ and symmetric $3 \times 3$ matrices $J_1, J_2, J_3$ satisfying
+\begin{equation}\label{eq:J-sym}
+ (J_i)_{jk} + (J_j)_{ik} + (J_k)_{ij} = 0 \qquad (1 \le i, j, k \le 3).
+\end{equation}
+In dimension $17$, also specify a $9 \times 17$ matrix $\Xi$ and a $9 \times 9$ matrix $K$ symmetric under $i \leftrightarrow k$ and $j \leftrightarrow \ell$ whose full symmetrization over $(i, j, k, \ell)$ vanishes, and put $\Lambda(\xi) = (R_0 - (\xi_1, \xi_2, \xi_3)^{\mathsf{T}} \otimes P_0)^{\mathsf{T}}\Xi$, $N(\xi) = R_0^{\mathsf{T}} K R_0 + \Lambda(\xi) + \Lambda(\xi)^{\mathsf{T}}$ (taking $N(\xi) = 0$ in dimension $10$). Define
+\begin{align}
+ W &= P_0^{\mathsf{T}}\big(A^{\mathsf{T}}\diag(a) L - B^{\mathsf{T}}\diag(b) Q_0\big), \notag\\
+ M(\xi) &= W + W^{\mathsf{T}} + Q_0^{\mathsf{T}}\diag(b_j V_j\xi) Q_0 - L^{\mathsf{T}}\diag(a_i U_i\xi) L
+   + P_0^{\mathsf{T}}\!\left(\sum_{k=1}^3 \xi_k J_k\right)\! P_0 + N(\xi). \label{eq:path-lmi}
+\end{align}
+Let $\rho_{ij}$ be the memory block of $(X,Y)=(i,j)$.
+Then $(G,P)=\sum_{ij}\xi_{ij}\rho_{ij}$, with the identity read
+componentwise. Each entry of $M$ is affine on $\xi_4=1$.
+If $M(\xi_{ij}) \succeq 0$ for all $i, j = \pm 1$, then substituting $(C_1, C_2, C_3, I)$ for $\xi$ yields $\sum_{i,j} M(\xi_{ij}) \otimes S_v(P)^{-1/2} S_v(\rho_{ij}) S_v(P)^{-1/2} \succeq 0$. Applying $\langle h, F^{-1} h\rangle = \sup_y \{2\operatorname{Re}\langle y, h\rangle - \langle y, Fy\rangle\}$ exactly at $y_j$ on the right and as a lower bound at $(L\mathbf{u})_i$ on the left shows that the $v$-integrand of~\eqref{eq:bkm-sum-ineq} dominates $\langle \mathbf{u}, M(C, I)\mathbf{u}\rangle$ minus the $J_k$ and $N$ terms. The quadratic form of
+$\Lambda(C,I)+\Lambda(C,I)^{\mathsf T}$ vanishes on $\mathbf u$,
+since the last nine components of $\mathbf u$ are exactly $C_iH_j$.
+Integrating over $v \in [0, 1]$, differentiating the Hessian of $\mathcal{F}(P) = \Tr(P\log P)$ once and twice gives the fully symmetric identities
+\begin{align*}
+ \int_0^1 \operatorname{Re}\langle H_i,\, C_k H_j \rangle_{\HS}\, dv &= -D^3\mathcal{F}(P)[G_i, G_j, G_k],\\
+ \int_0^1 \operatorname{Re}\langle H_j,\, (C_i C_k + C_k C_i) H_\ell \rangle_{\HS}\, dv &= D^4\mathcal{F}(P)[G_i, G_j, G_k, G_\ell],
+\end{align*}
+so~\eqref{eq:J-sym} and the symmetries of $K$ (using $C_i = C_i^*$) make the $J_k$ and $K$ integrals vanish identically, proving~\eqref{eq:bkm-sum-ineq} for arbitrary quantum memory.
+
+\emph{A worked field.}
+Take $f=1/2$. Then $(\mu,\nu,\omega)=(10,8,10)/17$,
+$l_+=m_+=4/5$ and $l_-=m_-=0$.
+The left side of \eqref{eq:path-certgoal} consists of four binary
+divergences with weight $16/25$. The three-node lower rule produces
+$4\cdot2\cdot3=24$ terms. The upper rule gives six terms for
+$(9/25)D_Z$ and the remaining right term is
+$(7/40)\mathfrak b(P-8x/9,x)$. Thus $L$ has size $24\times10$,
+$N=0$ and there are four matrices of size $10$ in \eqref{eq:path-lmi}.
+For instance the vertex $(i,j)=(1,1)$ gives
+$\xi_{++}=(7/17,28/85,18/85,1)^{\mathsf T}$.
+With the rational witness for $f=1/2$, successively taking
+the first diagonal pivot and its Schur complement gives ten pivots
+per matrix, all greater than $1/500$. This proves the required
+inequality in this case. Appendix~\ref{app:qubit-entropy} verifies
+the remaining cases, including both infinite tails of the field.
+\end{proof}
+
+\subsection{General local dimension and sharpness}\label{sec:qudit-discrete}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-discrete}]
+On an even cycle, place the closing edge in $L_2$, commute it to the end, and drop it by data processing to reduce to $P_n$. On $P_n$ at fixed parity $g$, let $B_1, \dots, B_N$ be the prefix spins left unupdated by $L_1$, separated by interior gaps of length $2$ each containing one observed spin of $L_2$ (and an observed spin at an endpoint iff the end gap has length $2$). After projecting through $L_1$, the input and output divergences are $D_{B_1\cdots B_N}$ and $D_{\mathrm{obs}}$.
+
+For $q = 2$, we already have Lemma~\ref{lem:path-local}. For $q \ge 3$, set $r = 1/q \le 1/3$, $\beta = a/2 = r/(1+r^2) \le 3/10$, $\theta_q = 4r/(3(1-r^2)) \le 1/2$, and $\kappa_q = r^2/(1+r^2)$. In the local reference $(1 + rx)(1 + r^2 xy)(1 + fy)$ ($f = \pm r^j$, $j \ge 1$) with observation mean $\beta(X+Y)$, define $Q(X) = a^2 D_X - \Phi_{\sigma, f}(P, h)$, where $m = (\sigma r + f)/(1 + \sigma r f)$ and
+\[
+ \Phi_{\sigma, f}(P, h) =
+ \begin{cases}
+  \beta^2(1 + |f|)\,\mathfrak{b}(P - \sigma\theta_q h,\, h), & |f| \le r^3,\\
+  (a^2 - \kappa_q)\,\mathfrak{d}(P, m, h), & |f| = r^2,\\
+  a^2\,\mathfrak{d}(P, m, h), & |f| = r.
+ \end{cases}
+\]
+Strong subadditivity and division by $\beta^2 = a^2/4$ reduce the local inequality $D_Z + \sum_\sigma Q(Y \mid Z = \sigma) \le Q(X) + a^2(D_{XY} - D_X)$ to
+\begin{equation}\label{eq:qudit-local-goal}
+ 4(D_{XZ} - D_Z) + \beta^{-2}\sum_{\sigma = \pm 1} \Phi_{\sigma, f}(P_\sigma, h_{Y,\sigma})
+ \ \ge\ \frac{1 - a^2}{\beta^2} D_Z + (1 + r^2|f|)\,\mathfrak{b}(P - \theta_q x,\, x),
+\end{equation}
+where $x$ is the displacement of $X$. The argument of
+Lemma~\ref{lem:path-local} applies with the three deviations of
+$X,Y,XZ$. Appendix~\ref{app:qudit-entropy} gives the rows and verifies
+\eqref{eq:qudit-local-goal} for all integer $q\ge3$. The finite
+reduction uses Bernstein coefficients in the field and nonnegative
+Newton coefficients in the dimension.
+
+\emph{Telescoping scan and boundaries (all $q \ge 2$).}
+Use $\beta=a/2$ also for $q=2$. Suppose $N \ge 2$. Scanning left to right with $X = B_i$, $Y = B_{i+1}$, and intervening observation $Z$, condition on past observations (treating $s_0 = 1$ as the prior observation if none precedes $B_1$) and reflect signs when the prior observation is $-1$. Summing the local inequality over histories makes $Q(B_i \mid \text{past})$ telescope, while joint convexity bounds the history-averaged $D_{XY} - D_X$ by $D_{B_1\cdots B_{i+1}} - D_{B_1\cdots B_i}$ (revealing $B_1, \dots, B_i$ preserves the conditional reference of $Y$, after which past observations are independent randomness).
+
+At the right boundary $B_N$, either there is no final observation ($|f| = r$, $Q(B_N) = 0$), or there is a single-fixed-parent observation ($|f| = r^2$, $Q(B_N) = \kappa_q D_{B_N}$ with $\kappa_2 = 1/5$ and $\kappa_q = r^2/(1+r^2)$). In the latter case reflect signs so the fixed parent is $+1$.
+The update sends the input mean $v$ to $\beta(1+v)$ and the
+displacement to $\beta$ times its input value. In the Hessian of
+Lemma~\ref{lem:binarycurve} the same affine map acts on each eigenvalue
+$v$ of $mI+tC$. The ratio of output to input integrands is thus
+$\beta^2(1-v^2)/(1-\beta^2(1+v)^2)\le\kappa_q$, by
+\[
+ 1 - \beta^2(1+v)^2 - \frac{1 - v^2}{1 + r^2} = \frac{(v - r^2)^2}{(1 + r^2)^2} \ge 0.
+\]
+This also handles $N = 1$. At most two conditionally independent single-fixed-parent observations satisfy $D_{Z_0 Z_1} \le \kappa_q D_{B_1} + \kappa_q(D_{B_1 Z_0} - D_{Z_0}) \le 2\kappa_q D_{B_1} \le a^2 D_{B_1}$ (since $D_{B_1 Z_0} = D_{B_1}$ and $1 + r^2 \le 2$). The case $N = 0$ is trivial.
+
+At the left boundary $B_1$ with $N \ge 2$, if there is no initial observation then $Q(B_1) \le a^2 D_{B_1}$. If there is an initial observation $Z_0$, put $Y = B_1$ ($|f| \le r^3$). Since $D_{Y Z_0} = D_Y$, the required bound $D_{Z_0} + \sum_\sigma Q(Y \mid Z_0 = \sigma) \le a^2 D_Y$ simplifies to $(1 - a^2) D_{Z_0} \le \sum_\sigma \Phi_{\sigma, f}(P_\sigma, h_{Y,\sigma})$. With deviation $h$ of $Y$, $Z_0$ has deviation $\beta h$ and $h_{Y,\sigma} = \lambda_\sigma h$, where $\lambda_\sigma = (1 + \sigma \beta(1 - m_\sigma))/2$. After conjugation by $S_v(P)^{-1/2}$, the denominator operators
+are affine functions of the single self-adjoint operator
+$S_v(P)^{-1/2} S_v(h) S_v(P)^{-1/2}$. Its spectral theorem reduces
+the comparison to a scalar displacement $u$ with $|y_0 + u| \le 1$ (where $y_0 = (r^2 + f)/(1 + r^2 f)$ and $n_0 = \beta(1 + y_0)$). By Cauchy--Schwarz on the two positive denominators (summing to $1 - \theta_q(\lambda_+ - \lambda_-)u$), we need
+\[
+ (1 - a^2) \beta^2 \int_0^1 \frac{1-t}{1 - (n_0 + \beta t u)^2}\, dt
+ \ \le\ \frac{c_q(f)(\lambda_+ + \lambda_-)^2}{1 - \theta_q(\lambda_+ - \lambda_-)u},
+\]
+where $c_2(f) \ge 4/25$ and $c_q(f) = \beta^2(1 + |f|) \ge \beta^2$ ($q \ge 3$).
+For $q = 2$, we have $m_+ - m_- = (1-f^2)/(1-f^2/4) \le 1$ and $|m_\sigma| < 3/5$, giving $\lambda_+ + \lambda_- \ge 4/5$ and $0 \le \lambda_+ - \lambda_- \le 16/25$. For $u \ge 0$, $n_0 + 2tu/5 \le 4/5$ gives left side $\le 2/25 < 64/625 \le$ right side, while for $u < 0$, $0 \le n_0 + 2tu/5 \le 3/5$ and $u \ge -2$ give left side $\le 9/200 < 576/12025 \le$ right side.
+For $q \ge 3$, the bound $|m_\sigma| \le r/(1-r^2) < 2/5$ gives $\lambda_+ + \lambda_- \ge 1 - \beta r \ge 9/10$ and $0 \le \lambda_+ - \lambda_- \le 21/50$. Since $n_0 + \beta t u \in [0, 2\beta]$, we have $1 - (n_0 + \beta t u)^2 \ge 1 - 4\beta^2 = 1 - a^2$, cancelling $1 - a^2$ and bounding the left side (divided by $\beta^2$) by $1/2$, while the right side is at least $(9/10)^2/(1 + 2\theta_q \cdot 21/50) \ge 81/142 > 1/2$.
+
+Averaging over total parity proves $\eta_c(T_n) \le a^2$. On even paths $P_{2m}$ with a perfect first matching, sample the second row and then resample the first. The return
+operator is the product of the conditional expectation and its
+adjoint, so its eigenvalues are squared singular values. On centered
+first-row spins, applying~\eqref{eq:cond-mean} twice gives the stencil
+$(a^2/4)(1,2,1)$ with zero boundary values. The sine vector
+$\sin(\pi i/m)$ therefore has eigenvalue $a^2\cos^2(\pi/n)$, yielding $\lim_{n\to\infty} \eta_c(T_n) = a^2$ by~\eqref{eq:linearization}.
+
+\emph{Multi-layer and even-cycle sharpness.}
+For $\ell \ge 1$ alternating layers $W_\ell$, each layer after the first combines with the preceding projection (which leaves the current state invariant) to form an alternating sweep, giving $\eta_c(W_\ell) \le a^{2(\ell-1)}$ by induction. On even paths, the alternating conditional samplers are adjoints in their stationary inner products, so the sine eigenvector generates a singular pair of singular value $a\cos(\pi/n)$ and quadratic entropy ratio $(a\cos(\pi/n))^{2(\ell-1)} \to a^{2(\ell-1)}$.
+
+On an even cycle $C_{2m}$ in parity $+1$, lift $z_i = s_{i-1} s_i$ to periodic spins with a uniform global sign. After layer $1$, the unupdated row $b = (b_1, \dots, b_m)$ has marginal $\mu(b) \propto \prod_{i=1}^m (1 + r_0 b_i b_{i+1})$ ($r_0 = q^{-2}$), and realizing an input row law by sampling the other row from conditional equilibrium preserves relative entropy. Summing~\eqref{eq:cond-mean} shows that each subsequent layer multiplies the mean of $S = \sum_{i=1}^m b_i$ by $a$, hence by $A = a^{\ell-1}$ over $\ell - 1$ layers. A tilt by $S$ alone would depend on the unobservable global sign.
+We retain a sign flag until the last step of the entropy estimate.
+Define $d\mu_h/d\mu = e^{hS - \psi(h)}$ with $\psi(h) = \log\Ex_\mu[e^{hS}]$ and take the sign-reversal-invariant mixture $\nu_h = (\mu_h + \mu_{-h})/2$ with output $\tilde{\nu}_h = (\tilde{\mu}_h + \tilde{\mu}_{-h})/2$. Convexity gives $D(\nu_h \Vert \mu) \le h\psi'(h) - \psi(h)$. On the output, discarding the binary flag costs at most $\log 2$ (as $\tilde{\nu}_h \ge \tilde{\mu}_{\pm h}/2$), and testing $\tilde{\mu}_{\pm h}$ against $\pm AhS$ via Donsker--Varadhan gives $D(\tilde{\nu}_h \Vert \mu) \ge A^2 h\psi'(h) - \psi(Ah) - \log 2$. The $2 \times 2$ transfer matrix $\frac{1}{2}(1 + r_0 xy)e^{h(x+y)/2}$ has eigenvalues
+\[
+ \lambda_\pm(h) = \frac{(1+r_0)\cosh h \pm \sqrt{(1+r_0)^2\sinh^2 h + (1-r_0)^2}}{2},
+\]
+so $e^{\psi(h)} = (\lambda_+(h)^m + \lambda_-(h)^m)/(1 + r_0^m)$ and $\log\lambda_+(h) = \frac{1}{2}\chi h^2 + O(h^4)$ with $\chi = (1+r_0)/(1-r_0)$. Choosing $h = m^{-1/4}$ gives $\psi(h) = \frac{1}{2}\chi m h^2 + O(1)$, $\psi(Ah) = \frac{1}{2}\chi A^2 m h^2 + O(1)$, $h\psi'(h) = \chi m h^2 + O(1)$, and $\log 2 = o(m h^2)$, yielding $\liminf_{m\to\infty} D(\tilde{\nu}_h \Vert \mu)/D(\nu_h \Vert \mu) \ge A^2 = a^{2(\ell-1)}$.
+\end{proof}
+
+Applying Theorem~\ref{thm:main-discrete} at $\ell = 2t$ layers ($t \ge 1$ sweeps) together with~\eqref{eq:C-d2-bound} and Pinsker's inequality gives
+\begin{equation}\label{eq:sharp-pinsker}
+ 2 d_\diamond(t)^2 \le \Dprof_1(t) \le a^{4t-2}\log C_{q^n, 2},
+\end{equation}
+which already yields the sharp leading depth $\log n/(4\log(1/a)) + O(1)$ at fixed tolerance for the diamond and relative-entropy errors.
+\section{Entropy production in continuous time}\label{sec:continuous}
+
+At any finite time the Poisson clocks can leave a site untouched.
+Thus the reduction after a full sweep in Section~\ref{sec:setup}
+does not apply directly. We split the entropy loss on an edge into
+the loss from projecting its two sites onto swap signs and the loss
+from resampling those signs. The first contribution counts each
+vertex with its degree. This explains why the endpoints of a path
+require a separate estimate.
+
+\subsection{Projection onto swap signs}
+
+\begin{lemma}\label{lem:signlift}
+On a connected simple graph $G = (V, \mathsf{E})$ with minimum degree $d_*$ and unit-rate generator $\mathcal{L}_G = \sum_{e \in \mathsf{E}}(\id - E_e)$, suppose that for every finite memory $R$ and state $\rho$ faithful within a single parity sector of $\mathcal{A}_{\mathrm{swap}} \otimes \mathcal{B}(\mathcal{H}_R)$, $\sum_{e \in \mathsf{E}} \Iprod_e(\rho) \ge s\, D(\rho \Vert E_G\rho)$. Then $2\alpha_c(\mathcal{L}_G) \ge \min\{d_*, s\}$.
+\end{lemma}
+
+\begin{proof}
+Let $P = \prod_{v \in V} \Pi_v$ and $P_e = \Pi_u \Pi_v$ for $e = uv$. Since $E_e$ absorbs $P_e$ and commutes with $P$, the chain rule~\eqref{eq:chain-rule} and data processing under $P$ give
+\begin{equation}\label{eq:lift-edge-decomp}
+ D(\rho \Vert E_e\rho) \ge D(\rho \Vert P_e\rho) + D(P\rho \Vert E_e P\rho), \qquad
+ D(E_e\rho \Vert \rho) \ge D(E_e P\rho \Vert P\rho).
+\end{equation}
+Order the vertices $v_1, \dots, v_n$, set $R_k = \prod_{j < k} \Pi_{v_j}$, and put $e_{v_k} = D(R_k\rho \Vert \Pi_{v_k} R_k\rho)$, so $\sum_{k=1}^n e_{v_k} = D(\rho \Vert P\rho)$. For $e = v_j v_k$ with $j < k$, chaining $\Pi_{v_j}$ then $\Pi_{v_k}$ and applying data processing under $R_j$ and $R_k$ yields $D(\rho \Vert P_e\rho) \ge e_{v_j} + e_{v_k}$. Summing over $e \in \mathsf{E}$ counts each $e_v$ $\deg(v) \ge d_*$ times, so $\sum_e D(\rho \Vert P_e\rho) \ge d_* D(\rho \Vert P\rho)$. The reset preserves total parity, so averaging the hypothesis over
+the sectors of $P\rho$ gives the sign estimate. Combining the two estimates with $D(\rho \Vert E_G\rho) = D(\rho \Vert P\rho) + D(P\rho \Vert E_G\rho)$ proves $2\alpha_c(\mathcal{L}_G) \ge \min\{d_*, s\}$ by~\eqref{eq:production}.
+\end{proof}
+
+On $P_n$ in a fixed parity sector $g$, pass to the prefix-spin bridge $s_0 = 1, \dots, s_n = g$. For $1 \le i < n-1$, conditioning on $(s_1, \dots, s_{i-1})$ and keeping $(X, Y) = (s_i, s_{i+1})$ with memory $R$ preserves the reset of $s_i$, so by data processing the history average of the forward and reverse divergences $\delta_i + \bar{\delta}_i$ of $(X, Y, R)$ against resetting $X$ given $Y$ is at most $\Iprod_{e_i}(\rho)$. At $i = n - 1$, the right neighbor $s_n = g$ is fixed. On $C_n$, deleting one edge yields a spanning path with the same $E_{C_n}$ and nonnegative deleted production.
+
+For $K>1$ write $\phi(K)=(K-1-\log K)/(K\log K-K+1)$.
+By \cite[Proposition~1.1]{GZ26}, faithful states $A\le KB$ satisfy
+\begin{equation}\label{eq:rev-div-comp}
+ D(B\Vert A)\ge\phi(K)D(A\Vert B).
+\end{equation}
+We use the sharper result \cite[Theorem~1.2 and Remark~2.3]{GZ26}
+when $B$ is the local Haar expectation of $A$. On $j$ sites the
+complete index is $K_j=q^{2j}(q^{2j}+1)/2$ by~\eqref{eq:C-d2-bound},
+so in this case we can replace $\phi(K_j)$ by $b(K_j)>\phi(K_j)$.
+
+\subsection{Qubit production}
+
+\begin{theorem}\label{thm:continuous-qubit}
+For two copies of qubits on any path $P_n$ ($n \ge 2$) or cycle $C_n$ ($n \ge 3$) at common edge rate $w > 0$, $\alpha_c(\mathcal{L}_G) \ge w/5$, with $\inf_{n \ge 2}\alpha_c(\mathcal{L}_{P_n}) = \inf_{n \ge 3}\alpha_c(\mathcal{L}_{C_n}) = w/5$.
+\end{theorem}
+
+\begin{proof}
+Set $w = 1$. On the prefix-spin bridge of $P_n$, for a spin after $\sigma = \pm 1$ with signed right field $f = \pm 2^{-j}$ ($j \ge 1$) and reference mean $m = (\sigma/2 + f)/(1 + \sigma f/2)$, set $\tilde{\theta}_2 = 10/9$ and
+\[
+ \Psi_{\sigma, f}(P, h) =
+ \begin{cases}
+  \mathfrak{d}(P, m, h), & |f| = 1/2,\\
+  (17/25)\,\mathfrak{d}(P, m, h), & |f| = 1/4,\\
+  (4/15 + |f|/5)\,\mathfrak{b}(P - \tilde{\theta}_2 \sigma h,\, h), & |f| \le 1/8.
+ \end{cases}
+\]
+When $|f| \le 1/8$, $\sigma m \ge 2/5$ ensures $P - \tilde{\theta}_2 \sigma h \ge P/3 > 0$.
+
+At $i < n - 1$, condition on the prefix, reflect so $s_{i-1} = +1$, and set $(X, Y) = (s_i, s_{i+1})$ with reference proportional to $(1 + X/2)(1 + XY/2)(1 + fY)$ ($f = \pm 2^{-(n-i-1)}$). We certify
+\begin{equation}\label{eq:continuous-local}
+ \delta_i + \bar{\delta}_i + \sum_{\sigma = \pm 1} \Psi_{\sigma, f}(Y \mid X = \sigma)
+ \ \ge\ \frac{2}{5} D_X + \Psi_{+, f/2}(X).
+\end{equation}
+Assuming~\eqref{eq:continuous-local}, summing over histories telescopes the corrections by reflection invariance. At the last site $i = n - 1$, the required bound is $D(A \Vert B) + D(B \Vert A) \ge \frac{7}{5} D(A \Vert B)$, where $A \le 10 B$ (since both neighbors are fixed and each reference probability is at least $1/10$). This follows from~\eqref{eq:rev-div-comp} since $\phi(10)>2/5$.
+Dropping the initial nonnegative $\Psi$ and applying Lemma~\ref{lem:signlift} ($d_* \ge 1 > 2/5$) proves $\alpha_c(\mathcal{L}_G) \ge 1/5$ on all paths and cycles.
+
+For \eqref{eq:continuous-local}, add the forward and reverse
+Taylor remainders. Their weights $1-t$ and $t$ sum to one. Thus the
+same matrix comparison as in Lemma~\ref{lem:path-local} applies,
+with deviations of $X,Y,XY$ in place of $X,Z,XZ$.
+Appendix~\ref{app:qubit-production} proves the required inequalities.
+
+Finally, on centered prefix spins of $P_n$, $\mathcal{L}_{P_n}$ has diagonal $1$ and off-diagonals $-2/5$, giving a sine eigenvalue $1 - \frac{4}{5}\cos(\pi/n) \to 1/5$ and sharpness via~\eqref{eq:linearization}. Cycle sharpness is proved in Corollary~\ref{cor:cont-ring-sharp}.
+\end{proof}
+
+\subsection{The two kinds of loss at an endpoint}\label{sec:edge-small}
+
+We need two estimates for paths on $n\ge3$ sites. One retains the
+sharp production on the signs. The other strengthens the coefficient
+on entropy outside the sign algebra. Throughout this subsection
+$q\ge5$. Put $P=\prod_v\Pi_v$ and
+\[
+ U=D(\rho\Vert P\rho),\qquad V=D(P\rho\Vert E_{P_n}\rho).
+\]
+The chain rule gives $U+V=D(\rho\Vert E_{P_n}\rho)$.
+
+\begin{lemma}[Projecting one site of an edge]\label{lem:restricted-edge}
+Let $e=uv$ and suppose $\Pi_u\omega=\omega$ for a faithful state
+$\omega$ with arbitrary memory. Put $C=q^2(q^2+q+1)$. Then
+\[
+ D(E_e\omega\Vert\omega)\ge b(C)D(\omega\Vert E_e\omega),
+\]
+where $b$ is the binary comparison constant in~\eqref{eq:binary-b}.
+\end{lemma}
+
+\begin{proof}
+Write $t_\pm=q(q\pm1)/2$ and $D_\pm=q^2(q^2\pm1)/2$ for the
+one- and two-site swap multiplicities. A projection $H$ fixed by
+$\Pi_u$ has the form $\bigoplus_j I_{t_j}\otimes H_j$, with
+$j=\pm1$. Set $S=\supp E_e(H)$, the support projection. Then $S\ge H$
+because $\Tr[(I-S)H]=\Tr[(I-S)E_e(H)]=0$. In the sector of edge
+parity $g$, the memory support arising from $H_j$ has rank at most
+$t_{gj}\rank H_j$. Indeed, compress the site $v$ to sign $gj$
+and trace out its $t_{gj}$-dimensional space. Thus
+\begin{equation}\label{eq:restricted-rank}
+ \rank S\le\sum_{g,j}D_g t_{gj}\rank H_j
+ \le\max_j\frac{\sum_gD_g t_{gj}}{t_j}\rank H=C\rank H .
+\end{equation}
+All sites outside $e$ are included in the memory.
+
+We explain how this rank bound enters the binary comparison of
+Gao and Zhao~\cite[Section~3]{GZ26}. Write $B=E_e\omega$ and
+$X_z=(B+zI)^{-1/2}(\omega-B)(B+zI)^{-1/2}$. For either sign and
+$t>0$, take $H=\one_{(t,\infty)}(\pm X_z)$, which is fixed by
+$\Pi_u$. Bimodularity gives $E_e X_z=0$, hence $\Tr(SX_z)=0$.
+Testing the opposite tail against $S-H$ and using
+\eqref{eq:restricted-rank} gives
+\[
+ \Tr(\pm X_z-tI)_+\le
+ \Tr\big(\mp X_z-tI/(C-1)\big)_+ .
+\]
+Integration over $z>0$ gives precisely the tail hypothesis
+\cite[(3.2)]{GZ26} with this value of $C$.
+
+For the support condition choose $0<\epsilon<1$ with $\omega\ge
+\epsilon B$. The operator $Y=B^{-1/2}(\omega-\epsilon B)
+B^{-1/2}/(1-\epsilon)$ is positive, fixed by $\Pi_u$, and
+$E_eY=I$. For its top eigenprojection $H$, we have
+$\|Y\|_\op\Tr H\le\Tr(SY)=\Tr S\le C\Tr H$.
+Hence $\epsilon B\le\omega\le[1+(C-1)(1-\epsilon)]B$.
+Now apply \cite[(3.5)--(3.8) and Lemma~3.3(1)]{GZ26} with
+$g(x)=x-1-\log x-b(C)(x\log x-x+1)$, as in the reverse entropy
+case of \cite[Theorem~3.4]{GZ26}. The function
+$t g''(1-t)=t/(1-t)^2-b(C)t/(1-t)$ is increasing on $[0,1)$
+since $b(C)\le1$. The binary expression is nonnegative by
+\eqref{eq:binary-b}, proving the assertion.
+\end{proof}
+
+\begin{lemma}[Forward entropy on the signs]\label{lem:forward-sign}
+Let $q\ge5$, $r=1/q$, $c=5/4$, and $\delta_q=c(2r+r^2)$.
+Then
+\[
+ \sum_e D(P\rho\Vert E_eP\rho)\ge(1-\delta_q)V\ge\tfrac9{20}V.
+\]
+\end{lemma}
+\begin{proof}
+Fix parity and condition on the prefix before spin $X=s_i$. Write
+$Y=s_{i+1}$ for $i<n-1$. Generate $Y'$ from the actual $XR$ marginal
+using the reference conditional law of $Y$ given $X$. Put
+$D_{Y\mid X}=D_{XY}-D_X$. Data processing gives
+$D(YR\Vert Y'R)\le D_{Y\mid X}$. The reference conditional mean
+is $(rX+f)/(1+rfX)$ with $|f|\le r$ after reflecting the prefix.
+Let $x,y,y'$ denote the respective differences between the operator
+means of $X,Y,Y'$ and their scalar reference means times the common
+memory marginal $\tau$. With $r=1/q$, these displacements obey
+\[
+ y'=\frac{r(1-f^2)}{1-r^2 f^2}x,\qquad
+ \|y'\|_*\le r\|x\|_*,\qquad \|h\|_*^2=\mathfrak b(\tau,h)
+\]
+by the affine form of the conditional mean.
+
+For binary states with blocks $(\tau\pm Z)/2$ the divergence is
+the Bregman divergence of
+$F(Z)=\sum_\pm\Tr\big[\tfrac{\tau\pm Z}{2}\log(\tfrac{\tau\pm Z}{2})\big]$. Its Hessian is
+$\tfrac12\sum_\pm\mathfrak b(\tau\pm Z,h)$ in direction $h$.
+By~\eqref{eq:bkm-form} it is bounded below by $\|h\|_*^2$
+and above by $c\|h\|_*^2$ for $-a\tau\le Z\le a\tau$,
+where $c=5/4\ge(1-a^2)^{-1}$. Indeed, conjugating by
+$S_v(\tau)^{-1/2}$ reduces the average of the inverse denominators
+to $(I-T^2)^{-1}$ for a self-adjoint contraction $T$ of norm at most
+$a$ on this interval. The lower bound holds on the full domain.
+
+The entire segment from the reference mean operator to the mean
+operator of $Y'$ lies in this interval because both are averages of
+conditional means bounded by $a$. The three-point identity for $F$
+therefore bounds $D_Y$ by
+\[
+ D(YR\Vert Y'R)+\tfrac c2\|y'\|_*^2+
+ c\|y-y'\|_*\|y'\|_* .
+\]
+By the lower Hessian bound,
+$\|y-y'\|_*^2\le2D_{Y\mid X}$ and $\|x\|_*^2\le2D_X$.
+Young's inequality therefore gives, for every $\theta>0$,
+\[
+ D_Y\le(1+\theta)D_{Y\mid X}+(c+c^2/\theta)r^2D_X.
+\]
+The forward loss dominates $D_{XY}-D_Y$, hence
+$[1-(c+c^2/\theta)r^2]D_X-\theta D_{Y\mid X}$.
+At the last spin it dominates $D_X$. After averaging over the
+prefixes the conditional term $D_{Y\mid X}$ becomes the next
+summand of the entropy chain rule. Summing and averaging over parity
+gives a coefficient of at least $1-\theta-(c+c^2/\theta)r^2$
+on $V$. Taking $\theta=cr$ gives $1-\delta_q$. Since $r\le1/5$,
+$\delta_q\le11/20$.
+\end{proof}
+
+\begin{corollary}\label{cor:second-production}
+For unit edge rates, $n\ge3$, $q\ge5$ and $C=q^2(q^2+q+1)$,
+\[
+ \Iprod_{\mathcal L_{P_n}}(\rho)
+ \ge(1+b(C))\big[U+(1-\delta_q)V\big]
+ \ge(1+b(C))\big[U+\tfrac9{20}V\big].
+\]
+\end{corollary}
+\begin{proof}
+Order the vertices as in Lemma~\ref{lem:signlift}, with both endpoints
+last. For each edge $e=uv$ take $u$ earlier than $v$. The chain rule,
+data processing and Lemma~\ref{lem:restricted-edge} applied to
+$\Pi_u\rho$ give
+\begin{align*}
+ \Iprod_e(\rho)
+ &\ge D(\rho\Vert\Pi_u\rho)+(1+b(C))D(\Pi_u\rho\Vert E_e\rho)\\
+ &\ge e_u+(1+b(C))\big[e_v+D(P\rho\Vert E_eP\rho)\big].
+\end{align*}
+In the second line split the forward loss at $P_e\rho$ and apply
+the same projections as in Lemma~\ref{lem:signlift}. Each interior
+vertex occurs twice, and each endpoint is the later vertex on its
+incident edge. Since $1+b(C)\le2$, summation and
+Lemma~\ref{lem:forward-sign} give the bound.
+\end{proof}
+
+\subsection{The sharp path infimum}\label{subsec:path-infimum}
+
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-continuous}]
+By homogeneity it suffices to take $w=1$. Write
+$\gamma_q=(q-1)^2/(2(q^2+1))$ for the smallest conditional
+probability of a sign pair at fixed parity.
+
+\emph{Sharp swap-algebra production for all $q \ge 2$.}
+We prove that every faithful state $\rho$ on $\mathcal{A}_{\mathrm{swap}} \otimes \mathcal{B}(\mathcal{H}_R)$ satisfies $\sum_{e \in \mathsf{E}(P_n)} \Iprod_e(\rho) \ge 2(1 - a) D(\rho \Vert E_{P_n}\rho)$. Theorem~\ref{thm:continuous-qubit} covers $q = 2$. For $q \ge 3$, put $r = 1/q$, $\beta = a/2 = r/(1+r^2)$, $c_0 = \beta/(1+r)$, $\tilde{\theta}_q = (1 + 3r)/(3(1 - r^2)) \le 3/4$, and $\Psi_{\sigma, f}(P, h) = c_0(1 + |f|)\,\mathfrak{b}(P - \sigma\tilde{\theta}_q h, h)$. On the prefix bridge with pair reference $(1 + rX)(1 + rXY)(1 + fY)$, set $\mu = r(1+f)/(1+r^2 f)$, $\nu = (r^2+f)/(1+r^2 f)$, $\ell_\sigma = \beta(1+\sigma)$, and $m_\sigma = (\sigma r + f)/(1 + \sigma r f)$. The local inequality becomes
+\begin{equation}\label{eq:sign-sharp-local}
+ \delta_i + \bar{\delta}_i + \sum_{\sigma = \pm 1} \Psi_{\sigma, f}(Y \mid X = \sigma)
+ \ \ge\ 2(1 - a) D_X + \Psi_{+, rf}(X).
+\end{equation}
+At the last spin the remaining correction is
+$\beta\,\mathfrak b(P-\tilde\theta_qh,h)$ and the reference mean
+is either $0$ or $2\beta$. The estimate reduces to a scalar comparison
+by the same conjugation as at the left boundary of the discrete scan.
+Appendix~\ref{app:qudit-production} proves this comparison and
+\eqref{eq:sign-sharp-local}. Summing over prefixes cancels successive
+corrections and leaves the nonnegative initial one. The conditional
+divergences sum to $D(\rho\Vert E_{P_n}\rho)$ by the chain rule.
+On any cycle $C_n$, Lemma~\ref{lem:signlift} with $d_* = 2 \ge 2(1-a)$ immediately gives $\alpha_c(\mathcal{L}_{C_n}) \ge 1 - a$ for all $q \ge 2$.
+
+\emph{General states on paths.}
+On two sites the generator is a single reset, so
+\cite[Theorem~1.2]{GZ26} gives the exact value
+$\alpha_c(\mathcal L_{P_2})=(1+b(K_2))/2$.
+For $P_n$ with $n \ge 3$, retain $P = \prod_v \Pi_v$ and $P_e = \Pi_u \Pi_v$. Since $E_e = E_e P_e$,
+\[
+ D(E_e\rho \Vert \rho) - D(E_e\rho \Vert P_e\rho) = \Tr\Big[(E_e\rho)\big(\log(P_e\rho) - P_e(\log\rho)\big)\Big] \ge \gamma_q\, D(P_e\rho \Vert \rho),
+\]
+using operator concavity $\log(P_e\rho) \ge P_e(\log\rho)$ and the operator bound $E_e\rho \ge \gamma_q P_e\rho$ (every sign pair is redrawn within its parity with probability at least $\gamma_q$). Applying data processing under $P$ to $D(E_e\rho \Vert P_e\rho)$ gives
+\begin{equation}\label{eq:rev-edge-boost}
+ D(E_e\rho \Vert \rho) \ge D(E_e P\rho \Vert P\rho) + \gamma_q\, D(P_e\rho \Vert \rho).
+\end{equation}
+Order the vertices as in Lemma~\ref{lem:signlift} with the two
+endpoints last. The forward losses count each interior $e_v$ twice
+and each endpoint loss once. At an endpoint $v$ with incident
+edge $e$, its neighbor is already projected by $R_v$, the product of
+the preceding vertex projections. Thus data processing and the
+one-site binary comparison give
+\[
+ D(P_e\rho\Vert\rho)\ge D(\Pi_v R_v\rho\Vert R_v\rho)\ge b(K_1)e_v.
+\]
+The two boundary edges are distinct. Combining
+\eqref{eq:lift-edge-decomp}, \eqref{eq:rev-edge-boost} and the
+swap-algebra estimate gives, for $n\ge3$ and all $q\ge2$,
+\begin{equation}\label{eq:intro-Aq-lb}
+ \Iprod_{\mathcal L_{P_n}}(\rho)\ge
+ (1+\gamma_q b(K_1))D(\rho\Vert P\rho)
+ +2(1-a)D(P\rho\Vert E_{P_n}\rho).
+\end{equation}
+
+\emph{Comparison across lengths.}
+The sine eigenvalue $1-a\cos(\pi/n)$ gives $A_q\le1-a$ and
+sharpness on the sign algebra. For $2\le q\le3$, $1-a\le2/5$.
+For $q=4$, $1-a=9/17$, $\gamma_4=9/34$, and direct substitution
+gives $\gamma_4\phi(136)>1/17$ and $\phi(32896)>1/17$.
+The two-site value and~\eqref{eq:intro-Aq-lb} therefore give
+$A_q=1-a$ for $2\le q\le4$.
+
+Suppose $q\ge5$. Testing $x=1/5$ in~\eqref{eq:binary-b} gives
+$b(K_2)<.116$, so $\alpha_c(\mathcal L_{P_2})<1-a$.
+On longer paths take a convex combination with weight $\lambda$
+on~\eqref{eq:intro-Aq-lb} and weight $1-\lambda$ on
+Corollary~\ref{cor:second-production}. By~\eqref{eq:scalar-gap},
+both coefficients of $U$ and $V$ exceed $1+b(K_2)$ by an amount
+depending only on $q$. This proves the strict gap to all $n\ge3$.
+The endpoint estimates follow in Proposition~\ref{prop:endpoint}.
+Proposition~\ref{prop:path-limit} below uses the uniform lower bound
+$A_q>0$ just proved to establish the existence of $B_q$. The sine
+bound then gives $B_q\le1-a$.
+\end{proof}
+
+\subsection{A binary test at the endpoint}
+\label{sec:endpoint}
+
+On two sites the complete index $K_2$ grows like $q^8/2$.
+On a longer path, projecting the neighbor of an endpoint reduces
+the rank bound in Lemma~\ref{lem:restricted-edge} to order $q^4$.
+We test this scale by entangling the two copies of the endpoint
+with a $q^2$-dimensional memory. Only one edge acts on the resulting
+state, and its entropy production is an explicit multiple of the
+production for a binary reset.
+
+\begin{proposition}\label{prop:endpoint}
+At unit rates, fix $q\ge2$ and put $N=q^4$. Within the family of
+endpoint states $\rho_t$ defined below, the infimum of the entropy
+production ratio converges as $n\to\infty$ to
+\[
+ \beta_q=\left(1-\frac1{(q^2+1)(N-1)}\right)\frac{1+b(N)}2 .
+\]
+In particular, $B_q\le\beta_q$. For $q\ge6$ every path satisfies
+\begin{equation}\label{eq:intro-endpoint}
+ \alpha_c(\mathcal L_{P_n})
+ \le\frac{\log q}{\log(q(q-1)/2)}
+ <1-a\qquad(n\ge2).
+\end{equation}
+As $q\to\infty$, the two-site and longer-path corrections in
+Theorem~\ref{thm:main-continuous}\textup{(iii)} hold.
+\end{proposition}
+\begin{proof}
+Let $J$ be a maximally entangled rank-one projection on the two
+copies of site $1$ and the memory, extended by the identity elsewhere.
+Write $\tau$ for the maximally mixed state on all sites and memory,
+$\langle X\rangle=\Tr(\tau X)$, and $s=1/N$. Put
+\[
+ A=NJ-I,\qquad \rho_t=\tau(I+tA),\qquad x=\Tr(J\rho_t)=s+(1-s)t .
+\]
+Taking $-1/(N-1)<t<1$, $t\ne0$, gives every $0<x<1$ except $s$.
+Here $\langle A^2\rangle=N-1$ and $D(\rho_t\Vert\tau)=d(x\Vert s)$.
+
+\emph{The two projections.}
+For $2\le j\le n$, write $F^{(j)}=\prod_{i=1}^j F_i$, and denote
+the twirl on these sites by $H_{[j]}$. The normalized partial trace
+over the sites kills $A$ and sends $F^{(j)}A$ to
+$q^{1-j}F_R-q^{-j}I$, where $F_R$ is the transposed swap on the memory.
+Indeed the maximally entangled projection transfers the first swap
+to $F_R$ and each remaining swap has normalized trace $1/q$.
+Orthogonal projection onto the identity and the centered swap gives
+\begin{align*}
+ H_{[j]} A&=\frac{(F^{(j)}-q^{-j}I)\otimes(q^{1-j}F_R-q^{-j}I)}
+                  {1-q^{-2j}},\\
+ \nu_j:=\langle(H_{[j]} A)^2\rangle
+ &=\frac{q^{-2j}(q^2-1)}{1-q^{-2j}}=\frac{q^2-1}{q^{2j}-1}.
+\end{align*}
+In particular, $H_{[2]}=E_{12}$ gives $\nu_2=1/(q^2+1)$ and
+$H_{[n]}=E_n$ gives the global correction.
+
+\emph{Comparison with the reset.}
+Only edge $12$ changes $\rho_t$. Since $\log\rho_t$ is a scalar plus
+a multiple of $A$, orthogonality of $E_{12}$ gives
+\[
+ \frac{\langle (A-E_{12}A)\log\rho_t\rangle}
+      {\langle A\log\rho_t\rangle}
+ =\frac{\langle A^2\rangle-\langle(E_{12}A)^2\rangle}{\langle A^2\rangle}
+ =1-\frac{\nu_2}{N-1}=:\zeta_q .
+\]
+As $\log\tau$ is scalar, the full reset produces the sum of the
+forward and reverse divergences. Thus
+\[
+ \Iprod_{\mathcal L_{P_n}}(\rho_t)
+ =\zeta_q\Tr[(\rho_t-\tau)\log\rho_t]
+ =\zeta_q\big[d(x\Vert s)+d(s\Vert x)\big].
+\]
+The chain rule~\eqref{eq:chain-rule} subtracts $D(E_n\rho_t\Vert\tau)$
+from $d(x\Vert s)$ to give $D(\rho_t\Vert E_n\rho_t)$.
+Using $\log y\le y-1$ on $I+tE_n A$ and Pinsker's inequality gives
+\[
+ D(E_n\rho_t\Vert\tau)\le t^2\nu_n
+ \le\kappa_n d(x\Vert s),\qquad
+ \kappa_n=\frac{\nu_n}{2(1-s)^2}<1.
+\]
+Indeed $x-s=(1-s)t$ and $\nu_n\le\nu_2\le1/5$.
+Dividing the production by twice the entropy and varying $x$
+over the full range in~\eqref{eq:binary-b} gives
+\begin{equation}\label{eq:endpoint-bracket}
+ \beta_q\le\inf_t
+ \frac{\Iprod_{\mathcal L_{P_n}}(\rho_t)}
+      {2D(\rho_t\Vert E_n\rho_t)}
+ \le\frac{\beta_q}{1-\kappa_n}.
+\end{equation}
+The full infimum $\alpha_c(\mathcal L_{P_n})$ is at most the middle
+term. Letting $n\to\infty$ gives $B_q\le\beta_q$ by the existence
+of the limit proved in Proposition~\ref{prop:path-limit}.
+
+\emph{Strict inequality.}
+At $x=1/2$ we have $0<t<1/2$, so
+\begin{align*}
+ \Iprod_{\mathcal L_{P_n}}(\rho_t)
+ &=\zeta_q(1/2-s)\log(N-1)<2\log q,\\
+ D(\rho_t\Vert E_n\rho_t)&\ge
+  2\log q-\log2-\frac{1}{4(q^2+1)}
+  \ge\log(q(q-1)/2).
+\end{align*}
+This gives the first bound in~\eqref{eq:intro-endpoint} for $q\ge6$.
+At $q=6$ the second follows from $6^{37}<15^{25}$. The ratio
+decreases thereafter since $\log((q-1)/2)/\log q$ increases,
+while $1-a$ increases. At $q=5$, however,
+$b(625)\ge b(775)>1/4$ by Appendix~\ref{app:scalar}, so
+$\beta_5>(1-1/16224)5/8>8/13$. The lower bound
+in~\eqref{eq:endpoint-bracket} rules out this entire family
+as a witness for $B_5<8/13$.
+
+\emph{Large local dimension.}
+By \cite[Theorem~1.2, (1.6) and (1.8)]{GZ26}, $b(K)\sim1/\log K$.
+As $\kappa_n=O(q^{-2})$ uniformly for $n\ge2$,
+\eqref{eq:endpoint-bracket} gives the desired upper correction
+$1/(8\log q)$. For $n\ge3$, Corollary~\ref{cor:second-production}
+bounds production on both entropy terms $U,V$ in the chain rule, so
+\[
+ \alpha_c(\mathcal L_{P_n})\ge\tfrac12(1+b(C))(1-\delta_q)
+ =\frac12+\frac{1+o(1)}{8\log q},
+\]
+since $\delta_q=O(1/q)$ and $\log C\sim4\log q$.
+For $q\ge5$ the two-site value $A_q=(1+b(K_2))/2$ involves
+$\log K_2\sim8\log q$. This proves~\eqref{eq:long-large-q}
+and~\eqref{eq:ratio-large-q}.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\small]
+\begin{scope}[x=.60cm,y=5cm]
+\node[font=\small\bfseries] at (7,.965) {Path infimum and cycle limit};
+\foreach \y in {0.2,0.4,0.6,0.8}{
+ \draw[gray!30] (1.25,\y) -- (12.65,\y);
+ \node[left] at (1.25,\y) {$\y$};
+}
+\draw (1.25,.89) -- (1.25,.15) -- (12.65,.15) node[right] {$q$};
+\foreach \x in {2,4,...,12} \node[below] at (\x,.15) {$\x$};
+\foreach \x/\y/\a in {2/0.200000/0.200000,
+3/0.400000/0.400000,
+4/0.529412/0.529412,
+5/0.615385/0.557597,
+6/0.675676/0.549998,
+7/0.720000/0.544928,
+8/0.753846/0.541273,
+9/0.780488/0.538495,
+10/0.801980/0.536300,
+11/0.819672/0.534513,
+12/0.834483/0.533025}{
+ \draw[teal,line width=.85pt] (\x,\a) circle[radius=3.1pt];
+ \fill[black] (\x,\y) circle[radius=1.7pt];
+}
+\node[teal,below] at (8,.535) {$A_q$};
+\node[above,fill=white,inner sep=1pt] at (6.5,.79) {$1-a$};
+\end{scope}
+\begin{scope}[shift={(7.35cm,-15.73cm)},x=.39cm,y=32cm]
+\node[font=\small\bfseries] at (12.5,.64235) {Bounds for long paths};
+\foreach \y in {0.52,0.55,0.58,0.61}{
+ \draw[gray!30] (4.1,\y) -- (20.85,\y);
+ \node[left] at (4.1,\y) {$\y$};
+}
+\draw (4.1,.6306) -- (4.1,.515) -- (20.85,.515) node[right] {$q$};
+\foreach \x in {5,8,...,20} \node[below] at (\x,.515) {$\x$};
+\foreach \x/\a/\lo/\hi in {5/0.557597/0.559271/0.615385,
+6/0.549998/0.565245/0.613936,
+7/0.544928/0.567030/0.602445,
+8/0.541273/0.566971/0.594013,
+9/0.538495/0.566098/0.587537,
+10/0.536300/0.564886/0.582387,
+11/0.534513/0.563555/0.578181,
+12/0.533025/0.562213/0.574670,
+13/0.531761/0.560911/0.571687,
+14/0.530673/0.559670/0.569115,
+15/0.529723/0.558501/0.566870,
+16/0.528884/0.557403/0.564890,
+17/0.528138/0.556375/0.563128,
+18/0.527468/0.555413/0.561547,
+19/0.526862/0.554512/0.560118,
+20/0.526310/0.553667/0.558819}{
+ \fill[navy!20] ({\x-.35},\lo) rectangle ({\x+.35},\hi);
+ \draw[navy,line width=.75pt] ({\x-.35},\lo) -- ({\x+.35},\lo)
+                            ({\x-.35},\hi) -- ({\x+.35},\hi);
+ \draw[teal,line width=.95pt] ({\x-.28},\a) -- ({\x+.28},\a);
+}
+\node[navy] at (16,.600) {$B_q$ bounds};
+\draw[navy,->] (16,.594) -- (16,.561);
+\end{scope}
+\end{tikzpicture}
+\caption{Path and cycle constants. Left, circles mark $A_q$ and
+dots mark the cycle limit $1-a$. Right, horizontal ticks mark
+$A_q$ and shaded intervals give bounds for $B_q$.
+Binary infima in~\eqref{eq:binary-b} are evaluated numerically
+for illustration. These bounds leave $B_q$ undetermined for $q\ge5$.}
+\label{fig:phase-transition}
+\end{figure}
+
+Figure~\ref{fig:phase-transition} shows the bounds for the path
+limit. The upper endpoint is $\min\{1-a,\beta_q\}$. For the lower
+endpoint combine~\eqref{eq:intro-Aq-lb} and
+Corollary~\ref{cor:second-production} with weights $\lambda,1-\lambda$.
+Since $U+V$ is the relative entropy, we obtain for $q\ge5$
+\[
+ 2B_q\ge\max_{0\le\lambda\le1}\min\left\{
+ \begin{aligned}
+ &\lambda(1+\gamma_q b(K_1))+(1-\lambda)(1+b(C)),\\
+ &2\lambda(1-a)+(1-\lambda)(1-\delta_q)(1+b(C))
+ \end{aligned}\right\}.
+\]
+The maximum occurs at an endpoint or an intersection of the two
+affine functions.
+
+\begin{corollary}\label{cor:cont-ring-sharp}
+At common edge rate $w > 0$ and fixed $t \ge 0$,
+\[
+ \lim_{n \to \infty} \alpha_c(\mathcal{L}_G) = w(1 - a), \qquad
+ \lim_{n \to \infty} \eta_c(e^{-t\mathcal{L}_G}) = \exp\big[-2tw(1 - a)\big]
+\]
+on cycles $C_n$ for every $q \ge 2$, and on paths $P_n$ for $2 \le q \le 4$.
+\end{corollary}
+
+\begin{proof}
+The estimates in Theorem~\ref{thm:main-continuous}(i) and the cycle
+lower bound in Section~\ref{subsec:path-infimum} give $\alpha_c\ge w(1-a)$, hence the
+upper bound on $\eta_c$. The path eigenvalue $w(1-a\cos(\pi/n))$
+gives the reverse asymptotics by~\eqref{eq:linearization}.
+On a cycle of either parity take the sector $g=+1$ and use all $n$
+periodic spins. Summing the reset equations gives
+$\frac{d}{dt}\Ex S(t)=-w(1-a)\Ex S(t)$ for $S=\sum_i s_i$.
+As in the proof of Theorem~\ref{thm:main-discrete}, mix the two
+equilibrium tilts by $\pm n^{-1/4}S$ equally. With $m=n$ and
+$r_0=1/q$ in the transfer matrix calculation, the input entropy
+is of order $\sqrt n$ and forgetting the orientation costs at most
+$\log2$. The mean decays by $A=e^{-tw(1-a)}$, so testing with
+$\pm A n^{-1/4}S$ gives $\liminf_n\eta_c(e^{-t\mathcal L_{C_n}})\ge A^2$.
+Taking any $t>0$ also yields $\limsup_n\alpha_c(\mathcal L_{C_n})\le w(1-a)$.
+\end{proof}
+\subsection{The limit along open paths}\label{subsec:path-limit}
+
+To compare two paths we find an interval of logarithmic size on
+which a near minimizer produces little entropy. After a Haar reset
+of that interval only its total swap parity interacts with the rest
+of the chain. We can then enlarge the interval while keeping the two
+conditional exterior states unchanged. The main estimate controls
+both orientations of the relative entropy on the two edges that
+meet the interval at its ends.
+
+Write $J(A,B)=D(A\Vert B)+D(B\Vert A)$. For positive definite inputs
+of arbitrary mass use
+$D(A\Vert B)=\Tr[A(\log A-\log B)]+\Tr(B-A)$.
+This convention makes the entropy production quotient homogeneous.
+All comparisons below allow an arbitrary common memory. The
+positive constants $c,C$ may change from line to line and depend
+only on $q$.
+
+\begin{lemma}\label{lem:boundary-jump}
+Let $U$ be a path interval of at least two sites and $e$ an edge
+meeting $U$ at one site. Put $H=H_U$ and $K=E_e$. Then
+\[
+ J(H\rho,KH\rho)
+ \le C\big[J(\rho,K\rho)+D(\rho\Vert H\rho)\big].
+\]
+\end{lemma}
+
+\begin{proof}
+Set $Y=H\rho$, $Z=K\rho$, $A=HZ$ and $B=KY$.
+First, $c A\le B\le C A$. Indeed, both products $HK$ and $KH$
+absorb the separate Haar twirls on the three blocks
+$e\setminus U$, $e\cap U$ and $U\setminus e$. The twirl on
+the common site is absorbed by both $H$ and $K$. On the first
+outer block its twirl is absorbed by $K$ and commutes with $H$,
+and on the other outer block the roles are reversed. On the resulting
+three signs each update resamples two signs given their product.
+In either order every target triple of the original total parity can
+be reached. The first update fixes the target sign absent from the
+second update, which then sets the remaining pair. Each choice has
+probability bounded below in terms of $q$ alone, since the two sign
+weights for $j\ge1$ sites are $(1\pm q^{-j})/2$. Comparing transition
+probabilities gives the claimed operator bounds, since the
+conditional memory operators from all input triples are positive
+and the output in each sign block is maximally mixed on that block.
+
+Next we control $J(A,B)$ using the five states
+$(X_1,\ldots,X_5)=(A,Y,\rho,Z,B)$.
+Write $W=\sum_i X_i/5$, $M=(A+B)/2$, and let
+$\mathfrak b(V,L)$ denote the BKM quadratic form at $V$ on $L$.
+The Taylor integral for $D(S\Vert T)$ has integrand
+$(1-t)\mathfrak b((1-t)T+tS,S-T)$. The form decreases in its first
+argument in the operator order and scales inversely with
+that argument by~\eqref{eq:bkm-form}. The segment from
+$A$ to $B$ lies between $c M$ and $2M$. Thus
+\[
+ J(A,B)\le C\mathfrak b(M,A-B)
+ \le C\big[D(A\Vert M)+D(B\Vert M)\big]
+ \le C\sum_i D(X_i\Vert W),
+\]
+since $M$ minimizes the sum of the two divergences to a common state.
+The segment from $W$ to $X_i$ dominates $(1-t)W$, while every
+segment between two of the $X_i$ is bounded above by $5W$. Hence
+\begin{align*}
+ \sum_i D(X_i\Vert W)&\le\sum_i\mathfrak b(W,X_i-W)
+ \le C\sum_{i<5}\mathfrak b(W,X_i-X_{i+1})\\
+ &\le 10C\sum_{i<5}\min\{D(X_i\Vert X_{i+1}),D(X_{i+1}\Vert X_i)\}.
+\end{align*}
+The middle bound follows by Cauchy--Schwarz along the path. By data processing,
+$J(A,Y)\le J(Z,\rho)$ and $D(Z\Vert B)\le D(\rho\Vert Y)$.
+This gives the required bound for $J(A,B)$.
+
+Finally $J(Y,B)\le C[J(Y,A)+J(A,B)]$ because $A,B$ are comparable.
+To verify this last step, integrate over $u>0$ the resolvent formula
+for $J(Y,B)$ with integrand
+\[
+ \Tr\big[(Y+uI)(B+uI)^{-1}+(B+uI)(Y+uI)^{-1}-2I\big].
+\]
+Conjugate both shifted matrices by $(A+uI)^{-1/2}$, which leaves
+the trace unchanged. In their respective eigenbases the trace is a
+sum of $j(x,y)=(x-y)^2/(xy)$ weighted by squared overlaps, with
+$c\le y\le C$. For $x\ge1/2$ split $x-y=(x-1)+(1-y)$.
+For $x<1/2$ use $j(x,1)\ge1/(4x)$. In both cases
+$j(x,y)\le C[j(x,1)+j(1,y)]$. Summation and integration finish
+the proof.
+\end{proof}
+
+\begin{proposition}[One-sided comparison of path lengths]\label{prop:path-limit}
+For unit edge rates put $\alpha_n=\alpha_c(\mathcal L_{P_n})$.
+For all $N\ge n\ge2$,
+\[
+ \alpha_N\le \alpha_n+O_q\!\left(\frac{\log n}{n}\right).
+\]
+In particular $B_q=\lim_{n\to\infty}\alpha_n$ exists.
+\end{proposition}
+
+\begin{proof}
+Take $n$ large, $m=\lceil\log_q n\rceil$ and a faithful input
+$\rho$ (including its memory) with $D_0=D(\rho\Vert E_n\rho)>0$ and
+$I_0=\sum_e\Iprod_e(\rho)\le2(\alpha_n+1/n)D_0$.
+The sine test gives $\alpha_n\le1$, so $I_0=O(D_0)$. Pack the interior of
+the path with intervals of length $m$ separated by one unused site.
+The sets of edges meeting these intervals are disjoint, so some
+interval $U$ satisfies
+\[
+ \sum_{e:\,e\cap U\ne\varnothing}\Iprod_e(\rho)
+ \le O(m/n)D_0.
+\]
+Write $\eta=H_U\rho$. The lower bound $A_q>0$ from
+Section~\ref{sec:continuous}, applied to $U$ with its exterior
+included in memory, gives
+$D(\rho\Vert\eta)\le O_q(m/n)D_0$.
+By the entropy chain rule,
+$D(\eta\Vert E_n\eta)\ge(1-O_q(m/n))D_0$.
+The internal edges now have zero production. Away from $U$,
+production can only decrease by data processing. The two boundary
+edges contribute $O_q(m/n)D_0$ by Lemma~\ref{lem:boundary-jump}.
+
+Set $m'=m+N-n$. For $j=m,m'$ let $P_{j,g}$ be the swap projection
+of sign $g=\pm1$ on the interval of length $j$ and put
+$p_j(g)=q^{-2j}\Tr P_{j,g}=(1+gq^{-j})/2$.
+There are positive definite matrices $R_g$ on the common exterior
+and memory such that
+\[
+ \eta=\eta_m,\qquad
+ \eta_j=\sum_{g=\pm1}q^{-2j} P_{j,g}\otimes R_g.
+\]
+We keep the same $R_g$ for both lengths. Scaling the entire input
+multiplies entropy and production by the same factor, so we can
+normalize $\eta_{m'}$ at the end.
+For the chain with the $j$-site interval, the entropy chain rule
+shows that the divergence to the global twirl is the minimum
+of $D(\eta_j\Vert\omega)$ over all faithful invariant $\omega$
+of arbitrary mass. Each $\omega$ has the displayed block form with
+$R_g$ replaced by $T_g=\sum_{h=\pm1}P_{\mathrm{ext},h}\otimes S_{gh}$,
+where $P_{\mathrm{ext},h}$ is the exterior swap projection of sign
+$h$ and the positive definite memory matrices $S_\pm$ are arbitrary.
+The objective is $\sum_{g=\pm1}p_j(g)D(R_g\Vert T_g)$.
+Each divergence is nonnegative, even for unequal masses, and
+independent of $j$. Since
+$|p_{m'}(g)/p_m(g)-1|\le q^{-m}/(1-q^{-m})$,
+the minimum decreases by a relative amount of at most $O(q^{-m})$.
+
+Each exterior edge production is likewise a sum with weights $p_j(g)$.
+For a boundary edge, separate the adjacent site of the interval from
+its other $j-1$ sites. In the residual sign block $b$, the input on
+the adjacent site and exterior is
+$q^{-2}\sum_{a=\pm1}P_{1,a}\otimes R_{ab}$ with weight $p_{j-1}(b)$.
+The edge twirl leaves the residual block untouched. The same
+weight comparison applies with $m-1$ in place of $m$, since
+$q^{-(m-1)}=q\,q^{-m}$. Thus in either
+case the production increases by at most a relative $O_q(q^{-m})$.
+The longer interval still has zero internal production. Testing with
+the normalized $\eta_{m'}$ proves the estimate, uniformly in $N$.
+For bounded $n$ enlarge the constant, using $\alpha_N\le1$.
+Taking the upper limit in $N$ and then the lower limit in $n$
+gives $\limsup_N\alpha_N\le\liminf_n\alpha_n$.
+\end{proof}
+
+
+The direction of comparison matters. Letting $N$ tend to infinity
+bounds $B_q-\alpha_n$ from above by $O_q((\log n)/n)$.
+The construction only lengthens an interval. It gives no estimate
+of this order for $\alpha_n-B_q$ and hence no two-sided convergence
+rate on its own.
+\section{Cutoff depths and growing R\'enyi order}\label{sec:cutoff}
+
+The estimate~\eqref{eq:sharp-pinsker} gives the leading depth for
+fixed entropy error. For small errors and large R\'enyi orders we
+need to track which spin observables survive a sweep. A single spin
+is observable on a path. On a cycle the global sign is arbitrary,
+so the first observable is a product of two spins. Following these
+observables backwards gives one walk on a path and two walks killed
+at collision on a cycle. The sum of the surviving weights controls
+pointwise error, while the sum of their squares controls small
+fixed-order divergences.
+
+\subsection{Walks for arbitrary sweep orders}
+
+Assume $n \ge 3$. On a path $P_n$ ($e = 1$), recall the $M = n - 1$ free prefix spins $s_1, \dots, s_{n-1}$ with $s_0 = 1$, $s_n = g$. On a cycle $C_n$ ($e = 2$), lift the signs $z_i = s_{i-1} s_i$ to $M = n$ free oriented spins $s_0, \dots, s_{n-1}$ with $s_n = g s_0$, identifying $s\sim-s$. The closing gate resamples $s_0$ given $s_1$ and
+$g s_{n-1}$ and sets $s_n=g s_0$ simultaneously. Each sweep updates every free spin once, in an order that may change between sweeps. In sector $g$, the stationary law $\nu_g$ is proportional to $\prod_{i=1}^n (1 + r s_{i-1} s_i)$ ($r = 1/q$), and every local update gives conditional mean $(a/2)(s_{i-1}+s_{i+1})$ (with $s_{-1}=g s_{n-1}$ on a cycle). By Proposition~\ref{prop:partial}, after $t \ge 1$ full sweeps ($u = 0$), $d_\diamond,\Dprof_p,\varepsilon_{\rel}$ equal the maximal classical row total variation, row divergences, and pointwise relative error over all inputs $x$ and parities $g$. On $C_n$ physical functions are even under $s \mapsto -s$, so the lowest nonconstant physical degree is $e = 2$.
+
+Let $T_{[t]} = T_t \cdots T_1$ be the $t$-sweep channel on states and $K_{[t]} = T_1^* \cdots T_t^*$ its Heisenberg adjoint on observables, $(K_{[t]} F)(x) = \Ex[F(Y_t) \mid Y_0 = x]$. Propagating $\chi_I = \prod_{i \in I} s_i$ ($|I| = e$) backward through sweep $r$ in sector $g = +1$ defines a nonnegative matrix $P_r$. Whenever an index in the set is updated, it steps left or right with weight $a/2$ each, discarding hits on fixed endpoints or collisions. Set $P_{[t]} = P_t \cdots P_1$ ($P_{[0]} = I$) and
+\begin{equation}\label{eq:survival-defs}
+ m_I(t) = (P_{[t]}\one)_I, \qquad
+ H_j(t) = \sum_{|I|=e} m_I(t)^j, \qquad
+ \tau_j(x) = \min\{t \ge 0 : H_j(t) \le x\} \quad (j = 1, 2).
+\end{equation}
+
+\begin{theorem}\label{thm:pathgeneral}
+Let $q \ge 2$ and $n \ge 3$, and apply any prescribed order of the edges of $P_n$ ($e = 1$) or $C_n$ ($e = 2$) in each sweep, allowing the order to change between sweeps. Fix $\epsilon_0 \in (0, 1)$. Uniformly over $0 < \epsilon \le \epsilon_0$ and every fixed $1 \le p < \infty$,
+\[
+ t_\diamond(\epsilon) = \tau_2(\epsilon^2) + O(1), \qquad
+ t_p(\epsilon) = \tau_2(\epsilon) + O(1), \qquad
+ t_{\rel}(\epsilon) = \tau_1(\epsilon) + O(1),
+\]
+with remainders depending only on $q, p, \epsilon_0$. The last estimate holds also for the upper CP inequality alone.
+\end{theorem}
+
+Every single-spin update is an orthogonal projection in $L_2(\nu_g)$ preserving polynomials of degree at most $j$ (replacing $s_i$ by an affine mean and reducing $s_i^2 = 1$), hence preserves the orthogonal degree-$j$ increment $\mathcal{V}_j$ (taking even $j$ on $C_n$). On top-degree coefficients, the absolute action of $K_{[t]}$ is bounded by the nonnegative move rule with collisions discarded, in either sector $g$, since collisions lower degree by $2$.
+
+\emph{An orthonormal basis by elimination.}
+The spin monomials are correlated under $\nu_g$. We orthogonalize by
+conditioning on the spins to the right. This keeps the cost of a norm
+comparison exponential only in the degree of the monomial.
+Order the $M$ free spins linearly, placing the twisted bond last, and allow signed couplings of modulus at most $r$. Eliminating the leftmost spin $x$ between neighbors $y, z$ with couplings $b_1, b_2$ ($|b_i| \le r$) gives conditional mean and variance
+\[
+ u = \frac{b_1 y + b_2 z}{1 + b_1 b_2 yz}
+   = \frac{b_1(1 - b_2^2)}{1 - b_1^2 b_2^2}\, y + \frac{b_2(1 - b_1^2)}{1 - b_1^2 b_2^2}\, z,
+ \qquad
+ 1 - u^2 = \frac{(1 - b_1^2)(1 - b_2^2)}{(1 + b_1 b_2 yz)^2},
+\]
+whose coefficients have moduli $\le |b_i|$ and absolute sum $(|b_1| + |b_2|)/(1 + |b_1 b_2|) \le a$. Marginalizing joins $y, z$ by coupling $b_1 b_2$. Reweighting by $(1 - u^2)/\Ex(1 - u^2)$ flips it to $-b_1 b_2$ (a loop gives a constant, an isolated spin has $u = 0$). Splitting every polynomial orthogonally as $G + (x - u)H$ and recursing from left to right constructs an orthonormal basis $\{F_S : |S| = j\}$ of $\mathcal{V}_j$ (preserving parity on $C_n$), using $(s_i - u_i)/\sqrt{\Ex(1 - u_i^2)}$ at $i \in S$. Putting
+\[
+ A = \frac{1 + a}{\sqrt{1 - a^2}}, \qquad B = \frac{1 + a}{1 - a}, \qquad C = \frac{B}{\sqrt{1 - a^2}},
+\]
+we have $\|F_S\|_\infty \le A^{|S|}$. Also the projection $\Pi_j$ of any degree-$j$ monomial $\chi_T$ onto $\mathcal{V}_j$ satisfies $\|\Pi_j \chi_T\|_\infty \le B^j$. If $x \notin T$ this follows by induction, while if $x \in T$, $\chi_T = u\chi_{T'} + (x - u)\chi_{T'}$ gives bound $a B^j + (1 + a)B^{j-1} = B^j$.
+
+Expanding $F_S$ in top-degree monomials, the absolute coefficient of spin $j$ from factor $i \in S$ (before normalization) is bounded by $W_{ij} = \one_{\{j = i\}} + r\one_{\{j = i+1\}} + r^i \one_{\{j = M\}}$, whose row and column sums are at most $3$. For sorted $e$-tuples $I = (i_1, \dots, i_e)$, set
+\[
+ N_I = \sum_{j_1, \dots, j_e} \left(\prod_{l=1}^e W_{i_l j_l}\right) m_{\{j_1, \dots, j_e\}}(t),
+\]
+taking $m = 0$ on coincident indices. Then $\sum_I N_I^s \le 3^{es} e!\, H_s(t)$ ($s = 1, 2$). Grouping the sorted indices of $S$ ($|S| = ej$) into consecutive $e$-tuples $I_1, \dots, I_j$, relaxing collisions between distinct groups, and projecting by $\Pi_{ej}$ gives
+\begin{equation}\label{eq:KF-sup}
+ \|K_{[t]} F_S\|_\infty \le C^{ej} \prod_{l=1}^j N_{I_l}.
+\end{equation}
+For any row density $f$ (lifted evenly on $C_n$), its Fourier coefficients $c_S = (K_{[t]} F_S)(x)$ satisfy, by summing over ordered $j$-tuples divided by $j!$, for all $t \ge 1$,
+\begin{equation}\label{eq:pathgeneralup}
+ \|f - 1\|_2^2 \le e^{C_2 H_2(t)} - 1, \qquad
+ \varepsilon_{\rel}(t) \le e^{C_1 H_1(t)} - 1, \qquad
+ C_2 = e!(3C)^{2e}, \quad C_1 = e!(3AC)^e.
+\end{equation}
+
+\begin{lemma}\label{lem:spinmoment}
+For every $s \ge 2$ and $F = \sum_S c_S F_S$,
+\begin{equation}\label{eq:spinmoment}
+ \|F\|_s^2 \le \sum_S \big((s - 1)A^2\big)^{|S|} |c_S|^2, \qquad
+ \|f - 1\|_s^2 \le \exp\!\Big(C_2\big((s - 1)A^2\big)^e H_2(t)\Big) - 1.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Split $F = G + J$ at the leftmost spin $x$ with $J = (x - u)H$. If $G = 0$, $\|F\|_s^2 \le (s-1)\|J\|_s^2$. Otherwise $\|G + tJ\|_s \ge \|G\|_2 > 0$, $\left.\frac{d}{dt}\right|_{t=0}\|G + tJ\|_s^2 = 0$, and dropping the nonpositive term in the second derivative with H\"older's inequality yields $\frac{d^2}{dt^2}\|G + tJ\|_s^2 \le 2(s - 1)\|J\|_s^2$, hence $\|G + J\|_s^2 \le \|G\|_s^2 + (s - 1)\|J\|_s^2$. Since $\Ex[|x - u|^s \mid y, z] \le (1 + a)^{s-2}(1 - u^2)$ and $\sigma^2 = \Ex(1 - u^2) \ge 1 - a^2$, we have $\|J\|_s \le A\|\sigma H\|_{s, \mathrm{rw}}$, and induction proves the first bound. Grouping~\eqref{eq:KF-sup} as in~\eqref{eq:pathgeneralup} yields the second.
+\end{proof}
+
+\subsection{Lower bounds, general cutoff reduction, and alternating sweeps}
+
+In sector $g = +1$ with reference $\nu = \nu_+$ and all-positive start $+$, conditioning on all but one site of a nonempty physical $S$ gives $|\nu(\chi_S)| \le a$, so $1 - \nu(\chi_S) \ge 1 - a$ and
+\begin{equation}\label{eq:pathgenshift}
+ (K_{[t]}\chi_I)(+) - \nu(\chi_I) \ge (1 - a) m_I(t) \qquad (|I| = e).
+\end{equation}
+
+\begin{lemma}\label{lem:pathcor}
+In sector $g = +1$, for every nonempty physical subset $S$,
+\begin{equation}\label{eq:pathcor}
+ \Cov_\nu(\chi_S, \chi_I) \ge 0 \quad (|I| = e), \qquad
+ \sum_{|I|=e} \Cov_\nu(\chi_S, \chi_I) \le C_0 \coloneqq 40\sum_{j=0}^\infty (j + 1)^3 r^j.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Identify the two path endpoints to arrange the $n$ bonds cyclically, write $\chi_S$ on a bond set $U$ with $|U| \le n/2$, and represent $\chi_I$ by complementary arcs $V, V^c$. Using $\nu(\prod_{e \in B} z_e) = (r^{|B|} + r^{n - |B|})/(1 + r^n)$ with $b = |U \setminus V|$, $c = |V \setminus U|$, $d = |U \cap V|$, $f = |(U \cup V)^c|$ gives
+\[
+ (1 + r^n)^2 \Cov_\nu(\chi_S, \chi_I) = r^{b+c}(1 - r^{2d})(1 - r^{2f}) + r^{d+f}(1 - r^{2b})(1 - r^{2c}) \ge 0.
+\]
+To sum the covariances, use the equivalent expansion
+\[
+ (1+r^n)\Cov_\nu(\chi_S,\chi_I)
+ =\sum_{B\in\{V,V^c\}}
+      \big(r^{|U\triangle B|}-\nu(\chi_S)r^{|B|}\big).
+\]
+The terms with $B$ disjoint from $U$ are nonpositive because
+$\nu(\chi_S)\ge r^{|U|}$. Each remaining term is bounded by
+$r^{|U\triangle B|}$.
+For each $j \ge 0$, arcs intersecting $U$ with $|U \triangle V| = j$ number at most $40(j+1)^3$. Indeed, if $|U| \le 3j$, $|V| \le 4j$ gives at most $3j \sum_{l=1}^{4j} l$ choices. If $|U| > 3j$, every such arc and its complement have length $> 2j$ and differ from a reference arc by at most $2j$ bonds, so each endpoint moves by at most $2j$, giving at most $(4j + 1)^2$ choices.
+\end{proof}
+
+The point mass at $+$ divided by its stationary weight is proportional
+to $\prod_i(1+s_i)$. On a cycle take the even part. Each update on
+densities preserves nonnegative monomial coefficients by
+\eqref{eq:cond-mean} in sector $g=+1$. Thus the row density $f$ has
+nonnegative coefficients, and~\eqref{eq:pathgenshift} and Lemma~\ref{lem:pathcor} yield
+\begin{equation}\label{eq:cp-lower}
+ (1 - a) H_1(t) \le \sum_{|I|=e} \Cov_\nu(f, \chi_I) \le \frac{C_0}{1 - a}\big(f(+) - 1\big),
+\end{equation}
+and testing $f - 1$ against $\sum_{|I|=e} m_I(t)(\chi_I - \nu(\chi_I))$ (whose variance is at most $C_0 H_2(t)$) gives
+\begin{equation}\label{eq:pathgenlow}
+ \|f - 1\|_2 \ge (1 - a)\sqrt{H_2(t)/C_0}.
+\end{equation}
+
+For total variation near $1$, work on the oriented lift started
+at $+$, before averaging over the two orientations. We will use
+an even test on the cycle. Let $v_i$ be the single-index survival weight (without collisions), put $V = \sum_i v_i^2$ (so $H_2(t) \le V^e$), and set $F = \sum_i v_i s_i$, which has mean shift at least $(1 - a)V$ from $+$. Put $C' = I - \frac{a}{2} A_{\mathrm{adj}} \ge (1 - a)I$. Exposing site updates sequentially, the forward Doob martingale $\Ex[F(Y_{\mathrm{final}}) \mid \mathcal{F}_k]$ is affine in the spins with coefficient vector $x^{(k)}$ satisfying $x^{(k-1)} = x^{(k)} - x^{(k)}_i C' e_i$ across an update at $i$. Since $(C')_{ii} = 1$,
+\begin{equation}\label{eq:martingale-quad}
+ \big\langle x^{(k-1)},\, (C')^{-1} x^{(k-1)} \big\rangle
+ = \big\langle x^{(k)},\, (C')^{-1} x^{(k)} \big\rangle - \big(x^{(k)}_i\big)^2,
+\end{equation}
+which pays the conditional variance $\le (x^{(k)}_i)^2$ of the binary increment. Telescoping from $v$ bounds $\Var(F) \le V/(1 - a)$ under both the $t$-sweep law and $\nu$ (repeating any sweep to stationarity). Chebyshev's inequality at the midpoint (using $|F|$ on $C_n$) gives
+\begin{equation}\label{eq:pathgentv}
+ d_\diamond(t) \ge 1 - \frac{8}{(1 - a)^3 V}.
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:pathgeneral}]
+Let $Q = P_{t+l}\cdots P_{t+1}$, so $m(t+l) = Q m(t)$. Every row sum of $Q$ is at most $a^{el}$. For a single particle ending at $j$ after $l$ backward sweeps with $h \ge l$ moves and direction string $(d_1, \dots, d_h) \in \{-1, 1\}^h$, its initial site is uniquely determined by $i = j - \sum_{r=1}^h d_r$ (mod $n$ on $C_n$), and the deterministic schedule then uniquely fixes the entire history, carrying weight $(a/2)^h$. Summing over $2^h$ strings and $h \ge l$ bounds the single-particle column sum by $a^l/(1 - a)$, and allowing $e!$ endpoint assignments bounds every column sum of $Q$ by $e!(a^l/(1 - a))^e$. Direct summation and Cauchy--Schwarz give
+\begin{equation}\label{eq:H-decay}
+ H_j(t + l) \le e!\,(1 - a)^{-e} a^{ejl} H_j(t) \qquad (j = 1, 2),
+\end{equation}
+so multiplying any threshold of $\tau_1, \tau_2$ by a fixed constant shifts the time by $O_q(1)$.
+
+For the upper bounds,~\eqref{eq:pathgeneralup} controls $\varepsilon_{\rel}$ and gives $\Dprof_2(t) \le C_2 H_2(t)$ (controlling $d_\diamond$ and $\Dprof_1$ by Pinsker and monotonicity), while Lemma~\ref{lem:spinmoment} applied to $f$ gives $\Dprof_p(t) \le \frac{p'}{2} C_2((p-1)A^2)^e H_2(t)$ for $p > 2$. For the lower bounds,~\eqref{eq:cp-lower} controls $\varepsilon_{\rel}$. Put $b_0 = \max\{\epsilon_0, \sqrt{\epsilon_0/2}\}$ and $H_* = [16/((1-a)^3(1 - b_0))]^2$. If $H_2(t) > H_*$,~\eqref{eq:pathgentv} rules out both diamond and divergence accuracy. When $H_2(t) \le H_*$ and $t \ge 1$, putting $C_4 = C_2(3A^2)^e$ and combining~\eqref{eq:pathgenlow} with Lemma~\ref{lem:spinmoment} ($s = 4$) gives
+\[
+ 2 d_\diamond(t) \ge \|f - 1\|_1 \ge \frac{\|f - 1\|_2^3}{\|f - 1\|_4^2}
+ \ge \frac{(1 - a)^3 \sqrt{H_2(t)}}{C_0^{3/2} C_4 e^{C_4 H_*}},
+\]
+and Pinsker yields the divergence lower bounds. Allowing $t = 0$ changes the comparison by at most $1$.
+\end{proof}
+
+\begin{proposition}\label{prop:alt-survival}
+Repeat either alternating sweep $T = L_2 L_1$ on $P_n$ ($e = 1$, $n \ge 3$) or an even cycle $C_n$ ($e = 2$, $n \ge 4$), with $\Lambda_n = \log(1/(a\cos(\pi/n)))$. Uniformly for all $t \ge 0$ and $s \in \{1, 2\}$,
+\begin{equation}\label{eq:spinex}
+ H_s(t) \asymp_q n^e\, e^{-2es \Lambda_n t}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Let $\mathcal{A}$ and $\mathcal{B}$ be the alternating free-spin classes updated by $L_1$ and $L_2$. Define the positive vector $v$ by
+\begin{align*}
+ v_i &= e^{-\Lambda_n \one_{\{i \in \mathcal{B}\}}}\sin\!\left(\frac{\pi i}{n}\right) && \text{on } P_n,\\
+ v_{ij} &= e^{-\Lambda_n(\one_{\{i \in \mathcal{B}\}} + \one_{\{j \in \mathcal{B}\}})}\sin\!\left(\frac{\pi(j - i)}{n}\right) && \text{on } C_n\ (0 \le i < j < n).
+\end{align*}
+Direct application of $L_1$ then $L_2$ (using $\sin(\theta - 2\delta) + 2\sin\theta + \sin(\theta + 2\delta) = 4\cos^2\delta\,\sin\theta$ for $\delta = \pi/n$, with zero at collisions and wrap-around symmetry $\sin(\pi(n-d)/n) = \sin(\pi d/n)$) verifies $Pv = e^{-2e\Lambda_n} v$. Since $v \le \one$ and $\sum_I v_I^s \asymp n^e$, nonnegativity gives $H_s(t) \ge e^{-2es\Lambda_n t}\sum_I v_I^s \asymp n^e e^{-2es\Lambda_n t}$.
+
+For the upper bound, every surviving backward particle takes $2t - \one_{\{i \in \mathcal{A}\}}$ fair steps weighted by $a$. For $t \le n^2$, $\cos(\pi/n)^{2et} = \Theta(1)$ gives $m_I(t) = O_q(e^{-2e\Lambda_n t})$. At $T = n^2$, the survival probability of the simple symmetric walk on $P_n$ is at most $i(n-i)/(2T - 1) = O(v_i)$, while on $C_n$ after the initial $L_2$ half-step the separation $D_k \in \{0, 2, \dots, n\}$ performs a lazy symmetric walk with $D_k(n - D_k) + 2k$ a martingale, giving survival probability at most $C(j - i)(n - (j - i))/T = O(v_{ij})$. Thus $m(T) \le C_q e^{-2e\Lambda_n T} v$, and for $t > T$, $m(t) = P^{t-T} m(T) \le C_q e^{-2e\Lambda_n t} v$, yielding $H_s(t) = O_q(n^e e^{-2es\Lambda_n t})$ for all $t \ge 0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-cutoff}(1)]
+Substituting~\eqref{eq:spinex} into $\tau_2(\epsilon^2)$, $\tau_2(\epsilon)$, and $\tau_1(\epsilon)$ and applying Theorem~\ref{thm:pathgeneral} yields~\eqref{eq:intro-fixed-cutoff}.
+\end{proof}
+
+\begin{remark}\label{rem:periodic-orders}
+Consider a repeated order with update phases $\phi_i$.
+On a cycle extend the phases periodically to the line. Assume that the
+heights $h_{i+1}-h_i=\sgn(\phi_{i+1}-\phi_i)$ satisfy
+$|h_i-\omega i|\le C'$ for a constant $C'$ and $|\omega|\le1$.
+Let $\lambda>0$ solve $ae^\lambda\cosh(\omega\lambda)=1$.
+A surviving walk of $D$ steps and displacement $\Delta$ crosses a sweep
+boundary whenever it steps to a higher phase. Thus
+$D+h_{\rm end}-h_{\rm start}=2t$, so $|D+\omega\Delta-2t|\le2C'$.
+Changing the two step probabilities to $ae^{\lambda(1\pm\omega)}/2$
+shows that $m_I(t)$ is comparable to $e^{-2e\lambda t}$ times the
+tilted survival probability. Each disjoint pair of steps reverses
+direction with probability at least $a^2/2$, and such a reversal
+crosses a sweep boundary. At $t=O(\log n)$ the expected number
+of steps before completion or killing is therefore $O_q(\log n)$.
+For the $1-o(1)$ fraction of starting sets with mutual and boundary
+distances above $2\sqrt n$, Markov's inequality gives survival
+probability $1-o(1)$. Theorem~\ref{thm:pathgeneral} now gives
+$t_\diamond,t_p=\log n/(4\lambda)+O(1)$ for fixed finite $p$
+and $t_{\rel}=\log n/(2\lambda)+O(1)$ at fixed accuracy.
+Serial paths have $\omega=1$ and $e^{-2\lambda}=q/(q^2-q+1)$.
+\end{remark}
+
+\subsection{Uniform cutoff depths across growing R\'enyi orders}\label{sec:vary-p}
+
+For a nonnegative array $m = (m_I)_{|I|=e}$ and $p \in (0, \infty]$, define (with counting-measure norms, zero penalty and $\|m\|_2$ at $p = \infty$)
+\begin{align}
+ L_m(h) &= \sum_{|I|=e} m_I \prod_{i \in I} h_i, &
+ B_p(m) &= \max_{0 \le h_i \le 1}\big\{L_m(h) - \|h\|_2^2 / p\big\}, \label{eq:varyB}\\
+ W_p(m) &= B_p(m) + \min\big\{p\|m\|_2^2,\, \|m\|_2\big\}. \label{eq:varyW}
+\end{align}
+
+\begin{theorem}\label{thm:vary-p}
+On $P_n$ ($e = 1$) or $C_n$ ($e = 2$) with any prescribed (possibly time-varying) sweep orders, fix $\epsilon_0 \in (0, 1)$. Uniformly over $1 \le p \le \infty$ and $0 < \epsilon \le \epsilon_0$,
+\begin{equation}\label{eq:vary-p-general}
+ t_p(\epsilon) = \min\big\{t \ge 0 : W_p(m(t)) \le \epsilon\big\} + O_{q, \epsilon_0}(1).
+\end{equation}
+On $P_n$ one may use $\sum_i \min\{p m_i^2, m_i\}$ in place of $W_p(m)$. On $C_n$, $B_p(m)$ is computed by a linear program.
+\end{theorem}
+
+Throughout the remainder of this section, $C, c > 0$ depend only on $q$ unless noted.
+
+\emph{Spectral index and linear program.}
+On $C_n$, form the symmetric zero-diagonal matrix $M$ with off-diagonal entries $m_{\{i,j\}}$ ($2 L_m(h) = h^{\mathsf{T}} M h$). Initially $M=\one\one^{\mathsf T}-I$ has one positive eigenvalue.
+Each backward update applies a congruence and removes the new diagonal.
+The latter step subtracts a nonnegative diagonal matrix, so neither
+step increases the positive index. For the same reason, if $N$ is
+$WMW^{\mathsf T}$ with the diagonal set to zero and $W\ge0$ entrywise,
+each principal submatrix $A$ of $N$ has at most one positive eigenvalue.
+Its trace is zero, giving
+\begin{equation}\label{eq:varyrank}
+ \|A\|_{\HS}^2 \le 2 \|A\|_{\op}^2.
+\end{equation}
+The feasible set below is closed under coordinatewise maxima
+since $M$ is entrywise nonnegative. Its greatest point must be fixed
+by $h\mapsto\min(\one,pMh/2)$ since applying that map to any feasible
+point increases it weakly and preserves feasibility.
+For $p < \infty$, maximizing $\sum_i h_i$ subject to $0 \le h \le \one$ and $h \le \frac{p}{2} M h$ yields the greatest feasible vector $h^* = \min(\one, \frac{p}{2} M h^*)$, which maximizes~\eqref{eq:varyB} since every maximizer satisfies the same fixed-point equation where the objective equals $\sum_i ((Mh)_i/2 - 1/p)_+$. On $P_n$, coordinate optimization gives $B_p \asymp \sum_i \min\{p m_i^2, m_i\}$, dominating $\min\{p\|m\|_2^2, \|m\|_2\}$.
+
+\emph{Upper moment estimate.}
+We prove that for all $2 \le p < \infty$ and $t \ge 1$,
+\begin{equation}\label{eq:varyupper}
+ \Dprof_p(t) \le C\, W_{Cp}\big(m(t)\big).
+\end{equation}
+With $N$ from~\eqref{eq:KF-sup} and independent uniform signs $Z_1, \dots, Z_M \in \{-1, 1\}$, set $Q = L^e L_N(Z)$, $L = 4B/(1 - a^2)$, and $K = 4\exp(3/(1-r))$. We claim that for every row density $f$ and every integer $j \ge 1$,
+\begin{equation}\label{eq:varychaos}
+ \|f - 1\|_{2j, \nu_g} \le K\,\|e^Q - 1\|_{2j}.
+\end{equation}
+Indeed, deleting the closing or boundary bonds leaves a free chain $\mu_{\mathrm{free}}$ with $\nu_g/\mu_{\mathrm{free}} \le 4$. Under $\mu_{\mathrm{free}}$, $Y_i = s_i - r s_{i+1}$ ($i < M$) and $Y_M = s_M$ satisfy $|Y_i| \le 2$ and $\Ex[Y_i \mid s_{>i}] = 0$. In $F_S$, writing $s_i - u_i$ against $Y_i$ leaves at most three spin/constant error terms of coefficients $\le 2 b_i$ ($b_i = r^i$ for $i < M$, $b_M = 1$). Expanding by the set $R \subseteq S$ of positions taking an error term and removing their unit-modulus spin monomial leaves a multilinear polynomial in $(Y_i)_{i \notin R}$ whose $L_{2j}$ norm increases upon replacing $Y_i$ sequentially by independent $2 Z_i$ (by convexity on $[-2, 2]$). By~\eqref{eq:KF-sup}, the coefficient of $Z_{S \setminus R}$ is bounded in modulus by $(\prod_{i \in R} b_i) L^{|S|} \prod_l N_{I_l}$, which is majorized by $\prod_{i \in R} b_i$ times the coefficient of $Z_S$ in $e^Q - 1$. After expansion only monomials with all powers even have
+nonzero expectation. Thus replacing coefficients by nonnegative upper
+bounds on their moduli can only increase even moments, and the majorant polynomial equals $\Ex_{Z_R}[Z_R(e^Q - 1)]$ with norm $\le \|e^Q - 1\|_{2j}$. Summing over $R$ and up to $3$ choices per site gives $\prod_i(1 + 3b_i) \le e^{3/(1-r)}$, proving~\eqref{eq:varychaos}.
+
+In the next comparison $\preceq$ orders Taylor coefficients
+at zero. Since $(1 + x)^k \le 1 + kx + 2\sum_{j=1}^k \binom{2k}{2j} x^{2j}$ for $k \ge 2$ and $x \ge -1$, combining $\Ex_{\nu_g}[f - 1] = 0$,~\eqref{eq:varychaos}, $1 + K(e^x - 1) \preceq e^{Kx}$, $\Ex[Q] = 0$, and $\Ex[Q^m] \ge 0$ yields
+\begin{equation}\label{eq:varymgf}
+ \log\Ex_{\nu_g}[f^k] \le 2\log\Ex\big[e^{2kKQ}\big].
+\end{equation}
+On $P_n$, $\log\cosh y \le \min(y^2/2, |y|)$ gives $\log\Ex[e^{s N^{\mathsf{T}} Z}] \le 4s B_s(N) \le 12s B_{3s}(m)$ via $v = W^{\mathsf{T}} h/3$. On $C_n$, we claim
+\begin{equation}\label{eq:varyquad}
+ \log\Ex\big[e^{s Z^{\mathsf{T}} N Z}\big] \le 216\min\big\{s^2 H_2(t),\, 1\big\} + 48s B_{288s}(m).
+\end{equation}
+Put $c_* = 1/8$, maximize $s h^{\mathsf{T}} N h - c_*\|h\|_2^2$ on $[0, 1]^M$, and let $S = \{i : h_i = 1\}$, $U = S^c$. Vanishing gradient on $U$ and perturbation along a nonnegative top eigenvector of $N_{UU}$ give $\|s N_{UU}\|_{\op} \le c_*$ and $0 \le s N_{US}\one_S = c_* h_U - s N_{UU} h_U \le c_* h_U$, while $v = W^{\mathsf{T}} h/3$ gives $c_*\|h\|_2^2 \le s h^{\mathsf{T}} N h \le 36s B_{288s}(m)$. Conditioning on $Z_S$ leaves $s Z_S^{\mathsf{T}} N_{SS} Z_S \le 36s B_{288s}(m)$ plus $Z_U^{\mathsf{T}} A Z_U + b^{\mathsf{T}} Z_U$ ($A = s N_{UU}$, $b = 2s N_{US} Z_S$). Replacing $Z_U$ by standard normals via $\cosh y \le e^{y^2/2}$ gives at most $-\frac{1}{2}\Tr\log(I - 2A) + \frac{1}{2} b^{\mathsf{T}}(I - 2A)^{-1} b \le \frac{4}{3}\|A\|_{\HS}^2 + \frac{2}{3}\|b\|_2^2$. Since $\|b\|_2^2 \le 4c_*^2\|h\|_2^2 \le 18s B_{288s}(m)$ and $\|A\|_{\HS}^2 \le \min\{162s^2 H_2(t),\, 2c_*^2\}$ by~\eqref{eq:varyrank}, this proves~\eqref{eq:varyquad}. Taking $k = \lceil p \rceil$ in~\eqref{eq:varymgf} establishes~\eqref{eq:varyupper}.
+
+\emph{Lower test with external fields.}
+For the all-positive row density $f$ in sector $+$ with $\nu = \nu_+$, we prove that for $2 \le p < \infty$ and $h \in [0, 1]^M$,
+\begin{equation}\label{eq:varyfield}
+ D_p(f\nu \Vert \nu) \ge \log\big(1 + c\, L_m(h)\big) - \frac{C\|h\|_2^2}{p}.
+\end{equation}
+For $u \ge 0$, set $g_u = e^{u^{\mathsf{T}} s}/\Ex_\nu[e^{u^{\mathsf{T}} s}]$. Hoeffding's lemma along the backward-affine martingale~\eqref{eq:martingale-quad} gives $\log\Ex_\nu[e^{u^{\mathsf{T}}(s - \Ex_\nu s)}] \le \|u\|_2^2/(2(1-a))$, so $D_2(g_u\nu \Vert \nu) \le 2\|u\|_2^2/(1-a)$, and H\"older's inequality yields $D_p(f\nu \Vert \nu) \ge p'\log\Ex_\nu[fg_u] - D_{p'}(g_u\nu \Vert \nu)/(p-1)$. Put $X_I = \chi_I - \nu(\chi_I)$ and $\Sigma_{IJ} = \nu(X_I X_J)$. Then $P\Sigma = \Sigma(P^{\mathrm{rev}})^{\mathsf{T}}$ and $(1 - a^2)m \le \Sigma(P^{\mathrm{rev}})^{\mathsf{T}}\one$ by Lemma~\ref{lem:pathcor}. Letting $G$ be $g_u$ (or its even part on $C_n$), $KG$ has nonnegative coefficients, so as in~\eqref{eq:cp-lower},
+\[
+ \Ex_\nu[fg_u] - 1 \ge \frac{1 - a}{C_0}\sum_J \big((P^{\mathrm{rev}})^{\mathsf{T}}\one\big)_J\,\nu(g_u X_J).
+\]
+By the second Griffiths--Kelly--Sherman inequality for the
+ferromagnetic Ising model with nonnegative fields, zeroing all fields outside $J$ reduces $\nu(g_u X_J)$ to
+\[
+ \frac{\big(1 - \nu(\chi_J)^2\big)\prod_{j \in J}\tanh u_j}{1 + \nu(\chi_J)\prod_{j \in J}\tanh u_j}
+ \ge c\prod_{j \in J} u_j
+\]
+for bounded $u \ge 0$. Setting $u_j = \sum_i r^{\dist(i, j)} h_i$ yields $\|u\|_s \le \frac{1+r}{1-r}\|h\|_s$ ($s = 2, \infty$) and, by the bond formula of Lemma~\ref{lem:pathcor}, $\sum_I \Sigma_{JI}\prod_{i \in I} h_i \le 2\prod_{j \in J} u_j$, whence $\Ex_\nu[fg_u] \ge 1 + c L_m(h)$, proving~\eqref{eq:varyfield}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:vary-p}]
+Suppose $\Dprof_p(t) \le \epsilon$ ($t \ge 1$). By Theorem~\ref{thm:pathgeneral}, $H_2(t) \le H_*$ and $d = \frac{1}{2}\|f - 1\|_1 \ge c\sqrt{H_2(t)}$ for the positive row. For $p \ge 2$, convexity on $(f - 1)_+$ yields $\Ex_\nu[f^p] \ge (1 + d)^p - pd$, giving $D_p \ge c\min(pd^2, d)$ (using Pinsker for $1 \le p < 2$), which bounds $\min(p\|m\|_2^2, \|m\|_2) \le C\epsilon$. For $B_{cp}$ ($2 \le p < \infty$), if $\|h\|_2^2/(cp) \le z = L_m(h)$, choose $z_0$ so $\log(1 + c_1 z_0) = 2$ and test~\eqref{eq:varyfield} at $\tau h$ with $\tau = \min(1, (z_0/z)^{1/e})$. For small $c$ this gives $\epsilon \ge \min(z/z_0, 1)$, hence $z \le z_0\epsilon$. For $1 \le p < 2$, $B_{cp} \le cp H_2/4$ on $P_n$ and $B_{cp} = 0$ on $C_n$ for small $c$. The case $p = \infty$ follows from~\eqref{eq:cp-lower}. Thus $W_{cp}(m(t)) \le C\epsilon$.
+
+Conversely,~\eqref{eq:varyupper} extends to $1 \le p \le 2$ by monotonicity and~\eqref{eq:pathgeneralup} gives $\Dprof_\infty(t) \le C_1 H_1(t)$. Over $l$ extra sweeps, the collision-free single-walk matrix $P'$ has row and column sums at most $\beta = a^l/(1 - a)$. For $\beta < 1$, putting $u = (P')^{\mathsf{T}} h/\sqrt{\beta}$ gives $B_p(m(t+l)) \le \beta^{e/2} B_{p\beta^{1+e/2}}(m(t))$, while~\eqref{eq:H-decay} contracts the second term by $O_q(a^{el})$. Choosing $l = O_q(1)$ absorbs all multiplicative constants in $p$ and $\epsilon$, proving~\eqref{eq:vary-p-general}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-cutoff}(2)]
+Set $X=n e^{-4\Lambda_n t}$. Proposition~\ref{prop:alt-survival}
+gives $H_2\asymp X^e$ and $H_1\asymp(nX)^{e/2}$. On a path,
+testing $h=\alpha\one$ gives $B_p\asymp\min(pH_2,H_1)$, with the
+upper bound by coordinate optimization. Hence $W_p$ crosses
+$\epsilon$ at scale $X\asymp\max(\epsilon/p,\epsilon^2/n)$.
+
+On a cycle the second term of $W_p$ is comparable to
+$\min(pX^2,X)$. Since $\|M\|_{\op}\le\|M\|_{\HS}=O_q(X)$,
+$B_p=0$ when $pX$ is sufficiently small. When $pX$ is sufficiently
+large, testing $h=\one$ gives $B_p\asymp H_1\asymp nX$.
+For $\epsilon p\le1$ the small-$pX$ scale is
+$X\asymp\sqrt{\epsilon/p}$. For $\epsilon p>1$ the transition
+occurs at $X\asymp 1/p$ unless the large-$pX$ regime already reaches
+the tolerance at $X\asymp\epsilon/n$. Together these give the
+crossing scale $\max\{\epsilon/n,\min(\sqrt{\epsilon/p},1/p)\}$
+with the usual convention for $p=\infty$. Taking logarithms in
+Theorem~\ref{thm:vary-p} proves
+\eqref{eq:intro-vary-cutoff}--\eqref{eq:intro-varyQ}.
+\end{proof}
+\section{Limit profiles for alternating layers}\label{sec:profiles}
+
+At the cutoff scale a typical surviving walk explores a vanishing
+fraction of the chain. Well-separated spins therefore contribute
+almost independently to the row density. On a path the corresponding
+likelihood ratio has a lognormal limit. On a cycle averaging over the
+unobserved global sign replaces the exponential by a hyperbolic cosine.
+At times of order $n^2$ the walks can reach the boundary, and we keep
+the full one- or two-particle transition matrix.
+
+\subsection{Scaling limits across the cutoff window}\label{sec:window-profiles}
+
+Recall $L_{1,v} = \exp(\sqrt{v}\,Z - v/2)$, $L_{2,v} = e^{-v/2}\cosh(\sqrt{v}\,Z)$ ($Z \sim N(0,1)$), $T_e(v)$, $D_{e,p}(v)$, and $C_e(b)$ from~\eqref{eq:intro-L}, together with $R = r^2 = q^{-2}$, $c_q = (1 - R)/(1 + R)$, $m = a^{2t-1}$, $V = c_q N m^2$, and $b = c_q N m$, where $N$ counts the edges in $L_1$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-profile}]
+Let $p_1 < \dots < p_N$ be the free spin positions updated by $L_1$ and put $Y_i = s_{p_i}$ ($p_{i+1} - p_i = 2$, $N = n/2 + O(1)$). Since $L_2$ is applied last, the row density $f_x$ (lifted evenly on $C_n$) depends only on $Y$. Its stationary marginal $\nu^Y$ differs from the free chain $\mu(y) = 2^{-N}\prod_{i=1}^{N-1}(1 + R y_i y_{i+1})$ by the bounded factor $(1 + r^{p_1} Y_1)(1 + g r^{n - p_N} Y_N)/(1 + g r^n)$ on $P_n$ or $(1 + g R Y_N Y_1)/(1 + g r^n)$ on $C_n$. After marginalizing to $\{L,\dots,N-L+1\}$ the density
+ratio of the two marginals is $1+O(R^{L-1})$ uniformly. Indeed, each
+eliminated bond multiplies the corresponding boundary field by $R$,
+and on the cycle the coupling across the removed arc is the product
+of the couplings on that arc.
+
+Construct the elimination orthonormal basis $\{F_S^Y\}$ for $\nu^Y$. Each $F_S^Y$ ($|S| = d$) lies in $\mathcal{V}_d$ with coefficient $\ell_1$ norm at most $A^d$. Each surviving top monomial propagates backward by $d$ independent $(2t - 1)$-step fair walks weighted by $m^d$. Applying $\Pi_d$ (sup norm $\le B^d$) yields
+\begin{equation}\label{eq:shapeuniform}
+ c_S = \langle f_x, F_S^Y \rangle_{\nu^Y} = (K_{[t]} F_S^Y)(x), \qquad |c_S| \le (Cm)^d.
+\end{equation}
+Put $L = \lceil (n^2 t)^{1/4} \rceil$ and $I = \{L, \dots, N - L\}$ (so $L = o(n)$ and $t = o(L^2)$). For $i \in I$, set
+\[
+ \psi_i = \frac{Y_i - R Y_{i+1}}{\sqrt{1 - R^2}}, \qquad
+ \zeta_j = m\,\Ex[x_{p_j + W}], \qquad
+ \eta_i = \frac{\zeta_i - R\zeta_{i+1}}{\sqrt{1 - R^2}},
+\]
+where $W$ is a $(2t - 1)$-step free symmetric walk and $x$ is extended by $+1$. Moving from $p_i$ to $p_{i+1}$ shifts the walk by two sites,
+or one unit in its binomial step count. This costs $O(t^{-1/2})$
+in total variation, the largest atom of the binomial law. Thus
+\begin{equation}\label{eq:shapeeta}
+ |\eta_i| \le \big(\sqrt{c_q} + O(t^{-1/2})\big) m, \qquad |\eta_{i+1} - \eta_i| = O(m/\sqrt{t}),
+\end{equation}
+with $\eta_i = \sqrt{c_q}\, m$ for $x = +$.
+
+For fixed $d$ and $S \subset I$ ($|S| = d$) with pairwise spacings $\ge L$, we have uniformly
+\begin{equation}\label{eq:shapebulk}
+ c_S = \prod_{i \in S} \eta_i + o_d(m^d).
+\end{equation}
+Indeed, interior eliminated couplings are $O(R^{L-1})$, so $F_S^Y = \prod_{i \in S}\psi_i + O_d(R^{L-1})$ in coefficient norm. By the maximal inequality, all $d$ walks stay within $L/4$ of their origins with probability $1 - O_d(t/L^2)$, avoiding boundaries, collisions, and the seam, with terminal set $J$ spaced by $\ge L/2$. Writing $s_j = \sqrt{1 - r^2}\sum_{h=0}^{H-1} r^h \Psi_{j+h} + r^H s_{j+H}$ ($H = \lfloor L/8 \rfloor$, $\Psi_j = (s_j - r s_{j+1})/\sqrt{1-r^2}$) on disjoint intervals and replacing each product of $\Psi$'s by its full basis element gives $\Pi_d \chi_J = \chi_J + O_d(r^H)$ in sup norm, proving~\eqref{eq:shapebulk}.
+
+Let $G_x = \prod_{i \in I}(1 + \eta_i \psi_i)$ (taking its even part on $C_n$). Products of distinct $\psi_i$ are orthonormal under $\mu$, non-separated $d$-subsets number $O_d(L N^{d-1})$, and tails beyond degree $D$ are bounded by $C\sum_{d > D} (CV)^d/d!$ ($L_2^2$) and $C\sum_{d > D}(Cb)^d/d!$ ($L_\infty$). Letting $D \to \infty$ yields uniformly
+\begin{equation}\label{eq:shape-approx}
+ \|f_x - G_x\|_2 = o(V^{e/2}) \quad (V = O(1)), \qquad
+ \|f_x - G_x\|_\infty = o(b^e) \quad (b = O(1)).
+\end{equation}
+When $V = O(1)$, Proposition~\ref{prop:alt-survival} and Lemma~\ref{lem:spinmoment} also give $\|f_x - 1\|_s = O_s(V^{e/2})$ for each fixed $s \ge 2$.
+
+Pass to a subsequence with $V \to v$ and $\sum_{i \in I}\eta_i^2 / V \to c \in [0, 1]$ ($c = 1$ for $x = +$). Setting $U = \sum_{i \in I} \eta_i \psi_i$ and $Q = \sum_{i \in I} \eta_i^2 \psi_i^2$, we have, under $\mu$,
+\[
+ \Ex[\psi_i\mid Y_{>i}]=0,\qquad
+ \Ex[\psi_i^2\mid Y_{>i}]=1,\qquad
+ \sum_{i\in I}\eta_i^4/V^2=O(N^{-1}).
+\]
+The reverse martingale central limit theorem applies to $U/\sqrt V$
+since the summands are uniformly $O(N^{-1/2})$ with total conditional
+variance tending to $c$. For $c=0$ the same conclusion follows in
+mean square. Orthogonality of the differences $\psi_i^2-1$ gives
+$\Var(Q/V)=O(N^{-1})$. By the marginal comparison above, under $\nu^Y$ we still have
+$U/\sqrt V\Rightarrow\sqrt c\,Z$ and $Q/V\xrightarrow{\Pr} c$.
+
+For $v > 0$, $\log\prod(1 + \eta_i\psi_i) = U - Q/2 + o(1)$ gives $f_x \Rightarrow L_{e, cv}$. For $v = 0$, retaining degree $e$ in $G_x - 1$ gives $(f_x - 1)/V^{e/2} \Rightarrow \sqrt{c}\,Z$ ($e = 1$) or $c(Z^2 - 1)/2$ ($e = 2$). Uniform fixed moment bounds justify taking the total variation and divergence limits (with $D_p = \frac{p}{2}\|f_x - 1\|_2^2 + o(V^e)$ at $v = 0$ and $\Ex|Z^2 - 1| = 4\varphi(1)$). For monotonicity, couple $\sqrt v\,Z$ at different $v$ by a single
+Brownian motion $B_v$. The processes $e^{-v/2\pm B_v}$ and their
+average are martingales. Conditional on any earlier value, the later
+likelihood ratio has positive probability on both sides of $1$.
+Conditional Jensen is therefore strict for $|x-1|$, as well as for
+$x\log x$ and $x^p$ with $p>1$. Thus $T_e$ and $D_{e,p}$ are
+strictly increasing and the all-positive input attains the limiting
+maximum.
+
+For $b = O(1)$, summation by parts in~\eqref{eq:shapeeta} gives $U = \sqrt{c_q}\sum_{i \in I}\eta_i Y_i + O(m + Nm/\sqrt{t})$ with $|U| \le (1 + o(1))b$ (attaining $U \sim b$ at positive input/output) and $Q = o(b^2)$, so~\eqref{eq:shape-approx} yields $\varepsilon_{\rel}(t) \sim C_e(b)$.
+\end{proof}
+
+For fixed finite $p$ and $\log(1/\epsilon)=o(n^2)$ the profiles
+can be inverted up to integer rounding. Let $v_\epsilon$ denote
+$T_e^{-1}(\epsilon)$ or $D_{e,p}^{-1}(\epsilon)$ for
+$t_\star=t_\diamond$ or $t_p$, respectively, and put
+$b_\epsilon=C_e^{-1}(\epsilon)$ and $\Lambda=\log(1/a)$. Then
+\begin{equation}\label{eq:pathround}
+ t_\star=\left\lceil\frac{\log(c_q N/(a^2v_\epsilon))}{4\Lambda}
+             +o(1)\right\rceil,\qquad
+ t_{\rel}=\left\lceil\frac{\log(c_q N/(a b_\epsilon))}{2\Lambda}
+             +o(1)\right\rceil
+\end{equation}
+uniformly for $0<\epsilon\le\epsilon_0<1$. The vanishing terms
+inside the ceilings account for a possible near tie at an integer.
+
+The formulas above describe the transition at any fixed accuracy.
+For completeness, Appendix~\ref{app:diffusive} records the very small
+errors for which a surviving walk can traverse the chain.
+
+\subsection{Open questions}\label{sec:open}
+
+Three distinctions in the bounds remain unresolved.
+For even paths with a perfect first matching, does the lower bound
+$a^2\cos^2(\pi/n)$ give the exact complete entropy contraction
+coefficient at finite $n$? In continuous time the two-site minimum
+for $q\ge5$ is separated uniformly from all longer paths.
+The entangled endpoint test in Proposition~\ref{prop:endpoint}
+proves $B_q<1-a$ for $q\ge6$. Is $B_5$ strictly smaller than $8/13$?
+Finally, Theorem~\ref{thm:vary-p} locates the transition
+within a bounded number of sweeps when $p$ grows. Determining the
+profile inside this window, in particular for $p\asymp n$ on paths,
+would connect the fixed-order likelihood ratios to pointwise error.
+
+\appendix
+\section{Computer-assisted proofs of the local entropy inequalities}
+\label{app:certificates}
+
+The proofs in Sections~\ref{sec:discrete} and~\ref{sec:continuous}
+use the finite checks in Table~\ref{tab:checklist}. The checked
+objects are rational witnesses for positive semidefiniteness in
+\eqref{eq:path-lmi} and scalar polynomial coefficients at the last
+site of the continuous-time chain. They establish the local inequalities
+for all admissible fields and all integer $q\ge2$. The passage to
+arbitrary quantum memories is the operator argument in
+Section~\ref{sec:qubit-discrete}, which precedes these finite tests.
+
+\begin{table}[ht]
+\centering
+\caption{Exact tests for the local entropy inequalities. Each
+matrix contributes one check, independent of its size.}
+\label{tab:checklist}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Inequality & Parameter range & Matrices & Scalars\\
+\midrule
+\eqref{eq:path-certgoal} & Discrete, $q=2$ & 124 & 0\\
+\eqref{eq:qudit-local-goal} & Discrete, $q\ge3$ & 4,480 & 0\\
+\eqref{eq:continuous-local} & Continuous, $q=2$ & 172 & 0\\
+\eqref{eq:sign-sharp-local}, \eqref{eq:sign-sharp-end} &
+Continuous, $q\ge3$ & 2,332 & 1,440\\
+\midrule
+Total & & 7,108 & 1,440\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Reproduction.}
+The accompanying certificate package (version 1.0) contains
+the rational witnesses and the verification programs.
+The guide in \texttt{Certificates/README.txt} identifies the
+checks in each row of Table~\ref{tab:checklist}, the data files
+and their digests. Verification uses exact arithmetic with no
+optimization step.
+
+After removing the explicitly checked null directions the scripts use
+fraction-free elimination to check positive leading principal minors.
+A faster variant for large rational entries checks the integer matrix
+$\lfloor 10^{18}M\rfloor-dI$ for a symmetric $d\times d$ matrix $M$,
+where the floor is entrywise. The rounding error has absolute row
+sums at most $d$, so this gives a lower bound in the positive
+semidefinite order.
+
+\subsection{Discrete contraction for qubits}\label{app:qubit-entropy}
+
+For the main case $|f|\le1/8$ the coefficient in the correction
+$\Phi_{\sigma,f}$, with $|f|=2^{-j}$, is
+\[
+ c(f) = \frac{4}{25} +
+ \begin{cases}
+  \frac{3}{1000}\big(1 + \lfloor (11-j)/2 \rfloor\big), & 3 \le j \le 11,\\
+  |f|/2, & j \ge 12.
+ \end{cases}
+\]
+
+We give the scalar quadrature rules used in the derivation of
+\eqref{eq:bkm-sum-ineq}. All apply for $u>-1$.
+
+For $|f| \ge 2^{-11}$, we use the three-node rational rules in Table~\ref{tab:quad3}. For the lower rule, the roots of $35t^3-45t^2+15t-1$ give
+Gaussian quadrature for the weight $1-t$. The degree-five Hermite
+interpolant minorizes $(1+tu)^{-1}$ since the sixth derivative of
+this function is nonnegative. The upper rule uses the endpoint $0$
+and the roots of $10t^2-12t+3$, the Gauss--Radau nodes for unit
+weight. The error has the sign of the fifth derivative of
+$(1-t)/(1+tu)$, namely $-5!u^4(1+u)/(1+tu)^6\le0$.
+Both rules share effective weights $b_i^* = [1/12 - (t_j^* + t_k^*)/6 + t_j^* t_k^*/2]/[(t_i^* - t_j^*)(t_i^* - t_k^*)]$. Each positive root $t_i^*$ lies in $[t_i, t_i + 10^{-10}]$, and bounding $(1+t_i u)/(1+t_i^* u)$ between $t_i/t_i^*$ and $(1-t_i)/(1-t_i^*)$ certifies the tabulated rational weights.
+
+\begin{table}[ht]
+\centering
+\caption{Three-node rational lower and upper quadrature rules for $\int_0^1 (1-t)(1+tu)^{-1}\, dt$ ($|f| \ge 2^{-11}$).}\label{tab:quad3}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Rule & $k=1$ & $k=2$ & $k=3$ \\
+\midrule
+$10^{10} t_k$ (lower) & $885879595$ & $4094668644$ & $7876594617$ \\
+$10^{9} b_k$ (lower)  & $200931813$ & $229241006$  & $69826879$ \\
+$10^{10} t_k$ (upper) & $0$         & $3550510257$ & $8449489742$ \\
+$10^{9} b_k$ (upper)  & $111111211$ & $330527307$  & $58361780$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For $|f| \le 2^{-12}$, we use the exact two-node rules
+\begin{equation}\label{eq:quad2}
+ (t_k, b_k)_{\mathrm{lower}} \in \big\{(4/25,\, 23/72),\; (16/25,\, 13/72)\big\}, \qquad
+ (t_k, b_k)_{\mathrm{upper}} \in \big\{(0,\, 1/4),\; (2/3,\, 1/4)\big\}.
+\end{equation}
+The lower nodes lie strictly between the roots of $t^2 - 4t/5 + 1/10$ while preserving mass $1/2$ and first moment $1/6$, so convexity of $(1+tu)^{-1}$ preserves the lower bound. The upper rule follows from Hermite interpolation of $(1-t)/(1+tu)$ at $0$ and $2/3$ (nonpositive third derivative).
+
+Each of the $22$ fields $f = \pm 2^{-j}$ ($1 \le j \le 11$) is certified by rational $(L, J)$ ($88$ matrices).
+
+For $|f| \le 2^{-12}$, a single rational $17$-vector witness makes $(1 + f/8)(1 - f^2/4)M(\xi_{ij})$ a matrix polynomial of degree at most $4$ separately on $[-2^{-12}, 0]$ and $[0, 2^{-12}]$, verified via degree-$4$ Bernstein coefficients. The Bernstein
+weights are nonnegative and sum to one. Per vertex the two intervals
+share one endpoint coefficient, leaving $2\cdot5-1=9$ matrices to
+check. At $f = 0$ the common matrix annihilates $(v_0, u, 0_9)^{\mathsf{T}}$ with $v_0 = (1, 1, 1/4)^{\mathsf{T}}$ and $u_j = (B_j v_0)/(V_j)_4|_{f=0}$ and is positive definite on $\{e_1 = 0\}$. All symmetries, null identities, and $124$ integer leading-principal-minor tests are verified in exact rational/integer arithmetic without numerical solvers.
+
+\subsection{Discrete contraction for higher local dimensions}
+\label{app:qudit-entropy}
+
+In~\eqref{eq:qudit-local-goal}, $G = (x, y, w)$ denotes the deviations of $(X, Y, XZ)$ from $(\mu_X P, \mu_Y P, \omega P)$ with $\mu_X = (r + r^2 f)/(1 + r^3 f)$, $\mu_Y = (r^3 + f)/(1 + r^3 f)$, $\nu = (r^2 + rf)/(1 + r^3 f)$, $\omega = \beta(1 + \nu)$, and
+\begin{align*}
+ P_\sigma &= \frac{(1 + \sigma\nu)P + \sigma \beta(x+y)}{2}, &
+ l_\sigma &= \beta(1+\sigma), &
+ m_\sigma &= \frac{\sigma r + f}{1 + \sigma r f},\\
+ h_{X,\sigma} &= \frac{x + \sigma w - \sigma l_\sigma \beta(x+y)}{2}, &
+ h_{Y,\sigma} &= \frac{y + \sigma w - \sigma m_\sigma \beta(x+y)}{2}.
+\end{align*}
+Applying the two-node rules~\eqref{eq:quad2} and the LMI~\eqref{eq:path-lmi} at vertices $\xi_{ij} = (i - \mu_X, j - \mu_Y, \beta(1+ij) - \omega, 1)^{\mathsf{T}}$ yields dimension $8$ (without $C_i H_j$) or $17$ (with $C_i H_j$). For $3 \le q \le 7$, the fields $\pm r, \pm r^2$ (and $\pm r^3$ for $q = 3$) are checked in dimension $8$ ($88$ tests). 
+
+For $q \ge 8$ and $f = \pm r^j$ ($j = 1, 2$), we set $J = 0$ and take constant trial rows $L_i = A_i P_0/(U_i)_4$ at $r = 1/12$. 
+
+For $f=\pm ur^3$ with $0\le u\le1$ (or $\pm ur^4$ at $q=3$),
+clear $F=(1+r^3 f)(1-r^2f^2)$ and interpolate in the degree-four
+Bernstein basis. The rational witnesses are piecewise linear in $r$
+with knots $0,1/8,1/4,1/3$. Put $A_*=1+r^2$, $B_*=1-r^2$,
+$v=(1,1+2r^2,r^2)^{\mathsf T}$ and
+$Y_0=(v,(B_jv/(V_j)_4)_{j=1}^5,0_9)^{\mathsf T}$.
+Enforce the zero-field kernel along $Y_0$ by rank-one updates with
+dual vectors
+\[
+ \left(\tfrac12-r^2,\tfrac12,0\right), \qquad
+ \tfrac1{19}\left(1-2r^2,1,0,1,2,2,2B_*/A_*,2B_*/A_*,0_9\right).
+\]
+Apply a congruence placing $Y_0$ in the first column.
+
+\paragraph{Polynomial degree.}
+Write $R(r)$ for any resulting coefficient matrix after clearing
+$F$ and multiplying by $A_*^{10}B_*^8$. The denominator and
+growth bounds of Table~\ref{tab:qudit-deg}, including the two factors
+from the congruence, give $\deg_r R\le74$. If
+$R(r)=\sum_{j=0}^{74}R_j r^j$, the matrix used for interpolation is
+\[
+ P(q)=q^{80}R(1/q)=\sum_{j=0}^{74}R_jq^{80-j}.
+\]
+Thus $\deg_q P\le80$. The degree bound is attained. One diagonal
+entry for the field $f=r$ has $R(0)=1/8$, hence
+$\Delta_q^{80}P(8)/80!=1/8$ in that entry.
+We check all differences through order $80$ and verify that
+order $81$ vanishes. Expanding in the Newton basis
+\begin{equation}\label{eq:newton}
+ P(q) = \sum_{h=0}^{80} \binom{q - 8}{h} (\Delta_q^h P)(8), \qquad (\Delta_q P)(q) = P(q+1) - P(q),
+\end{equation}
+reduces all $q \ge 8$ to finitely many matrices, since each
+binomial coefficient is nonnegative at integer $q\ge8$.
+There are $88+5\cdot36$ tests for $3\le q\le7$. The
+$16$ endpoint matrices and $36$ Bernstein coefficient matrices
+each require $81$ differences for $q\ge8$. The resulting
+$268+52\cdot81=4480$ tests prove~\eqref{eq:qudit-local-goal} for all $q \ge 3$.
+
+\begin{table}[ht]
+\centering
+\caption{Denominator divisibility and growth in $r = 1/q$ for the $q \ge 8$ discrete certificate ($A_* = 1 + r^2$, $B_* = 1 - r^2$, $F = (1+r^3 f)(1-r^2 f^2)$).}\label{tab:qudit-deg}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Array & Denominator divides & Growth as $r \to \infty$ \\
+\midrule
+$L$, $J$, $\Xi$, $K$ & $A_*^2 B_*$,\; $A_*^4 B_*^3$,\; $A_*^5 B_*^3$,\; $1$ & $O(r^5),\; O(r^9),\; O(r^{13}),\; O(r)$ \\
+$M(\xi)$ & $A_*^9 B_*^4 F$ & $O(r^{20})$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Continuous-time production for qubits}
+\label{app:qubit-production}
+
+In \eqref{eq:continuous-local} we condition on the prefix and
+write the two-site memory blocks in terms of their three moments.
+Let $G = (x, y, z)$ denote the deviations of $(X, Y, XY)$ from $(\mu P, \nu P, \mu P)$, with $\mu = (1/2 + f/2)/(1 + f/4)$ and $\nu = (1/4 + f)/(1 + f/4)$. Set
+\begin{align*}
+ P^Y_\sigma &= \frac{(1 + \sigma\nu)P + \sigma y}{2}, &
+ \ell_\sigma &= \frac{2(1+\sigma)}{5}, &
+ h^X_\sigma &= \frac{x + \sigma z - \sigma\ell_\sigma y}{2},\\
+ P^X_\sigma &= \frac{(1 + \sigma\mu)P + \sigma x}{2}, &
+ m_\sigma &= \frac{\sigma/2 + f}{1 + \sigma f/2}, &
+ h^Y_\sigma &= \frac{y + \sigma z - \sigma m_\sigma x}{2}.
+\end{align*}
+Then $D_X = \mathfrak{d}(P, \mu, x)$, and summing the weights $1 - t$ and $t$ yields the unit-weight integral
+\[
+ \delta_i + \bar{\delta}_i = \frac{1}{2}\sum_{\sigma, \epsilon = \pm 1}
+ \int_0^1 \mathfrak{b}\big((1 + \epsilon\ell_\sigma) P^Y_\sigma + \epsilon t h^X_\sigma,\, h^X_\sigma\big)\, dt.
+\]
+For $|f| \in \{1/2, 1/4\}$ we use Table~\ref{tab:quad3} (with nodes $1 - t_k$ for $\bar{\delta}_i$). For $|f| \le 1/8$, we lower-bound the unit-weight integral by nodes $u_k \in \{113/1000, 1/2, 887/1000\}$ with weights $b'_k \in \{5/18, 4/9, 5/18\}$ (moving the three-node Gauss--Legendre outer nodes $1/2 \pm \sqrt{3/20}$ inward decreases the quadrature by convexity) and upper-bound $D_X$ by nodes $v_k \in \{0, c, d\}$ ($c = 355/1000$, $d = 845/1000$) with weights $d'_1 = 1/9$, $d'_2 = (7d/18 - 1/6)/(d - c)$, $d'_3 = 7/18 - d'_2$ (spreading the Radau nodes outward while preserving mass and first moment).
+
+Applying the LMI~\eqref{eq:path-lmi} at vertices $\xi_{uv} = (u - \mu, v - \nu, uv - \mu, 1)^{\mathsf{T}}$ gives dimensions $9$, $10$, and $19$ (with $9$ quadratic vectors appended) for $|f| = 1/2$, $1/4$, and $\le 1/8$, respectively. The $30$ fields $f = \pm 2^{-j}$ ($1 \le j \le 15$) are verified individually. On $|f| \le 2^{-16}$, a common zero-field witness annihilates $y_0 = (v_0, u, 0_9)^{\mathsf{T}}$ ($v_0 = (1, 3/2, 1/2)^{\mathsf{T}}$, $u_k = (B_k v_0)/(V_k)_4|_{f=0}$), and setting $L(f) = L(0) + |f| s_{\sgn f} y_0^{\mathsf{T}}/(y_0^{\mathsf{T}} y_0)$ makes $(1 + f/4)(1 - f^2/4) M(\xi_{uv})$ a polynomial of degree at most $6$ in $|f|$ on each half-interval. Exact integer leading-principal-minor tests certify all $30 \cdot 4 + 4 + 2 \cdot 6 \cdot 4 = 172$ matrices, establishing~\eqref{eq:continuous-local}.
+
+\subsection{Continuous-time production for higher local dimensions}
+\label{app:qudit-production}
+
+For \eqref{eq:sign-sharp-local} the same block decomposition uses the
+means $\mu,\nu,\ell_\sigma,m_\sigma$ specified in
+Section~\ref{sec:continuous}. The incoming correction at the last site
+requires one further check.
+At the last site $i = n - 1$, $m \in \{0, 2\beta\}$ and the incoming term is $\beta\,\mathfrak{b}(P - \tilde{\theta}_q h, h)$. Applying the three-node rules $(u_k, b'_k)$ and $(v_k, d'_k)$ of Appendix~\ref{app:qubit-production} reduces the last-site bound to the scalar inequality
+\begin{equation}\label{eq:sign-sharp-end}
+ (1 - \tilde{\theta}_q h')\left[\sum_{k=1}^3 \frac{b'_k}{1 - (m + u_k h')^2}
+  - 2(1-a)\sum_{k=1}^3 \frac{d'_k}{1 - (m + v_k h')^2}\right] - \beta \ge 0
+\end{equation}
+for $z \in [-1, 1]$ ($h' = z - m$). After clearing denominators this has degree at most $11$ in $z$.
+
+For $q \in \{3, 4\}$, we verify~\eqref{eq:sign-sharp-local} in dimension $19$ at $f = \pm r^j$ ($1 \le j \le 6$) and on $|f| \le r^7$ via degree-$6$ Bernstein interpolation (with $v = (1, 1+r, r)^{\mathsf{T}}$), plus degree-$11$ Bernstein positivity for~\eqref{eq:sign-sharp-end} ($200$ matrix and $48$ scalar tests). 
+
+For all $q \ge 5$, write $f = \pm r u$ ($u \in [0, 1]$) and expand in the Newton basis $\sum_j \binom{q-5}{j}(\Delta_q^j P)(5)$. For~\eqref{eq:sign-sharp-end}, putting $A = q^2+1$, $B = q^2-1$, $\rho = Am$, and, for $w_i$ among the six nodes $u_k,v_k$, $G_i = A^2 - [(1-w_i)\rho + w_i A z]^2$ clears denominators to bidegree $(28, 11)$ in $(q, z)$, verified by $1392$ nonnegative Newton--Bernstein coefficients. 
+
+For~\eqref{eq:sign-sharp-local}, interpolating fixed rational witnesses linearly in $r$ between $0$ and $1/5$, applying rank-one zero-field kernel updates along $y = (v, p, 0_9)^{\mathsf{T}}$ with duals $e = \frac{1}{2}(1, 1, -1)^{\mathsf{T}}$ and $h = \frac{1}{9}(1, 1, -1, (1+r)\one_3, (1-r)\one_3, 1, 0_9)^{\mathsf{T}}$, adding $r|f|$ times fixed rational arrays, and applying congruence $T$ (replacing $e_1$ by $y/r$) yields $P(q, u) = q^{40} A_*^4 B_*^6 F_* T^{\mathsf{T}} M(\xi) T$ ($F_* = (1+r^2 f)(1-r^2 f^2)$) of bidegree at most $(42, 6)$. Exact forward differences from $q = 5, \dots, 47$ vanish at orders $41, 42$. At $u=0$ and at difference order $40$ we first verify the
+prescribed null vectors and restrict to complementary subspaces.
+All $2132$ integer leading-minor tests pass ($2332$ matrix and $1440$ scalar checks in total for $q \ge 3$).
+
+
+\subsection{Scalar comparison for paths with at least three sites}
+\label{app:scalar}
+
+This last estimate is independent of the rational matrix witnesses.
+Put $K_j=q^{2j}(q^{2j}+1)/2$, $C=q^2(q^2+q+1)$,
+$\gamma_q=(q-1)^2/(2(q^2+1))$ and let $b$ be given by
+\eqref{eq:binary-b}. We verify that for each $q\ge5$ there is
+$\lambda\in[0,1]$ such that
+\begin{equation}\label{eq:scalar-gap}
+ \begin{split}
+ \lambda\gamma_q b(K_1)+(1-\lambda)b(C)&>b(K_2),\\
+ 2\lambda(1-a)+\tfrac9{20}(1-\lambda)(1+b(C))&>1+b(K_2).
+ \end{split}
+\end{equation}
+For integers $K\ge2$, $b(K)$ is nonincreasing. Indeed, the comparison
+argument in Lemma~\ref{lem:restricted-edge} applies to the uniform
+reset on $K$ classical points with any larger rank bound. Assigning
+mass $x$ to one point and spreading the rest uniformly gives the
+ratios in~\eqref{eq:binary-b}. Testing $x=1/5$ and writing $H$ for
+binary entropy gives
+\[
+ b(K_2)\le\frac{5\log(5/4)}{\log K_2-5H(1/5)}
+ <\frac{1.116}{8\log q-3.196}.
+\]
+The first bound is below $.116,.101,.091$ at $q=5,6,7$ respectively.
+
+\paragraph{Dimensions five through eight.}
+For $q=5,6,7,8$ choose $\lambda=5/6,3/4,27/40,27/40$ respectively.
+The following rational lower bounds for $b(K)$ give
+\eqref{eq:scalar-gap} by substitution. For $q=7$ use the bounds
+at $q=8$ and $\gamma_7=9/25$.
+\[
+\begin{array}{c|rrrrrr}
+ K & 325&775&666&1548&2080&4672\\ \hline
+ c & .295&.250&.250&.210&.200&.180\\
+ L & .34&.32&.28&.21&.21&.23
+\end{array}
+\]
+To check $b(K)>c$, put $s=1/K$ and
+$g(x)=d(s\Vert x)-c\,d(x\Vert s)$. The sign of $g''(x)$ is that of
+$(1+c)x^2-(2s+c)x+s$. In each column $s$ lies before its first
+root and $L$ lies beyond its second. Direct substitution gives
+\[
+ g'(L)<0<g'(L+.01),\qquad g(L)+.01g'(L)>.0009 .
+\]
+For exact bounds on the logarithms, remove powers of two and use
+$\log z=2\sum_{j=0}^{11}u^{2j+1}/(2j+1)+R$ on $1\le z\le2$,
+where $u=(z-1)/(z+1)$ and $0\le R\le2u^{25}/(25(1-u^2))$.
+Since $g(s)=g'(s)=0$, the only other possible minimum lies in
+$[L,L+.01]$. The tangent line at $L$ bounds this minimum from below.
+The ratio tends to $1$ at $s$, proving the strict lower bounds.
+
+\paragraph{Dimensions at least nine.}
+Take $\lambda=3/5$. The second left side in~\eqref{eq:scalar-gap}
+is at least $(3/5)(2-4/9)+(2/5)(9/20)>1.11$.
+Since $C\ge7371$, we have
+$b(C)\ge\phi(C)\ge1/(\log C-.9)$ by
+\eqref{eq:rev-div-comp} and the binary comparison.
+The latter inequality follows from
+$.1C\ge(\log C)^2+.1\log C+.1$.
+Now $\log C\le4\log q+.12$ and
+$\lambda\gamma_q+1-\lambda\ge19/30$. Thus the first left side
+in~\eqref{eq:scalar-gap} is at least
+\[
+ \frac{19/30}{4\log q-.78}>\frac{1.116}{8\log q-3.196}>b(K_2).
+\]
+\section{Profiles on the diffusive time scale and beyond}\label{app:diffusive}
+
+We use the notation of Section~\ref{sec:profiles}. At $t$ of order
+$n^2$, killing at the boundary or at the first collision changes the
+leading coefficient. The surviving walk weights replace the free
+amplitude $a^{2t-1}$ in the profile parameters.
+
+Let $\mathcal{A}, \mathcal{B}$ be the free sites in $L_1, L_2$, let $I \subset \mathcal{A}$ and $J \subset \mathcal{B}$ range over $e$-subsets, and write $M^g_{IJ}$ for the signed top-degree transfer in sector $g$ ($m_I(t) = \sum_J M^+_{IJ}$, $|M^g_{IJ}| \le M^+_{IJ}$). Set
+\[
+ V_* = c_q \left(e!\sum_I m_I(t)^2\right)^{1/e}, \qquad
+ b_* = c_q \left(e!\sum_I m_I(t)\right)^{1/e}, \qquad
+ u_I^g(x) = \sum_J M^g_{IJ}\chi_J(x).
+\]
+
+\begin{theorem}\label{thm:pathshapeall}
+Repeat either alternating sweep on $P_n$ ($e = 1$) or an even cycle $C_n$ ($e = 2$). Without restriction on $t$ beyond $V_* = O(1)$ or $b_* = O(1)$ respectively, as $n \to \infty$,
+\[
+ \Dprof_p(t) \sim D_{e,p}(V_*) \quad (1 \le p < \infty), \qquad
+ \varepsilon_{\rel}(t) \sim C_e(b_*),
+\]
+attained by $x = +$ (and the latter holding also for the upper CP inequality alone). On paths, $d_\diamond(t) \sim T_1(V_*)$ for $V_* = O(1)$ (attained by $x = +$). On even cycles, if $V_* \to 0$,
+\begin{equation}\label{eq:shapegauss}
+ d_\diamond(t) \sim \frac{c_q}{2}\max_{g, x}\Ex\left|\sum_{I = \{i, j\}} u_I^g(x)\, Z_i Z_j\right|,
+\end{equation}
+where $(Z_i)_{i \in \mathcal{A}}$ are independent standard normals.
+\end{theorem}
+
+\begin{proof}
+Put $w = 2t - 1$ and $\bar{m} = (a\cos(\pi/n))^w$. By Proposition~\ref{prop:alt-survival}, $V_* \asymp n\bar{m}^2$ and $b_* \asymp n\bar{m}$, reducing bounded parameters bounded away from $0$ to $t = O(\log n)$ and Theorem~\ref{thm:main-profile}. Assume $V_* \to 0$ or $b_* \to 0$ (hence $t \to \infty$), set $L = \lceil n^{3/4} \rceil$, and let $\mathcal{J}$ be the interior $e$-subsets of $\mathcal{A}$ separated by $\ge L$ pairwise and from both ends. Put $h = \min(\lfloor w/2 \rfloor, n) \to \infty$. Shifting any starting site in $I \in \mathcal{J}$ by $2$ physical sites changes $u_I^g(x)$ by $o(\bar{m}^e)$ (combining the $O(h/L^2)$ hitting probability and $O(h^{-1/2})$ binomial shift TV over the first $h$ steps with the row bound $C(a\cos(\pi/n))^{e(w-h)}$). Similarly, $\Pi_e\chi_J - \chi_J = -\nu_g(\chi_J)$ is $O(r^j + r^{n-j})$ on $P_n$ or $O(r^d + r^{n-d})$ on $C_n$, averaging to $O(h^{-1/2})$ over the last $h$ steps. Replacing $F_I^Y$ by $\prod_{i \in I}\psi_i$ (coefficient sum $\sqrt{c_q}$ per factor) yields $c_I = c_q^{e/2} u_I^g(x) + o(\bar{m}^e)$ uniformly on $\mathcal{J}$, while $|c_I| = O(\bar{m}^e)$ for all $I$.
+
+Separating the interior degree-$e$ terms, the $O(L n^{e-1})$ boundary subsets, the interior basis error $O((n\bar{m})^e R^{L-1})$, and all higher degrees $\ge 2e$ (via~\eqref{eq:pathgeneralup} from $j = 2$) gives
+\begin{equation}\label{eq:shapelinear}
+ f_x - 1 = c_q^{e/2}\sum_{I \in \mathcal{J}} u_I^g(x)\prod_{i \in I}\psi_i + \mathcal{R}_x, \qquad
+ \|\mathcal R_x\|_2=o(V_*^{e/2}),
+\end{equation}
+where the $L_2$ estimate assumes $V_*\to0$. If $b_*\to0$
+the same argument with absolute coefficient sums gives
+$\|\mathcal R_x\|_\infty=o(b_*^e)$. We also have $\|f_x - 1\|_s = O_s(V_*^{e/2})$ ($V_* \to 0$) by Lemma~\ref{lem:spinmoment}. Quadratic Taylor expansion gives $\Dprof_p(t) = \frac{p}{2} c_q^e \max_{g, x}\sum_I u_I^g(x)^2 + o(V_*^e) \sim \frac{p}{2e!} V_*^e$ (attained at $x = +$). Expanding $\psi_i$ in~\eqref{eq:shapelinear} and shifting indices via the initial smoothing bound gives $f_x - 1 = c_q^e\sum_I u_I^g(x)\prod_{i \in I} Y_i + o(b_*^e)$, proving the relative-error formula.
+
+For $d_\diamond$ when $V_* \to 0$, Lindeberg replacement from left to right under $\mu$ replaces $(\psi_i)$ by independent standard normals $(Z_i)$ in $V_*^{-e/2} c_q^{e/2}\sum_{I \in \mathcal{J}} u_I^g(x)\prod_{i \in I}\psi_i$ with $O(n^{-1/2})$ error against smooth tests (matching two conditional moments, with $O(n^{-3/2})$ third moments by subgaussianity of reverse martingale differences). Restoring boundary sets yields $d_\diamond(t) \sim T_1(V_*)$ on $P_n$ and~\eqref{eq:shapegauss} on $C_n$ (where $\Ex[Q^4] \le 15(\Ex[Q^2])^2$ for centered Gaussian quadratic forms ensures the positive-row right-hand side has exact order $V_*$).
+\end{proof}
+
+\begin{corollary}\label{cor:shapeseries}
+With $w = 2t - 1$, $\bar{m} = (a\cos(\pi/n))^w$, and $\kappa = w/n^2$, set
+\[
+ \mathcal{S}(s) = \frac{8}{\pi^2}\sum_{\substack{l \ge 1 \\ l \text{ odd}}} \frac{e^{-\pi^2(l^2 - 1)s/2}}{l^2} \qquad (s \ge 0).
+\]
+Uniformly for all integers $t \ge 1$, $V_* \sim c_q N \bar{m}^2\,\mathcal{S}(2e\kappa)^{1/e}$ and $b_* \sim c_q N \bar{m}\,\mathcal{S}(e\kappa)^{1/e}$.
+\end{corollary}
+
+\begin{proof}
+On $P_n$, one fair half-step between $\mathcal{A}$ and $\mathcal{B}$ has singular values $\cos(l\pi/n)$ ($1 \le l < n/2$) with singular vectors $\sqrt{4/n}\sin(l\pi i/n)$ whose sums $A_l, B_l$ satisfy $A_l/\sqrt{N}, B_l/\sqrt{N} = O(1/l)$ and tend to $\sqrt{2}(1 - (-1)^l)/(\pi l)$. On $C_n$, directed pair separation in units of $2$ sites is a lazy symmetric walk on $\{1, \dots, N-1\}$ with eigenvalues $\cos^2(l\pi/n)$ and eigenvectors $\sqrt{2/N}\sin(l\pi i/N)$, yielding the same limit. Expanding the $w$-step transfer in this basis and using $(\cos(l\pi/n)/\cos(\pi/n))^{ewj} = e^{-\pi^2(l^2-1)ej\kappa/2} + o(1)$ with the summable $O(1/l^2)$ bound proves $(e!\sum_I m_I(t)^j)/(N^e \bar{m}^{ej}) = \mathcal{S}(ej\kappa) + o(1)$ ($j = 1, 2$).
+\end{proof}
+
+\begin{corollary}\label{cor:shapelate}
+Set $\bar{m} = (a\cos(\pi/n))^{2t-1}$, and let $G = \sum_{j=0}^\infty (-1)^j/(2j+1)^2$ denote Catalan's constant. As $n\to\infty$ and $t/n^2 \to \infty$,
+\[
+ \frac{V_*}{c_q N \bar{m}^2},\; \frac{b_*}{c_q N \bar{m}}
+ \longrightarrow
+ \begin{cases}
+  8/\pi^2 & \text{on paths},\\
+  2\sqrt{2}/\pi & \text{on even cycles},
+ \end{cases}
+ \qquad
+ d_\diamond(t) \sim \frac{16(G - 1/2)}{\pi^3}\, c_q N \bar{m}^2 \ \text{on cycles},
+\]
+with the cycle total-variation limit asymptotically attained by the all-positive input.
+\end{corollary}
+
+\begin{proof}
+For the first two limits use $\mathcal{S}(s) \to 8/\pi^2$. On $C_n$, $M^g$ is the second exterior power of the single-walk transfer with seam sign $-g$ (by Cauchy--Binet on $2 \times 2$ minors), whose singular values before $a$ are $|\cos\vartheta|$ at $\vartheta = (2j+1)\pi/n$ ($g = +1$) or $2j\pi/n$ ($g = -1$). Hence for $t/n^2 \to \infty$, $M^+/\bar{m}^2 = v_{\mathcal{A}} v_{\mathcal{B}}^{\mathsf{T}} + o(1)$ and $M^-/\bar{m}^2 = o(1)$ in operator norm, where $v_{\{i,j\}} = (2/N)\sin(\pi(j - i)/n)$ has entry sum asymptotic to $2N/\pi$. Substituting into~\eqref{eq:shapegauss} maximizes at $x = +$ and gives
+\[
+ d_\diamond(t) \sim \frac{c_q N \bar{m}^2}{\pi}\,\Ex|Z^{\mathsf{T}} H Z|, \qquad
+ H_{ab} = \frac{1}{N}\sin\!\left(\frac{\pi|a - b|}{N}\right).
+\]
+The circulant eigenvalues of $H$ converge in $\ell_1$ to the Fourier coefficients $\lambda_j = 2/(\pi(1 - 4j^2))$ ($j \in \Z$) of $\sin(\pi x)$, which sum to $0$, giving $\Ex|Z^{\mathsf{T}} H Z| \to \frac{4}{\pi}\Ex[(Z_0^2 - S)_+]$ where $S = \sum_{j \ge 1}(Z_j^2 + Z_{-j}^2)/(4j^2 - 1)$. Using
+\[
+ \Ex\big[e^{-(1+u^2)S/2}\big] = \prod_{j=1}^\infty \frac{4j^2 - 1}{4j^2 + u^2} = \frac{u}{\sinh(\pi u/2)}, \qquad
+ \Pr(Z_0^2 > y) = \frac{2}{\pi}\int_0^\infty \frac{e^{-(1+u^2)y/2}}{1 + u^2}\, du,
+\]
+and integrating over $[S,\infty)$ gives
+\[
+ \Ex\big[(Z_0^2 - S)_+\big]
+ = \frac{4}{\pi}\int_0^\infty \frac{u\, du}{(1 + u^2)^2 \sinh(\pi u/2)}
+ = \frac{2}{\pi}\int_0^\infty x e^{-x}\tanh x\, dx
+ = \frac{4}{\pi}\left(G - \frac{1}{2}\right),
+\]
+by the Fourier sine transforms of $xe^{-x}$ and $1/\sinh(\pi u/2)$,
+then the expansion $\tanh x=1+2\sum_{k\ge1}(-1)^k e^{-2kx}$. Multiplying by $4 c_q N\bar{m}^2/\pi^2$ completes the proof.
+\end{proof}
+
+\begingroup
+\raggedright
+\bibliographystyle{amsalpha}
+\bibliography{references}
+\endgroup
+
+\end{document}

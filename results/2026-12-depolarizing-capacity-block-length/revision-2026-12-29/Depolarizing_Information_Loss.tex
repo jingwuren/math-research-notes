@@ -46,7 +46,173 @@ $w,v=w+\kappa/n$ in $\mathcal I$ one has
 uniformly over mixed inputs and arbitrary finite references.
 The constant may depend on $\kappa$ and $\mathcal I$.
 \end{lemma}
-\input{sections/contraction}
+\begin{proof}[Proof of Lemma~\ref{lem:loss}]
+\emph{A variance estimate.}
+Let $V$ be a Stinespring isometry for $B_v$. For orthogonal
+unit inputs $u,z$ and any receiver matrix $G$, let $T=(-G,I)$.
+Using $M$ at $s=v$ in the spectral estimate above gives
+\begin{align*}
+ \|Vz-(G\otimes I)Vu\|^2
+ &=L^{-1}\tr TMT^\dagger\\
+ &\ge \tfrac12 Z_v^n e^{-Ch_n}.
+\end{align*}
+Indeed $TT^\dagger\succeq I$, so the $L$ nonzero eigenvalues
+of $T^\dagger T$ are at least one and
+$\tr T(I-P)T^\dagger\ge L-\operatorname{rank}P$.
+
+For a state $\sigma$ on $A^n$, put $\tau=B_v(\sigma)$,
+$Y=B_v^*(G)$ and
+$W_\sigma(G)=\tr\tau G^\dagger G-\tr\sigma Y^\dagger Y$.
+With $\gamma=Z_v^n e^{-Ch_n}$ and $C$ enlarged, we claim
+\begin{equation}\label{eq:loss-variance}
+ W_\sigma(G)\ge
+ \gamma\big(\tr\tau G^\dagger G-|\tr\tau G|^2\big).
+\end{equation}
+Both sides are invariant under scalar shifts of $G$.
+For $\sigma=uu^\dagger$, center $G$ so that $Yu\perp u$.
+Then $W_\sigma(G)=\|VYu-(G\otimes I)Vu\|^2$. If $Yu\ne0$,
+apply the preceding estimate to $z=Yu/\|Yu\|$ with trial
+$G/\|Yu\|$. Thus $W_\sigma(G)\ge c Z_v^n e^{-Ch_n}\|Yu\|^2$,
+also when $Yu=0$. This gives \eqref{eq:loss-variance} since
+$\tr\tau G^\dagger G=W_\sigma(G)+\|Yu\|^2$.
+Every mixed $\sigma$ splits into pure states with the same
+complex mean $\tr\sigma Y$. Indeed, at rank $k\ge2$ the
+$k^2$-dimensional real space of Hermitian perturbations on its
+support admits a nonzero direction preserving trace and both
+parts of this mean. Split at the two positivity endpoints and
+iterate at smaller ranks. Averaging proves the claim.
+
+\emph{A single additional replacement.}
+Assume $\rho$ faithful. For $0\le u\le1$ set
+\[
+ \eta=\rho_R\otimes\rho_{A^n},\quad
+ T=\rho-\eta,\quad \sigma(u)=\eta+uT .
+\]
+A subscript $s$ indicates application of $\id_R\otimes B_s$.
+For a fixed $0\le\lambda\le1$ define
+\begin{align*}
+ \mathcal W_D(X)&=(1-\lambda)DX+\lambda XD,\\
+ \|X\|_{\mathcal W_D}^2&=\langle X,\mathcal W_D(X)\rangle_{\HS},\\
+ q_s(u)&=\langle T_s,\mathcal W_{\sigma_s(u)}^{-1}T_s\rangle_{\HS}.
+\end{align*}
+Here the norm is used for $D\succ0$. Integration recovers
+\begin{equation}\label{eq:loss-integrate}
+ J_s=D(\rho_s\|\eta_s)
+ =\int_0^1\!\int_0^1(1-u)q_s(u)\,du\,d\lambda .
+\end{equation}
+Indeed, on eigenvalues $a,b>0$, integrating
+$((1-\lambda)a+\lambda b)^{-1}$ gives the divided difference
+of the logarithm. Thus the inner quadratic form integrated
+in $\lambda$ is the second derivative of
+$D(\sigma_s(u)\|\eta_s)$ in $u$, with value and first derivative
+of the divergence zero at $u=0$.
+
+Write $K=\mathcal W_{\sigma_v(u)}^{-1}T_v$ and
+$H=\mathcal W_{\sigma_w(u)}^{-1}T_w$. A Pauli label $b$ drawn
+independently at each site from $v\delta_0+(1-v)\,\mathrm{Unif}$
+implements $B_v$ by averaging conjugations. Here $\mathrm{Unif}$
+is uniform on the four labels. Take an independent label $a$
+of the same type with parameter $p=w/v$. For
+$X_b=U_b^\dagger XU_b$, suppressing identities on $R$, we have
+\begin{align*}
+ q_v(u)-q_w(u)
+ &=\bE_a\|K-H_a\|_{\mathcal W_{\sigma_v(u)}}^2\\
+ &=\bE_{a,b}\|K_b-H_{a+b}\|_{\mathcal W_{\sigma(u)}}^2 .
+\end{align*}
+The first equality follows by expanding the square and using
+$B_p B_v=B_w$ in the cross term and the last term. The second
+uses Pauli multiplication modulo phases.
+
+Retain the disjoint events that exactly one site $i$ of $a$
+uses the uniform draw, each of probability $(1-p)p^{n-1}$.
+Conditionally on all other coordinates of $b$, the label
+$a_i+b_i$ is then uniform and independent of $b_i$. Thus the
+mean squared error on this event dominates the conditional
+variance of $K_b$ in $b_i$, averaged over the other sites.
+Their sum dominates the full variance. Indeed the commuting
+orthogonal projections averaging over each $b_i$ decompose the
+field into components indexed by sets of nonconstant coordinates,
+and every nonempty set is counted at least once. Since
+$1-p=\kappa/(nv)$ and $p^{n-1}\ge e^{-\kappa/w}$,
+\begin{equation}\label{eq:loss-field}
+ q_v(u)-q_w(u)\ge
+ \frac{c}{n}\bE_b\|K_b-\bE_b K_b\|_{\mathcal W_{\sigma(u)}}^2 .
+\end{equation}
+
+For fixed $K$ the variance is nonnegative and linear in
+$\sigma(u)$, hence dominates $1-u$ times its value at $\eta$.
+Diagonalize $\rho_R$ with eigenvalues $r_i$ and write $K_{ij}$
+for the receiver blocks. At $\eta$ each block contributes
+\[
+ \lambda r_j W_{\rho_{A^n}}(K_{ij})
+ +(1-\lambda)r_i W_{\rho_{A^n}}(K_{ij}^\dagger).
+\]
+Both estimates in \eqref{eq:loss-variance} center $K_{ij}$ at
+$\tr[B_v(\rho_{A^n})K_{ij}]$. These scalars minimize the
+weighted distance to matrices on $R$ alone. Consequently,
+\begin{align}
+ d(u)^2&=\inf_{G_R}\|K-G_R\otimes I\|_{\mathcal W_{\eta_v}}^2 ,
+ \notag\\
+ q_v(u)-q_w(u)&\ge (c/n)(1-u)\gamma\, d(u)^2 .
+ \label{eq:loss-distance}
+\end{align}
+
+\emph{Integrating the distance.}
+We must retain a fixed fraction, up to polynomial factors, of
+the integrated quadratic form independently of the spectrum of
+$\rho_R$. Put
+\[
+ W=\mathcal W_{\eta_v},\quad
+ A=W^{-1/2}\mathcal W_{T_v}W^{-1/2},\quad
+ y=W^{-1/2}T_v .
+\]
+Split off the subspace $W^{1/2}\{G_R\otimes I\}$ in
+Hilbert--Schmidt space. Since $\tr_B T_v=0$,
+\[
+ A=\begin{pmatrix}0&C\\ C^\dagger&D\end{pmatrix},
+ \qquad y=\binom{0}{b},\qquad C^\dagger C\preceq I+D,
+\]
+where the last inequality follows from $I+A\succeq0$.
+For $q(u)=q_v(u)$ we have
+\begin{align*}
+ W^{1/2}K&=(I+uA)^{-1}y=\binom{-uCx}{x},\\
+ b&=(I+uD-u^2 C^\dagger C)x .
+\end{align*}
+Thus $d(u)^2=\|x\|^2$ and
+\begin{align*}
+ q(u)&=\langle b,x\rangle\ge u(1-u)\|Cx\|^2,\\
+ (u q(u))'&=\|(I+uA)^{-1}y\|^2
+ =\|x\|^2+u^2\|Cx\|^2 .
+\end{align*}
+Since $u q(u)$ is increasing, at $a=1/3$ we obtain
+\begin{align*}
+ \int_0^a d(u)^2\,du
+ &\ge a q(a)-\int_0^a\frac{u q(u)}{1-u}\,du\\
+ &\ge \big(1-a/(1-a)\big)a q(a)=q(a)/6 .
+\end{align*}
+
+Pinching in the receiver basis gives
+$\rho_v\preceq L\rho_R\otimes I$, while full replacement gives
+$\eta_v\succeq ((1-v)/2)^n\rho_R\otimes I$.
+Thus $-I\preceq A\preceq [4/(1-v)]^n I$. For an eigenvalue
+$r\in[-1,1]$ we have $(1-u)/(1+ur)\le1$. For $r>1$ the
+integral of $(1+ur)^{-1}$ from zero to one is $\ln(1+r)/r$.
+Multiplying these bounds by $1+ar$ and using the spectral
+decomposition gives
+\[
+ \int_0^1(1-u)q(u)\,du\le C'(1+n) q(a).
+\]
+Integrate \eqref{eq:loss-distance} as in
+\eqref{eq:loss-integrate}, keeping only $0\le u\le a$ on the
+right. The two bounds yield
+\[
+ J_v-J_w\ge \frac{c'\gamma}{n(1+n)}J_v .
+\]
+As $n(v-w)=\kappa$ and $\ln Z_s$ has bounded derivative on
+$\mathcal I$, $Z_v^n\ge c'' Z_w^n$. Absorbing the polynomial
+factor in $e^{-Ch_n}$ proves \eqref{eq:loss-contraction}.
+Continuity removes the faithfulness assumption.
+\end{proof}
 
 \subsection*{Two applications}
 \emph{Relative entropy.}

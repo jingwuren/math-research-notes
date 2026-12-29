@@ -2,7 +2,7 @@
 
 **Long Zhao · Revision of December 29, 2026 · Research manuscript awaiting author review**
 
-[Single-column PDF](depolarizing_capacity.pdf) · [Two-column PDF](depolarizing_capacity_two_column.pdf) · [Source](depolarizing_capacity.tex) · [References](references.bib) · [Verification](supplement/README.md) · [AI assistance](ai-provenance/README.md)
+[Single-column PDF](depolarizing_capacity.pdf) · [Two-column PDF](depolarizing_capacity_two_column.pdf) · [Source](main.tex) · [References](references.bib) · [Verification](supplement/README.md) · [AI assistance](ai-provenance/README.md)
 
 ## What changed
 
@@ -36,7 +36,7 @@ Does the ordinary capacity stay positive up to $1/4$? If it does, can unassisted
 
 ## Related material
 
-- The [three-page proof extract](Depolarizing_Information_Loss.pdf) and [source](Depolarizing_Information_Loss.tex) isolate the information loss argument conditional on a spectral estimate. The main paper proves that estimate in Lemma 5.2. Both versions use [the same proof of contraction](sections/contraction.tex).
+- The [three-page proof extract](Depolarizing_Information_Loss.pdf) and [source](Depolarizing_Information_Loss.tex) isolate the information loss argument conditional on a spectral estimate. The main paper proves that estimate in Lemma 5.2. The extract includes the same contraction proof.
 - [Fixed erasure assistance](erasure/README.md) is a separate manuscript. It distinguishes four-dimensional and qubit erasure inputs and records where the assisted exponent enters.
 - The [finite checks](supplement/README.md) include the rational Pauli witness, spin-chain algebra and filter tests. A three-use quadratic test does not determine the first positive coherent information length.
 
@@ -45,7 +45,7 @@ Does the ordinary capacity stay positive up to $1/4$? If it does, can unassisted
 Run these commands from this directory with IEEEtran, pdfLaTeX, BibTeX and latexmk installed. The erasure paper has its own [build instructions](erasure/README.md).
 
 ~~~text
-latexmk -pdf -halt-on-error depolarizing_capacity.tex
+latexmk -pdf -halt-on-error main.tex
 latexmk -pdf -halt-on-error depolarizing_capacity_two_column.tex
 latexmk -pdf -halt-on-error Depolarizing_Information_Loss.tex
 ~~~

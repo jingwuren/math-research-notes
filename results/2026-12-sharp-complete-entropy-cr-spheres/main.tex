@@ -1,0 +1,2774 @@
+\documentclass[12pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,mathrsfs,booktabs,array,xurl}
+\usepackage[hmargin=.9in,vmargin=.82in]{geometry}
+\usepackage{microtype,etoolbox,needspace}
+\usepackage[hidelinks]{hyperref}
+
+% Allow clean page breaks between bibliography entries.
+\apptocmd{\thebibliography}{\interlinepenalty=10000\relax}{}{%
+  \PackageWarning{main}{Could not set bibliography break penalties}%
+}
+
+\hypersetup{
+  pdftitle={Sharp Complete Entropy Inequalities on CR Spheres, Unitary Quotients, and Quantum Rotational Noise},
+  pdfauthor={Li Gao and Long Zhao}
+}
+
+% Theorem-like environment font roles (plain for statements/definitions; definition for remarks/examples).
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+% Standard operator and notation macros.
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Hess}{Hess}
+\DeclareMathOperator{\Ric}{Ric}
+\DeclareMathOperator{\Div}{div}
+\DeclareMathOperator{\Gr}{Gr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\Sym}{Sym}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cI}{\mathcal{I}}
+\newcommand{\I}{\mathcal I}
+\newcommand{\Tr}{\tr}
+\newcommand{\Ent}{\operatorname{Ent}}
+\DeclareMathOperator{\grad}{grad}
+\newcommand{\one}{1}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\normA}[2]{\left\|#1\right\|_{#2}}
+\newcommand{\J}{\mathcal J}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cX}{\mathcal{X}}
+\newcommand{\D}[2]{D\bigl(#1\big\|#2\bigr)}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\sa}{\mathrm{sa}}
+
+\numberwithin{equation}{section}
+\setlength{\parindent}{1.4em}
+\setlength{\emergencystretch}{1.5em}
+
+\title[Sharp complete entropy inequalities on CR spheres]
+{Sharp Complete Entropy Inequalities on CR Spheres, Unitary Quotients, and Quantum Rotational Noise}
+
+\author{Li Gao}
+\address{School of Mathematics and Statistics, Wuhan University, Wuhan 430072, China}
+\address{Wuhan Institute of Quantum Technology, Wuhan 430075, China}
+\email{gao.li@whu.edu.cn}
+\author{Long Zhao}
+\address{School of Mathematics and Statistics, Wuhan University, Wuhan 430072, China}
+\email{zhaolong@whu.edu.cn}
+\date{December 2, 2026}
+\subjclass[2020]{Primary 46L57, 47D07; Secondary 58J65, 81P45, 32V05}
+\keywords{complete modified logarithmic Sobolev inequality, CR sphere, unitary Casimir quotient, Berger sphere, auxiliary heat flow, quantum rotational noise}
+
+\begin{document}
+
+\begin{abstract}
+For the horizontal sub-Laplacian on the standard CR sphere \(S^{2m+1}\),
+we prove that the sharp modified logarithmic Sobolev constant \(2m\)
+persists at every finite matrix size and every prescribed positive
+definite mean, giving the optimal horizontal entropy-decay exponent
+\(4m\). The proof estimates horizontal Fisher information along round
+heat, using harmonic filling into the positive matrix cone on \(S^3\)
+and averaging over complex two-plane sections in higher dimensions.
+A weighted Hopf identity gives the complete constant \(N\) for the
+unitary Casimir on \(U(N)/U(N-1)\) and an explicit interval
+\(0\le r\le R_{2m}\) of spectrally sharp Berger deformations for
+\(m\ge2\). Positive mixtures yield a cone of sharp generators in
+Clifford frames and produce nonround metrics on \(S^7\).
+The full unitary group \(U(N)\) has ordinary entropy constant strictly
+below its spectral gap \(N\). Orbit transference gives the optimal
+entropy-decay exponents \(6\) and \(4\) for round and horizontal
+\(SU(2)\) quantum rotational noise, uniformly over representations
+and finite references.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and main results}\label{sec:intro}
+
+On the unit sphere \(S^{2m+1}\subset\C^{m+1}\), the horizontal
+diffusion differentiates in the orthogonal complement of the Hopf
+direction \(Z(z)=iz\). Brackets of horizontal fields recover the
+missing direction, and the heat flow converges to the spatial mean.
+The sharp scalar logarithmic Sobolev inequality quantifies this
+convergence. With probability surface measure \(\sigma\) and
+horizontal gradient \(\nabla_H\), it reads
+\begin{equation}\label{eq:cr-scalar}
+ \int_{S^{2m+1}} u^2\log\frac{u^2}{\int_{S^{2m+1}}u^2\,d\sigma}\,d\sigma
+ \le \frac{1}{m}\int_{S^{2m+1}}|\nabla_H u|^2\,d\sigma .
+\end{equation}
+It follows from the logarithmic limit of the interpolation inequality
+of Frank and Lieb~\cite[Corollary~2.3]{FrankLieb2012}. A direct
+formulation appears in~\cite[Theorem~3.1]{Orsted13}. For \(g=u^2>0\),
+the entropy production under horizontal heat is
+\(4\int_{S^{2m+1}}|\nabla_H u|^2\,d\sigma\).
+
+A passive quantum reference replaces scalar densities by positive
+matrix fields whose values may fail to commute with their spatial
+mean. Complete modified logarithmic Sobolev inequalities control
+entropy decay uniformly over finite matrix sizes. Such uniform bounds
+are stable under products, since each factor evolves in the presence
+of the other factors as additional coefficients
+\cite[Section~7.1]{GaoJungeLaRacuente2020}. Gao and Rouz\'e
+develop the corresponding framework for quantum Markov chains
+\cite{GaoRouze2022}.
+
+The complete Ricci bound of Brannan, Gao, and Junge gives
+\(\alpha_c(-\Delta_{S^d})\ge d-1\) on the unit round sphere
+\cite[Theorem~4.5]{BrannanGaoJunge2022}. The scalar rate from
+Beckner's inequality~\cite{Beckner1993} is recovered on every
+matrix amplification by the sharp Fisher estimate for round
+heat~\cite{GaoZhao2026Sphere}. For horizontal heat on \(SU(2)\),
+Gao and Gordina obtained a positive complete
+constant~\cite[Corollary~1.2]{GaoGordina2024}, and positive complete
+constants on compact connected H\"ormander systems follow
+from~\cite[Theorem~1.2]{GaoJungeLaRacuenteLi2025}. This leaves the
+question of whether the scalar constant in \eqref{eq:cr-scalar}
+persists under amplification.
+
+For the unit round metric, let \(L=-\Delta_{S^{2m+1}}\), \(V=-Z^2\)
+and \(L_H=L-V\). Write \(P_t^H=e^{-tL_H}\).
+For a smooth positive definite field \(g:M\to M_q^{++}\) on a
+probability space with invariant measure \(\mu\), put
+\(\Sigma=\E g=\int_M g\,d\mu\). We use the ordinary matrix trace
+\(\tr\) and natural logarithms. For a positive Markov generator \(A\)
+with invariant measure \(\mu\), set
+\begin{equation}\label{eq:intro-def}
+ \begin{aligned}
+ D(g\|\Sigma)&=\int_M\tr(g\log g)\,d\mu-\tr(\Sigma\log\Sigma),\\
+ \cI_A(g)&=\int_M\tr\bigl((Ag)\log g\bigr)\,d\mu.
+ \end{aligned}
+\end{equation}
+The entropy is also \(\int_M\tr[g(\log g-\log\Sigma)]\,d\mu\);
+for semidefinite fields its definition uses \(0\log 0=0\).
+By invariance, \(\cI_A(g)\) is the negative entropy derivative along
+\(e^{-tA}\) at \(t=0\). The optimal complete modified logarithmic
+Sobolev constant \(\alpha_c(A)\) is the largest \(\alpha\) for which
+\begin{equation}\label{eq:intro-cmlsi}
+ \cI_A(g)\ge 2\alpha D(g\|\E g)
+\end{equation}
+at every finite size \(q\). The scalar constant \(\alpha(A)\) uses
+\(q=1\). For an ergodic generator \(A\) with discrete spectrum,
+\(\lambda_1(A)\) denotes its spectral gap, the first positive
+eigenvalue. Perturbing a constant field in the direction of a bounded
+first eigenfunction gives \(\alpha_c(A)\le\alpha(A)\le\lambda_1(A)\).
+The operators and semigroups on matrix fields act entrywise.
+
+\begin{theorem}\label{thm:cr-sphere}
+Let \(m\ge1\). For every \(q\ge1\) and every smooth
+\(g:S^{2m+1}\to M_q^{++}\) with mean \(\Sigma=\E g\),
+\begin{equation}\label{eq:intro-cr}
+ \int_{S^{2m+1}}\tr\bigl((L_Hg)\log g\bigr)\,d\sigma
+ \ge 4m\int_{S^{2m+1}}\tr\bigl[g(\log g-\log\Sigma)\bigr]\,d\sigma.
+\end{equation}
+For every positive semidefinite integrable matrix field \(g\) of finite
+entropy,
+\begin{equation}\label{eq:intro-cr-decay}
+ D(P_t^H g\|\E g)\le e^{-4mt}D(g\|\E g),\qquad t\ge0.
+\end{equation}
+The coefficient in \eqref{eq:intro-cr} and the contraction factor
+in \eqref{eq:intro-cr-decay} for every fixed \(t>0\) are sharp at each
+matrix size and each prescribed positive definite mean. In particular,
+\(\alpha_c(L_H)=\alpha(L_H)=\lambda_1(L_H)=2m\).
+\end{theorem}
+
+The horizontal calculation must account for the missing Hopf
+direction. In the mixed Bochner identity of
+Lemma~\ref{lem:cr-mixed-bochner}, the vertical term
+\(-4m\cI_V\) requires a bound from the horizontal derivatives.
+On the unitary quotient \(S(\C^{55})\), direct matrix amplification
+of the scalar Gross inequality fails on the projection field
+\(z\mapsto zz^*\) (Remark~\ref{rem:gross-failure}).
+We use an auxiliary heat flow to compare entropy production.
+For positive generators \(A\) and \(B\) preserving the same measure,
+set
+\begin{equation}\label{eq:intro-mixed}
+ J_{A|B}(g)=-\frac12\left.\frac{d}{dt}\right|_{t=0}\cI_A(e^{-tB}g).
+\end{equation}
+Theorem~\ref{thm:cr-sphere} follows by integrating
+\(J_{L_H|L}(g)\ge 2m\,\cI_L(g)\) along round heat. On \(S^3\), the
+matrix-valued Bochner calculation produces a term involving
+the Hopf derivative. Harmonic extension to the four-ball with the
+affine-invariant metric on \(M_q^{++}\) gives the boundary inequality
+that controls this term. Applying that inequality to a common
+resolvent shift of the field gives a sum of nonnegative terms in the
+mixed estimate. In higher dimensions, averaging the estimate over
+totally geodesic complex two-plane sections yields the constant \(2m\).
+
+\subsection{Unitary Casimir quotients and Berger spheres}
+
+The Hilbert--Schmidt metric \(\langle X,Y\rangle=-\tr(XY)\) on
+\(\mathfrak u(N)\) induces a second canonical diffusion on
+\(S(\C^N)=U(N)/U(N-1)\). Its positive generator is
+\(C_N=(L+V)/2\). The Berger family \(A_r=L_H+rV\) interpolates between
+horizontal heat (\(r=0\)), round heat (\(r=1\)), and the doubled
+unitary Casimir (\(r=2\)). For \(k=2m\ge4\), write
+\begin{equation}\label{eq:intro-Rk}
+ R_k=\frac{3k-1+\sqrt{4k^3+7k^2-6k+1}}{2k}.
+\end{equation}
+
+\Needspace{11\baselineskip}
+\begin{theorem}\label{thm:unitary-casimir}
+Let \(N\ge2\), \(m=N-1\), and \(g:S(\C^N)\to M_q^{++}\) be smooth for
+some \(q\ge1\). With \(\Sigma=\E g\),
+\begin{equation}\label{eq:intro-casimir}
+ \cI_{C_N}(g)\ge 2N D(g\|\Sigma),\qquad
+ D(e^{-tC_N}g\|\Sigma)\le e^{-2Nt}D(g\|\Sigma)\quad(t\ge0).
+\end{equation}
+Thus \(\alpha_c(C_N)=\alpha(C_N)=\lambda_1(C_N)=N\).
+For \(N\ge3\), equality in the entropy production bound holds
+precisely for constant fields.
+More generally,
+\begin{equation}\label{eq:intro-berger}
+ \cI_{A_r}(g)\ge 2(2m+r)D(g\|\Sigma),\qquad
+ \alpha_c(A_r)=\alpha(A_r)=\lambda_1(A_r)=2m+r
+\end{equation}
+for \(0\le r\le2\) if \(m=1\), and for \(0\le r\le R_{2m}\) if
+\(m\ge2\). The constants in this interval are sharp at every
+positive definite mean. At and beyond the right endpoints, one has
+\[
+ \alpha_c(A_r)\ge4 \quad(m=1,\ r\ge2),\qquad
+ \alpha_c(A_r)\ge2m+R_{2m} \quad(m\ge2,\ r\ge R_{2m}).
+\]
+\end{theorem}
+
+For \(N=2\), the Casimir comparison follows by averaging two
+horizontal generators on \(S^3\). In higher dimensions, a weighted
+Hopf identity and complex-structure tensor bounds control
+\(J_{A_r|B_s}\) with \(B_s=L_H+sV\). Choosing \(s\) as a function
+of \(r\) gives the interval in Theorem~\ref{thm:unitary-casimir}.
+Scalar perturbations locate the range where comparison with the
+first coordinate eigenvalue can hold.
+
+\subsection{Sharp mixtures and rotational noise}
+
+Entropy production is linear in the generator. Rotating the
+complex structure and taking positive mixtures yields a family of
+sharp diffusions. In full Clifford frames on \(S^3\) and \(S^7\),
+the resulting coefficient matrices \(Q\) are exactly those with
+\(\|Q-tI\|_1\le t\) for some \(t\ge0\), where \(\|\cdot\|_1\) is
+the trace norm. The complete constant is \(\tr Q\) for nonzero
+\(Q\) in this cone. In particular, positive definite nonscalar
+members on \(S^7\) give nonround metrics with sharp complete
+constants (Theorem~\ref{thm:mixtures-s7}).
+
+A second application concerns the entropy retained under coordinate
+projection. For a unitary-invariant random complex subspace
+\(W\subset\C^N\) of codimension \(\ell\), let \(P_W\) be conditional
+expectation onto functions of the projection to \(W^\perp\).
+The average fraction of the entropy retained is at most
+\(2\ell/(2N-1)\) (Theorem~\ref{thm:complex-coord-avg}). This fraction
+is the ratio of the real dimensions of the projected coordinate
+and the sphere.
+
+On the full unitary group, let \(\cL_N\) be the positive
+Laplace--Beltrami operator for the same Hilbert--Schmidt metric.
+Proposition~\ref{prop:full-un} gives
+\[
+ \frac{N(N^2-1)}{2(N^2-2)}
+ \le \alpha_c(\cL_N)\le \alpha(\cL_N)<N=\lambda_1(\cL_N)
+ \qquad(N\ge2).
+\]
+In particular, the full group and the quotient already have
+different ordinary constants.
+
+For a finite-dimensional unitary representation \(U\) of \(SU(2)\),
+write \(dU(X_a)=iH_a\) in a round orthonormal left-invariant frame
+\((X_1,X_2,X_3)\), with \(X_3\) tangent to Hopf fibers. Orbit
+transference induces the round and horizontal generators
+\[
+ \cL_{0,U}(x)=\sum_{a=1}^3[H_a,[H_a,x]],\qquad
+ \cL_{H,U}(x)=\sum_{a=1}^2[H_a,[H_a,x]].
+\]
+For a joint state \(\rho\) and any finite-dimensional reference \(R\),
+let \(\Sigma=(\cE_U\otimes\id_R)\rho\), where \(\cE_U\) is averaging
+over conjugations by \(U_g\) with normalized Haar measure. Then
+\[
+ \begin{aligned}
+ D((e^{-t\mathcal L_{0,U}}\otimes\id_R)\rho\|\Sigma)
+   &\le e^{-6t}D(\rho\|\Sigma),\\
+ D((e^{-t\mathcal L_{H,U}}\otimes\id_R)\rho\|\Sigma)
+   &\le e^{-4t}D(\rho\|\Sigma),\qquad t\ge0 .
+ \end{aligned}
+\]
+Both factors are sharp at every fixed time for \(1\oplus U_{1/2}\),
+where \(U_{1/2}\) denotes the defining two-dimensional spin
+representation. Off-diagonal perturbations between the trivial and
+spin-\(1/2\) summands give the sharpness tests
+(Theorem~\ref{thm:rotational-noise}).
+
+\paragraph{Organization of the paper.}
+Section~\ref{sec:prelim} develops matrix entropy calculus and the
+auxiliary-flow comparison. Section~\ref{sec:cr-spheres} proves
+Theorem~\ref{thm:cr-sphere}, with the harmonic extension argument in
+Appendix~\ref{app:boundary}. Section~\ref{sec:unitary-quotients}
+treats the Casimir and Berger generators.
+Sections~\ref{sec:mixtures} and~\ref{sec:quantum-noise} give
+applications to anisotropic metrics and rotational noise.
+Section~\ref{sec:open} records further questions.
+Appendix~\ref{app:domains} extends the spherical contraction
+estimates to positive semidefinite fields of finite entropy.
+\section{Matrix entropy calculus}\label{sec:prelim}
+
+\subsection{Relative entropy and dissipation}
+
+Let $(M,\mu)$ be a compact smooth probability space and let $A$ be
+a nonnegative symmetric diffusion generator. We assume that
+$P_t^A=e^{-tA}$ preserves $\mu$ and the core of smooth uniformly
+positive matrix fields. For such a field $g$, write
+$\Sigma=\E g=\int_Mg\,d\mu$. The relative entropy is
+\[
+ D(g\|\Sigma)=\E\tr(g\log g)-\tr(\Sigma\log\Sigma)
+             =\E\tr\bigl(g(\log g-\log\Sigma)\bigr).
+\]
+The last equality uses that $\log\Sigma$ is spatially constant.
+Convexity of $a\mapsto\tr(a\log a)$ gives $D(g\|\Sigma)\ge0$.
+No normalization of $\tr\Sigma$ is imposed.
+
+The entropy production is
+\[
+ \cI_A(g)=\E\tr\bigl((Ag)(\log g-\log\Sigma)\bigr)
+        =\E\tr\bigl((Ag)\log g\bigr).
+\]
+The constant logarithm integrates to zero by invariance of $\mu$.
+Compactness gives $\varepsilon I\le g\le RI$ for some $\varepsilon,R>0$.
+Markov averaging preserves this interval, so logarithmic differentiation
+is justified along the heat flow. The trace derivative is
+\[
+ \frac{\mathrm d}{\mathrm dt}\tr(g_t\log g_t)
+ =\tr\bigl((I+\log g_t)\partial_tg_t\bigr).
+\]
+Using $\partial_tg_t=-Ag_t$, preservation of the mean, and
+$\E Ag_t=0$, we obtain
+\[
+ \frac{\mathrm d}{\mathrm dt}D(P_t^Ag\|\Sigma)=-\cI_A(P_t^Ag).
+\]
+The differential arguments below concern smooth positive fields.
+Appendix~\ref{app:domains} gives the approximation needed for the
+finite-entropy statement in Theorem~\ref{thm:cr-sphere}.
+
+\subsection{Comparison along an auxiliary semigroup}\label{subsec:aux-flow}
+
+Let $A,B$ be nonnegative symmetric Markov generators on a probability
+space. Let their semigroups act entrywise on matrix fields and preserve
+a common class of smooth uniformly positive fields on which entropy
+and Fisher information are differentiable along the flows. For a field
+$g$ in this class define
+\[
+ J_{A\mid B}(g)
+ =-\left.\frac12\frac{\mathrm d}{\mathrm dt}
+       \cI_A(e^{-tB}g)\right|_{t=0}.
+\]
+We use the entropy dissipation identity above for both generators.
+
+\begin{proposition}\label{prop:aux-flow}
+Suppose $D(e^{-tB}g\|\E g)\to0$ as $t\to\infty$ and
+$J_{A\mid B}(g)\ge\kappa\cI_B(g)$ for every field in the common class,
+with $\kappa>0$. Then on this class,
+\[
+ \cI_A(g)\ge2\kappa D(g\|\E g),\qquad
+ D(e^{-tA}g\|\E g)\le e^{-2\kappa t}D(g\|\E g)\quad(t\ge0).
+\]
+These bounds hold at every matrix size for which the hypotheses hold.
+If $A v=\kappa v$ for a bounded nonzero real function $v$ with
+$\E v=0$, and $(1+\epsilon v)\Sigma$ belongs to the class for
+sufficiently small $\epsilon$ and every positive definite $\Sigma$,
+the constant and fixed-time factors are sharp at each such mean.
+\end{proposition}
+
+\begin{proof}
+Set $g_t=e^{-tB}g$ and $\Sigma=\E g$. The semigroup property gives
+\[
+ -\frac{\mathrm d}{\mathrm dt}\cI_A(g_t)
+ =2J_{A\mid B}(g_t)\ge2\kappa\cI_B(g_t).
+\]
+Integration and $-\frac{\mathrm d}{\mathrm dt}D(g_t\|\Sigma)=\cI_B(g_t)$
+give
+\[
+ \cI_A(g)\ge\cI_A(g_T)+2\kappa\bigl(D(g\|\Sigma)-D(g_T\|\Sigma)\bigr).
+\]
+Since $\cI_A$ is nonnegative by entropy monotonicity, taking
+$T\to\infty$ gives the first bound. Entropy dissipation along
+$e^{-tA}g$ and Gr\"onwall's inequality give the second. Finally, the
+field $g_\epsilon=(1+\epsilon v)\Sigma$ satisfies
+$e^{-tA}g_\epsilon=g_{\epsilon e^{-t\kappa}}$. Expansion at
+$\epsilon=0$ gives
+\[
+ D(g_\epsilon\|\Sigma)=\frac{\epsilon^2}{2}\tr(\Sigma)\E v^2+O(\epsilon^3),
+ \qquad
+ \cI_A(g_\epsilon)=\kappa\epsilon^2\tr(\Sigma)\E v^2+O(\epsilon^3).
+\]
+The quotients in the two bounds tend to the corresponding equality
+values.
+\end{proof}
+
+\subsection{Entropy derivatives}
+
+The Bochner calculation differentiates the matrix entropy through fourth
+order. We first record these derivatives on the positive cone, before
+combining them with derivatives on the sphere. Fix a matrix size $q\geq1$
+and let $(M_q)_{\sa}$ be the real vector space of Hermitian matrices.
+For $a\in M_q^{++}$ set $\Phi(a)=\tr(a\log a)$ and define
+\[
+ h_a=D^2\Phi(a),\qquad T_a=D^3\Phi(a),\qquad Q_a=D^4\Phi(a),\qquad \|U\|_a^2=h_a(U,U).
+\]
+Here $D^j$ denotes Fr\'echet differentiation: for fixed Hermitian directions
+$U_1,\ldots,U_j$,
+\[
+ D^j\Phi(a)[U_1,\ldots,U_j]
+ =\left.\frac{\partial^j}{\partial t_1\cdots\partial t_j}
+       \Phi\left(a+\sum_{\ell=1}^jt_\ell U_\ell\right)\right|_{t_1=\cdots=t_j=0}.
+\]
+Thus $h_a,T_a,Q_a$ are real symmetric multilinear forms. Differentiating
+the base point while keeping all directions fixed gives
+\[
+ \left.\frac{\mathrm d}{\mathrm dt}h_{a+tX}(U,V)\right|_{t=0}=T_a(X,U,V),
+ \qquad
+ \left.\frac{\mathrm d}{\mathrm dt}T_{a+tY}(U,V,X)\right|_{t=0}=Q_a(Y,U,V,X).
+\]
+These identities account for the third- and fourth-order terms below.
+
+Write $r_s(a)=(a+sI)^{-1}$. The derivative of the logarithm is
+\[
+ \mathcal K_a(V):=\left.\frac{\mathrm d}{\mathrm dt}\log(a+tV)\right|_{t=0}
+ =\int_0^\infty r_s(a)V r_s(a)\,\mathrm ds.
+\]
+Consequently, $h_a(U,V)=\tr\bigl(U\mathcal K_a(V)\bigr)$.
+The form $h_a$ is the Bogoliubov--Kubo--Mori (BKM) inner product on
+$(M_q)_{\sa}$. It pairs matrix directions; the round metric on the sphere
+will pair tangent directions. Its positive definiteness follows from
+\[
+ h_a(U,U)=\int_0^\infty
+       \bigl\|r_s(a)^{1/2}U r_s(a)^{1/2}\bigr\|_{\HS}^2\,\mathrm ds,
+ \qquad \|B\|_{\HS}^2=\tr(B^*B).
+\]
+
+We represent the third derivative using this inner product. For fixed
+$a,U,V$, there is a unique Hermitian matrix $c_a(U,V)$ such that
+\begin{equation}\label{pre:c-vector}
+ h_a(c_a(U,V),W)=T_a(U,V,W),\qquad
+ c_a(U,V)=\mathcal K_a^{-1}\bigl(D\mathcal K_a[U](V)\bigr).
+\end{equation}
+This defines a symmetric bilinear map of $U,V$. In the second formula,
+$D\mathcal K_a[U]$ differentiates the base point $a$ in direction $U$,
+with the argument $V$ held fixed. In an eigenbasis of $a$, the inverse
+operator is the logarithmic mean:
+\[
+ \mathcal K_a^{-1}(W)=\int_0^1a^\theta W a^{1-\theta}\,\mathrm d\theta.
+\]
+The map $c_a$ represents the variation of the BKM inner product in Hermitian directions.
+For $q=1$, these objects reduce to
+\[
+\begin{gathered}
+ h_a(U,V)=\frac{UV}{a},\qquad T_a(U,V,W)=-\frac{UVW}{a^2},\\
+ Q_a(U,V,X,Y)=\frac{2UVXY}{a^3},\qquad c_a(U,V)=-\frac{UV}{a}.
+\end{gathered}
+\]
+
+The identity $D r_s(a)[U]=-r_s(a)U r_s(a)$ makes the matrix order in the
+higher derivatives explicit. With $r_s=r_s(a)$, we have
+\begin{align*}
+ D\mathcal K_a[U](V)
+  &=-\int_0^\infty r_s(Ur_sV+Vr_sU)r_s\,\mathrm ds,\notag\\
+ Q_a(U,V,X,Y)
+  &=\int_0^\infty\sum_{\pi\in S_3}
+       \tr(Yr_sX_{\pi(1)}r_sX_{\pi(2)}r_sX_{\pi(3)}r_s)\,\mathrm ds,
+\end{align*}
+where $(X_1,X_2,X_3)=(U,V,X)$ and $S_3$ is the permutation group on three
+indices. Differentiation under the integral is uniform on compact
+subsets of $M_q^{++}$: a positive lower bound controls $s=0$, while each
+additional resolvent gives decay as $s\to\infty$.
+
+\subsection{Convexity and tensor estimates}
+
+The required positivity comes from joint convexity of the BKM quadratic
+form; see~\cite{Lieb73}. We include the inverse-operator representation
+because it also gives a square formula used in the mixed Bochner identity.
+
+\begin{lemma}\label{lem:jointconvex}
+The map $(a,U)\mapsto h_a(U,U)$ is jointly convex on
+$M_q^{++}\times(M_q)_{\sa}$ for every $q\geq1$.
+\end{lemma}
+\begin{proof}
+Work on the complex Hilbert--Schmidt space with inner product
+$\langle U,V\rangle_{\HS}=\tr(U^*V)$. Left and right multiplication are
+denoted by $L_aV=aV$ and $R_aV=Va$. For $0\leq\theta\leq1$ put
+$M_\theta(a)=(1-\theta)L_a+\theta R_a$. These operators are positive,
+invertible, and affine in $a$. Evaluation on matrix units in an eigenbasis
+of $a$ gives
+\begin{equation}\label{pre:inverse-affine}
+ \mathcal K_a=\int_0^1M_\theta(a)^{-1}\,\mathrm d\theta.
+\end{equation}
+For any positive invertible operator $B$ on a Hilbert space, completing
+the square gives
+\[
+ \langle U,B^{-1}U\rangle
+ =\sup_Z\bigl(2\operatorname{Re}\langle U,Z\rangle-\langle Z,BZ\rangle\bigr).
+\]
+For fixed $Z$ and $B=M_\theta(a)$, the expression inside the supremum is
+affine in $(a,U)$. Its supremum is jointly convex. Integrating in
+$\theta$ and restricting $U$ to Hermitian matrices proves the assertion.
+The full complex Hilbert--Schmidt space is used because
+$M_\theta(a)^{-1}$ need not preserve Hermitian matrices for each $\theta$.
+\end{proof}
+
+The first consequence controls the third derivative by the fourth. It is
+the logarithmic case of the differential matrix-entropy criterion
+in~\cite[Theorem~3.3(e)]{CH16}; the short argument below also identifies
+the direction that realizes the bound.
+
+\begin{lemma}\label{lem:fourth}
+For every $a\in M_q^{++}$ and $U,V\in(M_q)_{\sa}$,
+\begin{equation}\label{eq:q-vs-c}
+ Q_a(U,U,V,V)\geq2\|c_a(U,V)\|_a^2\geq0.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix $C=c_a(U,V)$ at the base point $a$ and hold it constant along the
+path. Joint convexity makes $f(t)=h_{a+tU}(V-tC,V-tC)$ convex for
+sufficiently small $t$. Differentiating its base point and its two
+direction arguments gives
+\[
+ f'(t)=T_{a+tU}(U,V-tC,V-tC)-2h_{a+tU}(C,V-tC).
+\]
+A second derivative at zero therefore yields
+\[
+ 0\leq f''(0)=Q_a(U,U,V,V)-4T_a(U,V,C)+2h_a(C,C)
+            =Q_a(U,U,V,V)-2\|C\|_a^2,
+\]
+where the last equality uses~\eqref{pre:c-vector}. This proves the bound.
+\end{proof}
+
+We next combine the bounds for several directions. The trace in this
+lemma is over the direction indices $i,j$, and is distinct from the
+matrix trace $\tr$. The case $r=2$ will be used for the two horizontal
+directions on $S^3$.
+
+\begin{lemma}\label{lem:tracefree}
+Let $d\geq2$ be an integer, fix $a\in M_q^{++}$ and
+$U_1,\ldots,U_d\in(M_q)_{\sa}$, and put
+\[
+ c_{ij}=c_a(U_i,U_j),\qquad c_*=\sum_{\ell=1}^d c_{\ell\ell},\qquad
+ c^0_{ij}=c_{ij}-\frac{\delta_{ij}}d c_*.
+\]
+Then
+\begin{equation}\label{pre:tracefree-bound}
+ \sum_{i,j=1}^d\|c^0_{ij}\|_a^2
+ \leq\frac{d-1}{2d}\sum_{i,j=1}^dQ_a(U_i,U_i,U_j,U_j).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $q_{ij}=Q_a(U_i,U_i,U_j,U_j)$. Apply~\eqref{eq:q-vs-c} to
+$U_i+U_j$ and $U_i-U_j$. Full symmetry of $Q_a$ cancels the odd terms,
+and bilinearity of $c_a$ gives
+\[
+ q_{ii}+q_{jj}-2q_{ij}\geq2\|c_{ii}-c_{jj}\|_a^2.
+\]
+The diagonal trace-free part is controlled by the Hilbert space variance
+identity
+\[
+ \sum_{i<j}\|c_{ii}-c_{jj}\|_a^2
+ =d\sum_i\|c_{ii}\|_a^2-\|c_*\|_a^2
+ =d\sum_i\left\|c_{ii}-\frac{c_*}d\right\|_a^2.
+\]
+Summing over $i<j$ thus gives
+\[
+ 2d\sum_i\|c^0_{ii}\|_a^2
+ \leq(d-1)\sum_iq_{ii}-2\sum_{i<j}q_{ij}.
+\]
+For $i\ne j$, we have $c^0_{ij}=c_{ij}=c_{ji}$ and
+$2\|c_{ij}\|_a^2\leq q_{ij}$ by~\eqref{eq:q-vs-c}. Adding these
+off-diagonal contributions to the preceding estimate yields
+\begin{align*}
+ 2d\sum_{i,j}\|c^0_{ij}\|_a^2
+ &=2d\sum_i\|c^0_{ii}\|_a^2+4d\sum_{i<j}\|c_{ij}\|_a^2\\
+ &\leq(d-1)\sum_iq_{ii}+2(d-1)\sum_{i<j}q_{ij}
+  =(d-1)\sum_{i,j}q_{ij}.
+\end{align*}
+Division by $2d$ proves~\eqref{pre:tracefree-bound}.
+\end{proof}
+
+Finally, the quadratic, cubic, and quartic terms in the Bochner calculation
+form a nonnegative expression. The first formula below follows directly
+from Lemma~\ref{lem:fourth}; the integral formula retains the structure
+needed when averaging over tangent subspaces.
+
+\begin{lemma}\label{lem:simultaneous}\label{lem:joint-convexity-basic}
+For $a\in M_q^{++}$ and $A,U,V\in(M_q)_{\sa}$, define
+\[
+ \cX_a(A;U,V)
+ :=h_a(A,A)+2T_a(A,U,V)+\frac12Q_a(U,U,V,V).
+\]
+Then
+\[
+ \cX_a(A;U,V)=\|A+c_a(U,V)\|_a^2
+       +\frac12Q_a(U,U,V,V)-\|c_a(U,V)\|_a^2\geq0.
+\]
+More precisely, let $B_\theta=M_\theta(a)^{-1}$ and
+$D_\theta(U)=(1-\theta)L_U+\theta R_U$. Then
+\begin{equation}\label{eq:simultaneous-square}
+ \cX_a(A;U,V)
+ =\int_0^1\left\|B_\theta^{1/2}
+       \bigl(A-D_\theta(U)B_\theta V\bigr)\right\|_{\HS}^2\,\mathrm d\theta.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The first formula follows by expanding the square and using the Riesz
+identity~\eqref{pre:c-vector}. For the second, differentiate
+$M_\theta(a)B_\theta=\id$ while keeping $U$ fixed. Equation~\eqref{pre:inverse-affine}
+then gives
+\begin{align*}
+ D\mathcal K_a[U]&=-\int_0^1B_\theta D_\theta(U)B_\theta\,\mathrm d\theta,\\
+ D^2\mathcal K_a[U,U]
+ &=2\int_0^1B_\theta D_\theta(U)B_\theta D_\theta(U)B_\theta\,\mathrm d\theta.
+\end{align*}
+Expanding the squared norm in~\eqref{eq:simultaneous-square} gives the
+three terms
+\begin{align*}
+ \int_0^1\langle A,B_\theta A\rangle_{\HS}\,\mathrm d\theta&=h_a(A,A),\\
+ -2\operatorname{Re}\int_0^1\langle A,B_\theta D_\theta(U)B_\theta V\rangle_{\HS}\,\mathrm d\theta
+ &=2T_a(A,U,V),
+\end{align*}
+and
+\[
+ \int_0^1\langle V,B_\theta D_\theta(U)B_\theta D_\theta(U)B_\theta V\rangle_{\HS}\,\mathrm d\theta
+ =\frac12Q_a(U,U,V,V).
+\]
+The last equality is the identity
+$Q_a(U,U,V,V)=\tr\bigl(V D^2\mathcal K_a[U,U](V)\bigr)$, which follows
+by differentiating $h_a(V,V)$ twice in direction $U$. This proves the
+integral formula.
+\end{proof}
+\section{The CR sphere}\label{sec:cr-spheres}
+
+\subsection{Mixed Bochner identity}\label{sec:geometry}\label{subsec:cr-bochner}
+
+\subsubsection{Differentiation and tensor contractions}
+
+We use the round metric and the nonnegative Laplacian
+\(L=-\Div\grad\). Derivatives act entrywise. In a local orthonormal
+frame \((e_i)\), write \(u_i=dg(e_i)\) and
+\(a_{ij}=(\nabla_i dg)(e_j)=\Hess g(e_i,e_j)\), so
+\(Lg=-\sum_i a_{ii}\). We contract tangent indices using the round
+metric and pair matrix coefficients using \(h_g\). For instance,
+\(\|\Hess g\|_g^2=\sum_{i,j}h_g(a_{ij},a_{ij})\).
+
+Stokes' theorem for a real one-form \(\omega\) gives
+\begin{equation}\label{cr:divergence}
+ \E\sum_i(\nabla_i\omega)_i=\E\Div(\omega^\sharp)=0.
+\end{equation}
+For matrix-valued fields \(U,V,W\), varying the base point \(g\)
+in the entropy tensors gives
+\begin{align*}
+ \partial h_g(U,V)
+ &=T_g(\partial g,U,V)+h_g(\partial U,V)+h_g(U,\partial V),\\
+ \partial T_g(U,V,W)
+ &=Q_g(\partial g,U,V,W)+T_g(\partial U,V,W)\\
+ &\quad+T_g(U,\partial V,W)+T_g(U,V,\partial W).
+\end{align*}
+Here \(\partial\) is a spatial or time derivative. For tensor-valued
+arguments use covariant derivatives on the tangent indices.
+
+\subsubsection{Horizontal directions and Fisher information}
+
+Let $J$ denote multiplication by $i$ in the ambient complex space.
+The Hopf vector field $Z(p)=Jp$ is tangent and has unit length. Its
+orthogonal complement in the tangent space is
+\[
+ H_p=\{p,Jp\}^\perp,\qquad \dim_{\R}H_p=2m.
+\]
+The horizontal gradient is $\grad_Hf=P_H\grad f$.
+The one-form $\theta(V)=\langle Z,V\rangle$ has kernel $H$ and
+satisfies $d\theta(U,V)=2\langle JU,V\rangle$ for horizontal vectors.
+Thus horizontal vector fields can have a nonzero vertical commutator:
+$\theta([U,V])=-d\theta(U,V)$. Together with the horizontal directions,
+these commutators span the tangent space.
+The Hopf flow $p\mapsto e^{it}p$ consists of round isometries and
+preserves $\sigma$. Thus $Z$ is Killing and divergence free.
+We set $V=-Z^2$ and $L_H=L-V$.
+For a local orthonormal horizontal frame $e_1,\ldots,e_{2m}$,
+\[
+ L_Hf=-\sum_{a=1}^{2m}\bigl(e_a(e_af)-(\nabla_{e_a}e_a)f\bigr).
+\]
+Here $\nabla_ZZ=0$, so subtracting $V$ from $L$ removes precisely
+the vertical Hessian component. The operators $L$ and $L_H$ commute,
+since $Z$ commutes with the round Laplacian.
+
+The logarithmic chain rule is $\partial_i\log g=\mathcal K_g(\partial_i g)$.
+Integration by parts therefore gives
+\[
+ \cI_{L_H}(g)=\E\sum_{a=1}^{2m}\|\partial_a g\|_g^2,\qquad
+ \cI_V(g)=\E\|Zg\|_g^2,\qquad \cI_L(g)=\cI_{L_H}(g)+\cI_V(g).
+\]
+For example, the first identity follows by pairing the horizontal
+Dirichlet form of $g$ and $\log g$, and then using
+$h_g(U,V)=\tr(U\mathcal K_g(V))$.
+Although the horizontal frame is local, its summed quadratic form is
+the contraction of $dg|_H$ with the round metric and $h_g$.
+
+We use $Q_t=e^{-tL}$ for round heat and $P_t^H=e^{-tL_H}$ for
+horizontal heat. Define
+\[
+ J_{L_H\mid L}(g)=-\left.\frac12\frac{\mathrm d}{\mathrm dt}\cI_{L_H}(Q_tg)\right|_{t=0}.
+\]
+The notation records both the information being differentiated and the
+flow along which it is differentiated. The quantities $J_{L\mid L}$
+and $J_{V\mid L}$ are defined in the same way.
+
+\subsubsection{Variation along round heat}
+
+The next identity separates the matrix differential terms from the
+Hopf contribution. For the next lemma and its proof, write
+$u_v=dg(v)$ and $a_{vw}=\Hess g(v,w)$, and suppress the base point $g$
+in $h,T,Q,c,\cX$; thus $\|U\|_h^2=h_g(U,U)$.
+
+\begin{lemma}\label{lem:cr-mixed-bochner}
+For every smooth $g:S^{2m+1}\to M_q^{++}$,
+\begin{equation}\label{eq:cr-mixed-bochner}
+ J_{L_H\mid L}-2m\cI_L
+ =\E\sum_{a,b=1}^{2m}\cX(a_{ab};u_a,u_b)
+  +\E\sum_{b=1}^{2m}\cX(a_{Zb};u_Z,u_b)+\cI_{L_H}-4m\cI_V.
+\end{equation}
+The horizontal sums are taken in any local orthonormal frame.
+\end{lemma}
+\begin{proof}
+First choose a local round orthonormal frame $(e_i)_{i=1}^{2m+1}$
+with $e_{2m+1}=Z$, and put
+$u_i=dg(e_i)$, $a_{ij}=\Hess g(e_i,e_j)$. The Ricci tensor of the
+unit $(2m+1)$-sphere is $2m$ times the metric. The contracted Ricci
+commutation formula, applied to each matrix entry, is
+\[
+ \sum_i(\nabla_i\Hess g)_{ij}=-\partial_jLg+2m\partial_jg.
+\]
+Set $C=\E\sum_{i,j}T(a_{ij},u_i,u_j)$ and
+$W=\E\sum_{i,j}Q(u_i,u_i,u_j,u_j)$.
+We apply~\eqref{cr:divergence} to two real one-forms:
+\[
+ \eta(X)=\sum_jT(dg(X),u_j,u_j),\qquad
+ \omega(X)=h(Lg,dg(X))+\sum_jh(u_j,\Hess g(X,e_j)).
+\]
+They are globally defined because the $j$ indices are contracted.
+The product rule for $T$ and $\sum_i a_{ii}=-Lg$ give
+\[
+ 0=\E\Div(\eta^\sharp)
+   =W-\E\sum_iT(Lg,u_i,u_i)+2C.
+\]
+For $\omega$, the derivatives of $Lg$ cancel those from the
+contracted Ricci formula. The product rule for $h$ therefore gives
+\[
+ 0=\E\Div(\omega^\sharp)
+   =\E\sum_iT(Lg,u_i,u_i)+C
+     +\E\sum_{i,j}\|a_{ij}\|_h^2+2m\cI_L-\E\|Lg\|_h^2.
+\]
+Thus
+\begin{equation}\label{cr:round-divergences}
+\begin{aligned}
+ \E\sum_iT(Lg,u_i,u_i)&=2C+W,\\
+ \E\|Lg\|_h^2&=\E\sum_{i,j}\|a_{ij}\|_h^2+2m\cI_L+3C+W.
+\end{aligned}
+\end{equation}
+
+Since $\partial_tQ_tg|_{t=0}=-Lg$, direct differentiation gives
+\[
+ J_{L\mid L}=\frac12\E\sum_iT(Lg,u_i,u_i)
+                   +\E\sum_i h(\partial_iLg,u_i).
+\]
+For the last term, apply~\eqref{cr:divergence} to
+$\zeta(X)=h(Lg,dg(X))$. Its divergence gives
+\[
+ \E\sum_i h(\partial_iLg,u_i)
+ =\E\|Lg\|_h^2-\E\sum_iT(Lg,u_i,u_i).
+\]
+Consequently,
+\[
+ J_{L\mid L}=\E\|Lg\|_h^2-\frac12\E\sum_iT(Lg,u_i,u_i).
+\]
+Substitution of the preceding two identities proves
+\begin{equation}\label{cr:bochner}
+ J_{L\mid L}=\E\sum_{i,j}\cX(a_{ij};u_i,u_j)+2m\cI_L.
+\end{equation}
+All differentiations may be taken at $t=0$ because smooth positive
+fields on the compact sphere have a uniform positive lower bound.
+
+It remains to compute the vertical contribution. Let $\varphi$ be the
+tangential part of $J$, so $\varphi Z=0$ and $\varphi v=Jv$ for
+$v\in H$. Tangential projection of the ambient derivatives gives
+\[
+ \nabla_vZ=\varphi v,\qquad \nabla_ZZ=0,\qquad
+ (\nabla_v\varphi)w=-\langle v,w\rangle Z+\langle Z,w\rangle v.
+\]
+The matrix-valued one-form $dg\circ\varphi$ has covariant divergence
+$-2mZg$: its Hessian contribution contracts to zero against the
+skew-symmetric tensor $\varphi$.
+Apply~\eqref{cr:divergence} to the real one-form
+$X\mapsto h(Zg,dg(\varphi X))$.
+The cubic term vanishes by symmetry of $T$, and
+$d(Zg)(e_i)=a_{iZ}+dg(\varphi e_i)$. Consequently,
+\begin{equation}\label{cr:hopf-ibp}
+ \E\sum_{a=1}^{2m}h(a_{aZ},dg(Je_a))=2m\cI_V-\cI_{L_H}.
+\end{equation}
+
+Set $v=Zg$. Since $Z$ commutes with $L$, differentiation along round
+heat gives $\partial_t(ZQ_tg)|_{t=0}=-Lv$.
+The product rules and one integration by parts then give
+\[
+ J_{V\mid L}=\E\sum_i\left(h(\partial_i v,\partial_i v)
+             +2T(u_i,\partial_i v,v)+\frac12Q(u_i,u_i,v,v)\right).
+\]
+Substitute $\partial_iv=a_{iZ}+dg(\varphi e_i)$.
+The terms without $\varphi$ are
+$\sum_i\cX(a_{iZ};u_i,u_Z)$.
+The cubic cross term vanishes by symmetry, the squared
+$dg(\varphi e_i)$ term is $\cI_{L_H}$, and the remaining cross term is
+twice~\eqref{cr:hopf-ibp}. We obtain
+\begin{equation}\label{cr:vertical-bochner}
+ J_{V\mid L}=\E\sum_i\cX(a_{iZ};u_i,u_Z)-\cI_{L_H}+4m\cI_V.
+\end{equation}
+Finally $J_{L_H\mid L}=J_{L\mid L}-J_{V\mid L}$.
+Subtracting this identity from~\eqref{cr:bochner} cancels the
+$Z$ column of the full Hessian sum and proves~\eqref{eq:cr-mixed-bochner}.
+\end{proof}
+
+For \(E,F\in\{H,\R Z\}\), let \(\tau_E=\operatorname{tr}_E a\),
+where \(a=\Hess g\). The divergence of the tangent field
+\(\sum_{i\in E,j\in F}T(u_i,u_j,u_j)e_i\) gives
+\begin{equation}\label{cr:directional-divergence}
+ 0=\E\sum_{j\in F}T(\tau_E,u_j,u_j)
+   +\E\sum_{i\in E,j\in F}\bigl(2T(a_{ij},u_i,u_j)+Q(u_i,u_i,u_j,u_j)\bigr).
+\end{equation}
+Both orthogonal projections onto \(H\) and \(\R Z\) have zero
+divergence since \(Z\) is divergence free and \(\nabla_ZZ=0\).
+When the derivative acts on the projection onto \(F\), its
+contribution is, up to sign, \(2\sum_{i\in E}T(u_i,u_Z,dg(\varphi e_i))\).
+This vanishes by symmetry of \(T\) and skew-symmetry of
+\(\varphi|_E\). The remaining terms follow from the product rule for
+\(T_g\).
+
+\subsection{The three-dimensional estimate}\label{sec:cr-three}\label{subsec:cr-s3}
+
+We now prove the mixed estimate on $S^3$. The mixed Bochner identity
+contains the negative Hopf contribution $-4\cI_V$.
+We control it by an inequality for maps into the positive matrix cone,
+then combine the resulting remainder with the fourth-order entropy terms.
+Throughout this section, $g:S^3\to M_q^{++}$ is smooth and $q$ is
+arbitrary. The tensors $h,T,Q,c$ and $\cX$ are evaluated at $g$;
+we suppress this base point and write $\|U\|_h^2=h(U,U)$.
+
+\subsubsection{Integration by parts on \texorpdfstring{$SU(2)$}{SU(2)}}
+
+Identify the round three-sphere with $SU(2)$ and choose an orthonormal
+invariant frame $V_1=X,V_2=Y,V_3=Z$ satisfying
+\begin{equation}\label{cr:positive-brackets}
+ [X,Y]=2Z,\qquad [Y,Z]=2X,\qquad [Z,X]=2Y.
+\end{equation}
+Each field is divergence free for Haar probability measure, which is
+the normalized round surface measure. Put
+\[
+ u_i=V_ig,\qquad a_{ij}=\frac12(V_iV_j+V_jV_i)g,\qquad c_{ij}=c(u_i,u_j),\qquad \tau=a_{11}+a_{22}.
+\]
+The connection of the bi-invariant metric is
+$\nabla_{V_i}V_j=\frac12[V_i,V_j]$, so $a_{ij}=\Hess g(V_i,V_j)$.
+We use the two-component fields
+\[
+ \boldsymbol a=(a_{11}-a_{22},2a_{12}),\qquad
+ \boldsymbol c=(c_{11}-c_{22},2c_{12}),
+\]
+with pairings and squared norms summed over their two components.
+For example,
+$h(\boldsymbol a,\boldsymbol c)=h(a_{11}-a_{22},c_{11}-c_{22})+4h(a_{12},c_{12})$.
+The horizontal fourth-order term is
+\[
+ W_4=\E\sum_{a,b=1}^2Q(u_a,u_a,u_b,u_b).
+\]
+
+\begin{lemma}\label{lem:cr-su2-ibp}
+With this notation,
+\begin{equation}\label{cr:ibp}
+\begin{gathered}
+ \E h(\boldsymbol a,\boldsymbol c)+2\E h(\tau,c_{11}+c_{22})+W_4=0,\\
+ \E(\|\tau\|_h^2-\|\boldsymbol a\|_h^2)
+ =8\cI_{L_H}-12\cI_V+\E\bigl(h(\boldsymbol a,\boldsymbol c)-h(\tau,c_{11}+c_{22})\bigr).
+\end{gathered}
+\end{equation}
+\end{lemma}
+\begin{proof}
+For any divergence-free field $V$ and smooth Hermitian matrix fields
+$U,W$, the product rule for $h_g$ gives
+$Vh_g(U,W)=T_g(Vg,U,W)+h_g(VU,W)+h_g(U,VW)$.
+Integrating this scalar derivative yields
+\begin{equation}\label{cr:metric-ibp}
+ \E h(VU,W)=-\E h(U,VW)-\E T(Vg,U,W).
+\end{equation}
+Thus integration by parts differentiates both the matrix arguments and
+the base point of the BKM inner product.
+
+Use~\eqref{cr:directional-divergence} with $E=F=H$.
+The Riesz identity and the horizontal trace decomposition give
+\begin{align*}
+ 0&=W_4+\E h(\tau,c_{11}+c_{22})+2\E\sum_{a,b=1}^2 h(a_{ab},c_{ab})\\
+  &=W_4+2\E h(\tau,c_{11}+c_{22})+\E h(\boldsymbol a,\boldsymbol c).
+\end{align*}
+
+For the second identity, the brackets imply
+$Xu_3=a_{13}-u_2$ and $Yu_3=a_{23}+u_1$.
+Applying~\eqref{cr:metric-ibp}, we obtain
+\begin{equation}\label{cr:skew-ibp}
+\begin{aligned}
+ \E\bigl(h(a_{13},u_2)-h(a_{23},u_1)\bigr)
+ &=\cI_{L_H}-\E h(u_3,Xu_2-Yu_1)\\
+ &=\cI_{L_H}-2\cI_V.
+\end{aligned}
+\end{equation}
+The two terms containing $T$ cancel by symmetry, and
+$Xu_2-Yu_1=[X,Y]g=2u_3$.
+
+Next integrate $Xh(u_1,Yu_2)-Yh(u_1,Xu_2)$ and the expression
+obtained by interchanging $X,u_1$ with $Y,u_2$. Both integrals vanish.
+Use $Xu_2=a_{12}+u_3$, $Yu_1=a_{12}-u_3$, and average the resulting
+two identities. The quadratic terms give
+$\E\bigl(h(a_{11},a_{22})-\|a_{12}\|_h^2\bigr)+\cI_V$;
+the commutators of the third derivatives give
+$\E\bigl(h(Zu_1,u_2)-h(Zu_2,u_1)\bigr)$.
+Moving the cubic terms to the right contributes
+$\frac14\E\bigl(h(\boldsymbol a,\boldsymbol c)-h(\tau,c_{11}+c_{22})\bigr)$.
+Since
+$\|\tau\|_h^2-\sum_{a,b=1}^2\|a_{ab}\|_h^2
+=2\bigl(h(a_{11},a_{22})-\|a_{12}\|_h^2\bigr)$, this yields
+\begin{align*}
+ &\E\left(\|\tau\|_h^2-\sum_{a,b=1}^2\|a_{ab}\|_h^2\right)\\
+ &\qquad=-2\cI_V+2\E\bigl(h(Zu_1,u_2)-h(Zu_2,u_1)\bigr)\\
+ &\qquad\quad+\frac12\E\bigl(h(\boldsymbol a,\boldsymbol c)-h(\tau,c_{11}+c_{22})\bigr)\\
+ &\qquad=4\cI_{L_H}-6\cI_V+\frac12\E\bigl(h(\boldsymbol a,\boldsymbol c)-h(\tau,c_{11}+c_{22})\bigr).
+\end{align*}
+The last equality uses $Zu_1=a_{13}+u_2$, $Zu_2=a_{23}-u_1$,
+and~\eqref{cr:skew-ibp}. Finally,
+$\|\boldsymbol a\|_h^2=2\sum_{a,b=1}^2\|a_{ab}\|_h^2-\|\tau\|_h^2$.
+Multiplication by two proves the second identity in~\eqref{cr:ibp}.
+\end{proof}
+
+\subsubsection{Matrix boundary inequality}
+
+We need a second inner product on the positive matrix cone. Its
+role is to produce a boundary inequality that controls $Zg$.
+
+\begin{lemma}[Affine boundary inequality]\label{lem:affine-boundary}
+For every finite $q$ and smooth $W:S^3\to M_q^{++}$, put
+\[
+ q_W=X^2W+Y^2W-(XW)W^{-1}(XW)-(YW)W^{-1}(YW).
+\]
+Equip $M_q^{++}$ with the affine invariant metric
+\begin{equation}\label{cr:affine-metric}
+ \gamma_W(U,V)=\tr(W^{-1}UW^{-1}V).
+\end{equation}
+Then
+\begin{equation}\label{eq:affine-boundary}
+ \int_{S^3}\tr\bigl((W^{-1}q_W)^2\bigr)\,d\sigma
+ \ge4\int_{S^3}\tr\bigl((W^{-1}ZW)^2\bigr)\,d\sigma,
+\end{equation}
+where $\sigma$ is probability surface measure.
+\end{lemma}
+
+The integrands are the affine-metric squared norms of \(q_W\) and
+\(ZW\). For a Hermitian direction \(U\), this norm is
+\(\gamma_W(U,U)=\|W^{-1/2}UW^{-1/2}\|_{\HS}^2\).
+Appendix~\ref{app:boundary} proves the inequality by extending \(W\)
+harmonically to the Euclidean ball and integrating an identity for
+matrix-valued differential forms.
+
+\subsubsection{Common-shift projection}
+
+To relate the affine metric to the entropy Hessian, apply the preceding
+inequality to the family $g+sI$. For $s\ge0$, write
+\[
+ r_s=(g+sI)^{-1},\qquad h_s(U,V)=\tr(r_sUr_sV),\qquad c_s(U,V)=-(Ur_sV+Vr_sU).
+\]
+Thus $h_s=\gamma_{g+sI}$ and $h=\int_0^\infty h_s\,\mathrm ds$.
+The representative $c_s$ is defined by
+$h_s(c_s(U,V),W)=D h_s[U](V,W)$, where the derivative acts on
+the base point $g$ with $s$ fixed. As above,
+$\|U\|_{h_s}^2=h_s(U,U)$.
+Put $A_s=r_s^{1/2}u_1r_s^{1/2}$ and
+$B_s=r_s^{1/2}u_2r_s^{1/2}$, and define
+\[
+ P_4=\int_0^\infty\E\tr\bigl((A_s^2+B_s^2)^2\bigr)\,\mathrm ds\ge0.
+\]
+We also use
+$\boldsymbol c_s=(c_s(u_1,u_1)-c_s(u_2,u_2),2c_s(u_1,u_2))$.
+The following orthogonality relates this shifted representative to
+$\boldsymbol c$, which is evaluated once at $g$.
+
+\begin{lemma}\label{lem:cr-common-shift}
+For Hermitian directions $U,V,W$ independent of $s$,
+\begin{equation}\label{cr:projection}
+ \int_0^\infty h_s(c_s(U,V)-c(U,V),W)\,\mathrm ds=0.
+\end{equation}
+Moreover,
+\begin{equation}\label{cr:layer-identities}
+ \int_0^\infty\E\|\boldsymbol c_s-\boldsymbol c\|_{h_s}^2\,\mathrm ds
+ =2W_4-8P_4-\E\|\boldsymbol c\|_h^2\ge0.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Integrating $h_s$ gives $h$, while the resolvent formula for the
+third derivative gives
+\[
+ T(U,V,W)=\int_0^\infty h_s(c_s(U,V),W)\,\mathrm ds.
+\]
+The defining identity $h(c(U,V),W)=T(U,V,W)$ proves
+\eqref{cr:projection}. All factors in each integrand use the same
+scalar shift $s$. Applying this orthogonality componentwise with
+$W$ equal to the corresponding component of $\boldsymbol c$ gives
+\[
+ \int_0^\infty\E\|\boldsymbol c_s-\boldsymbol c\|_{h_s}^2\,\mathrm ds
+ =\int_0^\infty\E\|\boldsymbol c_s\|_{h_s}^2\,\mathrm ds-\E\|\boldsymbol c\|_h^2.
+\]
+This is the usual Pythagorean identity for projection onto fields
+independent of $s$, with the integral of $h_s$ as inner product.
+
+Write $Q_s=D^4(-\log\det)(g+sI)$. Differentiation of the
+resolvent shows that $Q=\int_0^\infty Q_s\,\mathrm ds$ and, for
+$A=r_s^{1/2}Ur_s^{1/2}$ and $B=r_s^{1/2}Vr_s^{1/2}$,
+\[
+ Q_s(U,U,U,U)=6\tr(A^4),\qquad
+ Q_s(U,U,V,V)=4\tr(A^2B^2)+2\tr(ABAB).
+\]
+Congruence by $r_s^{1/2}$ sends $\boldsymbol c_s$ to
+$-2(A_s^2-B_s^2,A_sB_s+B_sA_s)$. Its squared Hilbert--Schmidt
+norm is therefore $4\tr(A_s^4+B_s^4+2A_sB_sA_sB_s)$.
+The difference between twice the sum of the fourth derivatives over
+$U,V\in\{u_1,u_2\}$ and this norm is
+$8\tr\bigl((A_s^2+B_s^2)^2\bigr)$.
+Integrating in $s$ and using the preceding projection identity proves
+\eqref{cr:layer-identities}.
+\end{proof}
+
+\subsubsection{Nonnegative completion}
+
+Apply Lemma~\ref{lem:affine-boundary} to $W=g+sI$. Since the scalar shift
+has zero spatial derivative, its horizontal expression is
+\[
+ q_s:=q_{g+sI}=\tau-u_1r_su_1-u_2r_su_2
+                  =\tau+\frac12\bigl(c_s(u_1,u_1)+c_s(u_2,u_2)\bigr).
+\]
+In the affine metric, the boundary inequality reads
+$\E\|q_s\|_{h_s}^2\ge4\E\|u_3\|_{h_s}^2$.
+The quadratic term involving $c_s(u_1,u_1)+c_s(u_2,u_2)$ is precisely
+the integrand defining $P_4$. The linear term in $c_s$ is replaced by
+$c$ using~\eqref{cr:projection}, with $\tau$ held fixed. Expansion and
+integration in $s$ consequently give
+\begin{equation}\label{cr:affine-remainder}
+\begin{aligned}
+ P_\partial&:=\int_0^\infty\E\bigl(\|q_s\|_{h_s}^2-4\|u_3\|_{h_s}^2\bigr)\,\mathrm ds\\
+ &=\E\bigl(\|\tau\|_h^2+h(\tau,c_{11}+c_{22})\bigr)+P_4-4\cI_V\ge0.
+\end{aligned}
+\end{equation}
+A uniform positive lower bound for $g$ controls $s=0$.
+For large $s$, $r_s=O(s^{-1})$ and all matrix fields and their
+spatial derivatives are bounded, so the displayed integrands are
+integrable. This justifies the integration of the boundary inequality.
+
+Lemma~\ref{lem:tracefree}, applied to $u_1,u_2$, also gives
+\begin{equation}\label{cr:tracefree-remainder}
+ \frac12W_4-\E\|\boldsymbol c\|_h^2\ge0.
+\end{equation}
+Indeed, the squared norm of the trace-free two-by-two array
+$(c_{ab})$ is $\frac12\|\boldsymbol c\|_h^2$.
+
+\begin{proposition}\label{prop:cr-s3}
+For every finite $q$ and smooth $g:S^3\to M_q^{++}$,
+\begin{equation}\label{cr:three-mixed}
+ J_{L_H\mid L}(g)\ge2\cI_L(g).
+\end{equation}
+More precisely, the quantities defined above satisfy
+\begin{align}\label{cr:squares}
+ J_{L_H\mid L}-2\cI_L
+ &=\frac38\E\left\|\boldsymbol a+\frac56\boldsymbol c\right\|_h^2
+   +\E\sum_{a=1}^2\cX(a_{a3};u_a,u_3)+\frac58P_\partial\notag\\
+ &\quad+\frac{23}{288}\int_0^\infty\E\|\boldsymbol c_s-\boldsymbol c\|_{h_s}^2\,\mathrm ds\notag\\
+ &\quad+\frac{13}{72}\left(\frac12W_4-\E\|\boldsymbol c\|_h^2\right)+\frac1{72}P_4\ge0.
+\end{align}
+\end{proposition}
+\begin{proof}
+For $m=1$, the trace decomposition of the horizontal Hessian and
+Lemma~\ref{lem:cr-mixed-bochner} give
+\begin{align*}
+ J_{L_H\mid L}-2\cI_L
+ &=\E\sum_{a=1}^2\cX(a_{a3};u_a,u_3)
+   +\frac12\E(\|\boldsymbol a\|_h^2+\|\tau\|_h^2)\notag\\
+ &\quad+\E\bigl(h(\boldsymbol a,\boldsymbol c)+h(\tau,c_{11}+c_{22})\bigr)
+   +\frac12W_4+\cI_{L_H}-4\cI_V.
+\end{align*}
+Use the second identity in~\eqref{cr:ibp} to eliminate $\cI_{L_H}$,
+then~\eqref{cr:affine-remainder} to replace the terms in $\|\tau\|_h^2$
+and $\cI_V$. The first identity in~\eqref{cr:ibp} removes the remaining
+$h(\tau,c_{11}+c_{22})$ term. Collecting the coefficients yields
+\begin{align*}
+ J_{L_H\mid L}-2\cI_L
+ &=\E\sum_{a=1}^2\cX(a_{a3};u_a,u_3)+\frac58P_\partial\\
+ &\quad+\frac38\E\|\boldsymbol a\|_h^2
+   +\frac58\E h(\boldsymbol a,\boldsymbol c)+\frac14W_4-\frac58P_4.
+\end{align*}
+The coefficient $\beta=5/6$ is determined by
+$2\cdot\frac38\beta=\frac58$, so completing the square leaves the
+fourth-order remainder
+$\frac14W_4-\frac58P_4-\frac{25}{96}\E\|\boldsymbol c\|_h^2$.
+It is the following positive combination of the two available remainders:
+\begin{align*}
+ \frac14W_4-\frac58P_4-\frac{25}{96}\E\|\boldsymbol c\|_h^2
+ &=\frac{23}{288}\left(2W_4-8P_4-\E\|\boldsymbol c\|_h^2\right)\\
+ &\quad+\frac{13}{72}\left(\frac12W_4-\E\|\boldsymbol c\|_h^2\right)+\frac1{72}P_4.
+\end{align*}
+By~\eqref{cr:layer-identities}, the first parenthesis is
+$\int_0^\infty\E\|\boldsymbol c_s-\boldsymbol c\|_{h_s}^2\,\mathrm ds$.
+This proves~\eqref{cr:squares}. Every term is nonnegative by
+Lemma~\ref{lem:simultaneous}, the boundary inequality,
+\eqref{cr:tracefree-remainder}, and the definitions of $P_4$ and the
+squared norms. Hence~\eqref{cr:three-mixed} follows.
+\end{proof}
+
+\subsection{Averaging over complex sections}\label{sec:cr}\label{subsec:cr-higher}
+
+We now average Proposition~\ref{prop:cr-s3} over three-sphere
+sections determined by complex two-planes. We retain the generators and Fisher
+informations from Section~\ref{sec:geometry}. The mixed estimate needed
+to prove Theorem~\ref{thm:cr-sphere} is the following.
+
+\begin{proposition}\label{prop:cr-higher}
+For every $m\geq1$, every finite $q$, and every smooth
+$g:S^{2m+1}\to M_q^{++}$,
+\begin{equation}\label{cr:mixed}
+ J_{L_H\mid L}(g)\geq2m\cI_L(g).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Let $\mathcal G=\operatorname{Gr}_{\mathbb C}(2,m+1)$ carry its
+invariant probability measure $\nu$. For $W\in\mathcal G$, the section
+$S_W=W\cap S^{2m+1}$ is a unit totally geodesic $S^3$. Its Hopf field
+is the restriction of $Z$, and its normalized surface measure is
+$\sigma_W$. We first describe how these section measures average to the
+ambient probability measure.
+
+Choose $W$ with law $\nu$ and then $p\in S_W$ with law $\sigma_W$.
+The resulting pair $(p,W)$ has invariant probability measure on the
+incidence space. Its $p$-marginal is $\sigma$. Conditional on $p$, write
+$W=\mathbb Cp\oplus\ell$, where $\ell\subset H_p$ is a uniformly
+distributed complex line, with probability measure $\nu_p$. Thus
+\begin{equation}\label{cr:incidence-disintegration}
+ \int_{\mathcal G}\int_{S_W}f(p,W)\,d\sigma_W(p)\,d\nu(W)
+ =\int_{S^{2m+1}}\int f(p,\ell)\,d\nu_p(\ell)\,d\sigma(p).
+\end{equation}
+On the right, $f(p,\ell)$ means $f(p,\mathbb Cp\oplus\ell)$.
+Unitary invariance makes the average projection onto $\ell$ a scalar
+multiple of $P_{H_p}$. Taking real traces, with
+$\dim_{\mathbb R}\ell=2$ and $\dim_{\mathbb R}H_p=2m$, gives
+\begin{equation}\label{cr:projection-average}
+ \int P_\ell\,d\nu_p(\ell)=\frac1mP_{H_p}.
+\end{equation}
+Here $P_E$ denotes round orthogonal projection onto $E$.
+
+Write $u_v=dg(v)$ and $a_{vw}=\Hess g(v,w)$, as in
+Lemma~\ref{lem:cr-mixed-bochner}, and suppress the base point $g$ in
+$\cX$. All sums over subspaces below use real round
+orthonormal bases. Since $a_{vw}$ is bilinear and $u_v$ is linear in
+$v$, each of the three terms in
+\[
+ \cX(a_{vw};u_v,u_w)
+ =h(a_{vw},a_{vw})+2T(a_{vw},u_v,u_w)+\frac12Q(u_v,u_v,u_w,u_w)
+\]
+is quadratic in $v$ for fixed $w$, and quadratic in $w$ for fixed
+$v$. These sums are therefore independent of the chosen bases.
+Applying~\eqref{cr:projection-average} to the first slot gives,
+pointwise at $p$,
+\[
+ m\int\sum_{v\in\ell}\sum_{w\in H_p}\cX(a_{vw};u_v,u_w)\,d\nu_p(\ell)
+ =\sum_{a,b=1}^{2m}\cX(a_{ab};u_a,u_b).
+\]
+Splitting the second sum as $H_p=\ell\oplus\ell^\perp$ separates
+its section contribution from the transverse contribution. The
+same projection identity in the horizontal slot gives
+\[
+ m\int\sum_{v\in\ell}\cX(a_{Zv};u_Z,u_v)\,d\nu_p(\ell)
+ =\sum_{b=1}^{2m}\cX(a_{Zb};u_Z,u_b).
+\]
+It also averages the horizontal Fisher density with factor $1/m$.
+The vertical density is present in every section, so multiplying its
+section coefficient $-4$ by $m$ gives $-4m$.
+
+Since $S_W$ is totally geodesic, its intrinsic Hessian is the
+restriction of the round Hessian to $T S_W$. Thus all terms with
+both slots in $\ell\oplus\mathbb RZ$ are precisely the terms of
+Lemma~\ref{lem:cr-mixed-bochner} on $S_W$. Put
+$\mathcal B_m(g)=J_{L_H\mid L}(g)-2m\cI_L(g)$. Integrating the preceding
+averages by~\eqref{cr:incidence-disintegration} yields
+\begin{align}\label{cr:incidence}
+ \mathcal B_m(g)
+ &=m\int_{\mathcal G}\mathcal B_1(g|_{S_W})\,d\nu(W)\notag\\
+ &\quad+m\int_{S^{2m+1}}\int
+    \sum_{v\in\ell}\sum_{w\in\ell^\perp}\cX(a_{vw};u_v,u_w)\,d\nu_p(\ell)\,d\sigma(p).
+\end{align}
+The functionals of $g|_{S_W}$ are computed using the intrinsic
+three-sphere generators. Formula~\eqref{cr:incidence} averages their
+Bochner expressions; it uses neither commutation of heat flow with
+restriction nor section means. Its first term is nonnegative by
+Proposition~\ref{prop:cr-s3}, and its second by
+Lemma~\ref{lem:simultaneous}. For $m=1$ the transverse sum is empty.
+Hence $\mathcal B_m(g)\geq0$, proving~\eqref{cr:mixed}.
+\end{proof}
+
+\subsection{Sharp entropy contraction}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cr-sphere}]
+Apply Proposition~\ref{prop:aux-flow} to $A=L_H$ and $B=L$
+with $\kappa=2m$, using Proposition~\ref{prop:cr-higher}.
+Round heat preserves the mean and converges to it smoothly, so
+$D(e^{-tL}g\|\E g)\to0$. Both heat semigroups preserve smooth positive
+fields, as shown in Appendix~\ref{app:domains}.
+
+For sharpness take $v(p)=\operatorname{Re}p_1$. Then $\E v=0$,
+$Lv=(2m+1)v$, and $Z^2v=-v$, so $L_Hv=2mv$. The perturbations
+$g_\epsilon=(1+\epsilon v)\Sigma$ have mean $\Sigma$ at each
+matrix size. Proposition~\ref{prop:aux-flow} gives sharpness for
+the inequality and the contraction factor at every fixed time.
+Proposition~\ref{prop:finite-entropy}, with $\kappa=2m$, extends the contraction
+to positive semidefinite integrable fields of finite entropy.
+\end{proof}
+\section{Unitary Casimir quotients and Berger spheres}\label{sec:unitary-quotients}
+
+\subsection{The quotient generator}\label{subsec:casimir-op}
+
+For \(X\in\mathfrak u(N)\), write \(\widetilde X\) for the fundamental vector
+field of \(z\mapsto e^{tX}z\) on \(S(\C^N)\). Equip \(\mathfrak u(N)\) with
+the inner product \(\langle X,Y\rangle=-\tr(XY)\), and let
+\(C_N=-\sum_j\widetilde X_j^2\) for an orthonormal basis \((X_j)_j\).
+
+\begin{proposition}\label{prop:casimir-op}
+On \(S(\C^N)=U(N)/U(N-1)\), \(C_N=(L+V)/2=(L_H+2V)/2\).
+On the restrictions of harmonic polynomials of bidegree \((p,j)\),
+its eigenvalue is \(p^2+j^2+(N-1)(p+j)\). In particular, its
+spectral gap is \(N\).
+\end{proposition}
+
+\begin{proof}
+At \(e_1\), use the Lie algebra basis \(iE_{aa}\),
+\((E_{ab}-E_{ba})/\sqrt2\), and \(i(E_{ab}+E_{ba})/\sqrt2\) for
+\(a<b\) in the last two families. Evaluating the fields at \(e_1\) gives
+tangent covariance \(1\) in the Hopf direction and \(1/2\) on the horizontal
+space. Unitary invariance identifies the principal symbol of \(C_N\)
+with that of \((L+V)/2\). Both operators are symmetric and kill constants,
+so their difference, a symmetric first-order operator killing constants,
+vanishes. On the indicated harmonics \(L\) has eigenvalue
+\((p+j)(p+j+2N-2)\) and \(V\) has eigenvalue \((p-j)^2\).
+The resulting Casimir eigenvalue is at least \(N\) for \(p+j\ge1\),
+with equality for the linear harmonics. These eigenvalues also appear
+in~\cite[Theorem~3.5 and equation~(3.4e)]{SchlichtkrullTrapaVogan2018}.
+\end{proof}
+
+\begin{remark}\label{rem:gross-failure}
+The directly matrix-amplified Gross estimate would compare
+\(D(F^2\|\E F^2)\) with \(\dfrac{2}{N}\int\tr(F C_NF)\,d\sigma\).
+For \(F(z)=zz^*\), the mean is \(I_N/N\), and
+\(F-I_N/N\) has Casimir eigenvalue \(2N\) by Proposition~\ref{prop:casimir-op}.
+The two expressions are therefore \(\log N\) and \(4(N-1)/N\),
+respectively. The proposed bound fails for \(N\ge55\), including for
+\(F(z)=zz^*+\delta I_N\) with sufficiently small \(\delta>0\).
+\end{remark}
+
+\subsection{Complex entropy tensors and a Hopf identity}\label{subsec:weighted-hopf}
+
+On \(S^{k+1}\), \(k=2m\), write \(H=Z^\perp\) for the horizontal
+bundle. Its complex structure \(J\) extends to a tensor \(\varphi\)
+on the tangent bundle by \(\varphi Z=0\). In an orthonormal frame, use
+\(u=dg\), \(w=Zg\), and \(a=\Hess g\). Set
+\[
+ A=a_{HH},\qquad b_{HZ}=a_{HZ},\qquad \zeta=a_{ZZ},\qquad
+ \tau=\operatorname{tr}_H A,\qquad q_v=\zeta-\tau/k .
+\]
+We use \(A_\pm=(A\pm J^T A J)/2\) and
+\(A_+^0=A_+-\delta\tau/k\), where \(\delta\) is the horizontal metric.
+Define \(c_\pm,c_+^0\) from \(c_{HH}=(c(u_a,u_b))_{a,b}\) by the same
+projections, and put
+\[
+ c_*=\sum_{a\in H}c(u_a,u_a),\qquad
+ c_b=(c(u_a,w))_{a\in H},\qquad c_Z=c(w,w).
+\]
+The tensor norms and pairings on the sphere are integrated using \(h_g\).
+We use \(\cI_L=\cI_{L_H}+\cI_V\) and the integrated contractions
+\begin{align*}
+ W_H&=\int\sum_{a,b\in H}Q_g(u_a,u_a,u_b,u_b)\,d\sigma,\\
+ W_X&=\int\sum_{a\in H}Q_g(u_a,u_a,w,w)\,d\sigma,\qquad
+ W_Z=\int Q_g(w,w,w,w)\,d\sigma .
+\end{align*}
+
+\begin{lemma}\label{lem:complex-tensors}
+For \(k\ge4\),
+\begin{equation}\label{eq:complex-tensor-bounds}
+ W_H\ge2\|c_-\|^2+\frac{2k}{k-2}\|c_+^0\|^2,\qquad
+ W_H\ge4\|c_-\|^2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Work at a point and regard \(c\) and \(Q\) as forms on \(\R^k\) via
+\(u\). Choose \(v\) uniformly on the unit sphere and, given \(v\),
+choose \(v'\) uniformly on the unit sphere orthogonal to \(v,Jv\).
+Writing \(W_{\rm pt}=\sum_{a,b}Q(e_a,e_a,e_b,e_b)\), the fourth
+moments give
+\[
+ \E Q(v,v,Jv,Jv)=\E Q(v,v,v',v')=\frac{W_{\rm pt}}{k(k+2)} .
+\]
+Indeed the conditional covariance of \(v'\) is
+\((I-vv^T-(Jv)(Jv)^T)/(k-2)\).
+The skew contractions vanish in the first expectation by full
+symmetry of \(Q\), and \(\E Q(v,v,v,v)=3W_{\rm pt}/[k(k+2)]\).
+For the vector-valued form \(c\), the same moments give
+\[
+ \E\|c(v,Jv)\|^2=\frac{2\|c_-\|^2}{k(k+2)},\qquad
+ \E\|c(v,v')\|^2
+   =\frac{\|c_-\|^2+\dfrac{k}{k-2}\|c_+^0\|^2}{k(k+2)} .
+\]
+The first identity uses that the symmetric part of \(cJ\) is \(c_-J\)
+and has zero trace. For the second, subtract the contributions
+\(\E\|c(v,v)\|^2=(2\|c\|^2+\|c_*\|^2)/[k(k+2)]\) and
+\(\E\|c(v,Jv)\|^2\) from \(\|c\|^2/k\), then divide by \(k-2\).
+Averaging \(Q(v,v,w',w')\ge2\|c(v,w')\|^2\) from
+Lemma~\ref{lem:fourth} for \(w'=v'\) and \(w'=Jv\),
+and integrating over the sphere, gives both bounds.
+\end{proof}
+
+\begin{lemma}[Weighted Hopf identity]\label{lem:weighted-hopf}
+For \(k\ge2\),
+\begin{equation}\label{eq:weighted-hopf}
+ \|A_+\|^2-\|A_-\|^2+\langle A_+,c_+\rangle-\langle A_-,c_-\rangle
+ =(k+2)\cI_{L_H}-k(k+1)\cI_V .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+With \(\eta=\langle Z,\cdot\rangle\), differentiation in the ambient
+Euclidean space gives
+\[
+ \nabla_X Z=\varphi X,\qquad
+ (\nabla_X\varphi)Y=\eta(Y)X-\langle X,Y\rangle Z .
+\]
+The Levi-Civita connection of the target Hessian metric is \(D+c/2\),
+so the covariant Hessian of \(g\) is
+\(\mathscr A=a+c(u,u)/2\). Write \(\beta=dg\circ\varphi\) for the
+pullback tangent bundle-valued one-form. Its covariant derivative is
+\[
+ (\nabla^h_i\beta)_j
+   =\mathscr A_{i,\varphi e_j}+\eta(e_j)u_i-\delta_{ij}w .
+\]
+In an orthonormal frame the trace contraction of
+\(\mathscr A_{i,\varphi e_j}\) vanishes by symmetry and skew-symmetry.
+In~\eqref{cr:hopf-ibp}, \(b_a\) can be replaced by \(\mathscr A_{aZ}\)
+because the added cubic contraction pairs the symmetric \(T_g\) with
+the skew tensor \(\varphi\). In the normal frame we use
+\[
+ (d^{\nabla^h}\beta)_{ij}=(\nabla_i^h\beta)_j-(\nabla_j^h\beta)_i,\qquad
+ \delta^{\nabla^h}\beta=-\sum_i(\nabla_i^h\beta)_i .
+\]
+The squared norm of a two-form sums over \(i<j\). These conventions give
+\begin{align*}
+ \delta^{\nabla^h}\beta&=k w,\\
+ \|\nabla^h\beta\|^2
+   &=\|\mathscr A_{HH}\|^2+\|\mathscr A_{HZ}\|^2+\cI_{L_H}+k\cI_V,\\
+ \|d^{\nabla^h}\beta\|^2
+   &=2\|\mathscr A_{HH,+}\|^2+\|\mathscr A_{HZ}\|^2-\cI_{L_H}+2k\cI_V .
+\end{align*}
+For example, the antisymmetric horizontal part of
+\(\mathscr A_{i,\varphi e_j}\) is \(\mathscr A_{HH,+}J\),
+and the mixed antisymmetric part contributes
+\(\|\mathscr A_{HZ}-u\circ\varphi\|^2\).
+
+With \(R^h(U,W)=[\nabla^h_U,\nabla^h_W]-\nabla^h_{[U,W]}\),
+differentiating \(D+c/2\) gives
+\[
+ h(R^h(U,W)Y,X)=\frac14\bigl(
+ h(c(W,X),c(U,Y))-h(c(U,X),c(W,Y))\bigr).
+\]
+The target curvature contraction is thus
+\[
+ \int\sum_{i,j}h_g(R^h(u_i,u_j)\beta_i,\beta_j)\,d\sigma
+ =\frac14(\|c_+\|^2-\|c_-\|^2).
+\]
+In fact \(\sum_i c(u_i,\beta_i)=0\); the other contraction is the
+negative trace of \((c\varphi)^2\), summed over an \(h_g\)-orthonormal
+target basis at each point. The Weitzenb\"ock identity for bundle-valued
+one-forms on the unit sphere gives the integrated
+formula~\cite[Eq.~(2.17)]{EellsLemaire1978}
+\[
+ \|d^{\nabla^h}\beta\|^2+\|\delta^{\nabla^h}\beta\|^2
+ =\|\nabla^h\beta\|^2+k\|\beta\|^2+
+   \int\sum_{i,j}h_g(R^h(u_i,u_j)\beta_i,\beta_j)\,d\sigma .
+\]
+Integration by parts in a normal frame produces the cross term
+\[
+ \int\sum_{i,j}h_g\bigl(\beta_j,[\nabla_i^h,\nabla_j^h]\beta_i\bigr)\,d\sigma .
+\]
+The curvature on the covector index gives the round Ricci term.
+The curvature on the bundle index gives the target contraction.
+Substitution cancels the pure \(c^2\) terms and gives
+\eqref{eq:weighted-hopf}.
+\end{proof}
+
+
+\subsection{Mixed dissipation for Hopf deformations}\label{subsec:casimir-proof}
+
+For \(r,s>0\), set \(A_r=L_H+rV\), \(B_s=L_H+sV\), and let
+\[
+\begin{aligned}
+ a_0&=\frac{k^3+4k^2-k^2(2r+s)-4(k+1)rs}{k(k^2-4)},
+ & b_0&=\frac{(k+2r)(k+s)}{k(k+2)},\\
+ d_0&=r+s+\frac{2rs}{k}, & e_0&=rs,\\
+ u_0&=\frac{2k^2+2k-k(2r+s)-6rs}{k^2-4},
+ & v_0&=\frac{2k+2r+s}{k+2}, \qquad w_0=\frac{k^2-2rs}{2k(k+2)} .
+\end{aligned}
+\]
+
+\begin{proposition}\label{prop:parameter-deficit}
+Suppose \(k\ge4\) and \(r,s>0\). The excess mixed dissipation is
+\begin{align}
+ J_{A_r\mid B_s}-(k+r)\cI_{B_s}
+ ={}&a_0\|A_+^0\|^2+b_0\|A_-\|^2+d_0\|b_{HZ}\|^2+e_0\|q_v\|^2\notag\\
+ &+u_0\langle A_+^0,c_+^0\rangle+v_0\langle A_-,c_-\rangle
+       +2d_0\langle b_{HZ},c_b\rangle+e_0\langle q_v,c_Z\rangle\notag\\
+ &+w_0W_H+\frac{d_0}{2}W_X+\frac{e_0}{6}W_Z .
+ \label{eq:parameter-deficit}
+\end{align}
+In particular, \(J_{A_r\mid B_s}\ge(k+r)\cI_{B_s}\) if \(a_0>0\) and
+\[
+ \ell_0=\frac{(k-2)u_0^2}{8ka_0},\qquad
+ \eta_0=w_0-\ell_0\ge0,\qquad
+ \rho_0=4w_0-2\ell_0-\frac{v_0^2}{4b_0}\ge0 .
+\]
+\end{proposition}
+
+\begin{proof}
+Write \(C_H=\langle A,c_{HH}\rangle\), \(C_b=\langle b_{HZ},c_b\rangle\)
+and \(C_Z=\langle \zeta,c_Z\rangle\). Let \(\mathcal Z_{\mathrm{Hopf}}\) denote the left
+side minus the right side of \eqref{eq:weighted-hopf}. The identities
+for the round and vertical flows yield the following further zero terms:
+\begin{align*}
+ \mathcal Z_{\mathrm{Boch}}={}&\|\tau\|^2+2\langle\tau,\zeta\rangle-\|A\|^2-2\|b_{HZ}\|^2
+       -k(\cI_{L_H}+\cI_V)\\
+ &-3C_H-6C_b-3C_Z-W_H-2W_X-W_Z,\\
+ \mathcal Z_{\mathrm{mix}}={}&\langle\tau,\zeta\rangle-\|b_{HZ}\|^2-2C_b-\tfrac32C_Z
+       +\tfrac12\langle\tau,c_Z\rangle-\tfrac12W_X-\tfrac12W_Z
+       -2k\cI_V+\cI_{L_H},\\
+ \mathcal Z_H={}&\langle\tau,c_*\rangle+2C_H+W_H,\qquad
+ \mathcal Z_X=\langle\tau,c_Z\rangle+2C_b+W_X,\\
+ \mathcal Z_Z={}&3C_Z+W_Z .
+\end{align*}
+Equation~\eqref{cr:directional-divergence} with horizontal and vertical
+directions gives \(\mathcal Z_H=\mathcal Z_X=\mathcal Z_Z=0\). The
+round divergence formula~\eqref{cr:round-divergences}, using
+\(Lg=-(\tau+\zeta)\), gives \(\mathcal Z_{\mathrm{Boch}}=0\).
+
+We use \(J_{L\mid L}\) and \(J_{V\mid L}\) in the forms
+\eqref{cr:bochner} and~\eqref{cr:vertical-bochner}.
+Since \(L\) and \(V\) commute, \(J_{V\mid L}=J_{L\mid V}\).
+In the latter order the mixed entropy derivative gives
+\(
+ J_{L\mid V}=\langle\tau+\zeta,\zeta\rangle+
+              \tfrac12\langle\tau+\zeta,c_Z\rangle,
+\)
+by moving \(V\) from \(VLg\) onto \(D\Phi_g\).
+Comparing with~\eqref{cr:vertical-bochner} gives
+\(\mathcal Z_{\mathrm{mix}}=0\). The corresponding
+vertical derivative gives
+\(J_{V\mid V}=\|\zeta\|^2+2C_Z+W_Z/2=\|\zeta\|^2+C_Z/2\).
+
+Expanding by bilinearity in \(L,V\) and subtracting
+\((k+r)(\cI_{L_H}+s\cI_V)\) gives the expression
+\begin{align*}
+ &\|A\|^2+(r+s)\|b_{HZ}\|^2+rs\|\zeta\|^2
+        -(2r+s-2)\cI_{L_H}+(2kr+ks-rs-3k)\cI_V\\
+ &\quad+2C_H+2(r+s)C_b+\frac{rs+3r+3s-3}{2}C_Z
+      +\frac12W_H+\frac{r+s}{2}W_X+\frac{r+s-1}{2}W_Z .
+\end{align*}
+Add the vanishing combination
+\[
+ \alpha\mathcal Z_{\mathrm{Hopf}}
+ +\beta(\mathcal Z_{\mathrm{Boch}}+\mathcal Z_X)
+ +\gamma\mathcal Z_{\mathrm{mix}}+\delta_0\mathcal Z_H+\xi_0\mathcal Z_Z
+\]
+with
+\begin{align*}
+ \alpha&=(a_0-b_0)/2, & \beta&=1-(a_0+b_0)/2,\\
+ \gamma&=-2rs/k-2\beta, &
+ \delta_0&=(u_0+v_0-4+6\beta)/4,\\
+ \xi_0&=\bigl(rs-(rs+3r+3s-3)/2+3\beta+3\gamma/2\bigr)/3 .
+\end{align*}
+These coefficients cancel both first-derivative terms and all terms
+containing \(\tau\) after substituting \(A_+=A_+^0+\delta\tau/k\) and
+\(\zeta=q_v+\tau/k\). The resulting identity is \eqref{eq:parameter-deficit}.
+
+Complete the four squares with shifts
+\(\frac{u_0}{2a_0}c_+^0,\frac{v_0}{2b_0}c_-,c_b,\frac12c_Z\),
+respectively. Their coefficients are positive under the stated
+hypotheses. The remaining expression is
+\begin{align*}
+ &\ell_0\left(W_H-2\|c_-\|^2-\frac{2k}{k-2}\|c_+^0\|^2\right)
+       +\eta_0(W_H-4\|c_-\|^2)+\rho_0\|c_-\|^2\\
+ &\quad+\frac{d_0}{2}(W_X-2\|c_b\|^2)
+       +\frac{e_0}{6}(W_Z-2\|c_Z\|^2)+\frac{e_0}{12}\|c_Z\|^2 .
+\end{align*}
+Every term is nonnegative by Lemmas~\ref{lem:complex-tensors}
+and~\ref{lem:fourth}.
+\end{proof}
+
+
+\subsection{The sharp interval}\label{subsec:adaptive-berger}
+
+\begin{proof}[Proof of Theorem~\ref{thm:unitary-casimir}]
+On \(S^3\) choose the three orthonormal Hopf fields \(Z_1,Z_2,Z_3\)
+of a quaternionic frame, with \(Z_1=Z\). Writing \(V_i=-Z_i^2\), we
+have \(L=V_1+V_2+V_3\) and
+\(
+ L+V_1=(L-V_2)+(L-V_3).
+\)
+Both summands are orthogonal conjugates of the standard CR generator
+and satisfy the sharp bound in Theorem~\ref{thm:cr-sphere}. Adding their
+Fisher informations proves the result for \(C_2\).
+
+For \(k\ge4\), first take \(r=2,\ s=1/2\) in
+Proposition~\ref{prop:parameter-deficit}. Let
+\(\Delta_k=2k^3-k^2-8k-8\). The three sign conditions have denominators
+\(2k(k^2-4)\), \(16k(k+2)\Delta_k\), and
+\(2k(k+4)(2k+1)\Delta_k\), respectively. With \(j=k-4\), their numerators are
+\begin{align*}
+ \Delta_k&=2j^3+23j^2+80j+72,\\
+ \operatorname{num}(\eta_0)&=32j^4+487j^3+2604j^2+5632j+3968,\\
+ \operatorname{num}(\rho_0)&=16j^5+307j^4+2218j^3+7407j^2+11184j+6096 .
+\end{align*}
+They are positive. Integrating along the elliptic auxiliary
+\(B_{1/2}=L-V/2\) gives
+\(\cI_{L+V}(g)\ge2(k+2)D(g\|\E g)\) by Proposition~\ref{prop:aux-flow}.
+Since \(k+2=2N\), the quotient inequality follows for \(C_N=(L+V)/2\).
+Combining the estimates for \(L_H\) and \(L+V\) proves the sharp
+inequality for \(A_r=(1-r/2)L_H+(r/2)(L+V)\) when \(0\le r\le2\).
+
+Now let \(k\ge4\) and \(2\le r<R_k\), and set
+\[
+ M=-2kr^2+(6k-2)r+2k^2-k,\qquad s=\frac{M}{72k^2}.
+\]
+The polynomial \(M\) decreases for \(r\ge2\) and vanishes at \(R_k\).
+At \(r=k/2+7/4\), its value is
+\(-[4j^3+36j^2+77j+16]/8<0\) for \(j=k-4\). Hence
+\(r<k/2+7/4<k\) and \(0<M\le3k^2\), so \(0<s\le1/24\).
+Write \(p_a=k(k^2-4)a_0\). Its value at \(s=0\) is
+\(k^2(k+4-2r)>k^2/2\), and the absolute value of its \(s\)-coefficient
+is \(k^2+4(k+1)r\le6k^2\), giving \(p_a>k^2/4\).
+
+For the remaining conditions, write
+\[
+ p_\eta=8k(k+2)p_a\eta_0,\qquad
+ p_\rho=2k(k+2)(k+2r)(k+s)p_a\rho_0 .
+\]
+These are polynomials \(p_\eta=\sum_{j=0}^2 E_js^j\) and
+\(p_\rho=\sum_{j=0}^3 N_js^j\). Substitution gives
+\begin{align*}
+ E_0&=2k^2M+2k^3+4k^2(k-1)(k-r),\qquad N_0=2k^4M,\\
+ E_1&=-4k^3r+4k^3-8k^2r^2-24k^2r \ \ge -18k^4,\\
+ E_2&=-k^3-4k^2r-4kr^2+32r^2 \ \ge -9k^3 .
+\end{align*}
+Using \(0\le r\le k\), dropping the positive monomials from \(N_1,N_2\)
+gives \(N_1\ge-16k^6-52k^5-6k^4\ge-30k^6\) and
+\(N_2\ge-7k^5-56k^4\ge-21k^5\). Also
+\(N_3=3k^3r+18k^2r^2+2k^2r+28kr^3+32kr^2+64r^3\ge0\).
+Since \(k\ge4\) and \(0<s\le1/24\), the terms of degree one and two
+satisfy
+\[
+ E_1s+E_2s^2\ge-24k^4s=-\frac{k^2M}{3},\qquad
+ N_1s+N_2s^2\ge-36k^6s=-\frac{k^4M}{2}.
+\]
+The constant terms and \(N_3\ge0\) give \(p_\eta,p_\rho>0\).
+Thus Proposition~\ref{prop:parameter-deficit} applies to \(B_s\).
+Integrating its mixed bound along the elliptic \(B_s\)-heat proves
+the estimate for \(2\le r<R_k\). Continuity in \(r\) of
+\(\cI_{A_r}=\cI_{L_H}+r\cI_V\) includes \(R_k\).
+
+To extend the lower bounds beyond the sharp intervals, take \(r_0=2\)
+when \(k=2\) and \(r_0=R_k\) when \(k\ge4\). For \(r\ge r_0\),
+\[
+ \cI_{A_r}(g)=\cI_{A_{r_0}}(g)+(r-r_0)\cI_V(g)
+    \ge 2(k+r_0)D(g\|\E g),
+\]
+since \(\cI_V(g)=\E\|Zg\|_g^2\ge0\).
+
+Every real coordinate has \(A_r\)-eigenvalue \(k+r\) and
+\(C_N\)-eigenvalue \(N\). At a prescribed mean \(\Sigma>0\) the fields
+\((1+\varepsilon\operatorname{Re}z_1)\Sigma\) therefore give the
+matching upper bounds for \(C_N\) and for \(A_r\) on the intervals
+of sharpness. These fields also prove optimality of the corresponding
+entropy decay exponents at every fixed positive time. Smooth heat approximation gives the
+finite-entropy conclusion as in Appendix~\ref{app:domains}.
+
+When \(N\ge3\), equality in the smooth faithful Casimir inequality
+forces vanishing of the mixed deficit along the auxiliary heat,
+including at time zero by continuity. The term
+\(e_0\|c_Z\|^2/12\) gives \(c_g(w,w)=0\). Since the BKM Hessian is
+homogeneous of degree \(-1\) in the base point,
+\(h_g(c_g(w,w),g)=-h_g(w,w)\); hence \(w=0\). Then
+\(c_b=(c_g(u_a,w))_{a\in H}=0\), so the vanishing square
+\(\|b_{HZ}+c_b\|^2=0\) gives \(b_{HZ}=0\). Differentiating \(Zg=0\)
+in horizontal directions now gives \(u_{\varphi e_a}=-b_a=0\).
+Together with the vertical derivative this gives \(dg=0\).
+Constants attain equality.
+\end{proof}
+
+\begin{corollary}\label{cor:psi-casimir}
+Let \(\Omega\) be an open convex subset of a finite-dimensional real
+vector space. Suppose \(\Psi\in C^4(\Omega)\) has positive definite
+Hessian and \((a,U)\mapsto D^2\Psi(a)[U,U]\) is jointly convex.
+For \(N\ge3\) and smooth \(F:S(\C^N)\to\Omega\) whose range lies in a
+compact convex subset of \(\Omega\),
+\[
+ \int D\Psi_{F}[C_NF]\,d\sigma
+ \ \ge\ 2N\left(\int\Psi(F)\,d\sigma-\Psi(\E F)\right).
+\]
+The coefficient is optimal at every prescribed mean in \(\Omega\).
+\end{corollary}
+
+\begin{proof}
+The geometric calculation and square completion use only the symmetric
+derivatives of \(\Psi\) and the inequalities
+\(Q(U,U,W,W)\ge2\|c(U,W)\|_h^2\), which follow by differentiating the
+jointly convex Hessian in the direction \((U,-c(U,W))\).
+The auxiliary heat stays in the compact convex set and converges to the
+mean, so integrating the same mixed inequality gives the conclusion.
+Applying scalar first-harmonic perturbations along a fixed nonzero
+target direction proves optimality by Taylor expansion at that mean.
+\end{proof}
+
+For \(1<p\le2\), this applies to the matrix power entropy
+\(\Psi_p(a)=\tr(a^p)/[p(p-1)]\). At \(p=2\) the Hessian is
+constant. For \(1<p<2\), the scalar identity
+\[
+ x^{p-2}=b_p\int_0^\infty\frac{t^{p-2}}{x+t}\,dt,\qquad
+ b_p=\left(\int_0^\infty\frac{t^{p-2}}{1+t}\,dt\right)^{-1},
+\]
+represents the scalar power function modulo an affine term as an integral
+of the functions \((x+t)\log(x+t)\) after subtracting their values and
+linear terms at \(x=0\). Taking traces by functional calculus and
+differentiating gives the Hessian as the positive integral of the
+jointly convex Hessians \(h_{a+tI}\).
+
+\subsection{Scalar obstructions}\label{subsec:berger-obstructions}
+
+The spectrum of \(A_r\) in bidegree \((p,j)\) is
+\(k(p+j)+4pj+r(p-j)^2\), so \(\lambda_1(A_r)=\min\{k+r,2k+4\}\).
+
+\begin{proposition}\label{prop:berger-obstruction}
+For \(k\ge4\), the scalar and complete constants satisfy
+\(\alpha_c(A_r)\le\alpha(A_r)<\lambda_1(A_r)\) whenever
+\(r>2+\sqrt{k+4}\). For \(k=2\) this strict inequality holds if
+\(2+\sqrt6<r\le6\). On \(S^5\), for every \(r\ge5\) and every \(s>0\),
+there is a smooth positive scalar field for which
+\(J_{A_r\mid B_s}<(4+r)\cI_{B_s}\).
+\end{proposition}
+
+\begin{proof}
+Let \(z_1=x+iy\) and use the perturbation
+\[
+ F_\varepsilon=1+\varepsilon x+\varepsilon^2(a_2h_2+a_0h_0),\qquad
+ h_2=\frac{x^2-y^2}{2},\qquad h_0=\frac{x^2+y^2}{2}-\frac{1}{k+2}.
+\]
+The two quadratic harmonics are orthogonal and
+\(x^2=1/(k+2)+h_2+h_0\). Put \(n_i=\E h_i^2\), so
+\[
+ n_2=\frac{1}{(k+2)(k+4)},\qquad
+ n_0=\frac{k}{(k+2)^2(k+4)},\qquad \E x^4=3n_2 .
+\]
+The corresponding \(A_r\)-eigenvalues are \(\lambda=k+r\) on \(x\),
+\(\lambda_2=2k+4r\) on \(h_2\), and \(\lambda_0=2k+4\) on \(h_0\).
+For \(0\le r<k+4\), the quadratic and cubic terms in
+\(\cI_{A_r}(F_\varepsilon)-2\lambda D(F_\varepsilon\|1)\) vanish.
+Expanding \(\log F_\varepsilon\), the fourth coefficient is
+\[
+ \frac{\lambda}{6}\E x^4
+ +\sum_{i=0,2}n_i\left[(\lambda_i-\lambda)a_i^2-\frac{\lambda_i}{2}a_i\right].
+\]
+Its minimum over \(a_0,a_2\) equals
+\[
+ \frac{(k+r)\bigl(k+4-(r-2)^2\bigr)}
+ {2(k+2)(k+4)(k+3r)(k+4-r)} ,
+\]
+which is negative for \(2+\sqrt{k+4}<r<k+4\). At \(r=k+4\)
+the coefficient is affine in \(a_0\) with negative slope.
+For \(r\ge k+4\) and \(k\ge4\), the first eigenfunction \(h_0\)
+has positive third moment: \(|z_1|^2\) has beta law with parameters
+\(1,k/2\), whose third central moment is positive for \(k/2>1\).
+For an eigenfunction \(A_rf=\lambda_1 f\) with \(\E f=0\), the
+third coefficient of the static deficit at \(1+\varepsilon f\)
+is \(-\lambda_1\E f^3/6\). Taking \(f=h_0\) gives strictness.
+
+For the mixed assertion take \(k=4\), and write \(\mu=4+s\),
+\(\mu_2=8+4s\), and \(\mu_0=12\) for the corresponding \(B_s\)
+eigenvalues. Differentiation along \(B_s\)-heat shows that the first
+nonzero possible coefficient of the mixed deficit is the fourth,
+\[
+ \frac{\mu\lambda}{48}+
+ \sum_{i=0,2}n_i\left[\mu_i(\lambda_i-\lambda)a_i^2
+           -\frac{\lambda_i(2\mu+\mu_i)}{4}a_i\right].
+\]
+For \(5\le r<8\), minimizing in \(a_i\) gives a rational function
+with denominator \(192(r-8)(3r+4)(s+2)<0\) and numerator
+\begin{align*}
+ &(6r+8)s^3+(3r^3+4r^2-64r-48)s^2\\
+ &\qquad +(24r^3-504r-416)s+32r^3-592r-448.
+\end{align*}
+All coefficients are positive at \(r=5\) and increasing for \(r\ge5\).
+At \(r=8\), choose \(a_0\) large using the negative linear coefficient.
+For \(r>8\), \(1+\varepsilon h_0\) has a negative quadratic mixed
+deficit because \(\lambda_0<4+r\). In each case the perturbation remains
+positive for sufficiently small \(\varepsilon\).
+\end{proof}
+
+For \(k=2\) and \(r>6\), the gap is \(8\) and the preceding cubic
+test vanishes because \(|z_1|^2\) is uniform on \([0,1]\), so
+\(h_0\) has zero third moment.
+\section{Mixtures and unitary group heat}\label{sec:mixtures}
+
+\subsection{Positive mixtures and Clifford frames}\label{subsec:mixtures-clifford}
+
+For an orthogonal complex structure \(J\) on \(\R^{d+1}\), set
+\(Z_J(x)=Jx\) and \(V_J=-Z_J^2\). Orthogonal conjugacy identifies
+\(L-V_J\) with the standard horizontal generator and \(L+V_J\) with
+twice the unitary Casimir quotient. The sharp constants of these
+operators are \(d-1\) and \(d+1\), respectively, by
+Theorems~\ref{thm:cr-sphere} and~\ref{thm:unitary-casimir}. The round
+operator \(L\) has complete constant \(d\)~\cite[Theorem~1]{GaoZhao2026Sphere}.
+
+\begin{corollary}\label{cor:positive-mixtures}
+Let \(d\ge3\) be odd. Let \(J_1,\dots,J_p\) and \(K_1,\dots,K_s\) be
+orthogonal complex structures on \(\R^{d+1}\), and let
+\(c_0,a_1,\dots,a_p,b_1,\dots,b_s\ge0\) be coefficients with at least one
+positive entry. Define
+\[
+ A=c_0L+\sum_{j=1}^p a_j(L-V_{J_j})+\sum_{j=1}^s b_j(L+V_{K_j}),
+ \qquad
+ \kappa=dc_0+(d-1)\sum_{j=1}^p a_j+(d+1)\sum_{j=1}^s b_j.
+\]
+For every \(q\ge1\) and every smooth \(g:S^d\to M_q^{++}\) with mean
+\(\Sigma=\E g\), one has
+\begin{equation}\label{eq:mixture-entropy}
+ \cI_A(g)\ge2\kappa D(g\|\Sigma),\qquad
+ D(e^{-tA}g\|\Sigma)\le e^{-2\kappa t}D(g\|\Sigma),\quad t\ge0.
+\end{equation}
+Both bounds are sharp at every prescribed faithful matrix mean,
+and \(\alpha_c(A)=\alpha(A)=\lambda_1(A)=\kappa\).
+\end{corollary}
+
+\begin{proof}
+Fisher information is linear in its generator. The three input
+inequalities give the static bound in \eqref{eq:mixture-entropy}.
+A positive round or \(L+V_K\) term makes \(A\) elliptic. A mixture
+of horizontal generators has a symbol dominating a positive multiple
+of a bracket-generating CR symbol. In both cases \(A\) generates a
+conservative symmetric heat semigroup preserving smooth fields and
+their positive lower bounds. Differentiating the entropy along
+this flow yields the decay estimate.
+
+Each ambient coordinate \(f(x)=x_\ell\) satisfies \(Lf=df\) and
+\(Z_J^2f(x)=e_\ell^{\mathsf T}J^2x=-f(x)\), hence \(Af=\kappa f\).
+In particular, the relevant perturbation is
+\(g_\varepsilon=(1+\varepsilon f)\Sigma\), which has actual mean
+\(\Sigma\) for every \(|\varepsilon|<1\).
+By scalar functional calculus,
+\[
+ D(g_\varepsilon\|\Sigma)
+ =\frac{\varepsilon^2}{2}\tr(\Sigma)\,\E f^2+O(\varepsilon^3),
+ \qquad
+ \cI_A(g_\varepsilon)
+ =\varepsilon^2\kappa\tr(\Sigma)\,\E f^2+O(\varepsilon^3).
+\]
+Replacing \(\varepsilon\) by \(\varepsilon e^{-\kappa t}\) computes the
+evolved entropy and proves sharpness at every fixed time. The same
+linearization for arbitrary scalar smooth real mean-zero \(f\) yields
+\(\langle f,Af\rangle\ge\kappa\langle f,f\rangle\). The coordinate
+eigenfunctions then give \(\lambda_1(A)=\kappa\).
+\end{proof}
+
+Since each \(Z_J\) generates round isometries, \(A\) commutes with
+round heat. Proposition~\ref{prop:finite-entropy} extends the decay
+estimate to positive semidefinite fields of finite entropy.
+
+Let \(d\in\{3,7\}\) and choose real skew-symmetric matrices
+\(J_i\in M_{d+1}(\R)\) satisfying
+\(J_iJ_j+J_jJ_i=-2\delta_{ij}I_{d+1}\), with \(1\le i,j\le d\).
+Their vector fields \(Z_i(x)=J_ix\) form a round orthonormal Killing
+frame. Denote by \(J(v)=\sum_i v_iJ_i\) the complex structure defined
+by a unit vector \(v\in\R^d\).
+
+\begin{theorem}\label{thm:mixtures-s7}
+Let \(Q\) be a real symmetric \(d\times d\) matrix. The operator
+\(A_Q=-\sum_{i,j}Q_{ij}Z_iZ_j\) is a finite nonnegative combination
+of \(L\), \(L-V_{J(v)}\) and \(L+V_{J(v)}\) if and only if there exists
+\(t\ge0\) such that
+\begin{equation}\label{eq:clifford-cone}
+ \|Q-tI_d\|_1\le t,
+\end{equation}
+where \(\|\cdot\|_1\) is the sum of absolute eigenvalues. For every
+nonzero \(Q\) in this cone, \eqref{eq:mixture-entropy} holds with
+\(\kappa=\tr Q\), and \(\alpha_c(A_Q)=\alpha(A_Q)=\lambda_1(A_Q)=\tr Q\).
+
+If \(Q>0\), let \(\mathsf g_Q\) be the metric with inverse matrix \(Q\)
+in the Killing frame. Then \(A_Q=-\Delta_{\mathsf g_Q}\), and its
+normalized volume is round probability measure. Every nonscalar \(Q\)
+in the cone yields a metric \(\mathsf g_Q\) that cannot be isometric
+to a scaled round sphere.
+\end{theorem}
+
+\begin{proof}
+The frame fields are divergence-free, so \(L=-\sum_i Z_i^2\).
+The matrix of \(V_{J(v)}\) in this representation is \(vv^{\mathsf T}\).
+A mixture therefore has the form \(Q=tI_d+B-C\), where \(B,C\ge0\)
+collect the plus and minus weights and
+\(\tr B+\tr C\le t\). The remaining round weight is
+\(t-\tr B-\tr C\). The trace norm triangle inequality gives
+\eqref{eq:clifford-cone}. Conversely, take \(B=(Q-tI_d)_+\) and
+\(C=(tI_d-Q)_+\). Their traces sum to \(\|Q-tI_d\|_1\), and their
+spectral decompositions supply the required rank-one terms. The
+mixture constant in Corollary~\ref{cor:positive-mixtures} is
+\[
+ d(t-\tr B-\tr C)+(d+1)\tr B+(d-1)\tr C
+ =dt+\tr B-\tr C=\tr Q.
+\]
+Each atom has positive trace, so \(\tr Q>0\) for nonzero \(Q\) in
+the cone.
+
+For \(Q>0\), the volume form of \(\mathsf g_Q\) is
+\((\det Q)^{-1/2}\) times the round volume form. The fields \(Z_i\)
+are divergence-free for both measures, and the divergence formula for
+\(\Delta_{\mathsf g_Q}\) gives \(A_Q=-\Delta_{\mathsf g_Q}\).
+An isometry to a round sphere of radius \(R\) would force
+\[
+ \frac{d}{R^2}=\tr Q,\qquad
+ (\det Q)^{-1/2}=R^d,\qquad
+ \det Q=\left(\frac{\tr Q}{d}\right)^d.
+\]
+Equality in the arithmetic--geometric mean inequality implies
+that \(Q\) is scalar.
+\end{proof}
+
+For \(d=3\), left multiplication by the imaginary quaternion units
+gives the required matrices. For \(d=7\), put
+\[
+ \mathsf I=I_2,\qquad
+ \mathsf A=\begin{pmatrix}0&1\\-1&0\end{pmatrix},\qquad
+ \mathsf B=\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad
+ \mathsf C=\begin{pmatrix}1&0\\0&-1\end{pmatrix}.
+\]
+One choice of \(J_1,\dots,J_7\) is
+\[
+ \mathsf I\mathsf I\mathsf A,\quad \mathsf I\mathsf A\mathsf B,\quad
+ \mathsf A\mathsf I\mathsf C,\quad \mathsf A\mathsf B\mathsf B,\quad
+ \mathsf A\mathsf C\mathsf B,\quad \mathsf B\mathsf A\mathsf C,\quad
+ \mathsf C\mathsf A\mathsf C ,
+\]
+where juxtaposition denotes tensor product. Each string has one
+skew-symmetric factor, and each pair has an odd number of positions with
+anticommuting factors. For example, the coefficient matrix
+\(Q=\diag(2,2,2,2,2,3,3)\) satisfies \eqref{eq:clifford-cone} with
+\(t=2\). Its nonround metric on \(S^7\) has complete constant and
+spectral gap \(16\).
+
+\subsection{Complex-coordinate averages}\label{subsec:complex-coord-avg}
+
+On \(S(\C^N)\), let \(1\le\ell\le N-1\) and put \(p=N-\ell\).
+For each complex \(p\)-plane \(W\subset\C^N\), let \(P_W\) average
+over \(U(W)\), acting trivially on \(W^\perp\). Thus \(P_Wg\)
+is the conditional expectation given the retained complex coordinates
+\(\Pi_{W^\perp}z\). Averaging the entropies of these marginals gives
+a complete Shearer-type inequality for the sphere. Under the round
+cometric the averaged projection onto retained covectors preserves
+different fractions of horizontal and Hopf Fisher information.
+A Berger deformation makes these fractions equal.
+
+\begin{theorem}\label{thm:complex-coord-avg}
+Let \(dW\) be invariant Grassmannian probability measure. For each
+\(q\ge1\) and every smooth \(g:S(\C^N)\to M_q^{++}\) with mean
+\(\Sigma=\E g\), one has
+\begin{equation}\label{eq:complex-coord-avg}
+ \int_{\Gr_{\C}(p,N)} D(P_Wg\|\Sigma)\,dW
+ \le \frac{2\ell}{2N-1}\,D(g\|\Sigma).
+\end{equation}
+The coefficient is sharp for scalar fields, and at every prescribed
+faithful matrix mean.
+\end{theorem}
+
+The identity \(D(g\|\Sigma)=D(g\|P_Wg)+D(P_Wg\|\Sigma)\) follows
+by averaging \(g\) against the \(P_W\)-invariant field \(\log(P_Wg)\).
+Here \(D(g\|P_Wg)=\E\tr[g(\log g-\log(P_Wg))]\). Consequently
+\eqref{eq:complex-coord-avg} is equivalent to
+\[
+ \int_{\Gr_{\C}(p,N)}D(g\|P_Wg)\,dW
+ \ge\frac{2p-1}{2N-1}\,D(g\|\Sigma).
+\]
+
+\begin{proof}
+For \(s>0\), let \(B_s=L_H+sV\) with cometric \(\Pi_H+s\Pi_V\),
+where \(\Pi_H,\Pi_V\) are the round cotangent projections onto horizontal
+and Hopf covectors. The \(U(N)\)-action preserves this cometric and
+\(\sigma\), so \(P_W\) commutes with \(B_s\). Let \(\Pi_{s,W}\) denote
+the cometric-orthogonal projection onto the annihilator of the
+\(U(W)\)-orbit. The differential of \(P_Wg\) takes values in this
+annihilator. Differentiating the average and projecting gives
+\(d(P_Wg)=\int_{U(W)}\Pi_{s,W}\,d(g\circ U)\,dU\).
+Apply joint convexity of the BKM quadratic form
+(Lemma~\ref{lem:jointconvex}) in a cometric-orthonormal frame and
+use equivariance of the projection under \(U(W)\). After integration
+over the sphere, this gives
+\begin{equation}\label{eq:projected-fisher}
+ \cI_{B_s}(P_Wg)
+ \le \int_{S(\C^N)} h_g(\Pi_{s,W}dg,\Pi_{s,W}dg)_{B_s}\,d\sigma.
+\end{equation}
+The subscript \(B_s\) on the right denotes cotangent contraction
+with the cometric. The exceptional set on which the \(U(W)\)-orbit collapses has
+\(\sigma\)-measure zero.
+
+Fix \(z\) and write \(z'= \Pi_{W^\perp}z\), \(a=|z'|^2\). For
+\(0<a<1\), the annihilator consists of the tangent projections
+of covectors in \(W^\perp\), using the round metric to identify
+vectors with covectors. It has \(2\ell-1\) horizontal directions
+from real vectors perpendicular to \(iz'\) in \(W^\perp\).
+The remaining direction is \(\eta=iz'/\sqrt a\), a round unit covector
+with \(|\Pi_H\eta|^2=1-a\), \(|\Pi_V\eta|^2=a\), and squared
+cometric norm \(1+(s-1)a\). The horizontal covectors from the
+first subspace are cometric-orthogonal to \(\eta\).
+The horizontal and vertical traces of the resulting projected
+quadratic form in \eqref{eq:projected-fisher} are
+\[
+ 2\ell-1+\frac{1-a}{1+(s-1)a},\qquad
+ \frac{s^2a}{1+(s-1)a}.
+\]
+Indeed the contribution of \(\eta\) to that form on a round
+covector \(\xi\) is
+\(\langle \xi,(\Pi_H+s\Pi_V)\eta\rangle^2/[1+(s-1)a]\).
+Averaging over \(W\), invariance under the stabilizer \(U(N-1)\)
+makes the form diagonal on the horizontal and Hopf spaces and
+scalar on the former. Write its two coefficients as \(a_s,b_s\).
+They satisfy
+\[
+ (2N-2)a_s+\frac{b_s}{s}=2\ell,\qquad
+ \frac{b_s}{s}=\E_W\frac{sa}{1+(s-1)a}.
+\]
+Here \(a\in(0,1)\) almost surely, and \(\E_W a=\ell/N\) by
+unitary invariance. The last expression is strictly increasing
+and continuous in \(s\), with value \(\ell/N\) at \(s=1\) and limit
+\(1\) as \(s\to\infty\). Since
+\(\ell/N<2\ell/(2N-1)<1\), there is a unique \(s>1\) at which
+the averaged projected form is \(2\ell/(2N-1)\) times the full
+cometric.
+
+Apply the averaged form of \eqref{eq:projected-fisher} to \(e^{-tB_s}g\).
+The elliptic heat flow converges smoothly to \(\Sigma\), and
+commutation with \(P_W\) gives
+\[
+ \int_{\Gr_{\C}(p,N)} D(P_Wg\|\Sigma)\,dW
+ =\int_0^\infty\!\int_{\Gr_{\C}(p,N)}
+     \cI_{B_s}(P_We^{-tB_s}g)\,dW\,dt
+ \le\frac{2\ell}{2N-1}\,D(g\|\Sigma).
+\]
+
+For sharpness, let \(A_\varepsilon\) be a geodesic cap of radius
+\(\varepsilon\) and take the scalar probability density
+\(g_\varepsilon=(1-\varepsilon)1_{A_\varepsilon}/\sigma(A_\varepsilon)
++\varepsilon\), with \(0<\varepsilon<1\). If
+\(E_W=\Pi_{W^\perp}(A_\varepsilon)\), the projected law assigns
+\(E_W\) mass at least \(1-\varepsilon\). The stationary projected
+law has bounded density proportional to \((1-|w|^2)^{p-1}\)
+on the unit ball in \(\C^\ell\), as follows by spherical polar
+coordinates in \(W\) and \(W^\perp\). As \(E_W\) lies in a
+Euclidean ball of radius \(\varepsilon\), its stationary mass is
+\(O(\varepsilon^{2\ell})\) uniformly in \(W\). The entropy of the
+projected law relative to this stationary law equals
+\(D(P_Wg_\varepsilon\|1)\). Binary data processing therefore gives
+\(D(P_Wg_\varepsilon\|1)\ge2\ell\log(1/\varepsilon)-O(1)\)
+uniformly in \(W\).
+On the sphere,
+\(D(g_\varepsilon\|1)\le\log\|g_\varepsilon\|_\infty
+\le(2N-1)\log(1/\varepsilon)+O(1)\).
+For each \(\varepsilon\), round heat gives smooth approximations
+preserving the mean and the positive lower and upper bounds.
+The averaged projected entropies converge because \(x\log x\)
+is Lipschitz on this fixed range and the \(P_W\) are \(L_1\)
+contractions. The limiting entropy ratio yields sharpness for
+smooth scalar fields. Multiplication by \(\Sigma\) multiplies
+each entropy by \(\tr\Sigma\) and preserves the ratio, proving
+the assertion at every faithful matrix mean.
+\end{proof}
+
+\subsection{The full unitary group}\label{subsec:full-un}
+
+Let \(\cL_N\) be the positive Laplace--Beltrami operator on \(U(N)\)
+for the bi-invariant metric \(-\tr(XY)\), and \(h_N\) its normalized
+Haar measure. Its action on functions of the first column is \(C_N\).
+
+\begin{proposition}\label{prop:full-un}
+For \(N\ge2\), the spectral gap of \(\cL_N\) is \(N\), and
+\[
+ \frac{N(N^2-1)}{2(N^2-2)}
+ \le\alpha_c(\cL_N)\le\alpha(\cL_N)<N.
+\]
+At \(N=2\), one has \(\alpha(\cL_2)\le479/240\).
+\end{proposition}
+
+\begin{proof}[Proof of the lower bound]
+The Hilbert--Schmidt metric on \(SU(N)\) has dimension \(n=N^2-1\)
+and Ricci tensor \(\rho\,\mathsf g\) with \(\rho=N/2\), because the
+Ricci tensor is \(-1/4\) times the Killing form. We adapt the
+round-sphere calculation of~\cite[Section~3]{GaoZhao2026Sphere}
+to obtain \(\beta_N=n\rho/(n-1)\) for \(SU(N)\).
+Use the positive Laplacian \(L_{SU(N)}=-\Div\nabla\) and write
+\(F=L_{SU(N)}g_t\), \(u_i=dg_t(e_i)\), \(a_{ij}=(\Hess g_t)_{ij}\),
+and \(c_{ij}=c_{g_t}(u_i,u_j)\) along its heat flow. Let
+\[
+ C=\E\sum_{i,j}T(a_{ij},u_i,u_j),\qquad
+ M=\E\sum_i T(F,u_i,u_i),\qquad
+ W=\E\sum_{i,j} Q(u_i,u_i,u_j,u_j),
+\]
+with tensors evaluated at \(g_t\). Write \(I=\cI_{L_{SU(N)}}(g_t)\),
+\(B=\E\|F\|_{g_t}^2\), and \(B_0=\E\sum_{i,j}\|a^0_{ij}\|_{g_t}^2\),
+where \(0\) denotes the spatial trace-free part. Differentiation
+and Stokes' theorem give
+\[
+ -\tfrac12\partial_t I=B-\tfrac12 M,\qquad
+ M=2C+W,\qquad
+ \frac{n-1}{n}B=\rho I+B_0+C+M.
+\]
+The last two identities come from the one-forms with components
+\(\sum_jT(u_i,u_j,u_j)\) and
+\(\sum_jh(a_{ij},u_j)+h(F,u_i)\), using
+\(\sum_i\nabla_i a_{ij}=-\nabla_jF+\rho u_j\).
+Since \(\E\sum_{i,j}h(a^0_{ij},c^0_{ij})=C+M/n\), completing
+the square with \(\zeta=(2n+1)/(2(n+2))\) and applying
+Lemma~\ref{lem:tracefree} yields
+\[
+ -\tfrac12\partial_t I-\beta_N I
+ \ge\frac{n}{n-1}\E\sum_{i,j}\|a_{ij}^0+\zeta c_{ij}^0\|^2_{g_t}
+    +\frac{4n-1}{8(n+2)^2}W\ge0.
+\]
+Integration along the heat flow, which converges to the mean,
+gives the lower bound on \(SU(N)\).
+
+Pull a smooth positive matrix field \(g\) on \(U(N)\) back to the
+circle cover \((\theta,V)\mapsto e^{i\theta}V\) with \(V\in SU(N)\).
+Its product metric is \(N\,d\theta^2+\mathsf g_{SU(N)}\).
+Let \(m(\theta)\) be the \(SU(N)\)-average and \(\Sigma=\E g\).
+Entropy splits into
+\[
+ D(g\|\Sigma)
+ =\int D(g(\theta,\cdot)\|m(\theta))\,\frac{d\theta}{2\pi}
+  +D(m\|\Sigma).
+\]
+The first term is bounded by \(\cI_{SU(N)}(g)/(2\beta_N)\).
+Since \(e^{2\pi i/N}I_N\in SU(N)\), the function \(m\) has period
+\(2\pi/N\). Hence the sharp unit-circle inequality
+\cite[Theorem~1]{Zhao2026Tori}, under the rescaling
+\(\varphi=N\theta\), bounds the second term by
+\(\cI_{-(1/N)\partial_\theta^2}(m)/(2N)\).
+Joint BKM convexity shows
+\(\cI_{-(1/N)\partial_\theta^2}(m)
+\le \cI_{-(1/N)\partial_\theta^2}(g)\).
+Since \(\beta_N\le N\), the sum is bounded by
+\(\cI_{\cL_N}(g)/(2\beta_N)\).
+\end{proof}
+
+\begin{proof}[Proof of the gap and strict upper bound]
+For a highest weight
+\(\lambda_1\ge\cdots\ge\lambda_N\) of \(U(N)\) with integer entries,
+the Casimir eigenvalue is \(\|\lambda+\rho\|^2-\|\rho\|^2\), where
+\(\rho_i=(N+1-2i)/2\). Thus
+\[
+ c(\lambda)=\sum_i\lambda_i^2+\sum_{i<j}(\lambda_i-\lambda_j).
+\]
+If exactly \(j\ge1\) entries are positive, their squares and
+the pairs joining positive and nonpositive entries contribute
+at least \(j+j(N-j)=j(N-j+1)\ge N\). If all entries are
+nonpositive and the weight is nonzero, apply the argument to
+the dual weight, which has the same eigenvalue. The defining
+and determinant representations attain \(N\).
+
+For \(N=2\), set \(f(U)=\operatorname{Re}\tr U+\operatorname{Re}\det U\).
+Orthogonality of characters and the central \(U(1)\)-action give
+\(\E f=0\), \(\E f^2=1\), and \(\E f^3=3/4\).
+For the last identity, the only cubic terms of central weight
+zero come from \((\tr U)^2\overline{\det U}\) and its conjugate.
+Their integrals are \(1\), by the multiplicity of the alternating
+square in the tensor square of the defining representation.
+Since \(|f|\le3\), \(g_\varepsilon=1+\varepsilon f\) is positive
+for \(0<\varepsilon<1/3\). Using \(\cL_2f=2f\), the deficit from
+the gap bound is the integral of
+\(4s-(4+2s)\log(1+s)\) at \(s=\varepsilon f\). Its cubic
+coefficient is \(-1/3\), and all higher coefficients have
+absolute value at most \(1/3\). Because \(\E f^4\le9\),
+\[
+ \cI_{\cL_2}(g_\varepsilon)-4D(g_\varepsilon\|1)
+ \le -\frac{\varepsilon^3}{4}
+     +\frac{3\varepsilon^4}{1-3\varepsilon},\qquad
+ D(g_\varepsilon\|1)\le \frac{\varepsilon^2}{2(1-3\varepsilon)}.
+\]
+The second estimate is Taylor's theorem for
+\((1+s)\log(1+s)-s\), whose second derivative is \(1/(1+s)\).
+At \(\varepsilon=1/30\), division gives
+\(\cI_{\cL_2}(g_\varepsilon)/(2D(g_\varepsilon\|1))\le479/240\).
+
+For \(N\ge3\), take \(f=\operatorname{Re}\tr U\), so
+\(\cL_N f=Nf\). The nonconstant spectral components \(h_s\)
+of \(f^2\) have the following eigenvalues and squared norms.
+\begin{center}
+ \begin{tabular}{lccc}
+ \toprule
+ \(s\) & \(2N+2\) & \(2N-2\) & \(2N\) \\
+ \midrule
+ \(\|h_s\|_2^2\) & \(1/8\) & \(1/8\) & \(1/4\) \\
+ \bottomrule
+ \end{tabular}
+\end{center}
+In fact, writing \(t=\tr U\), the two components from
+\(\tfrac12\operatorname{Re}(t^2)\) are one-half the real parts
+of the characters of \(\operatorname{Sym}^2\C^N\) and
+\(\bigwedge^2\C^N\). The third component is
+\((|t|^2-1)/2\), half the character of the traceless adjoint
+representation. Orthogonality gives the tabulated norms and
+\(\E f^4=3/4\). Put
+\(u=\sum_s s h_s/(4(s-N))\) and \(g_\varepsilon=1+\varepsilon f+
+\varepsilon^2u\), a positive mean-one function for all sufficiently
+small \(|\varepsilon|\). The deficit is even in \(\varepsilon\)
+by \(U\mapsto-U\), and its second-order term vanishes by the
+eigenfunction equation. Expanding the logarithm gives
+\begin{align*}
+ \cI_{\cL_N}(g_\varepsilon)-2ND(g_\varepsilon\|1)
+ &=\varepsilon^4\left(
+   \langle u,(\cL_N-N)u\rangle
+   -\frac12\langle\cL_N(f^2),u\rangle+\frac N6\E f^4\right)
+   +O(\varepsilon^6)\\
+ &=\varepsilon^4\left(\frac N8
+       -\sum_s\frac{s^2\|h_s\|_2^2}{16(s-N)}\right)+O(\varepsilon^6)\\
+ &=-\frac{N\varepsilon^4}{16(N^2-4)}+O(\varepsilon^6).
+\end{align*}
+The deficit is negative for small nonzero \(\varepsilon\).
+\end{proof}
+\section{Quantum rotational noise}\label{sec:quantum-noise}
+\label{sec:quantum-dynamics}
+
+The horizontal heat flow on \(S^3\) induces a quantum Markov
+semigroup in each unitary representation of \(\mathrm{SU}(2)\).
+A reference system enters the transference argument through the
+matrix size in the complete inequality. This gives a common entropy
+decay bound for all representations and all passive references.
+
+\subsection{Orbit transference}\label{subsec:orbit-transference}
+
+Let \(G\) be a compact group with normalized Haar measure \(\mu\).
+A weakly continuous convolution semigroup of inversion-invariant probability measures
+\((p_t)_{t\ge0}\) acts by right convolution,
+\[
+ P_t f(g)=\int_G f(gh)\,dp_t(h).
+\]
+Assume that \(P_t\) is ergodic, so its common fixed functions are
+constant. For a continuous unitary representation \(U\) of \(G\) on
+\(\C^n\), set
+\begin{equation}\label{qd:channels}
+ T_t(x)=\int_G U_hxU_h^*\,dp_t(h),\qquad
+ \cE_U(x)=\int_G U_gxU_g^*\,d\mu(g).
+\end{equation}
+The maps are completely positive, unital, and trace preserving.
+Inversion invariance makes \(T_t\) self-adjoint for the trace inner
+product, so \eqref{qd:channels} acts on states in the Schr\"odinger
+picture and on observables in the Heisenberg picture. Haar invariance
+identifies \(\cE_U\) with the trace-preserving conditional expectation
+onto the commutant \(U(G)'\).
+
+For density matrices we use the Umegaki relative entropy
+\(D(\rho\|\sigma)=\tr[\rho(\log\rho-\log\sigma)]\) on
+\(\supp\rho\subseteq\supp\sigma\), with the usual extension by
+\(+\infty\). For the positive generator \(\cL_U\) of \(T_t\), we
+denote the ordinary and complete modified logarithmic Sobolev constants
+by \(\alpha(\cL_U)\) and \(\alpha_c(\cL_U)\). The former is the best
+\(\kappa\) in \(\cI_{\cL_U}(\rho)\ge2\kappa D(\rho\|\cE_U\rho)\),
+where
+\[
+ \cI_{\cL_U}(\rho)
+ =\tr\!\left[\cL_U(\rho)(\log\rho-\log\cE_U\rho)\right]
+\]
+on faithful states. The complete constant requires the inequality for
+\(\cL_U\otimes\id_R\) and \(\cE_U\otimes\id_R\) at every finite reference
+dimension.
+
+\begin{proposition}\label{prop:orbit-transference}
+Suppose \(P_t\) satisfies the complete
+modified logarithmic Sobolev inequality with constant \(\kappa>0\).
+Then \(U(G)'\) is the fixed-point algebra of \(T_t\), and for every
+finite reference \(R\) and state \(\rho\) on \(\C^n\otimes R\), with
+\(\Sigma=(\cE_U\otimes\id_R)\rho\), one has
+\begin{equation}\label{qd:entropy-contraction}
+ D\!\left((T_t\otimes\id_R)\rho\middle\|\Sigma\right)
+ \le e^{-2\kappa t}D(\rho\|\Sigma),\qquad t\ge0.
+\end{equation}
+In particular, \(\alpha_c(\cL_U)\ge\kappa\).
+\end{proposition}
+
+\begin{proof}
+We use the orbit transference argument for quantum Markov
+semigroups~\cite{GaoGordina2024}. At reference dimension \(q\), define
+the \(*\)-homomorphism
+\[
+ \pi(x)(g)=(U_g\otimes I_R)x(U_g^*\otimes I_R).
+\]
+Then
+\[
+ (P_t\otimes\id_{M_{nq}})\pi(x)(g)
+ =\pi\!\left((T_t\otimes\id_R)x\right)(g).
+\]
+At \(q=1\), the orbit of a common fixed point is constant by
+ergodicity. Evaluating at the identity shows that the input commutes
+with the representation. Conversely every such matrix is a fixed
+point of each \(T_t\).
+
+The mean of \(\pi(\rho)\) is \(\Sigma\), which commutes with
+\(U_g\otimes I_R\) for all \(g\). Thus, for faithful \(\rho\), the
+relative entropy of \(\pi(\rho)\) to its matrix mean equals
+\(D(\rho\|\Sigma)\) by unitary invariance at every \(g\).
+Also \(T_t\) leaves the Haar average unchanged. Apply the complete
+entropy decay estimate to \(\pi(\rho)\) and use the intertwining
+identity to obtain \eqref{qd:entropy-contraction} for faithful inputs.
+For arbitrary inputs, \(\supp\rho\subseteq\supp\Sigma\) because the
+kernel projection of \(\Sigma\) belongs to the range of the
+conditional expectation and has zero trace against \(\rho\).
+Since \(\tr(\rho\log\Sigma)=\tr(\Sigma\log\Sigma)\) on this support,
+we have \(D(\rho\|\Sigma)=S(\Sigma)-S(\rho)\), where
+\(S(x)=-\tr(x\log x)\) is the von Neumann entropy. Mixing \(\rho\)
+with the normalized identity and taking the limit extends
+\eqref{qd:entropy-contraction} by continuity of \(S\). Differentiation
+at \(t=0\) for faithful inputs gives the claimed lower bound for
+\(\alpha_c(\cL_U)\).
+\end{proof}
+
+\subsection{Round and horizontal rotation generators}\label{subsec:su2-noise}
+
+Identify \(\mathrm{SU}(2)\) with the unit round \(S^3\) by taking the
+first column of the defining representation. Choose a left-invariant
+orthonormal frame \(X,Y,Z\) with \([X,Y]=2Z\) cyclically, with \(Z\)
+tangent to the Hopf fibers. In the defining representation one may take
+\(X,Y,Z\) at the identity to be \(-i\sigma_x,-i\sigma_y,-i\sigma_z\),
+where \(\sigma_x,\sigma_y,\sigma_z\) are the Pauli matrices. In this
+orientation \(Z(z)=-iz\), so \(Z^2\) is the vertical second derivative.
+Round and horizontal heat have respective
+positive generators \(-X^2-Y^2-Z^2\) and \(-X^2-Y^2\).
+Write \(dU(X_a)=iH_a\) for the self-adjoint generator matrices of
+\(U\), with \((X_1,X_2,X_3)=(X,Y,Z)\). The two transferred positive
+generators are
+\begin{equation}\label{qd:spin-generators}
+ \cL_{0,U}(x)=\sum_{a=1}^3[H_a,[H_a,x]],\qquad
+ \cL_{H,U}(x)=\sum_{a=1}^2[H_a,[H_a,x]].
+\end{equation}
+Indeed a left-invariant field differentiates along
+\(g\exp(sX_a)\); applying it to the orbit differentiates conjugation
+by \(U_{\exp(sX_a)}\). The operator \(-X_a^2\) thus transfers to
+\([H_a,[H_a,\cdot]]\). In a spin-\(j\) representation \(H_a=-2J_a\),
+where \([J_x,J_y]=iJ_z\) cyclically. Thus the generators in
+\eqref{qd:spin-generators} are four times the corresponding sums of
+double commutators with angular momentum matrices.
+
+\begin{theorem}\label{thm:rotational-noise}
+Let \(U\) be any finite-dimensional unitary representation of
+\(\mathrm{SU}(2)\). For every finite reference \(R\) and joint state
+\(\rho\), put \(\Sigma=(\cE_U\otimes\id_R)\rho\). Then, for \(t\ge0\),
+\begin{align}
+ D\!\left((e^{-t\cL_{0,U}}\otimes\id_R)\rho\middle\|\Sigma\right)
+ &\le e^{-6t}D(\rho\|\Sigma), \label{qd:round-rate}\\
+ D\!\left((e^{-t\cL_{H,U}}\otimes\id_R)\rho\middle\|\Sigma\right)
+ &\le e^{-4t}D(\rho\|\Sigma). \label{qd:horizontal-rate}
+\end{align}
+For the qutrit representation \(U=1\oplus U_{1/2}\), the ordinary
+and complete modified logarithmic Sobolev constants equal \(3\) for
+\(\cL_{0,U}\) and \(2\) for \(\cL_{H,U}\). At every finite reference
+dimension and fixed \(t\ge0\), the corresponding factor in
+\eqref{qd:round-rate} or \eqref{qd:horizontal-rate} equals
+\[
+ \sup_{\rho:\,D(\rho\|\Sigma)>0}
+ \frac{D((e^{-t\cL}\otimes\id_R)\rho\|\Sigma)}
+      {D(\rho\|\Sigma)}.
+\]
+\end{theorem}
+
+\begin{proof}
+Both heat semigroups act by right convolution because their
+generators are left invariant. They are symmetric and ergodic.
+For horizontal heat, a fixed smooth function is annihilated by
+\(X,Y\) by the energy identity, and hence by \(Z=[X,Y]/2\).
+The complete constants \(3\) for round heat
+\cite[Theorem~1]{GaoZhao2026Sphere} and \(2\) for horizontal heat
+(Theorem~\ref{thm:cr-sphere}) give \eqref{qd:round-rate} and
+\eqref{qd:horizontal-rate} by Proposition~\ref{prop:orbit-transference}.
+
+For \(U=1\oplus U_{1/2}\) the matrices in \eqref{qd:spin-generators}
+are \(H_a=0\oplus(-\sigma_a)\). For \(0\ne v\in\C^2\), take
+\[
+ F=\begin{pmatrix}0&v^*\\v&0\end{pmatrix}
+ \quad\text{on }\C\oplus\C^2.
+\]
+Each double commutator sends \(F\) to \(F\) because \(H_aFH_a=0\)
+and \(\sigma_a^2=I_2\). Moreover \(\cE_U F=0\) by Schur's lemma.
+Consequently \(\cL_{0,U}F=3F\) and \(\cL_{H,U}F=2F\).
+For small real \(\varepsilon\), the faithful state
+\(\rho_\varepsilon=(I_3+\varepsilon F)/3\) has Haar average
+\(\Sigma=I_3/3\). For \((\cL,\kappa)=(\cL_{0,U},3)\) or
+\((\cL_{H,U},2)\), the Taylor expansions of the two quantities are
+\[
+ D(\rho_\varepsilon\|\Sigma)
+ =\frac{\varepsilon^2}{6}\tr(F^2)+O(\varepsilon^3),
+ \qquad
+ \cI_{\cL}(\rho_\varepsilon)
+ =\frac{\kappa\varepsilon^2}{3}\tr(F^2)+O(\varepsilon^3).
+\]
+Thus the entropy production quotient tends to \(2\kappa\),
+giving the sharp ordinary constant and hence the complete constant.
+Tensoring \(\rho_\varepsilon\) with any faithful reference state
+leaves the two relative entropies in the fixed-time ratio unchanged.
+The evolution replaces \(\varepsilon\) by \(e^{-\kappa t}\varepsilon\),
+so that ratio tends to \(e^{-2\kappa t}\).
+\end{proof}
+
+The same calculation applies to \(a\cL_{0,U}+b\cL_{H,U}\) for
+\(a,b\ge0\) with \(a+b>0\). Entropy production is linear in the
+generator, giving the complete lower bound \(3a+2b\).
+The qutrit perturbation gives sharpness for this representation and
+for the bound uniform over all representations.
+
+\subsection{Information preserved by collective rotations}\label{subsec:preserved-info}
+
+For an irreducible representation, Schur's lemma gives
+\(\Sigma=(I_n/n)\otimes\rho_R\), where
+\(\rho_S=\tr_R\rho\) and \(\rho_R=\tr_S\rho\) are the marginals.
+Write \(S(S\mid R)_\rho=S(\rho)-S(\rho_R)\) for the conditional
+entropy and \(I(S{:}R)_\rho=S(\rho_S)+S(\rho_R)-S(\rho)\) for
+the mutual information. Then
+\begin{equation}\label{qd:conditional-deficit}
+ D\!\left(\rho\middle\|(I_n/n)\otimes\rho_R\right)
+ =\log n-S(S\mid R)_\rho
+ =D(\rho_S\|I_n/n)+I(S{:}R)_\rho.
+\end{equation}
+The entropy bound controls the sum of the local entropy deficit
+and the correlations with the reference. If \(\rho_S=I_n/n\)
+initially, unitality preserves this marginal and the bound gives
+decay of mutual information itself.
+
+For an arbitrary finite-dimensional representation, write
+\(\cH_S=\bigoplus_{\lambda}(V_\lambda\otimes\C^{m_\lambda})\),
+where the \(V_\lambda\) are pairwise inequivalent irreducible
+representations of dimensions \(d_\lambda\). Let \(P_\lambda\) be
+the projection onto the \(\lambda\)th summand. Schur's lemma gives
+\begin{align}
+ U(G)' &=\bigoplus_\lambda(I_{d_\lambda}\otimes M_{m_\lambda}),
+ \notag\\
+ \cE_U(\rho_S)
+ &=\bigoplus_\lambda\frac{I_{d_\lambda}}{d_\lambda}
+       \otimes\tr_{V_\lambda}
+                   (P_\lambda\rho_S P_\lambda).
+ \label{qd:collective-fixed}
+\end{align}
+The partial trace retains the multiplicity factor, and in the
+amplified formula it also retains \(R\). Each sector weight and
+the joint state of its multiplicity factor with \(R\) are preserved
+because every \(U_g\) acts as the identity on these factors.
+For spins in a common random rotation, the representation is
+\(U_g=V_g^{\otimes \ell}\) for \(\ell\) spins with a single-spin
+representation \(V\). The angular momentum operators are then
+\(\sum_{j=1}^\ell J_a^{(j)}\), with \(J_a^{(j)}\) acting on the
+\(j\)th spin. The double commutators use these sums, and
+\eqref{qd:round-rate}--\eqref{qd:horizontal-rate} apply with
+exponents independent of \(\ell\) and of the reference dimension.
+
+\begin{corollary}\label{cor:diamond-norm}
+Under the hypotheses of Proposition~\ref{prop:orbit-transference}, for a
+representation on \(\C^n\) one has
+\begin{equation}\label{qd:diamond}
+ \|T_t-\cE_U\|_\diamond
+ \le\min\left\{2,\,2\sqrt{\log n}\,e^{-\kappa t}\right\},
+ \qquad t\ge0.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+For every joint state \(\rho\), put
+\(\Sigma=(\cE_U\otimes\id_R)\rho\) and
+\(\omega=(I_n/n)\otimes\rho_R\). The conditional expectation identity
+\(D(\rho\|\omega)=D(\rho\|\Sigma)+D(\Sigma\|\omega)\) holds because
+\(\log\omega\) and \(\log\Sigma\) on their supports belong to the
+range of \(\cE_U\otimes\id_R\). Hence the Araki--Lieb inequality gives
+\[
+ D(\rho\|\Sigma)\le D(\rho\|\omega)
+   =\log n-S(S\mid R)_\rho\le2\log n.
+\]
+Pinsker's inequality and \eqref{qd:entropy-contraction} give
+\[
+ \|(T_t\otimes\id_R)\rho-\Sigma\|_1
+ \le e^{-\kappa t}\sqrt{2D(\rho\|\Sigma)}
+ \le 2\sqrt{\log n}\,e^{-\kappa t}.
+\]
+Taking the supremum over joint states gives the diamond norm for a
+difference of channels~\cite[Theorem~3.51]{Watrous2018}. The bound
+by \(2\) follows from the triangle inequality.
+\end{proof}
+
+\begin{remark}\label{rem:charge-dephasing}
+For a finite-dimensional representation of \(S^1\), write
+\(U_\theta=e^{i\theta Q}\) with \(Q\) self-adjoint and of integer
+spectrum, and let \(P_a\) be the charge projections. The circle heat
+semigroup transfers to the generator \(\cL_Q=[Q,[Q,\cdot]]\) with
+conditional expectation \(\cE_Q(x)=\sum_a P_axP_a\).
+The complete circle constant \(1\)~\cite[Theorem~1]{Zhao2026Tori}
+gives \(\alpha_c(\cL_Q)\ge1\). If two eigenvalues differ by \(1\),
+a nonzero Hermitian off-diagonal matrix between their eigenspaces
+is an eigenvector of \(\cL_Q\) with eigenvalue \(1\) and lies in
+the kernel of \(\cE_Q\). Perturbing the normalized identity in
+this direction as in Theorem~\ref{thm:rotational-noise} gives
+\(\alpha_c(\cL_Q)=\alpha(\cL_Q)=1\).
+\end{remark}
+\section{Further questions}\label{sec:open}
+
+\paragraph{Horizontal Fisher contraction.}
+The CR proof integrates horizontal Fisher information along round
+heat. Does the estimate
+\[
+ \cI_{L_H}(P_t^H g)\le e^{-4mt}\cI_{L_H}(g)
+\]
+hold along horizontal heat itself? This question can be asked for
+scalar fields and for every finite matrix size.
+
+\paragraph{The boundary inequality on the three-sphere.}
+The affine-metric boundary estimate of Lemma~\ref{lem:affine-boundary}
+uses an extension to \(B^4\). Can the estimate be proved intrinsically
+on \(S^3\)? An intrinsic argument may identify geometric conditions
+for an analogous estimate on other Sasakian three-manifolds.
+
+\paragraph{The Berger range of sharpness.}
+For \(k=2m\ge4\), the scalar and complete sharpness sets on the
+coordinate branch of the spectral gap are intervals. Indeed,
+\(\alpha(A_r)\) and \(\alpha_c(A_r)\) are infima of affine functions
+of \(r\), so each is concave, and \(k+r\) is a common upper bound.
+Theorem~\ref{thm:unitary-casimir} and
+Proposition~\ref{prop:berger-obstruction} locate both right endpoints
+in \([R_k,2+\sqrt{k+4}]\). What are these endpoints, and do they
+coincide?
+
+\paragraph{Other Hopf fibrations.}
+What are the sharp complete constants for the horizontal
+sub-Laplacians of the quaternionic Hopf fibrations
+\(S^{4m+3}\to\mathbb H\mathbb P^m\) and the octonionic Hopf fibration
+\(S^{15}\to S^8\)?
+
+\paragraph{Individual representations and full-group heat.}
+The rates in Theorem~\ref{thm:rotational-noise} are exact when the
+optimization ranges over all representations. What are the ordinary
+and complete constants in a fixed irreducible spin representation
+or in a homogeneous collective tensor power? On \(U(N)\),
+Proposition~\ref{prop:full-un} gives strict failure of spectral-gap
+sharpness. What are the exact ordinary and complete constants there?
+
+
+\appendix
+\section{Proof of the matrix boundary inequality}\label{app:boundary}
+
+We prove Lemma~\ref{lem:affine-boundary} for the affine invariant metric
+$\gamma$ in~\eqref{cr:affine-metric}. On the boundary $S^3$, choose a
+round orthonormal invariant frame satisfying
+\[
+ [X,Y]=-2Z,\qquad [Y,Z]=-2X,\qquad [Z,X]=-2Y.
+\]
+We take $Y=JX$ and $Z=Jn$, where $J$ is the standard complex structure
+of $\mathbb C^2$ and $n$ is the outward unit normal. For example,
+$X(z)=(-\overline z_2,\overline z_1)$. The frame $(X,Y,Z)$ has the
+outward boundary orientation. Replacing $Y$ by $-Y$ gives
+\eqref{cr:positive-brackets} with the same Hopf field and leaves
+both sides of \eqref{eq:affine-boundary} unchanged.
+
+\begin{proof}[Proof of Lemma~\ref{lem:affine-boundary}]
+We first extend $W$ harmonically into the Euclidean ball $B^4$, with
+target metric $\gamma$. The positive cone is a complete, simply
+connected Riemannian manifold with nonpositive sectional curvature.
+Indeed, congruence $F\mapsto CFC^*$ is an isometry, the geodesic
+exponential is
+\[
+ \exp_F U=F^{1/2}\exp(F^{-1/2}UF^{-1/2})F^{1/2},
+\]
+and its curvature at the identity is
+\begin{equation}\label{cr:affine-curvature}
+ R(U,V)T=-\frac14[[U,V],T].
+\end{equation}
+The compact set $W(S^3)$ lies in a finite geodesic ball. In this
+Hadamard manifold the ball lies in the normal range of each of its
+points, and the radius condition of the Dirichlet theorem holds with
+upper curvature bound zero. A smooth initial extension is obtained by
+geodesic contraction to the center, with a radial cutoff constant near
+the origin. For $q\geq2$, Hildebrandt--Kaul--Widman
+\cite[Theorems~1 and~4, and the boundary regularity remark on p.~13]{HildebrandtKaulWidman1977}
+therefore gives a smooth harmonic map $F:\overline B^4\to M_q^{++}$
+with boundary value $W$. Its equation in matrix coordinates is
+\begin{equation}\label{cr:matrix-dirichlet}
+ \Delta_{\mathbb R^4}F=\sum_{i=1}^4F_iF^{-1}F_i,\qquad F|_{S^3}=W,\qquad F_i=\partial_iF,
+\end{equation}
+where $\Delta_{\mathbb R^4}=\sum_i\partial_i^2$. For $q=1$, take
+$F=e^u$ with $u$ the harmonic extension of $\log W$; the same equation
+holds. Below, write $\langle U,V\rangle=\gamma_F(U,V)$ and
+$|U|^2=\gamma_F(U,U)$.
+
+The pullback of the target Levi--Civita connection acts on a Hermitian
+matrix field $U$ along $F$ by
+\[
+ D_vU=vU-\frac12\bigl((vF)F^{-1}U+UF^{-1}(vF)\bigr).
+\]
+Here $vU$ differentiates the matrix entries, whereas $D_v$ also
+differentiates the target metric. In particular,
+\[
+ v\langle U,V\rangle=\langle D_vU,V\rangle+\langle U,D_vV\rangle.
+\]
+The Euclidean connection on the domain, denoted by $\nabla^{\mathrm E}$,
+enters the covariant Hessian through
+$(\nabla dF)(v,w)=D_v(dF(w))-dF(\nabla^{\mathrm E}_v w)$.
+Thus, for constant Euclidean coordinate fields,
+$D_iF_j=(\nabla dF)(\partial_i,\partial_j)$ is symmetric, and
+\eqref{cr:matrix-dirichlet} says $\sum_iD_iF_i=0$.
+At a fixed point, a constant congruence makes $F=I$.
+Differentiating $F^{-1}$ in the formula for $D$ then gives
+\begin{equation}\label{cr:matrix-commutation}
+ [D_i,D_j]U=-\frac14[[F_i,F_j],U],\qquad D_i=D_{\partial_i}.
+\end{equation}
+This also verifies~\eqref{cr:affine-curvature}.
+
+For a matrix-valued one-form $\eta$, let $D\eta$ denote its covariant
+exterior derivative:
+\[
+ (D\eta)(v,w)=D_v(\eta(w))-D_w(\eta(v))-\eta([v,w]).
+\]
+Set $\alpha=-dF\circ J$ and $\Xi=D\alpha$. In positively oriented
+orthonormal coordinates with $e_2=Je_1$ and $e_4=Je_3$,
+$\alpha=(-F_2,F_1,-F_4,F_3)$. Symmetry of $D_iF_j$ and its vanishing
+trace give
+\[
+ \Xi_{12}+\Xi_{34}=0,\qquad \Xi_{13}-\Xi_{24}=0,\qquad \Xi_{14}+\Xi_{23}=0.
+\]
+Consequently $*\Xi=-\Xi$. We use
+$|\Xi|^2=\sum_{i<j}\gamma_F(\Xi_{ij},\Xi_{ij})$ and contract the matrix
+coefficients in wedge products with $\gamma_F$. Metric compatibility
+and the exterior product rule yield
+\begin{equation}\label{cr:stokes}
+ \langle\Xi\wedge\Xi\rangle=-|\Xi|^2\,dV,\qquad
+ d\langle\alpha\wedge\Xi\rangle=\langle\Xi\wedge\Xi\rangle-\langle\alpha\wedge D^2\alpha\rangle.
+\end{equation}
+In the last term, the curvature acts on the coefficient of $\alpha$:
+\[
+ (D^2\alpha)(v,w,z)=R(dF(v),dF(w))\alpha(z)+R(dF(w),dF(z))\alpha(v)+R(dF(z),dF(v))\alpha(w).
+\]
+
+For $1\le i\le4$ put $M_i=F^{-1/2}F_iF^{-1/2}$.
+Expanding with~\eqref{cr:matrix-commutation} gives
+\begin{align*}
+ \frac{\langle\alpha\wedge D^2\alpha\rangle}{dV}
+ &=\frac12\bigl(\|[M_1,M_3]\|_{\HS}^2+\|[M_1,M_4]\|_{\HS}^2
+                    +\|[M_2,M_3]\|_{\HS}^2+\|[M_2,M_4]\|_{\HS}^2\bigr)\\
+ &\quad+\tr([M_1,M_2][M_3,M_4]).
+\end{align*}
+By cyclicity and the Jacobi identity,
+\[
+ \tr([M_1,M_2][M_3,M_4])
+ =\tr([M_1,M_3][M_2,M_4])-\tr([M_1,M_4][M_2,M_3]).
+\]
+The commutators are anti-Hermitian, so
+\begin{align}\label{cr:curvature-square}
+ \langle\alpha\wedge D^2\alpha\rangle
+ &=\frac12\bigl(\|[M_1,M_3]-[M_2,M_4]\|_{\HS}^2
+          +\|[M_1,M_4]+[M_2,M_3]\|_{\HS}^2\bigr)dV\notag\\
+ &=2\left\|\left[\frac{M_1-iM_2}{\sqrt2},\frac{M_3-iM_4}{\sqrt2}\right]\right\|_{\HS}^2dV.
+\end{align}
+
+It remains to compute the boundary integral in Stokes' theorem. Write
+$a_V=VW$ and $\nu=\partial_nF$, and let $dS$ be unnormalized surface
+measure. Since $Y=JX$ and $JZ=-n$, the boundary components are
+\begin{align*}
+ &\alpha(X)=-a_Y,\qquad \alpha(Y)=a_X,\qquad \alpha(Z)=\nu,
+       \qquad\Xi(X,Y)=q_W+2\nu,\\
+ &\Xi(Y,Z)=D_Y\nu-D_Za_X-2a_Y,\qquad
+   \Xi(Z,X)=-D_Za_Y-D_X\nu+2a_X.
+\end{align*}
+Here $D_Xa_X+D_Ya_Y=q_W$ follows directly from the connection formula.
+Torsion freeness of the target connection gives
+$D_Va_U-D_Ua_V=a_{[V,U]}$ for tangential fields $U,V$. In particular,
+\[
+ D_Xa_Y-D_Ya_X=-2a_Z,\qquad
+ D_Za_X=D_Xa_Z-2a_Y,\qquad D_Za_Y=D_Ya_Z+2a_X.
+\]
+The fields $X,Y,Z$ are divergence free. Metric compatibility therefore
+allows integration by parts with $D$, and gives
+\begin{align*}
+ \int_{S^3}\bigl(\langle a_Y,D_Za_X\rangle-\langle a_X,D_Za_Y\rangle\bigr)\,dS
+ &=-\int_{S^3}\langle D_Xa_Y-D_Ya_X,a_Z\rangle\,dS
+       -2\int_{S^3}(|a_X|^2+|a_Y|^2)\,dS\\
+ &=2\int_{S^3}(|a_Z|^2-|a_X|^2-|a_Y|^2)\,dS.
+\end{align*}
+Expand the coefficient of $\alpha\wedge\Xi$ in the oriented frame
+$(X,Y,Z)$. The terms involving $D_X\nu,D_Y\nu$ integrate to
+$\int\langle q_W,\nu\rangle\,dS$, while the preceding identity cancels
+the horizontal squared norms. Thus
+\[
+ \int_{S^3}\langle\alpha\wedge\Xi\rangle
+ =2\int_{S^3}(|\nu|^2+\langle\nu,q_W\rangle+|a_Z|^2)\,dS.
+\]
+Combining this formula with Stokes' theorem and
+\eqref{cr:stokes}--\eqref{cr:curvature-square}, and completing the
+square in $\nu$, gives
+\begin{align}\label{cr:filling-identity}
+ \int_{S^3}(|q_W|^2-4|a_Z|^2)\,dS
+ &=4\int_{S^3}|\nu+q_W/2|^2\,dS+2\int_{B^4}|\Xi|^2\,dV\notag\\
+ &\quad+4\int_{B^4}\left\|\left[\frac{M_1-iM_2}{\sqrt2},\frac{M_3-iM_4}{\sqrt2}\right]\right\|_{\HS}^2\,dV\ge0.
+\end{align}
+On the boundary, $|q_W|^2=\gamma_W(q_W,q_W)$ and
+$|a_Z|^2=\gamma_W(ZW,ZW)$. Dividing by $|S^3|$ proves
+\eqref{eq:affine-boundary}.
+\end{proof}
+\section{Finite entropy and singular means}\label{app:domains}
+
+Let $A$ be a nonnegative symmetric Markov generator on a round sphere
+whose semigroup $P_t^A=e^{-tA}$ commutes with round heat $Q_s=e^{-sL}$.
+These include $L_H$ and the other spherical diffusions considered here.
+We first describe the smooth positive domain and then extend entropy
+contraction to integrable fields of finite entropy.
+
+\subsection{Preservation of the smooth positive domain}
+
+A smooth positive definite field on the sphere satisfies
+$\varepsilon I\le g\le RI$ for some $\varepsilon,R>0$.
+Markov averaging preserves these bounds and the derivatives of the
+logarithm are uniformly bounded on this spectral interval.
+Commutation with round heat makes each round eigenspace invariant under
+$P_t^A$. Since $P_t^A$ contracts $L_2$, it contracts the Sobolev norms
+defined by $L$ and preserves smooth fields. For $A=L_H$, the
+commutation follows from invariance of $L$ under the Hopf flow.
+Each squared Killing field commutes with $L$. Thus a positive mixture of
+such generators preserves every round eigenspace and its semigroup
+commutes with round heat. The summands may fail to commute with one
+another. Round heat converges to the mean in these Sobolev norms.
+
+\subsection{Approximation at finite entropy}
+
+Let $g\in L_1(S^d;M_q)_+$, let $\Sigma=\E g$, and assume
+\[
+ \E\tr(g\log g)<\infty,\qquad 0\log0=0.
+\]
+The scalar function $u\log u$ is bounded below, so the integral is
+well defined. We set
+$D(g\|\Sigma)=\E\tr(g\log g)-\tr(\Sigma\log\Sigma)$, including
+when $\Sigma$ is singular.
+If $P=\supp\Sigma$, then $g=PgP$ almost everywhere.
+Indeed, for $v\in\ker\Sigma$, positivity and
+$\E\langle gv,v\rangle=0$ imply $g^{1/2}v=0$ almost everywhere.
+A basis of $\ker\Sigma$ gives the assertion simultaneously for all
+such $v$. Compression to $PM_qP$ makes the mean faithful without
+changing entropy; if $\Sigma=0$, then $g=0$ almost everywhere.
+
+\begin{proposition}\label{prop:finite-entropy}
+Fix $q\ge1$ and suppose that $P_t^A$ satisfies the entropy contraction
+bound with factor $e^{-2\kappa t}$ on smooth positive definite
+$M_q$-valued fields, for some $\kappa>0$. Then every positive semidefinite
+integrable field $g$ of finite entropy satisfies
+\begin{equation}\label{eq:domain-entropy-contraction}
+ D(P_t^Ag\|\E g)\le e^{-2\kappa t}D(g\|\E g),\qquad t\ge0.
+\end{equation}
+\end{proposition}
+\begin{proof}
+First suppose $g$ is bounded. For $s,\delta>0$, round smoothing and a
+scalar shift give the smooth positive field $Q_sg+\delta I$.
+Apply the smooth contraction estimate to this field, whose mean is
+$\Sigma+\delta I$.
+At fixed $s$, continuity of $u\log u$ on a bounded spectral interval
+permits $\delta\downarrow0$ on both sides. Next let $s\downarrow0$.
+Strong $L_2$ continuity gives $Q_sg\to g$ and
+$P_t^AQ_sg\to P_t^Ag$ in $L_2$, with a common uniform bound.
+These convergences imply convergence of integrated trace entropy:
+approximate $u\log u$ uniformly by polynomials and use
+\[
+ \|a^j-b^j\|_2\le jR^{j-1}\|a-b\|_2,\qquad 0\le a,b\le RI.
+\]
+The mean remains $\Sigma$, proving the bounded case.
+
+For general $g$, truncate its eigenvalues by
+$g_R=\min\{g,RI\}$, $R\ge1$, using spectral calculus.
+Then $g_R\to g$ in $L_1$ and $\Sigma_R=\E g_R\to\Sigma$.
+For $R\ge1$, the functions $\tr(g_R\log g_R)+q/e$ are nonnegative
+and increase pointwise to $\tr(g\log g)+q/e$. Monotone convergence,
+together with continuity of $a\mapsto\tr(a\log a)$ at $\Sigma$,
+including when $\Sigma$ is singular, gives
+\[
+ D(g_R\|\Sigma_R)\longrightarrow D(g\|\Sigma).
+\]
+Apply the bounded contraction estimate to $g_R$.
+The $L_1$ contraction property gives $P_t^Ag_R\to P_t^Ag$ in $L_1$,
+and lower semicontinuity of integrated trace entropy then proves
+\eqref{eq:domain-entropy-contraction}.
+\end{proof}
+
+For these general inputs, a right entropy production can be defined
+without an operator-domain assumption by
+\[
+ \cI_A^+(g)=\liminf_{t\downarrow0}
+ \frac{D(g\|\E g)-D(P_t^Ag\|\E g)}{t}.
+\]
+Dividing the entropy difference in~\eqref{eq:domain-entropy-contraction}
+by $t$ and using $(1-e^{-2\kappa t})/t\to2\kappa$ gives
+\[
+ \cI_A^+(g)\ge2\kappa D(g\|\E g).
+\]
+On smooth positive fields in the generator domain, entropy dissipation
+identifies $\cI_A^+(g)$ with $\E\tr((Ag)\log g)=\cI_A(g)$.
+
+\subsection*{Acknowledgments}
+The authors were partially supported by the National Natural Science
+Foundation of China (grant no.~12401163) and the Department of Science
+and Technology of Hubei Province (project nos.~2025EHA041 and
+2025AFA044).
+
+\subsection*{Statements and Declarations}
+
+\paragraph{Competing interests}
+The authors declare no competing interests.
+
+\paragraph{Data availability}
+No datasets were generated or analyzed in this study.
+
+\paragraph{Use of generative AI}
+The authors used generative AI tools to organize the source material,
+check selected algebraic computations, and revise the exposition.
+The authors independently verified the mathematical statements, proofs,
+calculations, and citations and take responsibility for the final
+manuscript.
+
+\bibliographystyle{abbrv}
+\bibliography{sharp_complete_entropy_cr_spheres}
+
+\end{document}

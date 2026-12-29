@@ -9,10 +9,13 @@
 
 ## 1. Results Index
 
-Dates below are taken from the PDFs. Each result folder gives the source, research status, verification record, and citation for the manuscript.
+Dates below identify the manuscript or its edition. Each result folder gives the source, research status, verification record, and citation for the manuscript.
 
 | Manuscript date | Title / Main Result | Status | Folder / PDF |
 | :--- | :--- | :--- | :--- |
+| 2026-12-29 | Entropy Decay and Cutoff for Ramanujan Quantum Expanders | Research draft | [Folder](./results/2026-12-ramanujan-quantum-expanders/) · [PDF](./results/2026-12-ramanujan-quantum-expanders/ramanujan_quantum_expanders.pdf) |
+| 2026-12-29 | Sharp Entropy Contraction and Cutoff Profiles for Two-Copy Random Quantum Circuits | Research draft | [Folder](./results/2026-12-two-copy-random-circuits/) · [PDF](./results/2026-12-two-copy-random-circuits/two_copy_random_circuits.pdf) |
+| 2026-12-29 | Sharp Design Times on Networks of Haar-Randomized Systems | Research draft | [Folder](./results/2026-12-haar-crossings-networks/) · [PDF](./results/2026-12-haar-crossings-networks/haar_crossings_networks.pdf) |
 | 2026-12-29 | Sharp assisted capacity asymptotics and a block length converse for the qubit depolarizing channel | Revised research manuscript awaiting author review | [Folder](./results/2026-12-depolarizing-capacity-block-length/revision-2026-12-29/) · [PDF](./results/2026-12-depolarizing-capacity-block-length/revision-2026-12-29/depolarizing_capacity.pdf) · [Fixed erasure note](./results/2026-12-depolarizing-capacity-block-length/revision-2026-12-29/erasure/) |
 | 2026-12-25 | Output majorization for tensor powers of qubit depolarizing channels | Unverified research manuscript | [Folder](./results/2026-12-qubit-depolarizing-output-majorization/) · [PDF](./results/2026-12-qubit-depolarizing-output-majorization/qubit_depolarizing_output_majorization.pdf) |
 | 2026-12-23 | Stretched-exponential bounds on quantum capacity and block length for the qubit depolarizing channel | Manuscript | [Folder](./results/2026-12-depolarizing-capacity-block-length/) · [PDF](./results/2026-12-depolarizing-capacity-block-length/stretched_exponential_depolarizing_capacity.pdf) |

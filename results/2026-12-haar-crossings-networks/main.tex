@@ -1,0 +1,2502 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,hmargin=24mm,vmargin=23mm,headsep=5mm]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,booktabs,array}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor}
+\definecolor{navy}{RGB}{25,66,109}
+\usepackage[colorlinks,bookmarksdepth=2,linkcolor=navy,citecolor=navy,urlcolor=navy,
+  pdftitle={Sharp Design Times on Networks of Haar-Randomized Systems}]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\numberwithin{equation}{section}
+
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\Stab}{Stab}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Ex}{\mathbb{E}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\cp}{\mathrm{cp}}
+\newcommand{\Prof}{\mathcal{D}}
+\newcommand{\erel}{\varepsilon_{\mathrm{rel}}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\proj}[1]{\lvert #1\rangle\langle #1\rvert}
+
+\allowdisplaybreaks[1]
+
+\title[Design times on networks of Haar-randomized systems]{Sharp Design Times on Networks of Haar-Randomized Systems}
+\date{}
+
+\begin{document}
+
+\begin{abstract}
+On a fixed network of large quantum systems, each round uses one
+two-qudit gate per edge, with independent Haar randomization within
+vertices between gates. We determine how many rounds are needed for
+an approximate unitary $k$-design, allowing arbitrary quantum memory.
+For Haar crossings, the minimum cut $h$ determines the logarithmic
+times in diamond distance and relative entropy. Rare gates close to
+product unitaries make the times linear in $k$ for every fixed
+sandwiched R\'enyi order $p>1$ and for two-sided relative error.
+Graph strength $\gamma$ determines the linear coefficients once
+every vertex dimension is at least a sufficiently large constant
+times $k^2$. The same dimension constant works for every fixed
+order.
+Deterministic swaps achieve logarithmic times for all four errors,
+optimal up to bounded additive terms even among correlated protocols.
+On a triangle the optimal R\'enyi time changes its leading formula
+at order four. On every fixed network the swap times satisfy
+$\lim_{p\to\infty}\lim_{k\to\infty}t_{\rm rel}(\epsilon)/t_p(\epsilon)
+=2\gamma/h$ at fixed accuracy. For swaps and the two weak Haar
+tests we assume vertex dimensions growing faster than $k^2\log k$.
+We quantify stability under approximate local designs. The round
+count measures communication between vertices. Implementing the
+internal randomization carries a separate cost.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and main results}
+\label{sec:intro}
+
+Three laboratories form a triangle. In each round each pair may
+exchange one $q$-dimensional register by a swap. Between exchanges
+the laboratories independently randomize their own systems. A test
+on $k$ copies can compare one laboratory with the other two, or it
+can distinguish all three laboratories at once. These choices have
+different communication costs.
+
+\phantomsection\label{ex:cycles}
+Every cut crosses two edges, giving minimum cut $h=2$. The partition
+into three singletons crosses three edges but separates two additional
+parts, giving graph strength $\gamma=3/2$. At fixed accuracy, with
+local dimensions growing faster than $k^2\log k$, the optimal number
+of rounds for sandwiched R\'enyi divergence is
+\[
+ t_p(\epsilon)=
+ \max\left\{\frac12,\frac{2}{3p'}\right\}
+ \frac{\log k}{2\log q}+O(1),
+ \qquad p'=\frac{p}{p-1},\quad 1<p<\infty .
+\]
+The cut determines the answer below $p=4$. Above four the partition
+into singletons gives the larger obstruction. Even allowing arbitrary
+two-qudit gates, correlated choices and free internal unitaries
+saves at most a bounded number of rounds
+(Theorems~\ref{thm:universal-converse} and~\ref{thm:swap-optimal}).
+
+A way to see the cut obstruction is to pair every system with a
+reference and apply the circuit to the systems alone. The initial
+vector is a product across the cut. Each crossing multiplies its
+Schmidt rank by at most $q^2$. A swap has $q^2$ equal Schmidt
+weights, whereas a Haar gate of the same rank can be arbitrarily
+close to a product gate. Such rare gates have a large effect on
+probability ratios for events of small Haar mass.
+
+\emph{Relation to earlier protocols.}
+Local random circuits produce approximate designs~\cite{BHH16},
+and Schuster, Haferkamp and Huang~\cite[Theorem~1]{SHH} combine
+designs on overlapping blocks. LaRacuente and Leditzky
+\cite[Secs.~1.1, 1.3 and 4.2]{LL} analyze communication between two
+locally randomized systems, including swaps of a block of qudits
+between local twirls. They also discuss replacing exact local
+twirls by approximate designs. We fix the link width at one qudit
+per endpoint and count repeated uses of each link. This gives
+thresholds for four errors, a distinction between cuts and general
+partitions on networks, and lower bounds that hold for arbitrary
+correlations between gates. Corollary~\ref{cor:approximate-local}
+quantifies how the accuracy of each internal design affects those
+thresholds.
+
+\subsection{Model, complete criteria, and graph invariants}
+\label{sub:model}
+
+Let $\Gamma=(V,E)$ be a fixed connected loopless multigraph with
+$b=|V|\ge2$. Each vertex $v$ carries $\C^{a_v}$ with $q\mid a_v$
+for a fixed $q\ge2$. Write $a_{\min}=\min_v a_v$ and $Q=q^2$.
+A crossing on $uv$ applies a unitary in $U(Q)$ to one $q$-dimensional
+factor at each endpoint. A round uses each edge once, in a prescribed
+order. We apply independent Haar unitaries within each vertex before
+the first crossing and after each crossing. This makes the choice of
+factors immaterial. The crossing gates are either independent Haar
+unitaries or deterministic swaps. Section~\ref{sec:converses} allows
+arbitrary internal unitaries and correlations between gates.
+
+Internal randomization has zero cost in this model. For a realized
+circuit $W$ the same $W$ acts on each of the $k$ copies. In particular,
+the channel averages $W^{\otimes k}(\cdot)(W^*)^{\otimes k}$ before we
+evaluate the error. The observer has no record of the sampled gates.
+
+Let $T_t$ be the averaged $k$-copy Schr\"odinger-picture channel after $t$ rounds and $H=E_k$ the global $k$-copy Haar twirl on dimension $\prod_{v\in V} a_v$. We take $T_0$ to be the product of the vertex twirls. Logarithms are natural. For $1<p\le\infty$ set $p'=p/(p-1)$ with $\infty'=1$. For density operators $\rho,\sigma$ (with respect to the ordinary trace or a specified tracial weight), the Umegaki relative entropy and sandwiched R\'enyi divergence~\cite{MLDSFT13,FL13} are
+\[
+  D(\rho\Vert\sigma)=\Tr\big[\rho(\log\rho-\log\sigma)\big],
+  \qquad
+  D_p(\rho\Vert\sigma)=p'\log\big\|\sigma^{-1/(2p')}\rho\,\sigma^{-1/(2p')}\big\|_p,
+\]
+with inverses on supports, value $+\infty$ if $\supp\rho\not\subseteq\supp\sigma$, and $D_\infty(\rho\Vert\sigma)=\inf\{\log\lambda:\rho\le\lambda\sigma\}$. All four criteria below are \emph{complete}, with inputs $\rho$ ranging over states on the $k$-copy system tensored with arbitrary finite memory and channels amplified by $\id$. With $\le_{\cp}$ denoting completely positive order, the four errors are
+\begin{align*}
+ \text{Diamond distance}\quad&
+ d_\diamond(t)=\tfrac12\|T_t-H\|_\diamond
+    =\sup_\rho\tfrac12\|T_t\rho-H\rho\|_1,\\
+ \text{Relative entropy}\quad&
+ \Prof_1(t)=\sup_\rho D(T_t\rho\Vert H\rho),\\
+ \text{Sandwiched R\'enyi divergence}\quad&
+ \Prof_p(t)=\sup_\rho D_p(T_t\rho\Vert H\rho)\quad (1<p<\infty),\\
+ \text{Two-sided relative error}\quad&
+ \erel(t)=\inf\{u\ge0:(1-u)H\le_{\cp}T_t\le_{\cp}(1+u)H\}.
+\end{align*}
+For $0<\epsilon<1$, write $t_\diamond(\epsilon),t_{\rm ent}(\epsilon),
+t_p(\epsilon),t_{\rm rel}(\epsilon)$ for the first round counts at
+which the respective errors are at most $\epsilon$. Appending a round
+fixes the Haar output, so data processing~\cite[Theorem~1]{FL13}
+and preservation of CP order make the errors nonincreasing.
+We also use $\Prof_\infty(t)=\sup_\rho D_\infty(T_t\rho\Vert H\rho)$.
+It controls the upper CP inequality alone. We call the first two
+criteria weak and the last two strong.
+
+Identify each cut with its edge set $\partial A$ ($\emptyset\subsetneq A\subsetneq V$), counting complementary sides once; fixing a root $o\in V$, cuts correspond bijectively to nonempty $A\subseteq V\setminus\{o\}$. Define the minimum cut size, minimum-cut count, and \emph{graph strength}~\cite{NW61,Cun85} by
+\[
+  h=\min_{\emptyset\subsetneq A\subsetneq V}|\partial A|,
+  \qquad
+  N_h=\#\{C=\partial A:|C|=h\},
+  \qquad
+  \gamma=\min_{|\mathcal{P}|\ge 2}\frac{|\partial\mathcal{P}|}{|\mathcal{P}|-1},
+\]
+where $\partial\mathcal P$ consists of the edges between different
+parts of a vertex partition $\mathcal P$. Summing the cut bound
+over the parts yields $b h/(2(b-1))\le\gamma\le h$.
+A tree has $h=\gamma=1$ and $N_h=b-1$. On a cycle of length $b\ge3$,
+any pair of edges gives a minimum cut, so $h=2$ and $N_h=\binom b2$.
+A partition into $\ell\ge2$ parts crosses at least $\ell$ edges.
+The singleton partition attains the smallest ratio $b/(b-1)$.
+
+Write $\tau_m=m^{-1}\Tr$ on $m\times m$ matrices. For a single Haar gate $U\in U(Q)$, let $\lambda(U)=(\lambda_1(U),\dots,\lambda_Q(U))$ be the squared Schmidt coefficients of its normalized vectorization across the bipartition pairing each $q$-dimensional site with its reference (equivalently, $U=\sum_{i=1}^Q\sqrt{\lambda_i(U)}\,A_i\otimes B_i$ with $\tau_q(A_i^*A_j)=\tau_q(B_i^*B_j)=\delta_{ij}$). Writing $z(U)=\sum_{i=1}^Q\lambda_i(U)^2$ for the one-side purity, set
+\begin{align*}
+  \mu_2 &= -\Ex\log z(U), &
+  \sigma_2^2 &= \Var(\log z(U)), &
+  r &= \Ex\big[z(U)^2\big],\\
+  s &= (q^2-1)^2, &
+  L_k &= -\log\Ex\big[z(U)^{k/2}\big].
+\end{align*}
+Since $z$ is continuous and equals $1$ at $I$ and $q^{-2}$ at SWAP, $\mu_2,\sigma_2>0$ and strict Jensen's inequality gives $\log(1/r)<2\mu_2$. As Lemma~\ref{lem:tube-integral} proves, $L_k=\frac{s}{2}\log k+O_q(1)$, where $s$ is the codimension of $U(q)\otimes U(q)$ in $U(Q)$.
+
+\subsection{Main results}
+\label{sub:main-results}
+
+The fluctuations at different minimum cuts are correlated whenever
+the cuts share edges. For independent standard normals $(N_e)_{e\in E}$,
+write $\Phi_{\mathrm N}$ for the standard normal distribution function
+and set
+\[
+ M_\Gamma=\max_{|C|=h}\frac1{\sqrt h}\sum_{e\in C}N_e,\qquad
+ \Psi_\Gamma(y)=\Pr(M_\Gamma\le y).
+\]
+The common component along the all-ones vector is a nondegenerate
+Gaussian independent of the remaining components. Hence $\Psi_\Gamma$
+is smooth and strictly increasing.
+
+\begin{theorem}[Haar crossings on a fixed network]
+\label{thm:network-haar}
+Let $\Gamma$ be a fixed connected loopless multigraph on at least
+two vertices. Fix $q\ge2$ and $0<\epsilon<1$. For independent Haar
+crossings the following estimates hold as $k\to\infty$.
+\begin{enumerate}
+  \item If $a_{\min}/(k^2\log k)\to\infty$, the weak times satisfy
+  \begin{align*}
+    t_\diamond(\epsilon)
+      &=\frac{\log k}{h\mu_2}
+        +\frac{\sigma_2\Psi_\Gamma^{-1}(1-\epsilon)}{h\mu_2^{3/2}}\sqrt{\log k}
+        +o(\sqrt{\log k}),\\
+    t_{\rm ent}(\epsilon)
+      &=\left\lceil\frac{2\log k+\log(N_h/(4\epsilon))}{h\log(1/r)}+o(1)\right\rceil.
+  \end{align*}
+  If moreover $a_{\min}\ge k^{2+\nu}$ for a fixed $\nu>0$, then there exist $c,c',\eta>0$ (depending only on $\Gamma,q,\nu$) such that, uniformly for integers $|t-2\log k/(h\log(1/r))|\le\eta\log k$,
+  \[
+    \Prof_1(t)=\Big(\frac{N_h}{4}+O(k^{-c})\Big)k^2 r^{ht},
+  \]
+  and the entropy ceiling holds with $O(k^{-c})$ error throughout $k^{-c'}\le\epsilon<1$.
+  \item There is a constant $C_{\Gamma,q}$ such that, whenever
+  $a_{\min}\ge C_{\Gamma,q}k^2$, for each fixed $1<p<\infty$ we have
+  \[
+    t_p(\epsilon)=\frac{2k}{p's\gamma}+O\Big(\frac{k}{\log k}\Big),
+    \qquad
+    t_{\rm rel}(\epsilon)=\frac{2k}{s\gamma}+O\Big(\frac{k}{\log k}\Big).
+  \]
+  The remainders may depend on $p$ in the first estimate.
+\end{enumerate}
+\end{theorem}
+
+At the linear time scale the error in a gate-by-gate comparison
+can grow as $\exp(O_{\Gamma,q}(k^3/a_{\min}))$. In Section~\ref{sub:network-strong}
+we subtract the Haar projection first. Only paths outside the diagonal
+permutation subgroup remain. Their exponential decay absorbs this
+loss even for a sufficiently large fixed ratio $a_{\min}/k^2$.
+
+\begin{corollary}[One Haar link]\label{thm:single-cut}
+On two vertices joined by one edge, $h=\gamma=N_h=1$.
+Under the weak-test hypothesis of Theorem~\ref{thm:network-haar},
+the diamond transition is Gaussian,
+\[
+ d_\diamond\!\left(\left\lfloor\frac{\log k}{\mu_2}
+            +x\sqrt{\log k}\right\rfloor\right)
+ \longrightarrow \Phi_{\mathrm N}(-x\mu_2^{3/2}/\sigma_2)
+ \qquad(x\in\R).
+\]
+The entropy time has a larger leading coefficient since
+$\log(1/r)<2\mu_2$. If $a_{\min}/k^3\to\infty$, its ceiling formula
+also holds for $\log(1/\epsilon)=o(\log k)$, and at fixed accuracy
+\begin{equation}\label{eq:single-cut-sharp}
+ t_p(\epsilon)=\frac{\log k!}{p'L_k}+O_{q,p}(1)\quad(2\le p<\infty),
+ \qquad t_{\rm rel}(\epsilon)=\frac{\log k!}{L_k}+O_q(1).
+\end{equation}
+For $1<p<2$ the remainder in the first estimate is
+$O_{q,p}(1+k^{1/p}/\log k)$.
+\end{corollary}
+
+Table~\ref{tab:dimensions} lists sufficient dimensions for the
+physical tests with Haar crossings. On a general network the integer
+thresholds depend on all partitions attaining $\gamma$.
+Theorem~\ref{thm:fixedcut-m1} separates the effect of averaging over
+unobserved gates from the skewness correction in diamond distance.
+
+\begin{table}[ht]
+\centering
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Haar crossings at fixed accuracy & Sufficient condition \\
+\midrule
+Strong times, leading terms (Theorem~\ref{thm:network-haar}(2))
+ & $a_{\min}\ge C_{\Gamma,q}k^2$ \\
+Weak times, leading terms (Theorem~\ref{thm:network-haar}(1))
+ & $a_{\min}/(k^2\log k)\to\infty$ \\
+Refined strong times on one link (Corollary~\ref{thm:single-cut})
+ & $a_{\min}/k^3\to\infty$ \\
+Integer thresholds, $2\le p\le\infty$ (Theorem~\ref{thm:fixedcut-strong})
+ & $a_{\min}/k^3\to\infty$ \\
+\bottomrule
+\end{tabular}
+\caption{Dimension assumptions for Haar crossings. The integer
+threshold at $p=\infty$ concerns two-sided relative error.}
+\label{tab:dimensions}
+\end{table}
+
+The linear times arise from the law of the crossing gates.
+To separate that effect from the communication constraint, allow
+arbitrary internal unitaries and correlated choices of crossings.
+
+\begin{theorem}[Universal lower bounds for arbitrary crossing gates]
+\label{thm:universal-converse}
+Fix $\Gamma$ and $q\ge 2$, and suppose $a_{\min}/k^2\to\infty$ as $k\to\infty$. Consider any randomized protocol applying arbitrary, possibly correlated internal vertex unitaries and two-qudit crossing unitaries, using each edge of $\Gamma$ at most $t$ times per realization, and set $M=q^{2t}$. The following bounds are uniform over these protocols.
+\begin{enumerate}
+  \item If $k/M^h\to c\in(0,\infty)$, then
+  \[
+    \liminf_{k\to\infty} d_\diamond \ge 2\Phi_{\mathrm{N}}\big(c\sqrt{N_h/8}\big)-1,
+    \qquad
+    \liminf_{k\to\infty} \Prof_p \ge \frac{p N_h}{4}\,c^2 \quad (1\le p<\infty),
+  \]
+  with respective limits $1$ and $+\infty$ when $k/M^h\to\infty$.
+  \item For every vertex partition $\mathcal{P}$ with $|\mathcal{P}|\ge 2$ and every $p\in(1,\infty]$,
+  \[
+    \Prof_p \ge (|\mathcal{P}|-1)\log k! - p'k|\partial\mathcal{P}|\log M - o(1);
+  \]
+  in particular, bounded $\Prof_p$ forces $\log M \ge (\log k-1)/(p'\gamma)-o(1)$.
+  \item If $k^2/M^h\to c\in(0,\infty)$, then
+  \[
+    \liminf_{k\to\infty}\erel
+      \ge \liminf_{k\to\infty}\big(e^{\Prof_\infty}-1\big)
+      \ge e^{N_h c/2}-1,
+  \]
+  and $+\infty$ when $k^2/M^h\to\infty$.
+\end{enumerate}
+\end{theorem}
+
+Proposition~\ref{prop:vanishing-converse} extends parts~(1) and~(3) quantitatively to vanishing errors $k/M^h\to 0$. Our final theorem shows that deterministic SWAP crossings attain all four universal lower bounds up to $O(1)$ rounds.
+
+\begin{theorem}[Optimal design times via SWAP crossings]
+\label{thm:swap-optimal}
+Fix $\Gamma$, $q\ge 2$, and $\epsilon\in(0,1)$, and suppose $a_{\min}/(k^2\log k)\to\infty$ as $k\to\infty$. For deterministic SWAP crossings with vertex-wise Haar randomization,
+\begin{align*}
+  t_\diamond(\epsilon),\; t_{\rm ent}(\epsilon)
+    &=\frac{\log k}{2h\log q}+O(1), &
+  t_{\rm rel}(\epsilon)
+    &=\frac{\log k}{h\log q}+O(1),\\
+  t_p(\epsilon)
+    &=\max\Big\{\frac{1}{h},\,\frac{1}{p'\gamma}\Big\}\frac{\log k}{2\log q}+O(1)
+      \quad (1<p<\infty).
+\end{align*}
+Each time is optimal up to $O(1)$ over all protocols in Theorem~\ref{thm:universal-converse}, and for every finite $c>0$ the limiting bounds in Theorem~\ref{thm:universal-converse}(1) and~(3) hold with equality (assuming $p'\gamma>h$ in part~(1) when $p>1$).
+\end{theorem}
+
+There is a further distinction even for swaps. Taking $k\to\infty$
+at fixed $p$ first in Theorem~\ref{thm:swap-optimal} gives
+\[
+ \lim_{p\to\infty}\lim_{k\to\infty}
+ \frac{t_{\rm rel}(\epsilon)}{t_p(\epsilon)}
+ =\frac{2\gamma}{h}.
+\]
+The ratio is $3/2$ on the triangle and $2$ on a tree. This iterated
+limit gives no uniform estimate for orders growing with $k$.
+\subsection{How the four tests see a cut}
+\label{sub:interpretation}
+
+Table~\ref{tab:summary} records which graph parameters each test
+detects. To see why the two weak times can differ, take a single
+edge and put $Z=\prod_{j=1}^t z(U_j)$.
+A transposition of two replicas has expectation $Z$ in the limiting
+permutation model. Summing over pairs makes the signal visible in diamond distance
+when $kZ$ is of order one. This depends on the typical value of $\log Z$.
+For relative entropy the relevant quantity is $k^2\Ex Z^2=k^2r^t$. Showing that this
+quantity survives averaging over the unobserved gates is the point of
+Theorem~\ref{thm:schur-mix}.
+
+For the strong tests, symmetrize the replicas within each of $\ell$ parts.
+Under the global Haar twirl the log return probability is
+$(1-\ell)\log k!+O_\Gamma(k^2/a_{\min})$. Only gates between parts can diminish the return
+probability, and a neighborhood of the product unitaries contributes
+order $k^{-s/2}$ per such gate. Comparing the logarithms explains
+the denominator $|\partial\mathcal P|/(\ell-1)$.
+\begin{table}[ht]
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Test & Haar crossings & SWAP crossings \\
+\midrule
+Diamond distance & $h,\mu_2,\sigma_2,\Psi_\Gamma$ & $h$ \\
+Relative entropy & $h,N_h,r$ & $h$ \\
+Sandwiched R\'enyi, $1<p<\infty$ & $\gamma,s,p$ & $h,\gamma,p$ \\
+Two-sided relative error & $\gamma,s$ & $h$ \\
+\bottomrule
+\end{tabular}
+\vspace{3pt}
+\caption{Parameters governing design times at fixed $q$, including
+the Gaussian window and entropy shift for Haar crossings.}
+\label{tab:summary}
+\end{table}
+
+\section{The cost of crossing a single cut}
+\label{sec:single-cut}
+
+Let $\Pi_{\rm loc}$ be the product of the two vertex twirls and
+$\mathcal B$ the Haar crossing between two applications of
+$\Pi_{\rm loc}$. Its $t$-th power gives the channel for $t\ge1$.
+Both channels being compared begin with $\Pi_{\rm loc}$, so we may
+optimize over its range, even with memory.
+
+After local twirling the two systems retain one replica permutation
+each. Simultaneous permutations belong to the global Haar algebra.
+The information to erase is their relative permutation.
+We first compute the errors in the regular representation, then
+estimate the cost of returning to the physical trace.
+
+\subsection{Complete comparison on permutation algebras}
+\label{sub:single-compare}
+
+Put $K=S_k$, $\mathcal{G}=K\times K$, and $J=\{(\pi,\pi):\pi\in K\}$. Denote left regular translation by $L_x$ on $\ell^2(\mathcal{G})$, the left regular group algebra by $\mathrm{VN}(\mathcal{G})$, its normalized trace by $\tau_{\mathcal{G}}=|\mathcal{G}|^{-1}\Tr$ (similarly $\tau_K$ on $\mathrm{VN}(K)$), and the trace-preserving projection onto $\mathrm{VN}(D)$ for $D\le\mathcal{G}$ by $E_D$ (block pinching onto right cosets $Dx$). All maps are implicitly amplified by $\id$ on arbitrary finite memory equipped with the ordinary trace.
+
+For a probability distribution $P=(P_i)$, define power sums and the positive definite class function
+\[
+  p_j(P)=\sum_i P_i^j, \qquad
+  f_P(\pi)=\prod_{\text{cycles }C\text{ of }\pi} p_{|C|}(P), \qquad
+  F_P=\sum_{\pi\in K} f_P(\pi)\,L_\pi.
+\]
+Then $F_P=\sum_w P(w)\sum_{\pi\in\Stab(w)} L_\pi\ge 0$ and $\tau_K(F_P)=1$, since each word-stabilizer sum is a positive multiple of a projection. On $\mathrm{VN}(\mathcal{G})$, define the multiplier $\mathcal{M}_P(L_{(\alpha,\beta)})=f_P(\alpha^{-1}\beta)L_{(\alpha,\beta)}$. Indexing right cosets $J(1,i)$ ($i\in K$) by $i(\alpha,\beta)=\alpha^{-1}\beta$, any $g=(\alpha_1,\alpha_1 i)$ and $h=(\alpha_2,\alpha_2 j)$ satisfy $(gh^{-1})_1^{-1}(gh^{-1})_2=\alpha_2(ij^{-1})\alpha_2^{-1}$. By conjugacy invariance of $f_P$, the $(g,h)$ entry of $\mathcal{M}_P(A)$ multiplies $A_{g,h}$ by $f_P(ij^{-1})=(F_P)_{i,j}$; hence $\mathcal{M}_P$ is a unital trace-preserving channel acting by blockwise entrywise multiplication by $F_P$ across right $J$-cosets, with $F_P=I$ giving $E_J$. The same applies to any mixture $F=\Ex F_P$ and $\mathcal{M}=\Ex\mathcal{M}_P$.
+
+\begin{lemma}
+\label{lem:intercut-mask}
+Let $F$ be a mixture of operators $F_P$ on $\mathrm{VN}(K)$ and $\mathcal{M}$ its multiplier on $\mathrm{VN}(\mathcal{G})$. In $\tau_{\mathcal{G}}$ with arbitrary finite memory, the complete diamond, entropy and R\'enyi errors of $\mathcal{M}$ against $E_J$ are exactly
+\[
+  \tfrac{1}{2}\tau_K|F-I|, \qquad
+  D(F\Vert I)=\tau_K(F\log F), \qquad
+  D_p(F\Vert I)=p'\log\|F\|_{p,\tau_K} \quad (1<p\le\infty).
+\]
+Moreover, for every $1\le p\le\infty$ and every positive $X$ (with memory),
+\begin{equation}\label{eq:intercut-mask}
+  \|\mathcal{M}X\|_p \le \|F\|_{p,\tau_K}\|E_J X\|_p,
+  \qquad
+  \pm(\mathcal{M}-E_J)X \le \|F-I\|_\infty\,E_J X.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $P_i$ ($i\in K$) project onto the right coset $J(1,i)$ (tensored with $I_{\mathrm{mem}}$). For any state $\rho$ (normalized in $\tau_{\mathcal{G}}\otimes\Tr$), the averaged block Schur product
+\[
+  \Phi_\rho(C)=\frac{1}{|K|}\sum_{m\in K}\sum_{i,j\in K} C_{im,jm}\,P_i\rho P_j
+\]
+is CP since each summand is a compression of $C\otimes\rho$ after
+relabeling the first factor. It preserves the normalized traces
+(with ordinary trace on memory) since each diagonal entry occurs
+equally often. Right invariance sends $F,I$ to $\mathcal M\rho,E_J\rho$.
+Data processing~\cite[Theorem~1]{FL13} bounds the errors, and applying
+$\Phi_X$ to $\pm(F-I)\le\|F-I\|_\infty I$ gives the order bound.
+For equality take $\rho=\proj{1_{\mathcal G}}$ with
+$1_{\mathcal G}=\sum_{g\in\mathcal G}e_g$. This is a state in normalized
+trace. In the basis of normalized coset indicators the ordinary output
+densities are $F/|K|$ and $I/|K|$.
+
+For $X\ne0$ the pinching $E_J X$ has positive trace. Normalize
+$\|E_J X\|_p=1$ for $1<p<\infty$, put $y=(E_J X)^p$ and let
+$\rho=y^{1/(2p')}X y^{1/(2p')}$. Bimodularity gives $E_J\rho=y$,
+so $\rho$ is a state. Pinching a positive matrix can only enlarge
+its support. Since $E_J\mathcal M X=E_JX$, conjugating $\mathcal M\rho$
+by $y^{-1/(2p')}$ on its support recovers $\mathcal M X$. Thus
+\[
+  p'\log\|\mathcal{M}X\|_p = D_p(\mathcal{M}\rho\Vert E_J\rho) \le D_p(F\Vert I) = p'\log\|F\|_{p,\tau_K}.
+\]
+The endpoints $p=1$ and $p=\infty$ follow from trace preservation and the order bound.
+\end{proof}
+
+For any deterministic list $U_1,\dots,U_t\in U(Q)$, write $\mathcal{B}_{[t]}$ for the channel interleaving these crossings with $\Pi_{\mathrm{loc}}$, and put $P=\bigotimes_{j=1}^t\lambda(U_j)$ and $Z=p_2(P)=\prod_{j=1}^t z(U_j)$.
+
+\begin{lemma}
+\label{lem:intercut-compare}
+Suppose $a_1,a_2\ge k$ and put
+\[
+  u=\exp\!\left(\frac{qk^2}{\min(a_1,a_2)}\right)-1 < 1, \qquad
+  B=\frac{1+u}{1-u}, \qquad
+  e=B^{t+1}-1.
+\]
+For any random list $(U_1,\dots,U_t)$ with $\bar F=\Ex F_P$, the physical diamond error of $\Ex\mathcal{B}_{[t]}$ against $H$ differs from $\frac{1}{2}\tau_K|\bar F-I|$ by at most $e$, the two divergence profiles satisfy
+\begin{align}
+  |\Prof_1 - D(\bar F\Vert I)| &\le (t+2)\log B + e\big(D(\bar F\Vert I)+\log 2\big), \nonumber\\
+  |\Prof_p - D_p(\bar F\Vert I)| &\le \big(p'(t+1)+1\big)\log B \qquad (1<p<\infty),
+  \label{eq:intercut-compare}
+\end{align}
+and the two-sided relative error $\erel$ obeys
+\begin{equation}\label{eq:intercut-compare-inf}
+  B^{-(t+1)}\|\bar F\|_\infty \le 1+\erel \le B^{t+1}\|\bar F\|_\infty.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since $a_1,a_2\ge k$, the replica permutations $W_x=W_\alpha\otimes W_\beta$ ($x=(\alpha,\beta)\in\mathcal{G}$) faithfully realize $\mathrm{VN}(\mathcal{G})$ as the range of $\Pi_{\mathrm{loc}}$. Represent states by densities with respect to the normalized physical trace $\tau_{\mathrm{phys}}=(a_1a_2)^{-k}\Tr$ (ordinary trace on memory), which leaves all errors unchanged. Writing $\ell(\pi)=k-c(\pi)$, we have $\tau_{\mathrm{phys}}(X)=\tau_{\mathcal{G}}(RX)$ with central positive density
+\[
+  R=\sum_{x=(\alpha,\beta)\in\mathcal{G}} a_1^{-\ell(\alpha)}a_2^{-\ell(\beta)} L_x.
+\]
+Setting $R_J=E_J R$, pairing against $\mathrm{VN}(J)$ shows that the physical global Haar twirl acts by
+\begin{equation}\label{eq:intercut-ref}
+  Hx = R_J^{-1}E_J(Rx).
+\end{equation}
+For $\theta=(\alpha,\beta)$, set $d_\theta=(q/a_1)^{\ell(\alpha)}(q/a_2)^{\ell(\beta)}$. Since $\sum_{\pi\in K}v^{\ell(\pi)}=\prod_{i=0}^{k-1}(1+iv)\le e^{k(k-1)v/2}$, we have $\sum_{\theta\ne 1}d_\theta\le u$; hence $(1-u)I\le R,R_J\le(1+u)I$ and $B^{-1}E_J\le_{\cp} H\le_{\cp} B E_J$.
+
+\emph{One crossing.} The trace density accounts for nonorthogonality.
+The coefficient of $L_{\theta x}$ in $R T_U(L_x)$ is precisely
+$\tau_{\rm phys}(W_{\theta x}^*T_U(W_x))$, where $T_U$ is the
+compressed crossing. The unused factors contribute $d_\theta$.
+On the active factors set $V=(U^*)^{\otimes k}$,
+$\pi(x)A=W_x A W_x^*$ and $\langle A,B\rangle=\tau_{Q^k}(A^*B)$.
+Moving the final twirl onto $W_{\theta x}$ gives
+\begin{equation}\label{eq:intercut-cross}
+  R T_U(L_x) = \sum_{\theta\in\mathcal{G}} d_\theta\,\langle V W_\theta,\pi(x)V\rangle\,L_{\theta x}.
+\end{equation}
+At $\theta=1$ the Schmidt expansion gives
+$\langle V,\pi(x)V\rangle=f_{\lambda(U)}(\alpha^{-1}\beta)$.
+To control the remaining terms with arbitrary memory we use
+Choi's criterion~\cite{Choi75}. The trace projection onto
+$\mathrm{VN}(\mathcal G)$ sends $E_{g,h}$ to
+$L_{gh^{-1}}/|\mathcal G|$ by averaging right translations.
+Thus a map $S$ on this algebra is CP precisely when
+$\sum_x S(L_x)\otimes L_x\ge0$, the Choi test for its composition
+with the projection.
+
+On $\ell^2(\mathcal{G})\otimes\ell^2(\mathcal{G})\otimes\mathcal{B}((\C^Q)^{\otimes k})$, define
+\[
+  \Omega=\sum_{x\in\mathcal{G}} L_x\otimes L_x\otimes\pi(x), \qquad
+  D=\sum_{\theta\in\mathcal{G}} d_\theta\,L_\theta\otimes I\otimes\rho(\theta), \qquad
+  \rho(\theta)A=A W_\theta^*.
+\]
+Then $\Omega/|\mathcal{G}|$ is an orthogonal projection, $(1-u)I\le D\le(1+u)I$ by inverse symmetry and $\sum_{\theta\ne 1}d_\theta\le u$, and $D$ commutes with $\Omega$ since $\pi(x)\rho(\theta)\pi(x)^*=\rho(x\theta x^{-1})$ and $d_{x\theta x^{-1}}=d_\theta$. Compressing $(1-u)\Omega\le D\Omega\le(1+u)\Omega$ against $V$ gives the Choi comparison $(1-u)\mathcal{M}_{\lambda(U)}\le_{\cp} R T_U\le_{\cp}(1+u)\mathcal{M}_{\lambda(U)}$ by~\eqref{eq:intercut-cross}. Centrality of $R$ yields $B^{-1}\mathcal{M}_{\lambda(U)}\le_{\cp} T_U\le_{\cp} B\mathcal{M}_{\lambda(U)}$, and composing and averaging gives $B^{-t}\mathcal{M}\le_{\cp}\Ex\mathcal{B}_{[t]}\le_{\cp} B^t\mathcal{M}$.
+
+\emph{Passing to the four errors.} Mapping a physical density $x$ to the regular density $\xi=Rx$ preserves trace distance and divergences by centrality. Writing $\sigma=\mathcal{M}\xi$, $\omega=R(\Ex\mathcal{B}_{[t]})x$, $y=E_J\xi$, and $z=RHx$, we have
+\[
+  B^{-(t+1)}\sigma\le\omega\le B^{t+1}\sigma,
+  \qquad
+  B^{-1}y\le z\le By.
+\]
+Thus $-e\sigma\le\omega-\sigma\le e\sigma$ and $-(B-1)y\le z-y\le(B-1)y$, giving $\frac{1}{2}\|\omega-\sigma\|_1\le e/2$ and $\frac{1}{2}\|z-y\|_1\le(B-1)/2\le e/2$, which proves the diamond bound via Lemma~\ref{lem:intercut-mask}. Scaling in $D_p$ and antitonicity in the second argument prove the bound for $p>1$. For relative entropy,
+\[
+  D(\omega\Vert z)-D(\sigma\Vert y)
+    = D(\omega\Vert\sigma) + \tau_{\mathcal{G}}\big(\omega(\log y-\log z)\big)
+      + \tau_{\mathcal{G}}\big((\omega-\sigma)(\log\sigma-\log y)\big).
+\]
+The first two terms have modulus at most $(t+1)\log B$ and $\log B$. For $e>0$, the operators $Z_\pm=\frac{1}{2}(\sigma\pm e^{-1}(\omega-\sigma))$ satisfy $0\le Z_\pm\le\sigma$ and $\tau_{\mathcal{G}}(Z_\pm)=\frac{1}{2}$, so
+\[
+  \tau_{\mathcal{G}}\big(Z_\pm(\log\sigma-\log y)\big)
+    \ge \tau_{\mathcal{G}}\big(Z_\pm(\log Z_\pm-\log y)\big)
+    = \tfrac{1}{2}D(2Z_\pm\Vert y)-\tfrac{1}{2}\log 2
+    \ge -\tfrac{1}{2}\log 2.
+\]
+Since these two quantities sum to $D(\sigma\Vert y)$, their difference has modulus at most $D(\sigma\Vert y)+\log 2$, proving~\eqref{eq:intercut-compare}. Finally, $\bar F-I$ has nonnegative entries and constant row sums, so $\|\bar F-I\|_\infty=\|\bar F\|_\infty-1$; combining $B^{-t}\mathcal{M}\le_{\cp}\Ex\mathcal{B}_{[t]}\le_{\cp} B^t\mathcal{M}$ with $B^{-1}E_J\le_{\cp} H\le_{\cp} B E_J$ gives~\eqref{eq:intercut-compare-inf}.
+\end{proof}
+
+\subsection{Approximate local designs}
+\label{sub:local-approx}
+The comparison calculation has a second use. It tells us how
+accurate internal randomization must be as the number of crossings
+increases. The budget counts each local operation separately.
+
+\begin{corollary}[Stability under local replacement]
+\label{cor:approximate-local}
+Replace each of $L$ internal Haar twirls $H_i$ by the moment
+channel $A_i$ of an independent local ensemble with
+$(1-\delta)H_i\le_{\cp}A_i\le_{\cp}(1+\delta)H_i$, $0\le\delta<1$.
+Assume independence from the crossing list. Write $T,\widetilde T$
+for the ideal and modified channels, and put
+$\lambda=-L\log(1-\delta)$ and $\zeta=e^\lambda-1$. Then
+\begin{equation}\label{eq:local-sandwich}
+ (1-\delta)^L T\le_{\cp}\widetilde T\le_{\cp}(1+\delta)^L T .
+\end{equation}
+With tildes denoting modified errors relative to the same global
+Haar twirl, one has
+\begin{align*}
+ |\widetilde d_\diamond-d_\diamond|&\le \zeta/2, &
+ |\widetilde{\erel}-\erel|&\le \zeta(1+\erel),\\
+ |\widetilde{\Prof}_1-\Prof_1|&\le\lambda+\zeta(\Prof_1+\log2), &
+ |\widetilde{\Prof}_p-\Prof_p|&\le p'\lambda \qquad(1<p<\infty).
+\end{align*}
+The following conditions suffice to preserve the leading times
+at fixed accuracy, where $a_{\min}\gg f$ means $a_{\min}/f\to\infty$.
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Crossing & Tests & Vertex dimensions & Local error $\delta$ \\
+\midrule
+Haar & Diamond, relative entropy & $a_{\min}\gg k^2\log k$ & $o(1/\log k)$ \\
+Haar & Fixed $1<p<\infty$, two-sided & $a_{\min}\ge C_{\Gamma,q}k^2$ & $o(1/k)$ \\
+SWAP & All four & $a_{\min}\gg k^2\log k$ & $o(1/\log k)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{corollary}
+
+\begin{proof}
+Condition on the list of crossings. Composition on either side by
+a CP map preserves CP order, including when the map acts on
+additional registers. Replace the local factors in succession
+and average over the list to obtain~\eqref{eq:local-sandwich}.
+
+For an amplified input let $\sigma=T\rho$, $\omega=\widetilde T\rho$,
+$y=H\rho$. Then $e^{-\lambda}\sigma\le\omega\le e^\lambda\sigma$.
+In particular $-\zeta\sigma\le\omega-\sigma\le \zeta\sigma$. Testing on
+the positive and negative spectral projections gives the trace
+bound. The relative error bound follows from
+$-\zeta T\le_{\cp}\widetilde T-T\le_{\cp}\zeta T$ and
+$T\le_{\cp}(1+\erel)H$. Sandwiching by powers of $y$ and
+using norm monotonicity gives the order-$p$ estimate.
+For entropy use the calculation in Lemma~\ref{lem:intercut-compare}
+with $z=y$. Here $D(\omega\Vert\sigma)\le\lambda$, and the
+$Z_\pm$ argument bounds the remaining term by
+$\zeta(D(\sigma\Vert y)+\log2)$. Taking suprema gives the claims
+without a dimension factor.
+
+For $L=b(1+t|E|)$ these hypotheses give $L\delta=o(1)$ up to
+the ideal time at tolerance $\epsilon-\eta$, for any fixed
+$0<\eta<\min\{\epsilon,1-\epsilon\}$. Thus the modified time lies
+between the ideal times at $\epsilon+\eta$ and $\epsilon-\eta$,
+which have the same leading term.
+\end{proof}
+\subsection{Additive error and its Gaussian transition}
+\label{sub:single-m1}
+
+\begin{proof}[Proof of Corollary~\ref{thm:single-cut} for diamond distance]
+For $t=O(\log k)$ the assumption $a_{\min}/(k^2\log k)\to\infty$
+gives $e=O(k^2\log k/a_{\min})=o(1)$ in Lemma~\ref{lem:intercut-compare}, reducing to $\frac{1}{2}\tau_K|\bar F-I|$. Conditional on $P$, any permutation moving $m$ letters has $f_P(\pi)\le Z^{m/2}$, and at most $k^m$ such permutations exist; hence
+\[
+  \tau_K(F_P-I)^2 \le \sum_{m=2}^k (kZ)^m,
+\]
+so $\frac{1}{2}\tau_K|F_P-I|=o(1)$ uniformly whenever $kZ\le 1/w$ with $w\to\infty$.
+
+Conversely, let $T=\sum_{1\le i<j\le k} L_{(i\,j)}\in\mathrm{VN}(K)$ and $N_2=\binom{k}{2}$. Under $\tau_K$, $T$ has mean $0$ and variance $N_2$; under $F_P$, expanding $T^2$ into equal, intersecting ($3$-cycle), and disjoint transposition pairs yields
+\[
+  \tau_K(F_P T)=N_2 Z,
+  \qquad
+  \Var_{F_P}(T)\le N_2+k^3 p_3(P)\le N_2+k^3 Z^{3/2}.
+\]
+By Chebyshev's inequality, the gate-independent projection $\one_{\{T\ge k\sqrt{w}\}}$ has trace $o(1)$ under $\tau_K$ and expectation $1-o(1)$ under $F_P$ uniformly on $\{kZ\ge w\}$.
+
+Setting $w=\exp((\log k)^{1/4})$ and $t=\lfloor(\log k)/\mu_2+x\sqrt{\log k}\rfloor$ ($x\in\R$), the central limit theorem for the bounded i.i.d.\ variables $-\log z(U_j)$ shows that both $\Pr(kZ\ge w)$ and $\Pr(kZ>1/w)$ converge to $\Phi_{\mathrm{N}}(-x\mu_2^{3/2}/\sigma_2)$. Convexity and the projection $\one_{\{T\ge k\sqrt{w}\}}$ pinch $\frac{1}{2}\tau_K|\bar F-I|$ to this limit, and inverting yields $t_\diamond(\epsilon)$.
+\end{proof}
+
+\subsection{Relative entropy of the averaged Schur law}
+\label{sub:single-m2}
+
+Put $c_2=2/\log(1/r)$ and identify permutations with their translations.
+If $f^\lambda$ is the dimension of the Specht module of shape $\lambda$,
+its Plancherel mass is $(f^\lambda)^2/k!$. Weighting by the central
+density $F_P$ gives mass $f^\lambda s_\lambda(P)$, the Schur sampling
+law~\cite[Prop.~2.24]{OW}. Thus $F_P$ is a likelihood
+ratio. Convexity bounds the divergence of the mixture by the mean of
+the conditional divergences. A matching lower bound needs a statistic
+that works without knowing $P$. We use the same transposition sum as
+for diamond distance, with a different truncation.
+
+\begin{theorem}
+\label{thm:schur-mix}
+For every fixed $q\ge 2$, there exists $\delta_q>0$ such that, uniformly for integers $|t-c_2\log k|\le\delta_q\log k$,
+\begin{equation}\label{eq:schur-mix-window}
+  D(\bar F\Vert I) = \big(\tfrac{1}{4}+o(1)\big)k^2 r^t.
+\end{equation}
+In particular, whenever $|\log\epsilon|=o(\log k)$, the least integer $t$ with $D(\bar F\Vert I)\le\epsilon$ is
+\[
+  \left\lceil c_2\log k + \frac{\log(1/(4\epsilon))}{\log(1/r)} + o(1)\right\rceil,
+\]
+while $D(\bar F\Vert I)$ tends to $0$ for $t-c_2\log k\to+\infty$ and to $+\infty$ for $t-c_2\log k\to-\infty$.
+\end{theorem}
+
+\emph{Four-copy moment estimates.} Recall $Q=q^2\ge 4$ and put $\mu=\Ex z(U)$ and $v=\Ex p_4(\lambda(U))$. We have
+\begin{align}
+  \mu&=\frac{2}{Q+1},
+  \qquad
+  r=\mu^2+\frac{2(Q-1)^2(Q^2+3)}{Q^4(Q^2-9)(Q+1)^2},
+  \label{eq:schur-mix-moments}\\
+  v&=\frac{2(7Q^3-14Q^2+2Q+1)}{Q^3(Q-2)(Q+1)(Q+3)}.
+  \label{eq:schur-mix-four}
+\end{align}
+In $l=2,4$ copies let $A_\pi$ permute the first site and $W_\sigma$
+permute both sites. The Haar average is the orthogonal projection
+onto the span of the $W_\sigma$, which are independent since $l\le Q$.
+Its Gram matrix and the pairings of the test are
+\[
+ G_{\sigma,\xi}=Q^{c(\sigma^{-1}\xi)},\qquad
+ a_\sigma=\Tr(W_\sigma^* A_\pi)=q^{c(\sigma)+c(\sigma^{-1}\pi)}.
+\]
+The expected product of power sums along cycles of $\pi$ is
+$Q^{-l}a^{\mathsf T}G^{-1}a$. Use $\pi=(12)$ for $\mu$.
+For $l=4$, Table~\ref{tab:weingarten} lists the numerator of
+$(G^{-1})_{\sigma,\xi}=b(\sigma^{-1}\xi)/[Q^2(Q^2-1)(Q^2-4)(Q^2-9)]$
+and the sums $\sum_{\rho\in\mathcal C,\sigma\in S_4}a_\sigma a_{\sigma\rho}$
+for the two required cycle types.
+
+\begin{table}[ht]
+\centering
+\small
+{\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Class & $b$ & $\pi=(12)(34)$ & $\pi=(1234)$ \\
+\midrule
+$1^4$ & $Q^4-8Q^2+6$ & $2Q^2(2Q^4+9Q^2+1)$ & $2Q^3(7Q^2+5)$ \\
+$21^2$ & $-Q(Q^2-4)$ & $8Q^3(Q^3+4Q^2+10Q+3)$ & $8Q^3(7Q^2+7Q+4)$ \\
+$2^2$ & $Q^2+6$ & $2Q^2(2Q^4+4Q^3+29Q^2+1)$ & $4Q^3(Q+2)(5Q+1)$ \\
+$31$ & $2Q^2-3$ & $32Q^3(Q+1)(2Q+1)$ & $32Q^3(Q+1)(2Q+1)$ \\
+$4$ & $-5Q$ & $8Q^3(Q+2)(5Q+1)$ & $6Q^3(7Q^2+14Q+3)$ \\
+\bottomrule
+\end{tabular}}
+\vspace{3pt}
+\caption{Class coefficients of the $S_4$ Weingarten inverse and summed pairings for $r$ and $v$.}
+\label{tab:weingarten}
+\end{table}
+
+These identities yield the strict inequalities
+\begin{equation}\label{eq:schur-mix-strict}
+  \mu^2<r, \qquad v<r^{5/4}, \qquad \Ex\big[z(U)^3\big]<r^{143/100}<r^{11/8}.
+\end{equation}
+For $Q=4$, $r=751/4480$ and $v=233/2240$ verify $v<r^{5/4}$ and $(\mu^3+(1+2\mu)\Var z)^{100}<r^{143}$ directly. For $Q\ge 9$, $7Q(Q-2)(Q+1)>7Q^3-14Q^2+2Q+1$ gives $v\le 14/(Q^2(Q+3))<\mu^{5/2}<r^{5/4}$. For all $Q\ge 4$, $(Q^2-9)(Q+1)^2>(Q-1)^2(Q^2+3)$ gives $\Var z\le 2/Q^4$; since $(z-\mu)^2(z-1)\le 0$,
+\[
+  \Ex\big[z(U)^3\big] \le \mu^3+(1+2\mu)\Var z
+    \le \mu^3\left(1+\frac{(1+2\mu)(Q+1)^3}{4Q^4}\right),
+\]
+whose parenthetical factor decreases for $Q\ge 4$ and is below $\mu^{-1/4}$ at $Q=4$ and below $\mu^{-7/50}$ for $Q\ge 9$.
+
+\begin{lemma}
+\label{lem:schur-small}
+Let $P_0$ be a deterministic probability distribution with $m=\|P_0\|_\infty$ and $z_0=p_2(P_0)$, and write $F_j=F_{P_0,j}\in\mathrm{VN}(S_j)$. If $km^2\le 1/8$, then
+\begin{equation}\label{eq:schur-mix-small}
+  D(F_k\Vert I) = \Big(\tfrac{1}{2}+O(\sqrt{k}\,m)\Big)\binom{k}{2}z_0^2,
+\end{equation}
+and the conditional log-density concentrates around its mean according to
+\begin{equation}\label{eq:intercut-log-conc}
+  \tau_K\Big(F_k\big|\log F_k-\tfrac{1}{4}k^2 z_0^2 I\big|\Big)
+    \lesssim k z_0 + \big(\sqrt{k}\,m + k^{-1}\big)k^2 z_0^2.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Denote normalized traces on all $\mathrm{VN}(S_j)$ by $\tau$. Projection onto $\mathrm{VN}(S_{j-1})$ sends $F_j$ to $F_{j-1}$, so $\supp F_j\subseteq\supp F_{j-1}$ (inverses taken on supports). Let $F_{j,a}^{(i)}\in\mathrm{VN}(S_j)$ be the density fixing slot $i$ at letter $a$ and drawing other slots from $P_0$, so $\sum_a(P_0)_a F_{j,a}^{(i)}=F_j$. Put
+\[
+  H_j^{(i)}=\sum_a (P_0)_a^2 F_{j,a}^{(i)}F_j^{-1},
+  \qquad
+  M_j=\tau\big(F_j(H_j^{(i)})^2\big),
+  \qquad
+  R_j=F_j F_{j-1}^{-1} \text{ on }\supp F_{j-1}
+\]
+(setting $R_j=I$ off $\supp F_{j-1}$). By centrality of $F_j$, $0\le H_j^{(i)}\le mI$, $\tau(F_j H_j^{(i)})=z_0$, $M_1=z_0^2$, and $R_j$ commutes with $H_j^{(j)}$. Writing permutations moving $j$ as $(i\,j)\sigma$ ($\sigma\in S_{j-1}$) gives $F_{j,a}^{(j)}=F_{j-1}+(P_0)_a\sum_{i<j}(i\,j)F_{j-1,a}^{(i)}$, whence on $\supp F_{j-1}$,
+\begin{align*}
+  R_j-I&=\sum_{i<j}(i\,j)H_{j-1}^{(i)},\\
+  R_j(H_j^{(j)}-z_0 I)&=\sum_{i<j}(i\,j)A_{j-1}^{(i)},
+  \qquad
+  A_{j-1}^{(i)}=\sum_a (P_0)_a^2\big((P_0)_a-z_0\big)F_{j-1,a}^{(i)}F_{j-1}^{-1}.
+\end{align*}
+In $\|B\|_{j-1}^2=\tau(F_{j-1}B^*B)$, distinct $i<j$ occupy disjoint cosets and are orthogonal; since $-mH_{j-1}^{(i)}\le A_{j-1}^{(i)}\le mH_{j-1}^{(i)}$, we get
+\[
+  \|R_j-I\|_{j-1}^2=(j-1)M_{j-1},
+  \qquad
+  \|R_j(H_j^{(j)}-z_0 I)\|_{j-1}^2\le(j-1)m^2 M_{j-1}.
+\]
+Using $R_j\le 2R_j^2$ on $\{R_j\ge 1/2\}$ and $R_j\le 2(R_j-I)^2$ on $\{R_j<1/2\}$ together with $|H_j^{(j)}-z_0 I|\le mI$ yields $0\le M_j-z_0^2\le 4(j-1)m^2 M_{j-1}$. Because $4(j-1)m^2\le 4km^2\le 1/2$, induction gives $M_j\le 2z_0^2$ and hence $M_j=(1+O(jm^2))z_0^2$.
+
+Set $J_j=\sum_{i<j}(i\,j)$ and $X=R_j-I$. Coset orthogonality yields $\|X-z_0 J_j\|_{j-1}^2=(j-1)(M_{j-1}-z_0^2)$, while the projection of $J_j^2$ onto $\mathrm{VN}(S_{j-1})$ equals $(j-1)I$ and
+\[
+  \tau(F_{j-1}J_j^4)=(j-1)^2+(j-1)(j-2)\big(1+(j-3)p_3(P_0)\big)\le 3(j-1)^2
+\]
+via $J_j^2=(j-1)I+\sum_{i<j}(i\,j)\sum_{a<j,\,a\ne i}(a\,i)$. The entropy increment equals $\tau(F_{j-1}g(X))$ for $g(x)=(1+x)\log(1+x)-x$, which obeys
+\[
+  \big|g(x)-\tfrac{1}{2}x^2\big|\le x^2\min\{1,|x|\}\le 4(x-y)^2+8|y|^3 \qquad (x\ge -1,\;y\in\R).
+\]
+Since $R_j$ and $J_j$ commute in the Gelfand--Tsetlin algebra, setting $y=z_0 J_j$ and applying Cauchy--Schwarz gives $D(F_j\Vert I)-D(F_{j-1}\Vert I)=\frac{1}{2}(j-1)z_0^2+O((j-1)z_0^2(jm^2+\sqrt{j}\,z_0))$. Summing over $j\le k$ proves~\eqref{eq:schur-mix-small}.
+
+For~\eqref{eq:intercut-log-conc}, work along the branching filtration generated by the nested centers of $\mathrm{VN}(S_j)$, where $\log F_k=\sum_{j=2}^k \log R_j$ almost surely under $F_k$. Under $F_k$, the conditional mean of $\log R_j$ given $S_{j-1}$ equals the $\tau$-conditional mean of $g(X)$ (since $\Ex_\tau[X\mid S_{j-1}]=0$). Because $\|X-z_0 J_j\|_{j-1}\lesssim jm z_0$ and $\|X+z_0 J_j\|_{j-1}\lesssim\sqrt{j}\,z_0$, the remainder bound above and Cauchy--Schwarz yield
+\[
+  \tau\big(F_{j-1}|g(X)-\tfrac{1}{2}z_0^2 J_j^2|\big) \lesssim j^{3/2}m z_0^2.
+\]
+Moreover, $\tau(F_j(\log R_j)^2)\le\|X\|_{j-1}^2\lesssim j z_0^2$ since $r(\log r)^2\le(r-1)^2$ for $r\ge 0$. Subtracting the conditional means, summing the martingale differences in $L^2$ by orthogonality, and adding the summed conditional-mean errors proves~\eqref{eq:intercut-log-conc}.
+\end{proof}
+
+\begin{lemma}
+\label{lem:plancherel-tail}
+For the transposition sum $T=\sum_{1\le i<j\le k}(i\,j)$ in $\mathrm{VN}(K)$ and all $0\le y\le k^{1/4}$,
+\begin{equation}\label{eq:schur-mix-tail}
+  \Pr_{\tau_K}\{T\ge ky\} \le 2\exp\!\big(-(1-O(k^{-1/4}))y^2\big).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+In the branching basis of $\C[S_1]\subset\cdots\subset\C[S_k]$, $\prod_{i=1}^j(x+J_i)=\sum_{\pi\in S_j}x^{c(\pi)}\pi$ evaluates on $\nu\vdash j$ to $\prod_{(a,b)\in\nu}(x+b-a)$ by Schur--Weyl duality and the hook-content formula~\cite{Fulton}, so $J_j$ acts as the content $b-a$ of the $j$-th box, forming a martingale difference sequence with conditional variance $j-1$. Stopping when the first row reaches $h_0=\lceil 5\sqrt{k}\rceil$ occurs with probability at most $\binom{k}{h_0}/h_0!\le(\mathrm{e}^2 k/h_0^2)^{h_0}$ (via the $\binom{k}{h_0}$ conjugate $S_{h_0}$-symmetrizers, each of trace $1/h_0!$; empty if $h_0>k$). The stopped increments $X_j\le h_0$ satisfy $\Ex_{\tau_K}[e^{\theta X_j}\mid S_{j-1}]\le\exp(\frac{1}{2}\theta^2 e^{\theta h_0}(j-1))$ for $\theta\ge 0$. Taking $\theta=2y/k$, iterating, and adding the stopping probability gives~\eqref{eq:schur-mix-tail}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:schur-mix}]
+By~\eqref{eq:schur-mix-strict}, there exist $\delta_q,\eta_q>0$ such that for $|t-c_2\log k|\le\delta_q\log k$ and large $k$,
+\begin{equation}\label{eq:schur-mix-slack}
+  \frac{k^{5/2}v^t}{k^2 r^t} + \frac{\mu^t}{k r^t} + k^{3/4}\frac{(\Ex z^3)^t}{r^t} \le k^{-\eta_q}.
+\end{equation}
+
+\emph{Upper bound.} Split $P$ into letters above $(\sqrt{k}\log k)^{-1}$ (total mass $\Lambda$) and the remainder. Conditioning on the subset $I\subseteq[k]$ of small-letter slots expresses $F_P$ as a convex combination of trace-preservingly embedded tensor products $F_{P_{\mathrm{sm}},|I|}\otimes F_{P_{\mathrm{lg}},k-|I|}$, whose relative entropies add, with the large factor costing at most $\log((k-|I|)!)$. When $\Lambda\le 1/\log k$, $p_2(P_{\mathrm{sm}})\le Z/(1-\Lambda)^2$ and $k\|P_{\mathrm{sm}}\|_\infty^2=o(1)$; for $\Lambda>1/\log k$, use $D(F_P\Vert I)\le\log(k!)$. Lemma~\ref{lem:schur-small} and convexity yield
+\[
+  D(\bar F\Vert I)\le\big(\tfrac{1}{4}+o(1)\big)k^2 r^t+O(k\log^2 k)\Ex\Lambda,
+\]
+where $\Ex\Lambda\le k^{3/2}(\log k)^3 v^t=o(k r^t/\log^2 k)$ by Markov's inequality and~\eqref{eq:schur-mix-slack}.
+
+\emph{Lower bound.} Put $X=\min\{(T_+/k)^2,\sqrt{k}\}$, $L=\log^2 k$, and $Y=(1-(\log k)^{-1/2})(X-L)_+$. Integrating~\eqref{eq:schur-mix-tail} gives $\log\tau_K(e^Y)\le e^{-L/2}$. On $\{\log^2 k\le kZ\}\cap\{k^{3/4}Z\le 1\}$, Chebyshev's inequality for $T/k$ gives $\tau_K(F_P Y)\ge(\frac{1}{4}-o(1))k^2 Z^2$ uniformly, while on the excluded spectra~\eqref{eq:schur-mix-slack} yields
+\[
+  \Ex\big[Z^2\one_{\{kZ<\log^2 k\}\cup\{k^{3/4}Z>1\}}\big]
+    \le \frac{\log^2 k}{k}\,\mu^t + k^{3/4}(\Ex z^3)^t = o(r^t).
+\]
+The Gibbs inequality $D(\bar F\Vert I)\ge\tau_K(\bar F Y)-\log\tau_K(e^Y)$ proves~\eqref{eq:schur-mix-window}. Monotonicity in $t$ (since appending an independent crossing acts as a unital trace-preserving Schur multiplier) yields the threshold and limits.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{thm:single-cut} for relative entropy]
+At fixed accuracy we need $t=c_2\log k+O(1)$. Here
+$a_{\min}/(k^2\log k)\to\infty$ makes the comparison error $o(1)$.
+
+For varying accuracy take $\delta_q<1/(2\log(1/r))$, so
+$k^2r^t\ge k^{-1/2}$ on $|t-c_2\log k|\le\delta_q\log k$.
+Under $a_{\min}/k^3\to\infty$, both $(t+2)\log B$ and $e$
+are $o(k^{-1}\log k)=o(k^2r^t)$. Thus
+Lemma~\ref{lem:intercut-compare} and Theorem~\ref{thm:schur-mix}
+give $\Prof_1(t)=(\tfrac14+o(1))k^2r^t$ in the respective ranges.
+Monotonicity gives the ceiling.
+\end{proof}
+
+\subsection{Rare crossings and the two stronger tests}
+\label{sub:single-strong}
+
+Set $a(U)=\max_i\lambda_i(U)$, $\psi(y)=\log\Ex[a(U)^y]$, and $b(U)=\max_{L\in U(q)\otimes U(q)}|\tau_Q(L^*U)|^2$, together with
+\[
+  V_m=\frac{(2\pi)^{m(m+1)/2}\,m^{-m^2/2}}{\prod_{j=0}^{m-1} j!},
+  \qquad
+  C_q^{\mathrm{loc}}=\frac{\pi^{s/2} V_q^2}{2\pi V_Q}.
+\]
+
+\begin{lemma}
+\label{lem:tube-integral}
+Fix $q\ge 2$. As real $x\to\infty$,
+\begin{align}
+  \Ex\big[z(U)^{x/2}\big],\; \Ex\big[a(U)^x\big],\; \Ex\big[b(U)^x\big]
+    &= C_q^{\mathrm{loc}}\,x^{-s/2}\big(1+O_q(x^{-1})\big),
+    \label{eq:intercut-tube}\\
+  \Ex\big[\|\lambda(U)\|_p^x\big]
+    &= C_q^{\mathrm{loc}}\,x^{-s/2}\big(1+O_{q,p}(x^{1-p})\big)
+    \qquad (1<p<2).
+    \label{eq:intercut-tube-p}
+\end{align}
+Moreover, $\psi(y)=-L_y+O_q(y^{-1})$, $-\psi'(y)=\frac{s}{2y}(1+o(1))$, and $\psi''(y)=O_q(y^{-2})$ as $y\to\infty$.
+\end{lemma}
+
+\begin{proof}
+Under the bi-invariant metric from $\tau_m(A^*B)$, fiberwise disintegration over the last column of $U(m)$ (fiber $U(m-1)$, horizontal base volume $2^{m-1}\cdot 2\pi^m/(m-1)!$ before rescaling by $m^{-m^2/2}$) yields $\operatorname{vol}(U(m))=V_m$, while $\mathcal{L}=U(q)\otimes U(q)$ has volume $V_q^2/(2\pi)$ (accounting for the $\sqrt{2}$-stretched scalar direction and circle fibers of length $2\pi\sqrt{2}$).
+
+On the $s$-dimensional space $\mathfrak{m}$ of Hermitian matrices $X\in M_Q(\C)$ with both partial traces zero, $(L,X)\mapsto L e^{\mathrm{i}X}$ gives tubular coordinates near $\mathcal{L}$ with unit Jacobian at $X=0$. Setting $u=\tau_Q(X^2)$, expanding the vectorization of $e^{\mathrm{i}X}$ shows that the one-site reduced density has top diagonal entry $1-u+O(u^{3/2})$ and vanishing linear perturbation, giving $\sqrt{z(e^{\mathrm{i}X})}=1-u+O_q(u^2)$ (cubic term absent by adjoint invariance). Since $|\tau_Q(e^{\mathrm{i}X})|^2\le b(e^{\mathrm{i}X})\le a(e^{\mathrm{i}X})\le\sqrt{z(e^{\mathrm{i}X})}$ and the smaller weights sum to $O_q(u)$, both $a(e^{\mathrm{i}X})$ and $b(e^{\mathrm{i}X})$ equal $1-u+O_q(u^2)$, and $\|\lambda(e^{\mathrm{i}X})\|_p=1-u+O_{q,p}(u^p)$ ($1<p<2$). Each integrand is $\mathcal{L}$-invariant and strictly below $1$ outside $\mathcal{L}$, so the exterior contributes $e^{-\Omega(x)}$. On a small ball, replacing $\exp(x(-u+O(u^\beta)))$ by $e^{-xu}$ costs relative error $O(x^{1-\beta})$ and the Jacobian costs $O(x^{-1})$. Multiplying the Gaussian integral $(\pi/x)^{s/2}$ by $V_q^2/(2\pi V_Q)$ proves~\eqref{eq:intercut-tube}--\eqref{eq:intercut-tube-p}. Inserting $-\log a(e^{\mathrm{i}X})=u+O_q(u^2)$ and its square into the same Gaussian integral gives the derivatives of $\psi$.
+\end{proof}
+
+\begin{proof}[Proof of the strong estimates in Corollary~\ref{thm:single-cut}]
+Assume $a_{\min}/k^3\to\infty$. We prove the refined estimates
+\eqref{eq:single-cut-sharp} and the stated remainder for $1<p<2$.
+
+\emph{Lower bound.} The symmetric-subspace test at the start of
+Section~\ref{sub:network-strong} applies to a partition into two
+singletons. It uses only Haar invariance and gives
+\[
+  p't[-\log\Ex b(U)^k]\ge\log(k!)-O(1)
+\]
+with $p'=1$ for relative error. By Lemma~\ref{lem:tube-integral} the bracket is
+$L_k+O_q(k^{-1})$. Since $\log(k!)=O(k\log k)$ and $L_k\asymp\log k$,
+this replacement changes the bound on $t$ by $o(1)$.
+
+\emph{Upper bound.} Since $\min(a_1,a_2)/k^3\to\infty$ makes the errors in Lemma~\ref{lem:intercut-compare} vanish at $t=O(k)$, it suffices to control $\|\bar F\|_{p,\tau_K}$ (and $\|\bar F-I\|_\infty$). Put $t_0=\log(k!)/(p'L_k)$ ($p'=1$ for relative error), $R=\sqrt{Z}$, $t_0\le t\le 2t_0$, and $L(P)=\|F_P\|_{p,\tau_K}$. Counting permutations of support $m$ by $k!/(k-m)!$ gives
+\begin{equation}\label{eq:intercut-row}
+  \|F_P-I\|_\infty \le \sum_{m=2}^k \frac{k!}{(k-m)!}\,R^m, \qquad
+  \|F_P\|_\infty \le k!\,R^k e^{1/R}, \qquad
+  \tau_K(F_P^2) \le k!\,R^{2k} e^{1/R^2}.
+\end{equation}
+Fix a small constant $\zeta=\zeta(q,p)>0$. On $\{R\ge\zeta\}$: for $2\le p\le\infty$, interpolating the last two bounds of~\eqref{eq:intercut-row} gives $L(P)\le C_{q,p,\zeta}(k!)^{1/p'}R^k$, of expectation at most $C_{q,p,\zeta}e^{-(t-t_0)L_k}$. For $1<p<2$, decomposing $F_P$ over words with letter counts $(n_i)$ (stabilizer $p$-norm $(\prod_i n_i!)^{1/p'}$) yields, for all $u>0$,
+\[
+  L(P) \le (k!)^{1/p'}(k!)^{1/p} u^{-k}\prod_i g_p(uP_i),
+  \qquad
+  g_p(x)=\sum_{n\ge 0}\frac{x^n}{(n!)^{1/p}}.
+\]
+Applying H\"older's inequality to $\sum_{n\ge 0}((xe^h)^n/(n!)^{1/p})e^{-nh}$ at $h=x^{-p}$ ($x\ge 1$) gives $\log g_p(x)\le x^p/p+C_p x$. Setting $u=k^{1/p}/\|P\|_p$, Stirling's formula and $\|P\|_p\ge R\ge\zeta$ yield
+\[
+  L(P)\le (k!)^{1/p'}\|P\|_p^k\exp\!\big(O_{p,\zeta}(k^{1/p})\big),
+\]
+whose expectation on $\{R\ge\zeta\}$ is at most $\exp(-(t-t_0)L_k+O_{q,p,\zeta}(k^{1/p}))$ by~\eqref{eq:intercut-tube-p} (since $2-p\le 1/p$).
+
+On $\{R<\zeta\}$, $\tau_K(F_P)=1$ gives $L(P)-1\le\|F_P\|_\infty^{1/p'}-1\le\sum_{m=2}^k k^{m/p'}R^{m/p'}$ (for $\|F_P-I\|_\infty$ use this bound with $p'=1$). Fixed $m\ge 2$ decay exponentially since $\Ex[z^{m/(2p')}]<1$; for $m\ge m_0$,~\eqref{eq:intercut-tube} bounds the expected $m$-th term by $k^{m/p'}\zeta^{m/(2p')}(Am^{-s/2})^t$, whose logarithm is convex in $m$ and at most $-c_0 k$ at both endpoints $m_0$ and $k$ for large $m_0$ and small $\zeta$. Taking $t\ge t_0+C_{q,p}$ ($p\ge 2$ and relative error) or $t\ge t_0+C_{q,p}k^{1/p}/\log k$ ($1<p<2$) makes $\Ex L(P)\le 1+o(1)$ (for relative error use $p'=1$ and $\|\bar F-I\|_\infty=\|\bar F\|_\infty-1$), finishing the proof via Lemma~\ref{lem:intercut-compare}.
+\end{proof}
+\section{Haar crossings on general networks}
+\label{sec:networks}
+
+For the strong tests, a partition can reveal that several
+groups of vertices still retain independent permutations. For
+the weak tests it suffices to consider individual minimum cuts.
+
+\subsection{The network permutation kernel and complete comparison}
+\label{sub:network-kernel}
+
+Put $K=S_k$, $\mathcal{G}=K^V\simeq K^b$, $J=\{(\pi,\dots,\pi):\pi\in K\}$, and anchor at a fixed root $o\in V$ via $G_0=\{x\in\mathcal{G}:x_o=1\}\simeq K^{b-1}$. For each edge $e\in E$, let $P_e=\bigotimes_{j=1}^t\lambda(U_{e,j})$, $Z_e=p_2(P_e)$, and $W_e=-\log_k Z_e$. Define
+\[
+  f(x)=\prod_{e=uv\in E} f_{P_e}(x_u^{-1}x_v),
+  \qquad
+  F=\sum_{x\in G_0} f(x)L_x\in\mathrm{VN}(G_0),
+  \qquad
+  \bar F=\Ex F,
+\]
+with normalized trace $\tau$ on $\mathrm{VN}(G_0)$. Taking $k$ copies of $\sum_a\sqrt{P_e(a)}\ket{a,a}$ per edge (tensor product $\psi$) and letting $\pi(x)$ permute all incident registers at each vertex $v$ by $x_v$ gives $f(x)=\langle\psi,\pi(x)\psi\rangle$ and $J$-invariance of $\psi$, so $F\ge 0$. For a cut $C$, the tuples constant on each side form a subgroup
+$H_C\simeq K$ of $G_0$. The trace-preserving conditional expectation
+onto $\mathrm{VN}(H_C)$ restricts the row to that subgroup.
+It gives the single-cut kernel $F_C$ for $\bigotimes_{e\in C}P_e$
+and contracts both weak errors. Let $T_C$ denote the image in
+$\mathrm{VN}(H_C)$ of the transposition sum $T$ on $K$.
+
+\begin{lemma}
+\label{lem:network-compare}
+Suppose $a_{\min}\ge k$ and put
+\[
+  u=\exp\!\left(\frac{bqk^2}{2a_{\min}}\right)-1 < 1, \qquad
+  B=\frac{1+u}{1-u}, \qquad
+  l=t|E|, \qquad
+  e=B^{l+1}-1.
+\]
+All four inequalities of Lemma~\ref{lem:intercut-compare} hold with
+$l$ in place of $t$, the network average $\bar F$ in place of the
+two-vertex operator, and $\tau$ in place of $\tau_K$. The joint law of
+the $l$ crossings may be arbitrary, including a point mass.
+\end{lemma}
+
+\begin{proof}
+As $a_{\min}\ge k$, replica permutations faithfully represent
+$\mathrm{VN}(\mathcal G)$. The central trace density
+$R=\sum_{x\in\mathcal G}(\prod_v a_v^{-\ell(x_v)})L_x$ satisfies
+$\|R-I\|_\infty\le u$, and $Hx=R_J^{-1}E_J(Rx)$. A crossing acts only on
+its two endpoint factors. Tensoring its CP comparison
+$B^{-1}\mathcal M_e\le_{\cp}T_e\le_{\cp} B\mathcal M_e$ with the
+identity and composing gives the product symbol $f$, in any order.
+
+For the Schur multiplier step, write $g=jx$ and $h=j'y$ uniquely with
+$j,j'\in J$ and $x,y\in G_0$. Bi-invariance gives
+$f(gh^{-1})=f(xy^{-1})$. Thus the matrix is constant on each pair of
+right cosets even though $J$ need not be normal. Right multiplication
+permutes the cosets transitively, so Lemma~\ref{lem:intercut-mask}
+and the comparison argument of Lemma~\ref{lem:intercut-compare} apply.
+\end{proof}
+
+\subsection{Graph strength and the strong tests}
+\label{sub:network-strong}
+
+\emph{The partition obstruction.}
+Take a partition $\mathcal P$ into $\ell\ge2$ parts, put
+$d_A=\prod_{v\in A}a_v$, and let $\Pi_{\mathcal P}$ project onto
+the tensor product of the symmetric subspaces of $(\C^{d_A})^{\otimes k}$.
+It is a subprojection of the global symmetric projection. For input
+$\Pi_{\mathcal P}/\Tr\Pi_{\mathcal P}$ the Haar probability of the
+same projection is therefore
+\[
+ \pi=\frac{\prod_{A\in\mathcal P}\binom{d_A+k-1}{k}}
+            {\binom{\prod_v a_v+k-1}{k}},\qquad
+ \log\pi=(1-\ell)\log k!+O_\Gamma(k^2/a_{\min}).
+\]
+Indeed, $0\le\sum_{j=0}^{k-1}\log(1+j/d_A)\le k(k-1)/(2d_A)$.
+For a global unitary $W$, the survival probability is
+$g(W)=(\rank\Pi_{\mathcal P})\int|\langle v,Wv'\rangle|^{2k}\,dv\,dv'$,
+where $v,v'$ are independent product vectors, Haar on each part.
+Let $U$ join two parts and let $L$ be a product unitary at its
+endpoints. Left invariance of $g$ under unitaries within parts and
+averaging over $A\in U(q)\otimes U(q)$ give
+\[
+  \int g(AUA^*W)\,dA = \int g(AL^*UA^*W)\,dA \ge |\tau_Q(L^*U)|^{2k}g(W)
+\]
+by Jensen's inequality and $\int AL^*UA^*\,dA=\tau_Q(L^*U)I$.
+Maximize over $L$ as in the definition of $b(U)$ in
+Section~\ref{sub:single-strong}. Averaging $U$ over Haar gives a
+factor at least $\Ex[b(U)^k]$ at each crossing between parts.
+At time $t$ the test thus succeeds with probability
+$w\ge(\Ex b(U)^k)^{t|\partial\mathcal P|}$.
+A finite-order test of error at most $\epsilon$ requires
+$w^{p'}\le e^\epsilon\pi$ by binary data processing.
+The two-sided test requires $w\le(1+\epsilon)\pi$. When
+$a_{\min}\ge k^2$ this gives, with $p'=1$ for the latter,
+\[
+ p't|\partial\mathcal P|[-\log\Ex b(U)^k]\ge(\ell-1)\log k!-O_\Gamma(1).
+\]
+Taking a partition attaining $\gamma$ and using
+$-\log\Ex b(U)^k=(s/2)\log k+O_q(1)$ from
+Lemma~\ref{lem:tube-integral} proves the lower bounds.
+
+\emph{Upper bound.}
+The comparison in Lemma~\ref{lem:network-compare} permits a loss
+$B^{t|E|}$ even on the Haar algebra. We remove that contribution
+before summing over permutation paths. Throughout the upper bound put
+$\chi=k^2/a_{\min}\le 2\log(3/2)/(bq)$, so that $u\le1/2$ and $B\le3$.
+
+\begin{lemma}[One crossing]\label{lem:one-crossing}
+For $e=uv$ write $m_e(x)$ for the number of points moved by
+$x_u^{-1}x_v$. For a fixed gate $U$ on $e$, expand its compressed
+channel as
+\[
+ T_{e,U}(L_x)=\sum_{g\in K^{\{u,v\}}} c_g(x,U)L_{gx},
+\]
+extending $g$ by the identity at the other vertices. There are
+nonnegative weights $w_{e,g}$ independent of $x,U$ such that
+\begin{equation}\label{eq:network-move}
+ |c_g(x,U)|\le w_{e,g}\,z(U)^{m_e(x)/2},
+ \qquad \sum_g w_{e,g}\le e^{(q^4+3)\chi}.
+\end{equation}
+If $m_e(x)=0$, then $T_{e,U}(L_x)=L_x$.
+\end{lemma}
+
+\begin{proof}
+For zero mismatch the replica permutation commutes with $U^{\otimes k}$.
+For the estimate recall~\eqref{eq:intercut-cross} on the two endpoints,
+\[
+ R T_{e,U}(L_x)=\sum_{\theta} d_\theta
+ \langle V W_\theta,\pi(x)V\rangle L_{\theta x},
+ \qquad V=(U^*)^{\otimes k}.
+\]
+Here $\pi(x)$ conjugates by the endpoint replica permutations.
+In the Schmidt expansions of $V$ and $\pi(x)V$ denote the
+labels before permutation by $i_s,j_s$. At $\theta=1$ orthogonality
+gives the matchings $i_s=j_{x_u^{-1}(s)}$ and $i_s=j_{x_v^{-1}(s)}$.
+The former survives on slots fixed by $\theta_u$. On the remaining
+slots Cauchy--Schwarz bounds the inner product by one in normalized
+Hilbert--Schmidt norm. Likewise at $v$. Thus we sum
+$\prod_s\sqrt{\lambda_{i_s}\lambda_{j_s}}$, $\lambda=\lambda(U)$,
+subject to both matchings with at most $2\ell(\theta)=
+2(\ell(\theta_u)+\ell(\theta_v))$ edges deleted.
+
+An intact cycle of length $2j$ contributes $p_j(\lambda)$, equal
+to one for $j=1$ and at most $z(U)^{j/2}$ for $j\ge2$.
+Deleting edges from a cycle gives one path per deleted edge,
+including isolated vertices. A path on $n$ vertices contributes
+$\sum_i\lambda_i^{n/2}\le C_q z(U)^{n/4}$, by monotonicity of
+sequence norms for $n\ge4$. For $1\le n\le3$, take
+$C_q=q^{3/2}$ using $\sum_i\sqrt{\lambda_i}\le q$,
+$\sum_i\lambda_i^{3/2}\le1$ and $z(U)\ge q^{-2}$.
+The original cycles of length at least four cover $2m_e(x)$ vertices,
+so $|\langle V W_\theta,\pi(x)V\rangle|
+\le C_q^{2\ell(\theta)} z(U)^{m_e(x)/2}$.
+The permutation length formula in Lemma~\ref{lem:intercut-compare}
+bounds $\sum_\theta d_\theta C_q^{2\ell(\theta)}$ by $e^{q^4 \chi}$.
+In the $\ell^1$ norm of group coefficients the endpoint trace density
+satisfies $\|R-I\|_{\ell^1}\le e^{\chi}-1\le1/2$. Convolve the weights
+$d_\theta C_q^{2\ell(\theta)}$ with the absolute coefficients of
+$R^{-1}$. The Neumann series gives
+\[
+ \sum_g w_{e,g}\le\frac{\exp(q^4\chi)}{2-\exp(\chi)}
+ \le\exp((q^4+3)\chi),
+\]
+since $-\log(2-e^z)$ has derivative at most three on $[0,\log(3/2)]$.
+\end{proof}
+
+Fix a list $\mathbf U$ of $l=t|E|$ crossings in circuit order,
+with edge $e_i$ and gate $U_i$ at step $i$. Let $T_{\mathbf U}$ be
+the conditional channel, retaining the independent internal twirls.
+A path starts at $x_0\in G_0$ and follows $x_i=g_i x_{i-1}$ with
+$g_i$ supported on $e_i$. Require $g_i=1$ if $m_{e_i}(x_{i-1})=0$.
+
+\begin{lemma}[Paths outside the Haar algebra]\label{lem:haar-paths}
+Let $M(\mathbf U)$ be the sum over paths with $x_i\notin J$
+for every $0\le i\le l$ of
+\[
+ \prod_{i=1}^l w_{e_i,g_i}\,z(U_i)^{m_{e_i}(x_{i-1})/2}.
+\]
+Then $\pm(T_{\mathbf U}-H)\le_{\cp}2BM(\mathbf U)H$.
+\end{lemma}
+
+\begin{proof}
+Put $S=T_{\mathbf U}-H=(\id-H)T_{\mathbf U}$ and
+$P=|J|^{-1}\sum_{j\in J}L_j\otimes L_j$, an orthogonal projection.
+Each crossing commutes with the global permutations. Thus $S$ is
+$\mathrm{VN}(J)$-bimodular. In the group Choi test of
+Lemma~\ref{lem:intercut-compare},
+\[
+ \sum_{x\in\mathcal G}S(L_x)\otimes L_x
+ =\left(\sum_{x\in G_0}S(L_x)\otimes L_x\right)|J|P .
+\]
+Indeed every $x$ is uniquely $yj$ with $y\in G_0$ and $j\in J$.
+The left side is self-adjoint, hence supported on $P$ on both
+sides, and $|J|P$ is the corresponding matrix for $E_J$. Thus
+\[
+ \pm S\le_{\cp} B\left(\sum_{x\in G_0}\|S(L_x)\|_\infty\right)H
+\]
+by $E_J\le_{\cp}BH$. Precomposing with the initial local twirl
+gives the same comparison on the full physical algebra.
+
+Expand $T_{\mathbf U}(L_{x_0})$ using Lemma~\ref{lem:one-crossing}.
+Every path reaching $J$ stays there and is killed by $\id-H$.
+For the others $\|(\id-H)L_{x_l}\|_\infty\le2$, giving the claim.
+\end{proof}
+
+\begin{lemma}[Weighted spanning trees]\label{lem:weighted-trees}
+For nonnegative edge weights $y_e$ there exists a spanning tree
+$\mathcal T$ with $\sum_{e\in\mathcal T}y_e\le\gamma^{-1}\sum_e y_e$.
+In particular, with $Z_e=\prod_{j=1}^t z(U_{e,j})$ and
+$Z_j^*=\max_e z(U_{e,j})$, we have for $t\ge1$
+\[
+ M(\mathbf U)\le t^{|E|} e^{D_0 t \chi}
+ \left[
+  \prod_{j=1}^t Z_j^*+
+  \prod_{e\in E}\left(1+\sum_{m=2}^k k^{m/\gamma} Z_e^{m/2}\right)-1
+ \right],
+ \qquad D_0=|E|(q^4+3).
+\]
+\end{lemma}
+
+\begin{proof}
+Take a minimum spanning tree. At level $a\ge0$ the edges of weight
+at most $a$ form $c$ components. Kruskal's algorithm uses $c-1$
+heavier tree edges, while the partition into those components has
+at least $\gamma(c-1)$ crossing edges, all heavier than $a$.
+Integration over $a$ proves the tree bound.
+
+Fix the increments $(g_i)$ and write $x_i=d_i x$ with $x=x_0$, $d_0=1$
+and $d_i=g_i\cdots g_1$. For every edge $e$ record
+$y_e=\min_{i:e_i=e}m_e(d_{i-1}x)$ and an index attaining it.
+There are at most $t^{|E|}$ choices of indices. For fixed indices
+the permutation $x_u^{-1}(d_{i-1})_u^{-1}(d_{i-1})_v x_v$ on
+$e=uv$ moves $y_e$ points. Knowing one endpoint leaves at most
+$\binom{k}{y_e}y_e!\le k^{y_e}$ choices for the other.
+Starting at the root, the tree bound gives at most
+$k^{\sum_e y_e/\gamma}$ initial tuples.
+
+For $\mathbf y\ne0$ the purity factors are bounded by
+$\prod_e Z_e^{y_e/2}$. If $\mathbf y=0$, there is at most one
+initial tuple for the recorded indices. Every round still contains
+a crossing of support at least two. Otherwise all its increments
+would be trivial and connectedness would force its initial tuple
+to lie in $J$. The purity factors in round $j$ are thus bounded
+by $Z_j^*$. Summing the deterministic weights over all increments
+costs at most $e^{D_0t \chi}$ by the last estimate in
+Lemma~\ref{lem:one-crossing}. Summing over the vectors $\mathbf y$
+gives the stated product, with the all-zero term removed.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:network-haar}(2)]
+Put $\xi=1/p'$ for $1<p\le\infty$, $\beta=2\xi/(s\gamma)$ and
+$\zeta=-\log\Ex Z_1^*>0$, since $z(U)<1$ almost surely. Take
+\[
+ C_{\Gamma,q}=\max\left\{\frac{bq}{2\log(3/2)},\frac{2D_0}{\zeta}\right\},
+ \qquad t=\left\lceil\beta k+C'k/\log k\right\rceil.
+\]
+Expand the product in Lemma~\ref{lem:weighted-trees} before taking
+the power $\xi$. Subadditivity and independence give
+\[
+ \Ex M(\mathbf U)^\xi\le t^{\xi|E|}e^{\xi D_0 t \chi}
+ \left[
+  \big(\Ex (Z_1^*)^\xi\big)^t+
+  \left(1+\sum_{m=2}^k k^{m\xi/\gamma}
+     \big(\Ex z(U)^{m\xi/2}\big)^t\right)^{|E|}-1
+ \right].
+\]
+For $m\ge2$, $\Ex z^{m\xi/2}\le\Ex[(Z_1^*)^\xi]\le e^{-\xi\zeta}$
+by concavity. Hence each fixed $m$ contributes at most
+$\exp(-\beta\xi\zeta k+o(k))$. Lemma~\ref{lem:tube-integral}
+also gives $\Ex z^{m\xi/2}\le A m^{-s/2}$, with $A=A_{q,p}$.
+Choose $m_0$ with $A m_0^{-s/2}\le e^{-\xi\zeta}$.
+On $[m_0,k]$ the logarithmic bound
+\[
+ f(m)=\frac{m\xi}{\gamma}\log k+t\log(A m^{-s/2})
+\]
+is convex and $f(k)=(\beta\log A-C's/2)k+o(k)$.
+For $C'$ sufficiently large both endpoints give at most
+$-\beta\xi\zeta k+o(k)$. Summing the $k$ terms preserves this
+exponential rate. Since $D_0 \chi\le\zeta/2$, the prefactor leaves
+$\Ex M(\mathbf U)^\xi\le\exp(-\xi^2\zeta k/(s\gamma)+o(k))$.
+
+For finite $p$ take any amplified input $\rho$ and put $\sigma=H\rho$. The conditional
+upper bound gives
+$D_p(T_{\mathbf U}\rho\Vert\sigma)\le
+D_\infty(T_{\mathbf U}\rho\Vert\sigma)\le\log(1+2BM(\mathbf U))$.
+Convexity of the sandwiched Schatten norm, subadditivity of
+$x^\xi$ and $B\le3$ give
+\[
+ \Prof_p(t)
+ \le\frac1\xi\log\!\left(1+(2B)^\xi\Ex M(\mathbf U)^\xi\right)
+ \le\frac{6^\xi}{\xi}
+ \exp\!\left(-\frac{\xi^2\zeta}{s\gamma}k+o(k)\right).
+\]
+For $p=\infty$ we have $\xi=1$. Averaging both CP inequalities yields
+\[
+ \erel(t)\le 2B\Ex M(\mathbf U)
+ \le 6\exp\!\left(-\frac{\zeta}{s\gamma}k+o(k)\right).
+\]
+Thus $C_{\Gamma,q}$ works for every fixed order. The time correction
+$C'$ and the $o(k)$ term may depend on $p$, and the displayed
+exponential rate tends to zero as $p\downarrow1$.
+\end{proof}
+
+\subsection{Row counting, seed truncation, and the additive transition}
+\label{sub:network-weak}
+
+A few highly probable letters can dominate the second moment
+of a permutation row while carrying little mass in the seed.
+For diamond distance we truncate these words and compare the
+cost of each cycle with the number of choices on its support.
+\emph{Row entropy bound.} For $x\in G_0$, let $B\subseteq[k]$ be the union of moved columns with $m=|B|\ge 2$, and set $w=\log_k(k/m)$. At each column $i\in B$, partition $V$ by the values $x_v(i)$ into $g+1\ge 2$ classes with mismatch edge set $S\subseteq E$, let $c_e\ge 2$ be the cycle length of $i$ in $x_u^{-1}x_v$ ($e=uv\in S$), put $\alpha_e=1-2/c_e$, and for $u\in(0,1)$ let $n_u$ count the components after merging classes along edges with $\alpha_e<u$. Any distribution on anchored tuples whose union of moved columns equals $B$ has Shannon entropy at most
+\begin{equation}\label{eq:fixedcut-entropy}
+  H(x) \le O_\Gamma(m) + (\log m)\,\Ex\sum_{i\in B}\int_0^1 \frac{g+n_u-1}{2}\,du.
+\end{equation}
+Expose columns in uniformly random order. At each column, encode
+the vertex partition and flag the edges for which this column completes
+a cycle, at cost $O_\Gamma(1)$. On a flagged edge the previously
+exposed partial bijection determines one endpoint image from the other.
+Since the root image is $i$, a spanning tree of the quotient requires
+at most one symbol in $B$ per unflagged tree edge.
+
+Choose the tree minimizing this number from the flags alone.
+For an upper bound on its expected cost, compare it with the tree
+built in increasing order of $\alpha_e$ for fixed $x$. The latter
+has $n_u-1$ edges of weight at least $u$ for almost every $u$.
+Each of its edges is unflagged with probability
+$1-1/c_e=(1+\alpha_e)/2$. Integration and the entropy chain rule
+give~\eqref{eq:fixedcut-entropy}, without encoding the cycle lengths.
+
+\emph{Seed truncation.} In $\psi$, squared amplitudes follow $k$ independent columns of edge letters $a_e\sim P_e$. Set $W'_e=-2\log_k P_e(a_e)$, $A_e=-\log_k p_4(P_e)$, and write sums over edge sets $T\subseteq E$ by parentheses. For dyadic sizes $M_{\mathrm{dy}}=2,4,\dots$ up to the first power of two above $k$ (with $w_{M_{\mathrm{dy}}}=\log_k(k/M_{\mathrm{dy}})$), require that at most $M_{\mathrm{dy}}/\log^2 k$ columns violate
+\begin{equation}\label{eq:fixedcut-dyadic}
+  W'(T) \ge 2W(T)-2w_{M_{\mathrm{dy}}}-O(\log_k\log k),
+  \qquad
+  W'(T) \ge \tfrac{2}{3}\big(A(T)-w_{M_{\mathrm{dy}}}\big)-O(\log_k\log k)
+\end{equation}
+for any $T\subseteq E$ (only the first is needed for diamond distance). Markov's inequality on $\prod_{e\in T}P_e(a_e)$ and its cube at $(k/M_{\mathrm{dy}})\log^6 k$ times their means bounds each column's failure probability by $O_\Gamma(M_{\mathrm{dy}}/(k\log^6 k))$; requiring all dyadic sizes discards mass $\delta_{\mathrm{tr}}=o(1)$, while requiring $M_{\mathrm{dy}}\ge\log^4 k$ gives $\delta_{\mathrm{tr}}=k^{-\omega(1)}$ by the binomial tail bound. Renormalizing the retained words yields a $J$-invariant seed with Gram matrix $F_0$ (row $f_0$) satisfying $\frac{1}{2}\tau|F_0-F|\le\sqrt{\delta_{\mathrm{tr}}}$ (via orbit purifications) and $|D(F_0\Vert I)-D(F\Vert I)|=k^{-\omega(1)}$ when $\delta_{\mathrm{tr}}=k^{-\omega(1)}$.
+
+For $M_{\mathrm{dy}}/2<m\le M_{\mathrm{dy}}$, reserving power $2/c$ per letter on each $c$-cycle (summing to $Z_e$) leaves exponent $\alpha_e$ on unreserved factors; squaring $f_0(x)$ gives column cost (in units of $-\log_k$) at least
+\begin{equation}\label{eq:fixedcut-cost}
+\begin{aligned}
+ \sum_{e\in S}\big[(1-\alpha_e)W_e+\alpha_e W'_e\big]
+ &=\int_0^1\left[W(S)+\sum_{e\in S:\,\alpha_e\ge u}(W'_e-W_e)\right]du\\
+ &\ge\int_0^1\big[W(S\setminus C_u)+W'(C_u)\big]\,du .
+\end{aligned}
+\end{equation}
+Here $C_u\subseteq S$ joins distinct components among the $n_u$
+components, so $\alpha_e\ge u$ on $C_u$, and $W'_e\ge W_e$.
+To use~\eqref{eq:fixedcut-dyadic} on good columns, bound the cost
+on failed columns by zero. The loss in the resulting deterministic
+lower bound is $O_\Gamma(m/\log^2 k)$ for $t=O(\log k)$.
+Indeed, the substitutes involving $W,A$ (and $B$ below) are uniformly
+bounded, even when an individual $W'_e$ is large.
+To compare this cost
+with the number of tuples on a fixed support $B$, let
+$Z_B=\sum_{\supp x=B}f_0(x)^2$ and $\pi_B(x)=f_0(x)^2/Z_B$
+when $Z_B>0$. Then
+$\log Z_B=H(\pi_B)+\Ex_{\pi_B}\log f_0(x)^2$.
+Estimate the first term by~\eqref{eq:fixedcut-entropy} and the
+second by~\eqref{eq:fixedcut-cost}. The choice of support adds at
+most $\log\binom{k}{m}\le mw\log k+m$.
+Thus, if the summed cost exceeds
+\begin{equation}\label{eq:fixedcut-price}
+  \sum_{i\in B}\int_0^1\left(w+(1-w)\frac{g+n_u-1}{2}\right)du
+\end{equation}
+by at least $m\Delta$, then $\sum_{|\supp x|=m} f_0(x)^2\le(1-\delta_{\mathrm{tr}})^{-2}\exp(O_\Gamma(m))k^{-m\Delta}$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:network-haar}(1) for diamond distance]
+By Lemma~\ref{lem:network-compare}, $a_{\min}/(k^2\log k)\to\infty$ reduces to $\frac{1}{2}\tau|\bar F-I|$. Suppose every cut satisfies $W(C)\ge 1+5\log_k\log k$ and apply all-sizes truncation ($\delta_{\mathrm{tr}}=o(1)$). For $g=1$, the cost is at least $1+5\log_k\log k$ and the price at most $1$. For $g\ge 2$ and $n'=n_u$, counting class cuts gives $W(S)\ge(g+1)/2$, which exceeds the price by $(1-w)/2+(g-1)w/2\ge 1/2$ at $n'=1$. At $n'\ge 2$,~\eqref{eq:fixedcut-dyadic} on $C_u$ gives a second cost bound $(g+1+n')/2-2w-O(\log_k\log k)$; up to $o(1)$, the two bounds exceed the price by at least
+\[
+  \max\left\{\frac{2-n'+(g+n'-3)w}{2},\; 1+\frac{g+n'-7}{2}\,w\right\} \ge \frac{1}{4},
+\]
+checked at the intersection $w=n'/4$ for $n'=2,3$, while the second bound suffices for $n'\ge 4$. Taking $\Delta=4\log_k\log k$ gives $\tau(F_0-I)^2=o(1)$ and hence $\frac{1}{2}\tau|F-I|=o(1)$ uniformly.
+
+Conversely, if any cut has $k\prod_{e\in C}Z_e\ge\log^5 k$, the projection onto the sum of ranges of the cut transposition tests $\one_{\{T_C\ge k\log^{5/2}k\}}$ over all cuts has trace $o(1)$ by subadditivity and expectation $1-o(1)$ under $F$. At $t=\lfloor(\log k)/(h\mu_2)+x\sqrt{\log k}\rfloor$, the central limit theorem on the independent edges yields $\frac{1}{2}\tau|\bar F-I|\to 1-\Psi_\Gamma(h\mu_2^{3/2}x/\sigma_2)$, and inverting proves the formula for $t_\diamond$.
+\end{proof}
+
+\emph{A deterministic deficit bound.}
+For relative entropy we must also control the entropy on atypical gate lists.
+Fix $\beta>1/h$ and set
+$d=\sum_e d_e$, where
+$d_e=\max\{0,\,2\beta-2W_e,\,\frac52\beta-A_e\}$.
+The role of $d$ is to locate a support cutoff $k^d$ above which
+the counting estimate still gives decay. For $t=O(\log k)$ we claim
+\begin{equation}\label{eq:fixedcut-deficit-det}
+  D(F\Vert I) \le k^{-c_\beta} + O_\Gamma(k^d\log^5 k)\,\one_{\{d>0\}}
+\end{equation}
+for some $c_\beta>0$. If $d\ge1$, use the dimension bound
+$\log((k!)^{b-1})=O_\Gamma(k\log k)$. Otherwise truncate at
+$M_{\mathrm{dy}}\ge\log^4 k$, so $\delta_{\mathrm{tr}}=k^{-\omega(1)}$.
+For $m\ge\max(k^d,\log^4 k)$ we have $d+w\le1$. In the inequalities
+$W_e\ge\beta-d_e/2$ and $A_e\ge5\beta/2-d_e$, replacing $\beta$
+by $1/h$ leaves fixed positive slack per column. Put $n'=n_u$.
+Counting the $g+1$ class cuts gives $2|S|\ge h(g+1)$, and for
+$n'\ge2$ the component cuts give $2|C_u|\ge h n'$. Compare the
+following costs with~\eqref{eq:fixedcut-price}.
+\begin{itemize}
+ \item If $n'=1$, the cost is at least
+ $(g+1-d)/2\ge w+(1-w)g/2$.
+ \item If $n'=2$, the second bound in~\eqref{eq:fixedcut-dyadic}
+ gives $|S|/h+2|C_u|/(3h)-2(d+w)/3\ge(g+1)/2$.
+ \item If $n'\ge3$, the first bound gives
+ $(g+1+n'-2d)/2-2w$. Its excess over the price is
+ $1-d+(g+n'-7)w/2\ge0$ since $g+n'\ge5$.
+\end{itemize}
+These supports add at most $k^{-c_\beta}$ to $\tau(F_0^2)-1$.
+For smaller supports, if $d=0$ then $w=1-o(1)$ and
+$W(S)\ge h\beta(g+1)/2$ still gives fixed slack. If $0<d<1$,
+there are at most $\exp(O_\Gamma(k^d\log^5 k))$ tuples.
+Use $D(F_0\Vert I)\le\log\tau(F_0^2)$ and entropy continuity
+to obtain~\eqref{eq:fixedcut-deficit-det}.
+
+\subsection{Uniform branching-ratio lower bound and open paths}
+\label{sub:network-branching}
+
+Atypical lists with one unusually pure minimum cut account for
+the leading entropy. To recover its coefficient we need to compare
+the network kernel to the kernel on that cut, even when the latter
+is far from the identity. The next lemma controls the loss when a
+few replica slots are deleted from a Schur block. The open paths
+below record how those slots are reattached across the cut.
+For a deterministic distribution $P_0$ with $m=\|P_0\|_\infty$, write $F_j(\lambda)$ for the scalar of $F_{P_0,j}$ on $\lambda\vdash j$, and call $\lambda$ \emph{balanced} if $\lambda_1,\lambda'_1\le 8\sqrt{k}$.
+
+\begin{lemma}
+\label{lem:schur-balanced}
+If $\sqrt{k}\,m=o(1)$, unbalanced diagrams have total mass at most $\exp(-\Omega(\sqrt{k}))$ under $F_k$, and for every balanced $\lambda\vdash k$ and subdiagram $\mu\vdash k-u$ ($\mu\subseteq\lambda$),
+\[
+  F_{k-u}(\mu) \le F_k(\lambda)\,\exp\!\big(O(u\sqrt{k}\,m)\big).
+\]
+\end{lemma}
+
+\begin{proof}
+With $h_1=\lfloor 8\sqrt{k}\rfloor$, symmetrizers bound $\Pr_{F_k}(\lambda_1\ge h_1)$ above by $\binom{k}{h_1}h_{h_1}(P_0)$ (and antisymmetrizers bound $\lambda'_1\ge h_1$ by at most the same quantity). Coefficientwise, $\sum_{j\ge 0}h_j(P_0)y^j=\exp(\sum_{j\ge 1}p_j(P_0)y^j/j)\preceq(1-my)^{-1/m}$, giving $h_{h_1}(P_0)\le\prod_{i=0}^{h_1-1}(1+im)/h_1!$ and the tail bound.
+
+We next show that for balanced $\nu\vdash j-1$, $F_j(\nu+\square)/F_{j-1}(\nu)$ is nondecreasing in the content of $\square$. Delete zero entries (leaving $N\ge 1/m>8\sqrt{k}+1$ positive letters). For distinct positive weights with $y_1>\dots>y_N$ ($y_i=\log(P_0)_i$) and $t_i=\nu_i+N-i$, the bialternant and hook-length formulas~\cite{Fulton} give
+\[
+  F_{j-1}(\nu)=\mathrm{const}(P_0)\Big(\prod_{i=1}^N t_i!\Big)A_N(t,y),
+  \qquad
+  A_N(t,y)=\frac{\det[e^{t_i y_l}]}{\prod_{i<l}(t_i-t_l)}.
+\]
+By the Harish-Chandra integral formula~\cite[Eq.~(1.3)]{McS},
+$A_N(t,y)$ is a positive multiple, depending only on $y$, of
+\[
+ \int_{U(N)}\exp\!\left(\Tr\!\left[
+ \operatorname{diag}(t)U\operatorname{diag}(y)U^*\right]\right)\,dU.
+\]
+This function is symmetric by Haar invariance and convex in $t$
+because the exponent is linear. For $i<l$, $t+e_l$ lies on the
+segment joining $t+e_i$ to its $(i,l)$-swap, so
+$A_N(t+e_l,y)\le A_N(t+e_i,y)$. The factorial factors have the
+same ordering since $t_l+1<t_i+1$. Continuity handles repeated weights.
+
+It therefore suffices to bound adding a new bottom row $\square_{\mathrm{bot}}$ of content $c=-\ell(\nu)\ge -8\sqrt{k}$. Recall from Lemma~\ref{lem:schur-small} that $R_j-I=\sum_{i<j}(i\,j)H_{j-1}^{(i)}$ with $0\le H_{j-1}^{(i)}\le mI$. On the $\nu$-isotypic projection $P_\nu$ in $\nu+\square_{\mathrm{bot}}$, sandwiching $(j-1\,j)J_j-J_{j-1}(j-1\,j)=I$ shows that $(j-1\,j)$ acts on each $\mu\vdash j-2$ block (removed content $d>c$) as $(c-d)^{-1}<0$, so $P_\nu(j-1\,j)P_\nu\le 0$. Conjugating in $S_{j-1}$ gives $P_\nu(i\,j)P_\nu\le 0$ for all $i<j$. Taking normalized trace on $\operatorname{ran}P_\nu$ (where $R_j$ is scalar and $\sum_{i<j}P_\nu(i\,j)P_\nu=c P_\nu$) gives $F_j(\nu+\square_{\mathrm{bot}})/F_{j-1}(\nu)\ge 1+mc\ge 1-8m\sqrt{k}$. Multiplying along a path from $\mu$ to $\lambda$ finishes the proof.
+\end{proof}
+
+\emph{Which gate lists contribute to the entropy?}
+For a cut $C$, its squared purity is $\prod_{e\in C} Z_e^2$.
+When estimating the expectation of this quantity it is natural to
+sample the list with that weight. More generally, for $U\subseteq E$
+define
+\begin{equation}\label{eq:network-tilt}
+ \frac{d\Pr_U}{d\Pr}=r^{-t|U|}\prod_{e\in U}Z_e^2,\qquad
+ \ell_r=\log(1/r),\qquad
+ \omega=\frac{2\Ex_\nu[-\log z]}{\ell_r},\qquad d_*=2(1-\omega),
+\end{equation}
+where $d\nu=z^2\,d\Pr_{\rm Haar}/r$ is the one-gate law.
+The product form preserves independence. The gates on $U$ now
+have law $\nu$ and all other gates retain their Haar law.
+Strict convexity of $\alpha\mapsto\log\Ex[z^\alpha]$ gives
+$\omega<1$. Jensen's inequality and~\eqref{eq:schur-mix-strict}
+give $\Ex_\nu[-\log z]\ge-\log(\Ex z^3/r)>43\ell_r/100$.
+Thus $43/50<\omega<1$ and $0<d_*<7/25$.
+
+We record the concentration estimates once for every $U$.
+Set $L_e=-2\log_k\|P_e\|_\infty$,
+$B_e=-4\log_k p_{3/2}(P_e)$, and
+$d_U=d_*|U|/h$. At $t=2\log k/(h\ell_r)+o(\log k)$ the mean of
+$hW_e$ is $\omega+o(1)$ for $e\in U$ and
+$2\mu_2/\ell_r+o(1)>1$ otherwise. Write
+$v=\Ex p_4(\lambda)$ for one Haar gate. Since $v<r^{5/4}$,
+\[
+ \Ex_\nu\left[-\log\frac{p_4(\lambda)}{z^2}\right]
+ \ge \log(r/v)>\ell_r/4,\qquad
+ \Ex[-\log p_4(\lambda)]\ge-\log v>5\ell_r/4 .
+\]
+These are precisely the margins needed for $hA_e$ on the two
+types of edges. Also $2L_e\ge A_e$ and
+$p_{3/2}(\lambda)^2\le z$, with strict inequality on a set of
+positive measure under either law. All single-gate logarithms
+are bounded for fixed $q$. Hoeffding's inequality therefore gives
+constants $\kappa>0$ and $c_\xi>0$ such that, for each sufficiently
+small fixed $\xi>0$, the event $\mathcal T_U$ defined by
+\begin{equation}\label{eq:typical-list}
+ \begin{aligned}
+ |hW_e-\omega|&\le\xi &&(e\in U),&
+ hW_e&\ge1+\kappa &&(e\notin U),\\
+ hL_e&\ge1+\kappa &&(e\in E),&
+ h(B_e-2W_e)&\ge\kappa &&(e\in E),\\
+ hA_e&\ge \tfrac52-d_*\one_{\{e\in U\}}+\kappa &&(e\in E)
+ \end{aligned}
+\end{equation}
+satisfies $\Pr_U(\mathcal T_U^c)=O(k^{-c_\xi})$.
+The events are disjoint because $\omega+\xi<1$.
+Changing measure back to the original law gives
+\begin{equation}\label{eq:network-untilt}
+ \Pr(\mathcal T_U)\le r^{t|U|} k^{2(\omega+\xi)|U|/h},\qquad
+ \Ex\!\left[\one_{\mathcal T_U}\prod_{e\in U} Z_e^2\right]
+   =r^{t|U|}\big(1-O(k^{-c_\xi})\big).
+\end{equation}
+
+\emph{Open paths at a distinguished minimum cut.}
+Let $C=\partial A$ separate $L=V\setminus A$ (containing $o$)
+and $R=A$, with $|C|=h$. On $\mathcal T_C$, use
+$p_3(P_e)^2\le Z_e p_4(P_e)$ and choose $\xi$ small relative to
+$\kappa$. For some $\eta>0$ we obtain
+\begin{align}
+  -h\log_k Z_e &\ge 1+\eta \quad (e\notin C), &
+  -h\log_k Z_e &\ge \omega-\xi \quad (e\in C), \nonumber\\
+  -2h\log_k\|P_e\|_\infty &\ge 1+\eta \quad (e\in C), &
+  hA_e &\ge 2\omega+\tfrac{1}{2}, \quad
+  -h\log_k p_3(P_e) \ge \tfrac{3}{2}\omega+\tfrac{1}{4} \quad (e\in C),
+  \label{eq:fixedcut-tilted}
+\end{align}
+where the loss $\xi$ in the purity estimate can be made arbitrarily
+small with the other margins fixed.
+
+Anchor one vertex on $L$ ($o$) and one on $R$. Let $\sigma=(\sigma_v)$ be permutations equal to $1$ at both anchors, $B$ the union of their supports ($m=|B|$), and $\pi:B\to[k]$ an injection with $D=\pi(B)$ and $p_0=|D\setminus B|$. Set $x_u=\sigma_u$ ($u\in L$) and $x_v=\pi\sigma_v$ ($v\in R$) on $B$. Orienting crossing edges from $L$ to $R$, $\{(x_u(i),x_v(i)):i\in B\}$ splits into closed cycles and $p_0$ open paths (none on internal edges). Define $w(x)$ by multiplying $p_j(P_e)^2$ per closed $j$-cycle and $p_{2j+1}(P_e)$ per open $j$-pair path. We claim that on~\eqref{eq:fixedcut-tilted} (with small enough purity loss), for some $\delta,c>0$,
+\begin{equation}\label{eq:fixedcut-open}
+  \sum_{\substack{\sigma,\pi\\ |B|=m}} w(x) \le k^{-cm}
+  \qquad \big(k^{d_*-\delta}\le m\le k^{3/10}\big),
+\end{equation}
+while smaller $m$ sum to at most $\exp(O_\Gamma(k^{d_*-\delta}\log k))$.
+
+Indeed, apply~\eqref{eq:fixedcut-entropy} conditional on $(B,D)$ with $\alpha_e=1$ on open paths (flags only on closed cycles; symbol alphabet $B\cup D$ of size $\le 2m$). Both $L$ and $R$ are connected by minimality of $C$, so every $i\in B$ has an internal mismatch ($g_i\ge 1$). With $a=\log_k m$, choosing $(B,D)$ costs at most $(1-a)(m+p_0)+O(m/\log k)$, giving total price
+\[
+  \sum_{i\in B}\int_0^1\left(1+\frac{a}{2}(g_i+n_u-3)\right)du + (1-a)p_0 + O(m/\log k).
+\]
+The apparent extra cost of specifying the $p_0$ external labels
+can be charged to columns with at least three different images.
+Indeed,
+\begin{equation}\label{eq:fixedcut-endpoints}
+  p_0\le\#\{i\in B:g_i\ge2\}.
+\end{equation}
+Let $A_0$ consist of columns with nonconstant $L$-values.
+Every $\sigma_u$, $u\in L$, fixes $B\setminus A_0$ pointwise.
+At $i\in A_0$ with $g_i=1$, the two $L$-values exhaust all
+possible values, so the right anchor sends $i$ into $A_0\cap D$.
+By injectivity, $|A_0\setminus D|$ is at most the number of columns
+in $A_0$ with $g_i\ge2$. For $i\in B\setminus A_0$ with $g_i=1$,
+the right side has an internal mismatch and takes the value $i$
+somewhere, so $i\in D$. This proves~\eqref{eq:fixedcut-endpoints}.
+
+For closed cycles of length $j\ge2$ use $p_j(P_e)\le Z_e\|P_e\|_\infty^{j-2}$.
+For open paths use
+$p_{2j+1}(P_e)\le p_3(P_e)\|P_e\|_\infty^{2j-2}$.
+The latter costs at least $[j+(3\omega/2-3/4)]/h$ per path
+on a crossing edge. There are $p_0$ paths on each of $h$ such
+edges. After counting the $j$ columns on each path, the remaining
+cost covers $(3\omega/2-3/4)p_0$ of the external-label price.
+By~\eqref{eq:fixedcut-endpoints} we need only subtract
+$(7/4-3\omega/2-a)_+$ at columns with $g_i\ge2$.
+
+Before this subtraction, counting class and component boundaries
+bounds the cost at level $u$ below by
+\[
+ \frac{\omega}{2}(g_i+1)
+ +\frac{1-\omega}{2}n_u\one_{\{n_u\ge2\}}
+\]
+up to $O_\Gamma(\xi)$, with a fixed gain on an internal mismatch
+edge by~\eqref{eq:fixedcut-tilted}. If $g_i=1$, the difference
+from the price is at least $-\delta/2$ for $n_u=1$ and zero for
+$n_u=2$, before this gain. For $g_i\ge2$, first take $g_i=2$.
+The differences for $n_u=1,2,3$ are respectively
+$3\omega/2-1$, $(\omega-a)/2$ and $1/2-a$.
+Larger $g_i$ cannot decrease the minimum, since increasing $g_i$
+alone adds $(\omega-a)/2$ and increasing both indices adds $1/2-a$.
+As $2-2\omega-\delta\le a\le3/10$, the subtraction leaves a
+positive margin bounded below by
+$\min\{1/5,\,\omega-3/4-\delta,\,3\omega/2-5/4\}$.
+Here $1/5$ accounts for $1/2-a$ when no subtraction is needed.
+Choose $\delta$ and then $\xi$ small enough to obtain
+\eqref{eq:fixedcut-open}.
+
+\subsection{Dominant cut and relative-entropy profile}
+\label{sub:network-dominant}
+
+For a fixed list, projecting to a cut gives a lower bound on the
+entropy. We first prove an upper bound with a smaller-order
+remainder under the law tilted toward that cut. We then show that
+the remaining lists contribute negligibly and construct a single
+test of the averaged kernel that detects all minimum cuts.
+Keep~\eqref{eq:fixedcut-tilted} for a minimum cut $C=\partial A$, and set
+\[
+  P_C=\bigotimes_{e\in C}P_e, \qquad
+  z_C=p_2(P_C), \qquad
+  M_C=\|P_C\|_\infty, \qquad
+  F_C=F_{P_C,k},
+\]
+so that $\sqrt{k}\,M_C\le k^{-\eta_0}$. Let $E_C$ be the expectation onto $\mathrm{VN}(H_C)$,
+so $D(E_C F\Vert I)=D(F_C\Vert I)$.
+
+\begin{lemma}
+\label{lem:fixedcut-dominant}
+Assume~\eqref{eq:fixedcut-tilted} and $A_e\ge 5/(2h)$ for $e\notin C$. If the purity loss on $C$ is sufficiently small, then for some $\delta_0>0$,
+\[
+  D(F\Vert I) \le D(F_C\Vert I) + O_\Gamma(k^{d_*-\delta_0}).
+\]
+\end{lemma}
+
+\begin{proof}
+Truncate at $M_{\mathrm{dy}}\ge k^{13/40}$ in~\eqref{eq:fixedcut-dyadic} to get $F_0$ (row $f_0$), with $\|F-F_0\|_{1,\tau}\le\exp(-k^{31/100})$. The sum of deficits $\max\{0,2/h-2W_e,5/(2h)-A_e\}$ is below $0.285$ for small purity loss. For $M_{\mathrm{dy}}\ge k^{13/40}$, $d+w\le 0.96$ gives fixed slack in the three cases of~\eqref{eq:fixedcut-deficit-det}; for $k^{29/100}/2\le m\le k^{13/40}$ ($a=\log_k m\in[0.289,0.325]$), $g\ge 2$ has $(g+1-0.285)/2>1+a(g-1)$, $g=1,n_u=1$ has $1-0.285/2>1-a/2$, and $g=1,n_u=2$ uses $-2\sum_{e\in S}\log_k\|P_e\|_\infty\ge 1+\eta$. Hence
+\begin{equation}\label{eq:fixedcut-far}
+  \sum_{x\in G_0:\,|\supp x|\ge k^{29/100}/2} f_0(x)^2 = o(1).
+\end{equation}
+
+Define the $H_C$-bi-invariant, inversion-invariant count
+\[
+  b(x)=\max_{U\in\{L,R\}}\big|\{i: x_v(i)\text{ is nonconstant on }U\}\big|,
+\]
+and call two $H_C$-blocks \emph{near} if $b(xy^{-1})\le k^{29/100}/2$. Each block has at most $\exp(O_\Gamma(k^{29/100}\log k))$ near neighbors, while far blocks of $F_0$ have total squared Hilbert--Schmidt norm $o(1)$ by~\eqref{eq:fixedcut-far}. Put $R_{\mathrm{d}}=E_C F$, $R_0=E_C F_0$, and $Y=(R_{\mathrm{d}}+R_0+I)/3$. By the chain rule and R\'enyi monotonicity,
+\begin{equation}\label{eq:fixedcut-sandwich}
+  D(F_0\Vert I)-D(R_0\Vert I) \le D(F_0\Vert Y) \le \log\tau\!\left[(Y^{-1/4}F_0 Y^{-1/4})^2\right].
+\end{equation}
+Far blocks contribute $o(1)$ since $Y\ge I/3$. On a near block
+let $P,Q$ be the row and column coset projections, $\Delta=F-F_0$
+and $D=P\Delta Q$. Block positivity for $F,F_0$ and
+$Y\ge R_{\mathrm d}/3,R_0/3$ give
+$\|Y^{-1/2}DY^{-1/2}\|_\infty\le6$.
+By trace duality and polar factorization,
+\[
+ \|Y^{-1/4}DY^{-1/4}\|_{2,\tau_K}^2
+ \le 6\|D\|_{1,\tau_K}
+ \le \frac{6}{|K|}\sqrt{\Tr(P|\Delta|)\Tr(Q|\Delta|)}
+ =6\|\Delta\|_{1,\tau}.
+\]
+Indeed $\Delta$ is self-adjoint and $|\Delta|$ has constant diagonal.
+Summing the squared errors over neighbors and averaging over block
+rows costs $o(1)$. The triangle inequality in the weighted
+Hilbert--Schmidt norm thus permits replacing $F_0$ by $F$ on near
+blocks before taking the square in~\eqref{eq:fixedcut-sandwich}.
+
+In a blockwise eigenbasis of $Y$ use
+$(y_i y_j)^{-1/2}\le(y_i^{-1}+y_j^{-1})/2$. Pairing each block
+with its adjoint leaves only the weight on the row index.
+Each column lies in the support of the corresponding diagonal
+block of $R_{\mathrm d}$ by positivity of $F$. On such vectors
+$Y^{-1}$ is bounded in quadratic form by $3R_{\mathrm d}^{-1}$,
+by regularizing both sides before inversion. The resulting
+near-block sum is at most
+\[
+ 3\sum_{\sigma:\,b(\sigma)\le k^{29/100}/2}
+ v_\sigma^* F_C^{-1} v_\sigma,\qquad
+ v_\sigma(h)=f(h\sigma),\quad h\in H_C ,
+\]
+over doubly anchored $\sigma$. Indeed right translations identify
+each block row with the one at $H_C$. In that row the columns
+are indexed by $x^{-1}$ with $x=h'\sigma$. Their vectors are
+$h\mapsto f(hh'\sigma)$, right translates of $v_\sigma$.
+The $|K|$ choices of $h'$ cancel the normalized block trace.
+
+Define $A\delta_h=\pi(h^{-1})\psi$. Then $A^*A=F_C$ and
+$v_\sigma=A^*\pi(\sigma)\psi$, so
+$A\one_{\rm unbalanced}F_C^{-1}A^*$ projects onto the unbalanced
+part of its span. Internal edges contribute scalar overlaps of
+modulus at most one. On the crossing edges the right marginal
+remains $\diag(P_C)^{\otimes k}$, since each edge marginal is
+invariant under permutations of its own replicas.
+Lemma~\ref{lem:schur-balanced} bounds the unbalanced contribution
+by $\exp(-\Omega(\sqrt k))$ per term, summable over near $\sigma$. Here and below inverses are taken on the support of the Gram
+matrix. Let $B_*=\supp\sigma$ ($m=|B_*|\le k^{29/100}$),
+$N=[k]\setminus B_*$, and let $R_N$ be convolution with
+$F_{P_C,k-m}$ on the right regular subgroup $S_N$. The left and
+right central projections agree since symmetric-group characters
+are real. Hence Lemma~\ref{lem:schur-balanced} yields
+\[
+  \one_{\mathrm{balanced}}F_C^{-1} \le e^{O(m\sqrt{k}\,M_C)} R_N^{-1}.
+\]
+To evaluate the last bound, index blocks of $R_N$ by injections
+$\pi:B_*\hookrightarrow[k]$, choose a permutation extending each
+injection, and write the entries of the block as $\pi y$, $y\in S_N$.
+For $e=uv\in C$, cyclic invariance and the disjoint supports of
+$y$ and $\sigma_u,\sigma_v$ give
+\[
+ f_{P_e}(\sigma_u^{-1}\pi y\sigma_v)
+ = f_{P_e}(y\pi\sigma_v\sigma_u^{-1}).
+\]
+In the inner product $\langle X,Y\rangle_e=\Tr(\rho_e^{\otimes k}X^*Y)$
+with $\rho_e=\diag(P_e)$, $R_N$ on this block is the Gram matrix
+of the simultaneous permutations $W_{y^{-1}}$ on $N$ across all cut edges.
+The inverse Gram quadratic form is the squared norm of projection
+onto their span. Enlarging the span to all operators on the retained
+slots can only increase this norm. The larger projection is partial
+expectation against $\rho_e^{\otimes m}$ on the deleted slots $B_*$
+at each crossing edge.
+
+A closed $j$-cycle then gives the scalar $p_j(P_e)$, while an open
+path with $j$ pairs leaves $\rho_e^j$ on the external strand. Its
+squared norm is $\Tr(\rho_e\,\rho_e^{2j})=p_{2j+1}(P_e)$.
+Including the internal edges yields exactly the weight $w(x)$
+of~\eqref{eq:fixedcut-open}, with weight one for $m=0$.
+The prefactor $e^{O(m\sqrt{k}\,M_C)}$ is $e^{o(m)}$ and is absorbed
+by the decay there. Summation and the logarithm
+in~\eqref{eq:fixedcut-sandwich} give $O_\Gamma(k^{d_*-\delta_0})$.
+Entropy continuity completes the proof.
+\end{proof}
+
+\subsection{Exceptional lists and the entropy of the average}
+\label{sub:exceptional-lists}
+The change of measure~\eqref{eq:network-tilt} suggests that lists
+in $\mathcal T_U$ are rare at rate $k^{-d_U}$.
+The deterministic estimate~\eqref{eq:fixedcut-deficit-det} alone
+can lose precisely that power. We show where a strict saving occurs.
+
+\begin{lemma}\label{lem:discard-lists}
+For $t=2\log k/(h\ell_r)+o(\log k)$ there is $c>0$ such that
+\begin{equation}\label{eq:fixedcut-discard}
+ \Ex\!\left[\one_{\{\text{no }\mathcal T_C\text{ for a minimum cut }C\}}
+                D(F\Vert I)\right]\le k^{-c}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+We first treat $\mathcal T_U$ for $U$ that is not a minimum cut.
+If $d_U>1$, the dimension bound $D(F\Vert I)=O_\Gamma(k\log k)$
+and~\eqref{eq:network-untilt} suffice, since there are only finitely
+many $U$. For $d_U\le1$ truncate as in~\eqref{eq:fixedcut-dyadic}
+at dyadic sizes $M_{\rm dy}\ge k^{2/5}$. Add the constraint
+\[
+  W'(T)\ge B(T)-4w_{M_{\rm dy}}-O(\log_k\log k)
+  \qquad (T\subseteq E)
+\]
+with the same allowance of exceptional columns. It follows by
+Markov's inequality applied to $\prod_{e\in T} P_e(a_e)^{1/2}$.
+The binomial tail still gives
+$\delta_{\rm tr}\le\exp(-k^{2/5-o(1)})$.
+
+Fix a support of size $m$ and write $a=\log_k m$, $w=1-a$ and
+$n'=n_u$. For some fixed $\delta>0$ we will show
+\[
+ \sum_{|\supp x|=m} f_0(x)^2\le k^{-cm}
+ \qquad\text{if }a\ge d_U-\delta .
+\]
+By~\eqref{eq:fixedcut-price} it suffices to beat
+$1+a(g+n'-3)/2$ per column on average. We suppress
+$O_\Gamma(\xi)+o(1)$ losses below, choosing $\xi$ after $\delta$.
+
+\emph{Small supports.}
+If $a\le2/5$ we need no truncation estimate. The bound on closed
+cycles of length $j\ge2$, namely $p_j(P_e)\le Z_e\|P_e\|_\infty^{j-2}$ gives cost at least
+$W(S)$ for $n'=1$, and at least
+\[
+ \tfrac12\big[\omega(g+1)+(1+\kappa-\omega)n'\big]\quad(n'\ge2).
+\]
+Here $|S|\ge h(g+1)/2$ and $|C_u|\ge hn'/2$ in the latter case.
+For $g\ge2$ the difference is smallest among $g=2$, $n'=1,2,3$,
+since increasing $g$ and $n'$ together costs more than $a$.
+Each difference is positive as $\omega>43/50$ and $a\le2/5$.
+For $(g,n')=(1,2)$ the surplus is at least $\kappa$.
+For $(g,n')=(1,1)$, in fact at every support size,
+\[
+ W(S)\ge \frac{|S|}{h}
+    -(1-\omega)\frac{|S\cap U|}{h}
+    +\kappa\frac{|S\setminus U|}{h}\ge 1-d_U/2 .
+\]
+Equality in these lower bounds would require $S=U$ and $|S|=h$.
+Excluding that case leaves a fixed positive margin by finiteness.
+Since $a\ge d_U-\delta$, this beats the price $1-a/2$ for small
+enough $\delta$.
+
+\emph{Larger supports.}
+Now $a>2/5$ and $w\le1-d_U+\delta$. If $n'=2$, the second bound
+in~\eqref{eq:fixedcut-dyadic} gives at least
+$(g+1)/2+2(1-d_U-w+\kappa)/3$, enough for $\delta<\kappa$.
+If $n'\ge3$, the first bound there gives a surplus of at least
+\[
+ 1-d_U+(g+n'-7)w/2.
+\]
+For $d_U<1$ this is uniformly positive when $g+n'\ge6$.
+In the remaining case $(g,n')=(2,3)$, the cost is at least
+$3\omega-2w$ when $w\le1/2$, exceeding $2-w$ by at least
+$3\omega-5/2$. When $w>1/2$ the closed-cycle bound gives
+$3(1+\kappa)/2>2-w$. For $d_U=1$ we have $w\le\delta$,
+and the added $B$ constraint on $C_u$ improves the first bound
+by at least $\kappa-2w$. Finally, for $g\ge2$ and $n'=1$,
+$W(S)$ gives surplus at least $(1-d_U+(g-2)w)/2$.
+This leaves just $d_U=1$ and $n'=1$.
+
+\emph{The equality case.}
+A column can lack a fixed integrated surplus only when $S=U$,
+every class boundary has size $h$ and all mismatch cycles are
+transpositions. Indeed, a missing edge of $U$ or an extra edge
+outside $U$ gives strict slack in the bound on $W(S)$. For a cycle
+of length at least three on $e$, retain the first integrand
+in~\eqref{eq:fixedcut-cost} on $0<u<1/3$. Where $n'\ge2$ there is
+already fixed slack. Where $n'=1$, $C_u$ is empty but the integrand
+retains $W'_e-W_e\ge L_e-W_e\ge(1+\kappa-\omega-\xi)/h$ on $S=U$.
+Call columns satisfying all three equalities exceptional.
+
+Their classes are the connected components of $(V,E\setminus U)$.
+Each class is connected since two components would have boundary
+at least $2h$. The quotient has $2|U|/h=1/(1-\omega)>7$ vertices,
+each of degree $h$ counting multiplicities. Its underlying simple
+graph has a cycle, since a leaf would exhaust the degree of its
+neighbor and disconnect the remaining vertices.
+Choose adjacent cycle edges $e,f$ and a spanning tree containing
+the cycle with $e$ removed. At an exceptional column $i$, let
+$j_e,j_f$ be its transposition partners. If $j_e$ is exceptional
+then $j_e\ne j_f$. Otherwise the common middle class at $j_e$
+would take the two distinct outer-class values at $i$.
+
+In the random reveal order used in~\eqref{eq:fixedcut-entropy},
+$j_e$ precedes $i$ and $j_f$ follows $i$ with probability $1/6$.
+Then $e$ is flagged and $f$ is unflagged. Exchanging $f$ for $e$
+in the tree saves one symbol. The encoder minimizes over trees
+after seeing the flags, so this improvement needs no extra message.
+If at least $3m/4$ columns are exceptional, at least $m/2$ have
+an exceptional $e$-partner by injectivity. This saves
+$(m/12)\log m$ in expected entropy. Otherwise at least $m/4$
+columns have fixed surplus. Either way the summed saving absorbs
+the suppressed losses and proves the support estimate.
+
+\emph{Averaging the estimates.}
+For $U=\varnothing$ all nontrivial supports are covered, giving
+$D(F\Vert I)\le k^{-c}$ by entropy continuity. For $0<d_U\le1$
+the smaller supports number at most
+$\exp(O_\Gamma(k^{d_U-\delta}\log k))$. By decreasing $\delta$
+if necessary we may assume it is below all positive $d_U$.
+Using $D(F_0\Vert I)\le\log\tau(F_0^2)$ gives
+$D(F\Vert I)=O_\Gamma(k^{d_U-\delta}\log k)$.
+The probability in~\eqref{eq:network-untilt} is at most
+$k^{-d_U+O_\Gamma(\xi)+o(1)}$, so every nonprincipal event
+contributes a polynomially small amount.
+
+It remains to bound $\mathcal B=(\bigcup_{U\subseteq E}\mathcal T_U)^c$.
+In~\eqref{eq:fixedcut-deficit-det} choose $\beta=1/h+\gamma_0$ with
+$\gamma_0>0$ small. Expand
+\[
+ k^d\le\prod_{e\in E}
+       \left(1+k^{2\beta} Z_e^2+k^{5\beta/2}p_4(P_e)\right).
+\]
+An individual term chooses disjoint edge sets $U,J$ for the
+second and third factors. When $J$ is empty, its expectation on
+$\mathcal B$ equals
+$(k^{2\beta}r^t)^{|U|}\Pr_U(\mathcal B)$, at most
+$k^{2\gamma_0|U|-c_\xi+o(1)}$ since $\mathcal B\subseteq\mathcal T_U^c$.
+When $J\ne\varnothing$, drop the indicator and use independence
+to bound the expectation by
+$(k^{2\beta}r^t)^{|U|}(k^{5\beta/2}v^t)^{|J|}$.
+Here $v^t=k^{-5/(2h)-\zeta+o(1)}$ for some $\zeta>0$.
+Taking $5|E|\gamma_0<\min\{\zeta,c_\xi\}$ gives polynomial decay
+even after multiplication by $\log^5 k$. This proves the lemma.
+\end{proof}
+
+The observer sees only the averaged channel. The following lemma
+combines the tests for different minimum cuts into one observable
+without requiring the tests to commute.
+
+\begin{lemma}[A common test from spectral projections]\label{lem:common-test}
+Let $Y_1,\ldots,Y_N$ be positive matrices and let $\tau$ be the
+normalized trace. With $\bigvee$ denoting the projection onto the
+sum of the indicated ranges, put
+\[
+ P(u)=\bigvee_{j=1}^N\one_{\{Y_j>u\}},\qquad
+ Y_*=\int_0^\infty P(u)\,du .
+\]
+Then $Y_*\ge Y_j$ for every $j$ and
+$\tau(e^{Y_*})-1\le\sum_j(\tau(e^{Y_j})-1)$.
+\end{lemma}
+
+\begin{proof}
+Integrating $P(u)\ge\one_{\{Y_j>u\}}$ gives the first assertion.
+The projections $P(u)$ are nested, right-continuous and constant
+between consecutive eigenvalues in the combined spectra.
+On each successive difference of their ranges, $Y_*$ acts by
+the threshold at which the range disappears. Thus
+$P(u)=\one_{\{Y_*>u\}}$. Subadditivity of rank now gives
+\[
+ \tau(e^{Y_*})-1=\int_0^\infty e^u\tau(P(u))\,du
+ \le\sum_j\int_0^\infty e^u\tau(\one_{\{Y_j>u\}})\,du
+ =\sum_j(\tau(e^{Y_j})-1).\qedhere
+\]
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{thm:network-haar}(1) for relative entropy]
+Fix the margins used above. We now work uniformly on the interval
+\[
+  \left|t-\frac{2\log k}{h\ell_r}\right|\le\eta_1\log k .
+\]
+The preceding estimates persist for a sufficiently small fixed $\eta_1>0$.
+Indeed, the means in~\eqref{eq:typical-list} change by $O(\eta_1)$,
+and the factors $r^t,v^t$ by at most $k^{O(\eta_1)}$. First fix the
+strict margins, then $\delta,\xi,\gamma_0$ in that order, and finally
+take $\eta_1$ small enough that the polynomial savings dominate both
+these changes and the possible factor $(k^2r^{ht})^{-1}$.
+We claim that throughout this window
+\begin{equation}\label{eq:fixedcut-sharp}
+  D(\bar F\Vert I) = \Big(\frac{N_h}{4}+O(k^{-c})\Big)k^2 r^{ht}.
+\end{equation}
+For the upper bound, convexity,~\eqref{eq:fixedcut-discard}, Lemma~\ref{lem:fixedcut-dominant}, and Lemma~\ref{lem:schur-small} give
+\[
+  D(F\Vert I) \le \big(\tfrac{1}{4}+O(k^{-c})\big)k^2 z_C^2 + O_\Gamma(k^{d_*-\delta_0})
+\]
+on each $\mathcal{T}_C$; integrating against $\Pr(\mathcal{T}_C)\le k^{-d_*+O(\xi)}k^2 r^{ht}$ and $\Ex[z_C^2]=r^{ht}$ gives the upper bound.
+
+For the lower bound, on each minimum cut $C$ set
+\[
+ X_C=\min\{((T_C)_+/k)^2,\sqrt{k}\},
+ \qquad Y_C=(1-k^{-\nu_0})(X_C-k^{\nu_0})_+ .
+\]
+Take $\xi<\min\{1-\omega,\omega-3/4\}$ and
+$0<\nu_0<(1-\omega-\xi)/2$.
+Lemma~\ref{lem:plancherel-tail} gives
+$\tau(e^{Y_C})-1\le e^{-k^{\nu_0}/2}$.
+On $\mathcal T_C$ one has
+$k^{1-\omega-\xi}\le k z_C\le k^{1-\omega+\xi}$.
+Under $F$, the mean of $T_C/k$ is $(k-1)z_C/2$ and its variance
+is at most $1/2+kz_C^{3/2}=O(1)$ by the single-cut calculation.
+Chebyshev's inequality at relative deviation $k^{-\nu_0}$
+gives failure probability $O(k^{-2\nu_0})$. The square of the
+lower endpoint lies below $\sqrt k$, while subtracting $k^{\nu_0}$
+changes it by relative order $O(k^{-\nu_0})$. Consequently
+$\tau(FY_C)\ge(\tfrac14-O(k^{-\nu_0}))k^2 z_C^2$.
+
+Apply Lemma~\ref{lem:common-test} to the $N_h$ observables $Y_C$.
+The resulting $Y_*$ is independent of the gate list, dominates
+every $Y_C$ and satisfies $\tau(e^{Y_*})-1\le N_h e^{-k^{\nu_0}/2}$.
+The events $\mathcal T_C$ are disjoint, so their lower bounds
+on $\tau(FY_*)$ add after averaging. Since $\Ex[z_C^2\one_{\mathcal{T}_C}]=(1-O(k^{-c}))r^{ht}$, Gibbs's inequality $D(\bar F\Vert I)\ge\tau(\bar F Y_*)-\log\tau(e^{Y_*})$ proves~\eqref{eq:fixedcut-sharp}.
+
+By Lemma~\ref{lem:network-compare},~\eqref{eq:fixedcut-sharp} transfers to $\Prof_1(t)=(N_h/4+o(1))k^2 r^{ht}$ at fixed error scale when $a_{\min}/(k^2\log k)\to\infty$. When $a_{\min}\ge k^{2+\nu}$ (shrinking $\eta_1$ so $k^2 r^{ht}\ge k^{-\nu/2}$), it transfers uniformly with $O(k^{-c})$ error on the entire neighborhood. Monotonicity in $t$ completes the proof.
+\end{proof}
+\section{Universal lower bounds for arbitrary crossing gates}
+\label{sec:converses}
+
+We now allow arbitrary unitary crossing gates and arbitrary internal vertex unitaries, possibly correlated, subject only to using each edge of $\Gamma$ at most $t$ times per realization on $q$-dimensional local factors. Set $M=q^{2t}$, fix a root $o\in V$, and identify cuts with nonempty subsets $A\subseteq V\setminus\{o\}$.
+
+\subsection{Maximally entangled test input and the partition lower bound}
+\label{sub:converse-partition}
+
+Pair every vertex $v\in V$ with a reference of dimension $a_v$ and feed $k$ copies of the product maximally entangled state across all vertex--reference pairs. For a circuit realization $W$, let $\psi\in\bigotimes_{v\in V}\C^{a_v^2}$ be the output on one copy, so the $k$-copy output is the mixture of $\proj{\psi}^{\otimes k}$. Write $\rho_A$ for the marginal of $\proj{\psi}$ on $A$ and $z_A=\Tr(\rho_A^2)$. Since each crossing has operator Schmidt rank at most $q^2$,
+\begin{equation}\label{eq:sw-rank}
+  \rank\rho_A \le M^{|\partial A|},
+  \qquad
+  z_A \ge M^{-|\partial A|}.
+\end{equation}
+
+Put $d=\prod_{v\in V} a_v$. Under Schur--Weyl duality $(\C^d)^{\otimes k}\cong\bigoplus_{\lambda\vdash k} V_\lambda\otimes S_\lambda$ ($\dim V_\lambda=l_\lambda$, $\dim S_\lambda=f_\lambda$), the global $k$-copy Haar output on the maximally entangled input is block-diagonal in $\lambda$, maximally mixed on $V_\lambda\otimes V_\lambda$, and maximally entangled on $S_\lambda\otimes S_\lambda$. Its support is $\mathrm{Sym}^k(\C^d\otimes\C^d)$ by Schur's lemma, and on block $\lambda$ its nonzero eigenvalue is
+\[
+  \frac{f_\lambda}{d^k l_\lambda}
+    = \frac{k!}{d^{2k}}\prod_{(i,j)\in\lambda}\!\left(1+\frac{j-i}{d}\right)^{-1}
+    = \big(1+O(k^2/d)\big)\frac{k!}{d^{2k}}
+\]
+by the hook-content formula~\cite{Fulton}. Since $\rank\mathrm{Sym}^k(\C^d\otimes\C^d)=\binom{d^2+k-1}{k}$, under $a_{\min}/k^2\to\infty$ the global Haar output lies between $(1-o(1))$ and $(1+o(1))$ times the normalized projection onto $\mathrm{Sym}^k(\C^d\otimes\C^d)$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:universal-converse}(2)]
+For a partition $\mathcal{P}$ into $\ell=|\mathcal{P}|\ge 2$ parts with $d_A=\prod_{v\in A} a_v$, let $\Pi_{\mathcal{P}}$ be the product of the symmetric projections on $(\bigotimes_{v\in A}\C^{a_v^2})^{\otimes k}$. The global Haar mass on $\Pi_{\mathcal{P}}$ is
+\[
+  p_{\mathrm{Haar}}
+    = (1+o(1))\frac{\prod_{A\in\mathcal{P}}\binom{d_A^2+k-1}{k}}{\binom{d^2+k-1}{k}}
+    = (1+o(1))(k!)^{1-\ell}.
+\]
+
+Choose a Heisenberg--Weyl basis $\{V_i\}_{i=1}^{q^2}$ normalized by
+$\tau_q(V_i^*V_j)=\delta_{ij}$. For a crossing gate write
+$U=\sum_i V_i\otimes B_i$. Taking the partial trace of $U^*U=I$
+gives $\sum_i B_i^*B_i=I_q$. Thus a unit product vector is sent to
+a sum of product vectors whose norms sum to at most $q$, by
+Cauchy--Schwarz. Gates internal to a part preserve this bound.
+Iteration gives a decomposition $\psi=\sum_j c_j\phi_j$ into unit
+product vectors across $\mathcal P$ with
+$\sum_j|c_j|\le q^{t|\partial\mathcal P|}=M^{|\partial\mathcal P|/2}$.
+Since $1\le\sum_j|c_j|\max_j|\langle\phi_j,\psi\rangle|$, some
+$\phi_j$ has squared overlap at least $M^{-|\partial\mathcal P|}$.
+Its tensor power lies in $\operatorname{ran}\Pi_{\mathcal P}$,
+so the test accepts with probability at least $M^{-k|\partial\mathcal P|}$
+under every realization and hence every mixture. Keeping just this
+outcome in the classical R\'enyi sum gives
+\[
+  \Prof_p \ge (\ell-1)\log k! - p'k|\partial\mathcal{P}|\log M - o(1),
+\]
+and minimizing $|\partial\mathcal{P}|/(\ell-1)$ yields the stated lower bound on $\log M$.
+\end{proof}
+
+\subsection{A joint statistic on all minimum cuts}
+\label{sub:converse-cuts}
+
+For nonempty $A\subseteq V\setminus\{o\}$, let $W_{A,ij}$ swap slots $i,j$ on all vertices (and references) in $A$, and put $T_A=k^{-1}\sum_{1\le i<j\le k}W_{A,ij}$ and $T=\sum_{|\partial A|=h}T_A$. Each $T_A$ preserves $\mathrm{Sym}^k(\C^d\otimes\C^d)$.
+
+\begin{lemma}
+\label{lem:sw-moment}
+Suppose $\max_A k z_A$ stays bounded over nonempty $A\subseteq V\setminus\{o\}$. Along any sequence with $k z_A\to c_A$ for every minimum cut $A$, the law of $T$ in $\proj{\psi}^{\otimes k}$ converges weakly to $N(\frac{1}{2}\sum_{|\partial A|=h}c_A,N_h/2)$; under the global Haar output, $T\Rightarrow N(0,N_h/2)$. Moreover, for every $A$ and $\psi$,
+\begin{equation}\label{eq:sw-variance}
+  \Ex_{\psi^{\otimes k}}[T_A] = \frac{k-1}{2}\,z_A,
+  \qquad
+  \Var_{\psi^{\otimes k}}(T_A) \le \frac{1}{2} + k z_A^{3/2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Equation~\eqref{eq:sw-variance} follows directly from the transposition variance bound in Section~\ref{sub:single-m1}. For the joint moments, expand $\langle\psi^{\otimes k},T^r\psi^{\otimes k}\rangle$ into words of $r$ cut-colored transpositions and form the multigraph on active replica labels. A connected component with $v$ vertices and $l$ edges carries counting factor $O(k^{v-l})$ and expectations factor across components, so components with $v<l$ are negligible.
+
+If $v=l$ and the component is not an identically colored double edge, the resulting anchored tuple $x\in G_0$ is nonidentity: a leaf is moved at some vertex, a distinct-color double edge is moved on the symmetric difference, and on a simple cycle some vertex sees either a proper subset (having a leaf) or the full $v$-cycle (whose first $v-1$ edges compose to a $v$-cycle). Since $o$ is fixed, a nonidentity tuple assembles at least one output slot from distinct input slots, leaving a product of proper marginals of norm $\|\rho_B\|_\infty\le\sqrt{z_B}=O(k^{-1/2})$ and hence overlap $o(1)$.
+
+If $v=l+1$ (a tree), a singleton contributes $\frac{1}{2}c_A+o(1)$. Any tree with $l\ge 2$ has two leaves; tracing out both leaves replaces each leaf swap by $\rho_A$ on its neighbor's $A$-subsystem. At the earlier leaf factor, the reduced state on $A$ is a product of proper marginals (norm $O(k^{-1/2})$), so applying $\rho_A$ yields squared norm at most $O(k^{-1/2})\Tr(\rho_A^2)=O(k^{-3/2})$; applying the same bound at the later leaf and Cauchy--Schwarz gives $O(k^{-3/2})=o(k^{-1})$.
+
+Hence only singletons and identically colored double edges survive; each configuration contributes $(k)_{2(s_1+s_2)}/2^{s_1+s_2}$ disjoint pairs, matching the moments of $N(\frac{1}{2}\sum c_A,\,N_h/2)$. Under global Haar, the mean purity is
+\[
+  \frac{d_A^2+(d/d_A)^2-2}{d^2-1} = O(a_{\min}^{-2}),
+\]
+so $\max_A k z_A\to 0$ in probability and passing to subsequences yields $N(0,N_h/2)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:universal-converse}(1)]
+Put $\mu_0=N_h c/2$ and $v_0=N_h/2$. The sum $T$ detects bounded
+purity shifts. To include realizations with a large shift on any one
+cut, let $P_B$ be the join of $\one_{\{T_A>B\}}$ over all cuts $A$.
+The nested projections $Q_x=P_B\vee\one_{\{T>x\}}$, $-B<x<B$,
+are the upper spectral projections of a single observable in $[-B,B]$.
+Write $P_{\rm out}$ and $Q_{\rm Haar}$ for its laws under the circuit
+and Haar outputs. All cut sums commute with simultaneous replica
+permutations, hence with global symmetrization. On that symmetric
+space the Haar state is asymptotically uniform by the calculation
+above. Rank subadditivity therefore bounds the extra Haar tail mass
+by $(1+o(1))\sum_A\Pr_{\rm Haar}(T_A>B)$, which vanishes as
+$k\to\infty$ followed by $B\to\infty$.
+
+On any sequence of realizations, either $\max_A k z_A$ stays bounded---yielding $\liminf\Pr(Q_x)\ge\Pr(N(\mu_0,v_0)>x)$ along subsequences by~\eqref{eq:sw-rank} and Lemma~\ref{lem:sw-moment}---or $\max_A k z_A\to\infty$, in which case $P_B$ succeeds with probability $1-o(1)$ by~\eqref{eq:sw-variance}. This uniform tail comparison persists under arbitrary mixtures. Evaluating at $x=\mu_0/2$ yields the diamond bound. For both divergences, clamp the argument of $L(x)=\exp(\mu_0 x/v_0-\mu_0^2/(2v_0))$ to $[-A,A]$ ($A<B$) to form a bounded increasing test $g_A$, and apply the variational bounds
+\[
+  D(P_{\mathrm{out}}\Vert Q_{\mathrm{Haar}})
+    \ge \Ex_{P_{\mathrm{out}}}[\log g] - \log\Ex_{Q_{\mathrm{Haar}}}[g],
+  \qquad
+  D_p(P_{\mathrm{out}}\Vert Q_{\mathrm{Haar}})
+    \ge p'\log\Ex_{P_{\mathrm{out}}}[g] - \log\Ex_{Q_{\mathrm{Haar}}}[g^{p'}]
+\]
+with $g=g_A$ at $p=1$ and $g=g_A^{p-1}$ at $p>1$. Letting $k,B,A\to\infty$ yields $p\mu_0^2/(2v_0)=pN_h c^2/4$. Taking $c$ arbitrarily large covers $k/M^h\to\infty$.
+\end{proof}
+
+\subsection{Simultaneous lower bound in two-sided relative error}
+\label{sub:converse-m4}
+
+Let $P_*$ symmetrize the $k$ replicas separately at every vertex.
+For $i\ne o$, take independent standard complex Gaussian vectors
+$g_i\in\C^{a_i^2}$ with $\Ex[g_i g_i^*]=I$ and put
+$Y=\|(\bigotimes_{i\ne o} g_i^*)\psi\|^2$. Then $\Ex Y=1$.
+In the $k$th moment, averaging over each nonroot vertex inserts
+$\Ex[(g_i g_i^*)^{\otimes k}]=k!P_{\mathrm{sym}}$. Once the nonroot
+vertices are symmetrized, simultaneous permutation invariance of
+$\psi^{\otimes k}$ implies symmetry at the root as well. Thus
+\begin{equation}\label{eq:sw-gauss}
+  (k!)^{b-1}\|P_*\psi^{\otimes k}\|^2 = \Ex[Y^k].
+\end{equation}
+Let $H_i=g_i g_i^*-I$ and set $X_S(D)=\Tr[D\bigotimes_{i\in S}H_i]$ for nonempty subsets $S\subseteq V\setminus\{o\}$. Then $\Ex[X_S(D)X_T(E)]=\one_{S=T}\Tr(DE)$, whence $Y-1=\sum_S X_S(\rho_S)$ and $\Var(Y)=\sum_S z_S$. A \emph{flattening} of $D$ on $\bigotimes_{i\in S}\C^{a_i^2}$ partitions its $2|S|$ input and output indices into two nonempty groups as rows and columns.
+
+\begin{lemma}
+\label{lem:sw-gauss}
+For fixed $b$, let $Z=\sum_S X_S(B_S)$ and $W=\sum_S X_S(D_S)$ have Hermitian coefficients of bounded Hilbert--Schmidt norm. Assume every flattening of each $B_S$ has operator norm $o(1)$ and $\|\Tr_S[(B_S\otimes I)D_T]\|_2=o(1)$ for all $S\subsetneq T$. If $\Ex[Z^2]\to a>0$ and $\Ex[ZW]\to b_0$, every subsequential weak limit satisfies $W_\infty=(b_0/a)Z_\infty+R$ with $Z_\infty\sim N(0,a)$ independent of $R$ and $\Ex[R]=0$. Moreover, $\Ex[W^4]\le C_b(\Ex[W^2])^2$ without any flattening assumption.
+\end{lemma}
+
+\begin{proof}
+In real Gaussian coordinates $g_{i,j}=(x_{i,j}+\mathrm{i}y_{i,j})/\sqrt{2}$, $X_S(B_S)$ is a homogeneous Wick polynomial of degree $l=2|S|$ whose symmetric tensor inherits bounded Hilbert--Schmidt norms and $o(1)$ flattening norms. From the Wick generating identity
+\[
+  \exp\!\big(\langle t,x\rangle-\tfrac{1}{2}\|t\|^2\big)
+  \exp\!\big(\langle u,x\rangle-\tfrac{1}{2}\|u\|^2\big)
+    = e^{\langle t,u\rangle}\exp\!\big(\langle t+u,x\rangle-\tfrac{1}{2}\|t+u\|^2\big),
+\]
+products sum over inter-factor contractions, distinct orders are orthogonal, and the squared $L^2$ norm at order $l$ is $l!$ times the squared tensor norm; applying this to $W^2$ gives $\Ex[W^4]\le C_b(\Ex[W^2])^2$.
+
+Decompose $Z=\sum_l Z_l$ by degree and set $U=\sum_l Z_l/l$.
+Gaussian integration by parts gives
+$\Ex[Zf]=\Ex[\langle\nabla U,\nabla f\rangle]$.
+For $V\in\{Z,W\}$, expand $\langle\nabla U,\nabla V\rangle$ using
+the same contractions. A term with a free index of $B_S$ factors
+through a nontrivial flattening of $B_S$, since differentiation
+has already paired one index. Its Hilbert--Schmidt norm is $o(1)$.
+If all indices of $B_S$ are paired and some index of $D_T$ remains,
+then $S\subsetneq T$. The $2|S|$ choices of the differentiated
+index cancel the factor $1/(2|S|)$ in $U$, leaving
+$\Tr_S[(B_S\otimes I)D_T]$. This has norm $o(1)$ by hypothesis.
+For $V=Z$ use a flattening of $B_T$ instead. Only boundedly many
+contraction patterns occur, so
+\[
+ \langle\nabla U,\nabla V\rangle=\Ex[ZV]+o_{L^2}(1).
+\]
+Apply the identity to $f=e^{\mathrm i(sZ+tW)}$ and pass to a
+subsequential limit using the bounded second moments. Its
+characteristic function satisfies
+$\partial_s\varphi=-(as+b_0t)\varphi$, whence
+$\varphi(s,t)=e^{-as^2/2-b_0st}\varphi(0,t)$.
+Substitution of $s-(b_0/a)t$ for $s$ factors the joint characteristic
+function of $Z_\infty$ and $R=W_\infty-(b_0/a)Z_\infty$.
+Uniform integrability gives $\Ex R=0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:universal-converse}(3)]
+By~\eqref{eq:sw-gauss} and the Haar mass $(1+o(1))(k!)^{1-b}$ on $P_*$, it suffices to show $\liminf\Ex[Y^k]\ge e^{N_h c/2}$ along every sequence of pure states $\psi$. If $k^2\Var(Y)\to\infty$, the fourth-moment bound gives $\Ex[(Y-1)_+]\ge c_b\sqrt{\Var(Y)}$ and $\Pr(Y\ge 1+\frac{1}{2}c_b\sqrt{\Var(Y)})\ge c_b^2/4$, making $\Ex[Y^k]\to\infty$ (covering $k^2/M^h\to\infty$).
+
+Otherwise $k^2\sum_S z_S=O(1)$. Fix $\delta\in(0,c)$, let $P_S$ be the spectral projection of $\rho_S$ on $[\delta/k^2,1]$ for each minimum cut $S$, and apply Lemma~\ref{lem:sw-gauss} to $W=k(Y-1)$, $D_T=k\rho_T$, and $B_S=P_S/k$ on minimum cuts ($B_S=0$ elsewhere). For $S\subsetneq T$, $0\le\Tr_S[(B_S\otimes I)D_T]\le\rho_{T\setminus S}$ has Hilbert--Schmidt norm $O(k^{-1})$. For $P=P_S$, $\Tr P\le M^h=O(k^2)$ and $P\le(k^2/\delta)\rho_S$ give $\|\Tr_{S\setminus A}P\|_2\le(k^2/\delta)\|\rho_A\|_2=O_\delta(k)$ for nonempty proper $A\subset S$. For positive $X$ on $A$ and $Y_0$ on $S\setminus A$ with
+$\|X\|_2,\|Y_0\|_2\le 1$, split each at eigenvalue $\xi>0$.
+The two large parts have product rank at most $\xi^{-4}$.
+A small part is bounded by $\xi I$, so tracing out its factor and
+using Cauchy--Schwarz costs $O_\delta(k\xi)$. Thus
+$\Tr(P(X\otimes Y_0))=o(k)$ by first taking $k\to\infty$ and then
+$\xi\downarrow0$. Testing any flattening of $P$ against unit vectors gives $\Tr(PA)$ for a rearranged $A=X\otimes Y_0$ ($\|X\|_2=\|Y_0\|_2=1$); polar decomposition gives $|\Tr(PA)|\le(\Tr(P|A|)\Tr(P|A^*|))^{1/2}=o(k)$ whenever the input or output split is nontrivial, while the trivial split gives $\|P\|_\infty=1=o(k)$. Thus every flattening of $B_S$ is $o(1)$.
+
+Since $\Ex[Z^2]\le N_h M^h/k^2$ and $\Ex[ZW]=\sum_{|\partial S|=h}\Tr(P_S\rho_S)\ge N_h(1-\delta M^h/k^2)$, Lemma~\ref{lem:sw-gauss} gives an independent Gaussian component of variance at least $N_h c(1-\delta/c)^2$ in $W_\infty$. Testing bounded continuous cutoffs of $(1+W/k)^k\to e^W$ yields
+\[
+  \liminf_{k\to\infty}\Ex[Y^k] \ge \exp\!\Big(\tfrac{1}{2}N_h c(1-\delta/c)^2\Big),
+\]
+and letting $\delta\downarrow 0$ finishes the proof.
+\end{proof}
+\section{Optimal design times with SWAP crossings}
+\label{sec:swaps}
+
+Replacing Haar crossing gates by deterministic two-qudit SWAP gates gives each crossing a uniform Schmidt spectrum on $Q=q^2$ letters (the vectorization of SWAP is a product of two maximally entangled pairs), so after $t$ rounds every edge alphabet $P_e$ is uniform on $M=q^{2t}$ letters and $f_{P_e}(\pi)=M^{-\ell(\pi)}$. At $t=O(\log k)$ and $a_{\min}/(k^2\log k)\to\infty$, the comparison error $e=B^{t|E|+1}-1$ in Lemma~\ref{lem:network-compare} vanishes, transferring bounded limiting errors and divergence of the two strong errors directly between the physical channel and
+\[
+  F=F(M)=\sum_{x\in G_0} M^{-L(x)} L_x = I + \sum_{m=2}^k F^{(m)},
+  \qquad
+  L(x)=\sum_{e=uv\in E}\ell(x_u^{-1}x_v),
+\]
+where $F^{(m)}$ collects tuples with moved-column union of size $m$. Since Theorem~\ref{thm:universal-converse} supplies all lower bounds, it remains to establish the upper bounds and exact profiles for $F(M)$ under $\tau$.
+
+\subsection{Moment estimates by moved labels}
+\label{sub:swap-moments}
+
+\begin{lemma}
+\label{lem:swap-support}
+For every fixed $p\in[2,\infty)$ and every $m\in\{2,\dots,k\}$ with $M\ge m^{1/(p'\gamma)}$,
+\begin{equation}\label{eq:swap-support}
+  \|F^{(m)}\|_{p,\tau}
+    \le C_{\Gamma,p}^m
+        \left(\frac{k}{m}\right)^{m/2}
+        \left(\frac{m^{1/(p'\gamma)}}{M}\right)^{hm/2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal{X}_m$ be the anchored tuples on $[m]$ moving every column somewhere, and for $|B|=m$ let $\iota_B$ transport tuples from $[m]$ to $B$ in increasing order. Define $\mathcal{L}a=\sum_{|B|=m}\sum_{x\in\mathcal{X}_m} a_x L_{\iota_B x}$. We first show
+\begin{equation}\label{eq:swap-lift}
+  \|\mathcal{L}a\|_{p,\tau} \le C_p^m(k/m)^{m/2}\|a\|_{\ell^{p'}} \qquad (2\le p<\infty).
+\end{equation}
+At $p=2$ this is orthogonality. For even $p=2N$, expanding $\tau|\mathcal{L}a|^{2N}$ retains only tuples whose union $\bigcup_{r=1}^{2N}B_r$ has every element covered at least twice, hence size at most $s_0=\min(k,Nm)$. Replacing $a_x$ by $|a_x|$, summing over all $S\subset[k]$ of size $s_0$, and applying the group Hausdorff--Young bound $\|\sum c_g L_g\|_{2N,\tau}\le\|c\|_{\ell^{(2N)'}}$ on each $S$ yields
+\[
+  \|\mathcal{L}a\|_{2N,\tau}^{2N}
+    \le \binom{k}{s_0}\left(\binom{s_0}{m}^{1/(2N)'}\|a\|_{\ell^{(2N)'}}\right)^{2N}.
+\]
+Since $s_0\le Nm$ gives $\binom{s_0}{m}\le(\mathrm{e}N)^m$ and $\binom{k}{s_0}^{1/(2N)}\le(\mathrm{e}k/m)^{m/2}$,~\eqref{eq:swap-lift} follows at even integers and extends to real $p\ge 2$ by complex interpolation.
+
+Every $x\in\mathcal{X}_m$ satisfies $L(x)\ge hm/2$ (each moved column crosses at least $h$ edges and each $j$-cycle contributes $(j-1)/j\ge 1/2$ per moved column). By the minimum-length spanning tree bound of Section~\ref{sub:network-strong}, a spanning tree $\mathcal{T}$ satisfies $\sum_{e\in\mathcal{T}}\ell(x_u^{-1}x_v)\le L(x)/\gamma$. Since $\prod_{i=0}^{m-1}(1+iu)$ gives at most $\binom{m}{j}m^j\le 2^m m^j$ permutations of length $j$ in $S_m$, at most $C_\Gamma^m m^{l/\gamma}$ tuples in $\mathcal{X}_m$ have $L(x)=l$. Thus $a_x=M^{-L(x)}$ obeys
+\[
+  \sum_{x\in\mathcal{X}_m}|a_x|^{p'}
+    \le C_\Gamma^m\sum_{hm/2\le l\le |E|m}\left(\frac{m^{1/\gamma}}{M^{p'}}\right)^l
+    \le C_{\Gamma,p}'^m\left(\frac{m^{1/\gamma}}{M^{p'}}\right)^{hm/2}
+\]
+for $M\ge m^{1/(p'\gamma)}$, and~\eqref{eq:swap-lift} proves~\eqref{eq:swap-support}.
+\end{proof}
+
+For fixed $p>2$, put $u_p=1/(p'\gamma)$. Projecting $F(M)$ onto the subgroup $H_{\mathcal{P}}\simeq K^{|\mathcal{P}|-1}$ of a minimum-strength partition $\mathcal{P}$ ($e_{\mathcal{P}}=|\partial\mathcal{P}|=\gamma(|\mathcal{P}|-1)$, $N=(k!)^{|\mathcal{P}|-1}$) contracts $\|\cdot\|_{p,\tau}$, and testing against the constant vector gives
+\begin{equation}\label{eq:swap-strength-lower}
+  \tau\big(F(M)^p\big) \ge N^{p-1}M^{-pe_{\mathcal{P}}(k-1)}.
+\end{equation}
+Two scales now compete. Transpositions on a minimum cut have
+total squared mass of order $(k/M^h)^2$. In contrast, taking logs
+in~\eqref{eq:swap-strength-lower} and using Stirling's formula gives
+a partition obstruction at $M\asymp k^{u_p}$. Comparing $u_p$ with
+$1/h$ gives three regimes.
+
+\emph{Subcritical ($u_p<1/h$, i.e., $p'\gamma>h$).} When $M^h\asymp k$, applying~\eqref{eq:swap-support} at $p_1>p$ with $u_{p_1}<1/h$ gives a summable bound $C^m m^{-(1-hu_{p_1})m/2}$, so the spectral laws of $F(M)$ have uniformly integrable $p$-th powers.
+
+\emph{Supercritical ($u_p>1/h$, i.e., $p'\gamma<h$).} When $M\ge C k^{u_p}$ with $C$ large,~\eqref{eq:swap-support} bounds the $m$-th term by $2^{-m}(m/k)^{(hu_p-1)m/2}$, so $\|F(M)-I\|_{p,\tau}\to 0$. Conversely, when $M\le c_0 k^{u_p}$ with $c_0<e^{-u_p}$,~\eqref{eq:swap-strength-lower} gives $D_p(F(M)\Vert I)\ge\Omega(k)$.
+
+\emph{Critical ($u_p=1/h$, i.e., $p'\gamma=h$).} For $M\ge C k^{u_p}$ ($C$ large),~\eqref{eq:swap-support} yields a summable bound $2^{-m}$ while each fixed $F^{(m)}$ has bounded higher moments, giving uniform $p$-th power integrability; for $M\le c_0 k^{u_p}$ ($c_0<e^{-u_p}$),~\eqref{eq:swap-strength-lower} diverges, explaining why equality in Theorem~\ref{thm:universal-converse}(1) at all finite $c>0$ requires $p'\gamma>h$.
+
+\subsection{Lognormal limit on the minimum-cut scale}
+\label{sub:swap-lognormal}
+
+\begin{proposition}
+\label{prop:swap-lognormal}
+If $k/M^h\to\lambda\in(0,\infty)$ as $k\to\infty$, then in normalized trace $\tau$,
+\begin{equation}\label{eq:swap-lognormal}
+  F(M) \Longrightarrow \exp\!\big(\theta Z-\tfrac{1}{2}\theta^2\big),
+  \qquad
+  \theta=\lambda\sqrt{N_h/2}, \quad Z\sim N(0,1),
+\end{equation}
+with convergence of second moments $\tau(F(M)^2)\to e^{\theta^2}$.
+\end{proposition}
+
+\begin{proof}
+Since $p'=2$ at $p=2$ and $\gamma>h/2$, Lemma~\ref{lem:swap-support} makes $\sum_{m\ge 2}\|F^{(m)}\|_{2,\tau}$ uniformly summable. At fixed $m$, only tuples attaining $L(x)=hm/2$ survive in $L^2$; equality forces each moved column to separate $V$ across a minimum cut into two values $i,j(i)$ with transposition cycles. Writing $A_i\subseteq V\setminus\{o\}$ for the side taking $j(i)$, injectivity gives $A_i\subseteq A_{j(i)}$, so $A_i$ is constant along cycles and $i\mapsto j(i)$ is an involution. Equality tuples are therefore products of disjoint minimum-cut transpositions.
+
+Put $B_0=N_h\binom{k}{2}$. Let $X_j$ be $B_0^{-j/2}$ times the sum
+of $L_x$ over unordered sets of $j$ disjoint minimum-cut transpositions,
+with $X_0=I$ and $T=X_1$. Orthogonality gives
+$\tau(X_j^2)=(k)_{2j}N_h^j/(2^j j!B_0^j)\to1/j!$.
+In $\tau(X_j T^d)$ apply the component count of
+Lemma~\ref{lem:sw-moment} to the $j+d$ factors under the regular trace.
+Only identically colored double edges survive. Since the first $j$
+edges are disjoint, their partners must occupy $j$ of the last $d$
+positions. Ordering those partners cancels the $j!$ for unordered
+sets. The remaining positions pair freely, so
+\[
+  \tau(X_jT^d)\ \longrightarrow\ \binom dj\Ex[Z^{d-j}]
+  \quad(d\ge j),
+\]
+with limit zero for $d<j$.
+
+Taking $j=0$ yields $T\Rightarrow Z$. For the probabilists' Hermite polynomials $H_j$ ($\exp(tx-t^2/2)=\sum_j H_j(x)t^j/j!$), expanding the square gives $\|X_j-H_j(T)/j!\|_{2,\tau}\to 0$. Truncating $F(M)$ at fixed $l$ and approximating by $\sum_{j=0}^l(\sqrt{B_0}/M^h)^j H_j(T)/j!$ gives vanishing $L^2$ error as $k\to\infty$ then $l\to\infty$ via Lemma~\ref{lem:swap-support}, proving~\eqref{eq:swap-lognormal} and second-moment convergence.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:swap-optimal}]
+When $k/M^h\to c\in(0,\infty)$, Proposition~\ref{prop:swap-lognormal} ($\theta=c\sqrt{N_h/2}$) and uniform integrability give
+\[
+  \tfrac{1}{2}\tau|F(M)-I|\longrightarrow 2\Phi_{\mathrm{N}}\big(c\sqrt{N_h/8}\big)-1, \qquad
+  D(F(M)\Vert I)\longrightarrow\tfrac{1}{4}N_h c^2, \qquad
+  D_p(F(M)\Vert I)\longrightarrow\tfrac{p}{4}N_h c^2
+\]
+for $1<p\le 2$, and also for $p>2$ with $p'\gamma>h$ by Section~\ref{sub:swap-moments}, matching Theorem~\ref{thm:universal-converse}(1) with equality. For relative error, nonnegative off-diagonal entries and constant row sums yield $\|F(M)-I\|_\infty=\tau(F(\sqrt{M})^2)-1$ ($\sqrt{M}=q^t$), which tends to $e^{N_h c/2}-1$ whenever $k^2/M^h\to c\in(0,\infty)$ by Proposition~\ref{prop:swap-lognormal}, matching Theorem~\ref{thm:universal-converse}(3) with equality.
+
+Each additional round multiplies $M$ by $q^2$. For a continuous
+strictly increasing limiting profile in the ratio $k/M^h$ or $k^2/M^h$,
+evaluate the error at the first successful integer and at the preceding
+one. Every subsequential limit of these two ratios brackets the unique
+solution at the target error. This is precisely the ceiling convention
+with $o(1)$ inside the ceiling. In the regimes with only two-sided
+constant bounds on $M/k^{u_p}$, taking logarithms gives an additive
+$O(1)$ instead. The errors decrease under additional rounds, and
+Lemma~\ref{lem:network-compare} transfers these comparisons when
+$a_{\min}/(k^2\log k)\to\infty$.
+\end{proof}
+
+For vanishing errors the limiting profiles alone do not control
+the first nonzero term. Appendix~\ref{app:small} gives quantitative
+lower bounds for arbitrary protocols and treats swaps with unequal
+budgets across edges.
+
+\appendix
+\section{Integer thresholds for Haar crossings}
+\label{app:resolving}
+
+\subsection{Counting the minimum-strength partitions}
+
+
+For $2\le p\le\infty$, we can sharpen Theorem~\ref{thm:network-haar}(2) to the exact integer threshold by summing over all partitions achieving the graph strength $\gamma$. Let $\mathcal{A}$ be the set of all vertex partitions $\mathcal{P}$ with $|\mathcal{P}|\ge 2$ attaining $|\partial\mathcal{P}|/(|\mathcal{P}|-1)=\gamma$. For $\mathcal{P}\in\mathcal{A}$, write $r_{\mathcal{P}}=|\mathcal{P}|$, $e_{\mathcal{P}}=|\partial\mathcal{P}|=\gamma(r_{\mathcal{P}}-1)$, and let $m_{ij}$ be the number of edges joining parts $i$ and $j$. Putting $p'=1$ at $p=\infty$, define
+\[
+  B_{\mathcal{P},p}=\exp\!\left(\sum_{i<j}\big(e^{m_{ij}/(p'\gamma)}-1\big)\right),
+  \qquad
+  A_p(z)=\sum_{\mathcal{P}\in\mathcal{A}} b_{\mathcal{P},p}\,z^{r_{\mathcal{P}}-1},
+  \qquad
+  b_{\mathcal{P},p}=
+  \begin{cases}
+    B_{\mathcal{P},\infty}, & p=2,\infty,\\
+    B_{\mathcal{P},p}^p, & 2<p<\infty.
+  \end{cases}
+\]
+
+\begin{theorem}
+\label{thm:fixedcut-strong}
+Fix $\Gamma$, $q\ge 2$, and $2\le p\le\infty$. Recall $\psi(k)=\log\Ex[a(U)^k]$ from Lemma~\ref{lem:tube-integral}, and set $\Theta_p(t)=\log k!+p'\gamma t\psi(k)$, $d_p=p-1$ ($p<\infty$), and $d_\infty=1$. Writing $\bar F_t$ for the regular kernel at round $t$, uniformly for $t=\log(k!)/(p'\gamma L_k)+O(1)$,
+\begin{align*}
+  \tau(\bar F_t^p) &= (1+o(1))\Big[1+A_p\!\big(\exp(d_p\Theta_p(t))\big)\Big] && (2\le p<\infty),\\
+  \|\bar F_t\|_\infty &= (1+o(1))\Big[1+A_\infty\!\big(\exp(\Theta_\infty(t))\big)\Big].
+\end{align*}
+For fixed $\epsilon\in(0,1)$, let $z_\epsilon>0$ solve $A_p(z_\epsilon)=e^{(p-1)\epsilon}-1$ ($2\le p<\infty$) or $A_\infty(z_\epsilon)=\epsilon$ (relative error). Then the integer threshold in the regular model---and in the physical complete test whenever $a_{\min}/k^3\to\infty$---is
+\[
+  \left\lceil\frac{\log k! - d_p^{-1}\log z_\epsilon}{-p'\gamma\psi(k)} + o\!\Big(\frac{1}{\log k}\Big)\right\rceil.
+\]
+\end{theorem}
+
+\begin{proof}
+We first treat $2<p\le\infty$ (with $p'=1$ at $p=\infty$). For a single edge with alphabet $P$, put $A=\max_i P_i$, $R=\sqrt{p_2(P)}$, $\alpha=\Ex[A^k]=e^{t\psi(k)}$, and $x_*=1/(p'\gamma)$. For small fixed $\zeta>0$, define on $K=S_k$
+\[
+  g(\pi)=\Ex\big[\one_{\{R\ge\zeta\}}f_P(\pi)\big],
+  \qquad
+  r_0(\pi)=\one_{\{\pi\ne 1\}}\Ex\big[\one_{\{R<\zeta\}}f_P(\pi)\big].
+\]
+Let $D(\pi)$ count the fixed points of $\pi$. We claim that for every fixed $a\in[1,\infty)$,
+\begin{equation}\label{eq:fixedcut-edge}
+  \|r_0\|_{\ell^{p'\gamma}}\le e^{-\Omega(k)},
+  \qquad
+  \big\|g/\alpha - e^{x_* D}\big\|_{L^a(\mathrm{unif}\,K)} = o(1).
+\end{equation}
+The first bound follows exactly as in the small-$R$ estimate of Section~\ref{sub:single-strong} with exponent $p'\gamma$ in place of $p'$, since $t(s/2)\log k=(k/(p'\gamma))\log k+O(k)$. For the second, tilt by $A^k$: by Lemma~\ref{lem:tube-integral}, $T=-\log A$ has mean $-t\psi'(k)\to x_*$ and variance $t\psi''(k)=O(k^{-1})$, so $T\to x_*$ in probability. By a union bound over $t=O(k)$ gates, $\min_j a(U_j)\ge 1-k^{-1/2}$ holds outside tilted probability $O(k^{1+s/2}e^{-\sqrt{k}})=\exp(-\Omega(\sqrt{k}))$; on this good event, every nonleading letter of $P$ is at most $k^{-1/2}$. On $\{R\ge\zeta\}$, $A\ge\zeta^2$; a $j$-cycle ($j\ge 2$) contributes $p_j(P)/A^j\in[1,1+O_\zeta(k^{-1/2})]$ on the good event (and at most $1/A$ always), while fixed points contribute $e^{TD(\pi)}$. Since $\Ex_{\mathrm{unif}}[y^{C(\pi)}]=\prod_{i=1}^k(1+(y-1)/i)$ (for cycle count $C(\pi)$) and $\Ex_{\mathrm{unif}}[y^{D(\pi)}]\le e^{y-1}$ ($y\ge 1$), H\"older's inequality and $T\to x_*$ prove~\eqref{eq:fixedcut-edge} (choosing $\zeta<e^{-x_*}$).
+
+For any partition $\mathcal{P}$, let $H_{\mathcal{P}}\simeq K^{r_{\mathcal{P}}-1}$ be the anchored subgroup constant on each part, of order $N=(k!)^{r_{\mathcal{P}}-1}$. Because the quotient graph has strength at least $\gamma$, for any nonnegative edge functions $w_e$ on $K$,
+\begin{equation}\label{eq:fixedcut-product-bound}
+  \sum_{x\in H_{\mathcal{P}}}\prod_{e=ij} w_e(x_i^{-1}x_j)
+    \le \prod_e \|w_e\|_{\ell^\gamma}.
+\end{equation}
+Normalize the summand to a probability law. The edge differences
+on any spanning tree determine the anchored tuple. Its Shannon entropy
+is therefore at most the sum of the marginal entropies on that tree.
+Apply the preceding minimum-tree argument to the edge weights
+$H(x_i^{-1}x_j)$ to bound this sum by
+$\gamma^{-1}\sum_e H(x_i^{-1}x_j)$. Adding
+$\sum_e\Ex[\log w_e(x_i^{-1}x_j)]$ and using the entropy variational
+formula separately on each edge gives the claimed bound.
+
+Split $\bar F_t$ by the exact equality partition $\mathcal{P}$ of each anchored tuple $x\in G_0$; crossing differences are nonidentity, so each crossing edge carries $g+r_0$. By the group Hausdorff--Young inequality $\|\sum c_x L_x\|_{p,\tau}\le\|c\|_{\ell^{p'}}$ and~\eqref{eq:fixedcut-product-bound} applied to $p'$-th powers,~\eqref{eq:fixedcut-edge} shows that all terms containing $r_0$ have $p$-norm $e^{-\Omega(k)}$ (as each $g$-factor is $k^{O(1)}$). Extending each remaining piece to all of $H_{\mathcal{P}}$ gives
+\[
+  F_{\mathcal{P}}=\sum_{x\in H_{\mathcal{P}}}\prod_{i<j} g(x_i^{-1}x_j)^{m_{ij}} L_x.
+\]
+Under uniform measure on $H_{\mathcal{P}}$, the normalized coefficient has bounded moments of all fixed orders by~\eqref{eq:fixedcut-edge}, while an extra part coincidence has probability $O(1/k!)$; hence the extension costs $O(N^{1/p'}\alpha^{e_{\mathcal{P}}}(k!)^{-1/(2p')})=o(1)$. Nonminimizing partitions with $r_{\mathcal{P}}\ge 2$ satisfy $N^{1/p'}\alpha^{e_{\mathcal{P}}}\le e^{-\Omega(k\log k)}$ and drop out, while the $1$-part partition gives $I$.
+
+We need the joint law of $D(x_i^{-1}x_j)$, the number of agreements
+of two independent uniform permutations. We may randomize the root by
+common left multiplication. In a joint factorial moment of order $l$,
+marks at $l$ distinct positions have probability
+$k^{-l}(1+O_l(k^{-1}))$ by sampling images without replacement.
+If only $d<l$ positions occur, some position carries two distinct
+pair constraints and hence at least two independent equalities.
+Those terms contribute $O_l(k^d k^{-d-1})$ in total. This proves
+joint convergence to independent $\mathrm{Poisson}(1)$ variables,
+including for pairs sharing a vertex. Exponential moments converge
+by H\"older and the uniform bound $\Ex (D)_j\le 1$ on falling
+factorial moments. In a moment weighted by a nontrivial sign character,
+swapping the images of two unused positions in one sign factor gives
+cancellation for $k>l+1$. The exponential moment bound permits the
+same limiting conclusion for the signed exponential average.
+By~\eqref{eq:fixedcut-edge}, the row sum of $F_{\mathcal P}$ is thus
+\[
+  \lambda_{\mathcal{P}}=(1+o(1))N\alpha^{e_{\mathcal{P}}} B_{\mathcal{P},p}.
+\]
+At $p=\infty$, nonnegativity equates $\|\bar F_t\|_\infty$ with the sum of row sums, proving the $p=\infty$ formula. At $p=2$, the exact identity $\tau(\bar F_t^2)=\|\bar F_{2t}\|_\infty$ (from squaring coefficients) yields the $p=2$ formula with $b_{\mathcal{P},2}=B_{\mathcal{P},\infty}$.
+
+For $2<p<\infty$, put $P_{\mathcal P}=N^{-1}\sum_{x\in H_{\mathcal P}}L_x$
+and $E_{\mathcal P}=F_{\mathcal P}-\lambda_{\mathcal P}P_{\mathcal P}$.
+We have $\Tr_{\rm reg} F_{\mathcal P}^2=N\tau(F_{\mathcal P}^2)
+=O(\lambda_{\mathcal P}^2)$. The signed estimate controls every
+nontrivial one-dimensional character by $o(\lambda_{\mathcal P})$.
+Each higher-dimensional irreducible occurs with multiplicity at least
+$\sqrt{k}-1$. Indeed, interleaving the first row and column of a
+nontrivial, nonsign diagram gives at least
+$\binom{\lambda_1+\lambda'_1-2}{\lambda_1-1}\ge\sqrt{k}-1$
+standard tableaux. Its block norm is therefore
+$O(\lambda_{\mathcal P}k^{-1/4})$ by the trace bound. Consequently
+\[
+  \|E_{\mathcal P}\|_{p,\tau}^p
+  \le \|E_{\mathcal P}\|_\infty^{p-2}\tau(E_{\mathcal P}^2)
+  =o(\lambda_{\mathcal P}^p/N).
+\]
+Form the block row $C=(\sqrt{\lambda_{\mathcal P}}P_{\mathcal P})_
+{\mathcal P\in\mathcal A\cup\{\text{1-part}\}}$, using $I$ for
+the one-part partition. The operators $CC^*$ and $C^*C$ share
+the same $p$-th moment, and for $\mathcal P\ne\mathcal Q$ we have
+\[
+  \big\|\sqrt{\lambda_{\mathcal{P}}\lambda_{\mathcal{Q}}}\,P_{\mathcal{P}}P_{\mathcal{Q}}\big\|_{p,\tau}^p
+    \le (\lambda_{\mathcal{P}}\lambda_{\mathcal{Q}})^{p/2}\frac{|H_{\mathcal{P}}\cap H_{\mathcal{Q}}|}{|H_{\mathcal{P}}|\,|H_{\mathcal{Q}}|}
+    \le (k!)^{-1/2}\left(\frac{\lambda_{\mathcal{P}}^p}{|H_{\mathcal{P}}|}\cdot\frac{\lambda_{\mathcal{Q}}^p}{|H_{\mathcal{Q}}|}\right)^{1/2}
+\]
+because distinct partitions impose at least one extra equality of index at least $k!$ in one of the two subgroups. Thus $\tau(\bar F_t^p)=(1+o(1))(1+\sum_{\mathcal{P}\in\mathcal{A}}\lambda_{\mathcal{P}}^p/|H_{\mathcal{P}}|)$, yielding the polynomial $A_p$. Monotonicity and slope $|\Theta'_p(t)|=p'\gamma(s/2+o(1))\log k$ give the integer thresholds, transferred to the physical channel via Lemma~\ref{lem:network-compare}.
+\end{proof}
+
+\begin{remark}
+On a $b$-vertex tree, $\mathcal{A}$ consists of all partitions obtained by deleting any nonempty subset of edges, so $1+A_p(z)=(1+b_{\mathrm{edge},p}z)^{b-1}$, matching the exact tensor factorization of the tree kernel across edges. On a single link ($b=2$, $h=\gamma=1$), Theorem~\ref{thm:fixedcut-strong} gives the exact strong-test profile for $p\ge 2$ and relative error with $A_p(z)=b_{\mathrm{edge},p}z$.
+\end{remark}
+
+\subsection{The exact integer additive threshold on a fixed graph}
+\label{sub:network-m1-sharp}
+
+Finally, we sharpen the Gaussian transition in diamond distance in Theorem~\ref{thm:network-haar}(1) (Corollary~\ref{thm:single-cut} on a single link) to an integer threshold up to $o(1)$ inside the ceiling, isolating the hidden-list shift and the Edgeworth skewness correction. Let $\mathcal{C}$ denote the set of minimum cuts of $\Gamma$. For independent standard normals $(N_e)_{e\in E}$, recall $M_\Gamma=\max_{C\in\mathcal{C}}h^{-1/2}\sum_{e\in C}N_e$ and $\Psi_\Gamma(y)=\Pr(M_\Gamma\le y)$, and define the continuous function
+\[
+  J_\Gamma(y)=\Ex\!\left[\one_{\{M_\Gamma\le y\}}\sum_{e\in E}(N_e^3-3N_e)\right].
+\]
+
+\begin{theorem}
+\label{thm:fixedcut-m1}
+Fix $\Gamma$, $q\ge 2$, and $\epsilon\in(0,1)$. Write $L=\log k$, $\kappa=\Ex[(-\log z(U)-\mu_2)^3]/\sigma_2^3$, and $x=\Psi_\Gamma^{-1}(1-\epsilon)$. The least integer $t$ with $\frac{1}{2}\tau|\bar F_t-I|\le\epsilon$ is
+\[
+  \left\lceil
+    \frac{L}{h\mu_2}
+    +\frac{\sigma_2 x\sqrt{L}}{h\mu_2^{3/2}}
+    -\frac{\log(2\log L)}{2h\mu_2}
+    +\frac{\sigma_2^2 x^2}{2h\mu_2^2}
+    +\frac{\sigma_2\kappa J_\Gamma(x)}{6\sqrt{h}\,\mu_2\Psi'_\Gamma(x)}
+    +o(1)
+  \right\rceil.
+\]
+The same formula holds for the complete physical diamond time $t_\diamond(\epsilon)$ whenever $a_{\min}/(k^2 L^{3/2})\to\infty$. In particular, on a single link ($h=1$, $\Psi_\Gamma=\Phi_{\mathrm{N}}$, $x=-\Phi_{\mathrm{N}}^{-1}(\epsilon)$), $J_\Gamma(x)=(1-x^2)\phi(x)$, so the skewness term simplifies to $\sigma_2\kappa(1-x^2)/(6\mu_2)$.
+\end{theorem}
+
+\begin{proof}
+Under $a_{\min}/(k^2 L^{3/2})\to\infty$, the comparison error in Lemma~\ref{lem:network-compare} is $O(k^2 L/a_{\min})=o(L^{-1/2})$, which is negligible on the target scale. Set $t=L/(h\mu_2)+O(\sqrt{L})$, $u=\log L$, $a_0=\frac{1}{2}\log(2u)$, $b_0=L^{1/3}$, and $S_D=\log(k\prod_{e\in D}Z_e)$ for every cut $D$.
+
+\emph{Scalar Edgeworth expansion.} The bounded variable
+$Y=(-\log z(U)-\mu_2)/\sigma_2$ is a nonconstant smooth function on
+the connected group $U(Q)$. At a point with nonzero derivative, local
+coordinates give an absolutely continuous component of positive mass.
+The Riemann--Lebesgue lemma thus gives Cram\'er's condition
+$\limsup_{|v|\to\infty}|\Ex e^{ivY}|<1$. The Edgeworth expansion for
+the sample mean through order $t^{-1}$~\cite[Thm.~2.2]{Hall92},
+with its bounded second correction absorbed into the remainder, gives
+uniformly in $y\in\R$
+\begin{equation}\label{eq:intercut-edgeworth}
+  \Pr\!\left(t^{-1/2}\sum_{j=1}^t Y_j\le y\right)
+    = \Phi_{\mathrm{N}}(y)+\frac{\kappa}{6\sqrt{t}}(1-y^2)\phi(y)+O_q\!\Big(\frac{\log t}{t}\Big),
+\end{equation}
+where $\phi$ is the standard normal density. In particular, every interval of length $d$ for $S_D$ has probability $O(d/\sqrt{L}+(\log L)/L)$, and for two distinct minimum cuts the joint probability of two interval restrictions is bounded by $O(1)$ times the product of these bounds (conditioning on common edges). Moreover, by Chebyshev's inequality, outside probability $O(1/L)$, every nonminimum cut satisfies $S_D\le -b_0$ and every edge obeys
+\begin{equation}\label{eq:fixedcut-light-edge}
+  -2h\log_k\|P_e\|_\infty \ge 1+2c
+\end{equation}
+for some fixed $c>0$ (since $-\log\max_i\lambda_i(U)$ has mean strictly exceeding $\mu_2/2$).
+
+\emph{A single cut near the transition.} Suppose~\eqref{eq:fixedcut-light-edge} holds, $-2\log u\le S_C\le a_0$ for one minimum cut $C$, and $S_D\le -b_0$ for all other cuts $D\ne C$. We claim that the projection $E$ onto $H_C$ satisfies
+\begin{equation}\label{eq:fixedcut-one-close}
+  \|F-EF\|_{1,\tau} \le e^{-\Omega(b_0)}.
+\end{equation}
+Indeed, follow Lemma~\ref{lem:fixedcut-dominant}: truncating at $M_{\mathrm{dy}}\ge k^{13/40}$ makes all cuts obey $W(D)\ge 1-a_0/L$, so the far-block sum in~\eqref{eq:fixedcut-far} is $\exp(-\Omega(k^{29/100}\log k))$. On near blocks (omitting the diagonal $m=0$),~\eqref{eq:fixedcut-light-edge} gives $\sqrt{k}\,M_C\le k^{-c}$, allowing Lemma~\ref{lem:schur-balanced}. For the open paths of~\eqref{eq:fixedcut-open}, $p_{2j+1}(P_e)\le Z_e\|P_e\|_\infty^{2j-1}$ costs at least $jW_e+(1/2+c)/h$, giving total cost $\sum_{i\in B}W(S_i)+(1/2+c)p_0$ against the crude price $\sum_{i\in B}[1+a(g_i-1)]+(1-a)p_0+O_\Gamma(m/L)$ ($a=\log_k m\le 29/100$). Columns with $g_i=1$ correspond to cuts $S_i\ne C$ (having an internal mismatch) and thus satisfy $W(S_i)\ge 1+b_0/L$; columns with $g_i\ge 2$ have $W(S_i)\ge(g_i+1)(1-a_0/L)/2$ and pay $(1/2-a-c)_+$ via~\eqref{eq:fixedcut-endpoints} with fixed margin. Thus the squared weighted norm of $F_0-EF_0$ in~\eqref{eq:fixedcut-sandwich} is $e^{-\Omega(b_0)}$, and H\"older against $\tau Y=1$ proves~\eqref{eq:fixedcut-one-close}.
+
+\emph{Averaging over the hidden list and inverting the profile.} We now prove
+\begin{equation}\label{eq:fixedcut-m1-profile}
+  \tfrac{1}{2}\tau|\bar F_t-I| = \Pr\!\big(\max_{C\in\mathcal{C}} S_C > a_0\big) + o(L^{-1/2}).
+\end{equation}
+For the lower bound, fix small $\delta>0$ and let $P_\delta$ project onto the sum of ranges of $\one_{\{T_C/k\ge e^{\delta/2}\sqrt{u/2}\}}$ over $C\in\mathcal{C}$. By Lemma~\ref{lem:plancherel-tail}, $\tau(P_\delta)=o(L^{-1/2})$; on $\{S_C\ge a_0+\delta\}$, Chebyshev's inequality bounds the rejection probability by $C_\delta(e^{-2S_C}+k^{-1/2}e^{-S_C/2})$, whose integral over unit intervals of $S_C$ is $o(L^{-1/2})$ by~\eqref{eq:intercut-edgeworth}.
+
+For the upper bound, set $s_{\max}=\max_D S_D$. When $s_{\max}<-2\log u$, all-sizes truncation (with Markov bound $O(L^{-4})$ per size, giving total discarded mass $O(L^{-3})$) yields $\|F-I\|_{1,\tau}=O(e^{s_{\max}}+L^{-3/2})$, whose expectation is $o(L^{-1/2})$. On the window $\{-2\log u\le s_{\max}\le a_0-\delta\}$ (which has probability $O((\log u)/\sqrt{L})$), the probability that two minimum cuts simultaneously fall in $[-2\log u,a_0]$ and $[-b_0,a_0]$ is $O((\log u)b_0/L)=o(L^{-1/2})$, so~\eqref{eq:fixedcut-one-close} replaces $F$ by $EF$ (copies of $F_C$). Fix $d\in(e^{-2\delta}/2,1/2)$; since $\frac{1}{4}k^2 z_C^2\le \frac{1}{2}e^{-2\delta}u$, Lemma~\ref{lem:schur-small}~\eqref{eq:intercut-log-conc} and Markov's inequality bound the conditional mass where $F_C>L^d I$ by $O_\delta(u^{-1/2}+k^{-c})$, whose integrated mass is $o(L^{-1/2})$. The remaining substate has operator norm $O(L^{d-1/2}\log u)=o(1)$ and adds to $\Pr(s_{\max}<-2\log u)I$ while staying below $I$. Bounding the positive part of $\bar F_t-I$ and letting $\delta\downarrow 0$ yields~\eqref{eq:fixedcut-m1-profile}.
+
+Finally, substituting the signed Edgeworth density $\phi(v)(1-\kappa(v^3-3v)/(6\sqrt{t}))$ edge by edge into~\eqref{eq:fixedcut-m1-profile} at $y=(h\mu_2 t-L+a_0)/(\sigma_2\sqrt{ht})$ (every one-coordinate section of $\{M_\Gamma\le y\}$ is a half-line, empty, or $\R$) gives
+\[
+  \Pr\!\big(\max_{C\in\mathcal{C}} S_C > a_0\big)
+    = 1-\Psi_\Gamma(y)+\frac{\kappa J_\Gamma(y)}{6\sqrt{t}}+O_\Gamma\!\Big(\frac{\log t}{t}\Big).
+\]
+Let $t_0$ be the real expression inside the ceiling with the
+$o(1)$ omitted, and put $v=t-t_0$. For bounded $v$ the expansion is
+\[
+ \epsilon-\frac{\Psi'_\Gamma(x)\sqrt{h}\,\mu_2}{\sigma_2\sqrt t}\,v
+ +o(t^{-1/2}).
+\]
+The derivative is positive. Indeed, the common Gaussian direction
+parallel to the all-ones vector translates every cut sum by the same
+nonzero multiple and is independent of the orthogonal directions.
+The profile is therefore above $\epsilon$ for $v\le-\delta$ and
+below it for $v\ge\delta$ in this window, for each fixed $\delta>0$
+and all sufficiently large $k$. Monotonicity and $\delta\downarrow0$
+give the stated integer threshold.
+\end{proof}
+\section{Small errors and unequal crossing budgets}
+\label{app:small}
+
+\subsection{Vanishing errors in the universal tests}
+\label{sub:vanishing-converse}
+
+\begin{proposition}
+\label{prop:vanishing-converse}
+Fix $\Gamma$, $q\ge 2$, and finite $p\in[1,\infty)$, and put $u=k/M^h$. Under the protocol model of Theorem~\ref{thm:universal-converse}, if $u\to 0$ and $k/a_{\min}^2=o(u)$ as $k\to\infty$, then
+\begin{equation}\label{eq:swap-universal-small}
+  d_\diamond \ge (1-o(1))\frac{\sqrt{N_h}}{2\sqrt{\pi}}\,u,
+  \qquad
+  \Prof_p \ge (1-o(1))\frac{p N_h}{4}\,u^2 \quad (1\le p<\infty).
+\end{equation}
+If moreover $ku\to 0$, then $\erel\ge(1-o(1))\frac{N_h}{2}\,ku$.
+\end{proposition}
+
+\begin{proof}
+For relative error, put $X=Y-1$ in~\eqref{eq:sw-gauss} and $v=\Ex[X^2]\ge N_h/M^h$. Lemma~\ref{lem:sw-gauss} gives $\Ex[X_+^2]\gtrsim_b v$, so $\Ex[(1+X)^k]\ge 1+\binom{k}{2}\Ex[X_+^2]$ suffices unless $k^2 v=o(1)$. When $k^2 v=o(1)$, Taylor's formula on $X\ge -1$ and $\Ex|X|^3\le C_b v^{3/2}=o(v/k)$ give
+\[
+  \Ex[(1+X)^k] \ge 1+\binom{k}{2}v-\binom{k}{3}\Ex|X|^3
+               = 1+\big(\tfrac{1}{2}+o(1)\big)k^2 v.
+\]
+Since the Haar symmetric-projection ratio carries relative error $O_\Gamma(k^2/a_{\min}^2)=o(ku)$, the relative bound follows.
+
+For diamond distance and the two divergences, fix strictly positive weights $w=(w_A)$ on all cuts with $\sum_A w_A^2=1$, and set $T(w)=\sum_A w_A T_A$, $u_*=\max_A k z_A\ge u$, $\mu_*=\frac{1}{2}\sum_A w_A k z_A$, and $Z\sim N(0,1/2)$. Let $\Ex_0$ denote the regular trace on $\mathrm{VN}(G_0)$ and set $g_L(x)=\int_0^x(\sin(y/L)/(y/L))^2\,dy$ ($L>0$). We claim that, uniformly for $u_*\le 1$,
+\begin{equation}\label{eq:swap-linear-test}
+  \Ex_\psi\big[g_L(T(w))\big] - \Ex_0\big[g_L(T(w))\big]
+    = \mu_*\Ex\big[g_L'(Z)\big] + O_L(u_*^2) + o_L(u_*).
+\end{equation}
+For a word moving $m$ slots, contract the fixed wires first.
+The remaining network consists of proper marginals with
+Hilbert--Schmidt norms at most $\sqrt{u_*/k}$. Successively merging
+adjacent tensors along all common indices bounds the overlap by
+$(u_*/k)^{m/2}$. In the expansion of Lemma~\ref{lem:sw-moment}
+a connected component of length $d$ on $v$ labels, with cycle rank
+$e_0=d-v+1$, thus contributes a power of $k$ at most
+$k^{-(e_0-1+m/2)}$.
+
+To see the saving, fix a vertex $i\ne o$ and let $d_i$ count
+transpositions acting there. Among them at most $e_0$ close cycles
+in the graph of labels seen so far. Each of the others joins two
+permutation cycles, so the final transposition length at $i$ is at
+least $d_i-2e_0$. Hence $d\le\sum_{i\ne o}d_i\le(b-1)(m+2e_0)$.
+Trees with $d\ge2$ move at least three labels. If $e_0=1$ and $m=0$,
+the only possibility is a double edge with identical colors, by
+the pairing argument above. Apart from this pair and singletons,
+$e_0-1+m/2\ge c_b d$ with $c_b=1/(6(b-1))$.
+
+For $u_*\ge k^{-4b}$ truncate the characteristic function at degree
+$2n-1$, $n=\lceil\log k\rceil$. Each remaining type of connected
+component of length $d$ costs at most $(C_b d)^{2d}k^{-c_b d}$
+in total, with an extra factor $u_*$ if $m\ge2$. For clarity, bound
+the absolute exponential series through degree $2n$ by dropping
+disjointness of label sets between components. The multinomial count
+of interleavings then gives the exponential of the sum of connected
+bounds. At radius $\sqrt n$, singletons and pairs contribute
+$O_b(\sqrt n+n)$ to that sum and the other terms contribute $o(1)$.
+The even moment bound therefore makes the Taylor remainder at most
+$|t|^{2n}e^{O_b(n)}n^{-n}=|t|k^{-\omega(1)}$ for $|t|\le R$ fixed.
+
+In $\Ex_\psi-\Ex_0$ the identity words cancel. The other components
+outside singletons and pairs cost $|t|o_R(u_*)$ in total, since at
+least one component must move a label. Two or more singletons cost
+$|t|O_R(u_*^2)$. One singleton and $j$ pairs contribute
+$\mathrm i t\mu_*(-t^2/4)^j(k)_{2j+2}/(j!k^{2j+2})$.
+Summing gives $\mathrm i t\mu_* e^{-t^2/4}$ to first order.
+Integrating via
+$g_L(x)=\Ex_{U,V}[\sin((U+V)x)/(U+V)]$ for independent
+$U,V\sim\mathrm{Unif}[-1/L,1/L]$ proves~\eqref{eq:swap-linear-test}
+in this range. For $u_*<k^{-4b}$, the density of
+$\proj{\psi}^{\otimes k}$ on $\mathrm{VN}(G_0)$ has $m\ge3$ part
+of squared $L^2$ norm at most
+\[
+  \sum_{m=3}^k \binom{k}{m}(m!)^{b-1}(u_*/k)^m \le \sum_{m=3}^k (k^{b-2}u_*)^m = o(u_*^2),
+\]
+and $m=2$ part $\sum_A k z_A T_A$, where $\Ex_0[T_A g_L(T(w))]\to\frac{w_A}{2}\Ex[g_L'(Z)]$ by polynomial approximation and Gaussian integration by parts.
+
+Write $P_{\rm out},Q_{\rm Haar}$ now for the laws of $g_L(T(w))$.
+Under global Haar,~\eqref{eq:swap-linear-test} together with $k\Ex[z_A]=O(k/a_{\min}^2)=o(u)$ gives $|\Ex_{\mathrm{Haar}}[g_L(T(w))]-\Ex_0[g_L(T(w))]|=o_L(u)$. Combining~\eqref{eq:swap-linear-test} ($u_*\to 0$), Lemma~\ref{lem:sw-moment} ($u_*$ bounded away from $0$ and $\infty$), and~\eqref{eq:sw-variance} ($u_*\to\infty$) yields uniformly, also after averaging,
+\[
+  \Ex_{P_{\mathrm{out}}}[x]-\Ex_{Q_{\mathrm{Haar}}}[x] \ge u(\Delta_L-o(1)),
+  \qquad
+  \Delta_L=\tfrac{1}{2}\sum_{|\partial A|=h} w_A\,\Ex[g_L'(Z)].
+\]
+Divide by the range $\pi L$ of $g_L$ and let $L\downarrow0$.
+Since $\Ex[g_L'(Z)]/(\pi L)\to 1/\sqrt\pi$, letting $w$ approach
+the uniform unit vector on minimum cuts gives the diamond bound. For both divergences, assuming divergence $O(u^2)$ (so both variances approach $V_L=\Var(g_L(Z))$ by Pinsker's inequality) and inserting $g(x)=e^{\theta x}$ with $\theta=u\Delta_L/V_L$ ($p=1$) or $(p-1)u\Delta_L/V_L$ ($p>1$) gives $\Prof_p\ge(\frac{p\Delta_L^2}{2V_L}-o(1))u^2$. Letting $L\to\infty$ and $w$ approach the uniform unit vector on minimum cuts proves~\eqref{eq:swap-universal-small}.
+\end{proof}
+
+\subsection{Nonuniform crossing budgets in the regular model}
+\label{sub:swap-nonuniform}
+
+The preceding analysis extends directly when edge $e\in E$ receives $t_e$ SWAP crossings ($M_e=q^{2t_e}$, weight $w_e=\log M_e$). Define the weighted minimum cut and weighted graph strength by
+\[
+  H_w=\min_C w(C), \qquad
+  R_w=\min_{|\mathcal{P}|\ge 2}\frac{w(\partial\mathcal{P})}{|\mathcal{P}|-1}, \qquad
+  w(T)=\sum_{e\in T} w_e,
+\]
+noting that $\frac{b}{2(b-1)}H_w\le R_w\le H_w$. Let $F=\sum_{x\in G_0} e^{-L_w(x)}L_x$ with $L_w(x)=\sum_{e=uv}w_e\ell(x_u^{-1}x_v)$.
+
+\begin{proposition}
+\label{prop:swap-budget}
+Fix $\Gamma$, $p\in(1,\infty)$, and $\epsilon_0\in(0,1)$. For every tolerance $\epsilon\in(0,\epsilon_0]$, up to additive $O_{\Gamma,p,\epsilon_0}(1)$ constants in $H_w$ and $R_w$, the necessary and sufficient conditions for error at most $\epsilon$ in the regular model are:
+\begin{align*}
+  d_\diamond&\quad H_w\ge\log(k/\epsilon), &
+  \Prof_1&\quad H_w\ge\log(k/\sqrt{\epsilon}),\\
+  \Prof_p&\quad H_w\ge\log(k/\sqrt{\epsilon}) \text{ and } R_w\ge (\log k)/p', &
+  \erel&\quad H_w\ge\log(k^2/\epsilon).
+\end{align*}
+There are also small-error equivalents. Put $u=k e^{-H_w}$ and
+$s_k^2=\binom{k}{2}\sum_C e^{-2w(C)}$. If $u\to0$, then
+\[
+   \tfrac12\tau|F-I|\sim s_k/\sqrt{2\pi}.
+\]
+For each fixed $1\le p<\infty$ we have
+$D_p(F\Vert I)\sim (p/2)s_k^2$ as $u\to0$, with the additional
+assumption $R_w\ge(\log k)/p'+A$ for $p>2$ and a sufficiently large
+fixed $A=A(\Gamma,p)$. Finally, if $k^2e^{-H_w}\to0$, then
+$\|F-I\|_\infty\sim\binom{k}{2}\sum_C e^{-w(C)}$.
+\end{proposition}
+
+\begin{proof}
+Weighting edges by $w_e$ in the Kruskal spanning-tree bound of Lemma~\ref{lem:swap-support} shows that the tree has unweighted length at most $L_w(x)/R_w$, while $L_w(x)\ge H_w m/2$; summing over $(m+1)^{|E|}$ length vectors extends~\eqref{eq:swap-support} for $p\ge 2$ and $\log m\le p'R_w$ to
+\begin{equation}\label{eq:swap-budget}
+  \|F^{(m)}\|_{p,\tau} \le C_{\Gamma,p}^m\Big(k e^{-H_w}\,m^{H_w/(p'R_w)-1}\Big)^{m/2}.
+\end{equation}
+Put $d_0=H_w/(p'R_w)-1\le1$. When $H_w\ge\log k+A$ and
+$R_w\ge(\log k)/p'+A$, the quantity $um^{d_0}$ is at most $e^{-A}$
+at both $m=1$ and $m=k$, hence throughout. Extracting one factor
+from~\eqref{eq:swap-budget} gives the summable bound
+\[
+ \|F^{(m)}\|_{p,\tau}\le C_{\Gamma,p}^m\,u m\,e^{-A(m/2-1)}
+\]
+for sufficiently large $A$. Thus $\|F-I\|_{p,\tau}=O_{\Gamma,p}(u)$.
+For $p\ge2$, use $(1+x)^p-1-px\le C_p(x^2+|x|^p)$ for $x\ge-1$
+and $\tau(F-I)=0$ to obtain $D_p(F\Vert I)=O_{\Gamma,p}(u^2)$.
+Order monotonicity covers $1\le p<2$ and Cauchy--Schwarz covers diamond distance.
+For relative error use $\|F-I\|_\infty=\tau(F_{w/2}^2)-1$, where $F_{w/2}$
+has all weights halved.
+
+When $u\to0$, each fixed $m\ge3$ contributes $o(u)$
+by~\eqref{eq:swap-budget}. The preceding summable bound allows
+division by $u$ and passage to the limit. For diamond distance and $1\le p\le2$,
+use a moment order slightly above two. Its strength condition follows
+from $R_w/H_w\ge b/(2(b-1))>1/2$. The remaining term
+$F^{(2)}=\sum_C e^{-w(C)}T_C$ has variance $s_k^2\asymp_\Gamma u^2$.
+After division by $s_k$ the pairing count gives a standard normal
+limit with convergence of every fixed moment, by taking subsequences
+of the normalized cut weights. Thus $(F-I)/s_k$ has uniformly
+integrable powers through order $\max\{2,p\}$. Taylor expansion at
+one for $x\log x$ and $x^p$ now gives the stated equivalents. Indeed,
+on $|F-I|\le\delta$ the quadratic remainder after subtracting the
+second-order term is $o_{\delta\downarrow0}(1)|F-I|^2$, and the
+complement contributes $o(s_k^2)$ at fixed $\delta$. Taking the
+absolute first moment gives the diamond bound. Applying the second-moment equivalent
+to $F_{w/2}$ gives the relative bound.
+
+For necessity, project to a cut of weight $H_w$. For $u\to0$ the
+single-edge equivalent just proved bounds the trace distance below
+by a constant times $u$. For positive finite limiting $u$ use
+Proposition~\ref{prop:swap-lognormal}, and for $u\to\infty$ the
+transposition test gives distance tending to one. Since
+$\epsilon_0<1$, these estimates give the diamond condition. Pinsker's
+inequality and data processing give the cut conditions for both divergences.
+The row sum of the transpositions alone gives the relative bound. Finally project to
+an $R_w$-minimizing partition in~\eqref{eq:swap-strength-lower}
+to get $R_w\ge(\log k!-\epsilon/(|\mathcal P|-1))/(p'(k-1))$.
+\end{proof}
+
+\subsection{Transfer to the physical circuit}
+\label{sub:remarks}
+
+Proposition~\ref{prop:swap-budget} concerns the regular model.
+For the physical circuit, apply Lemma~\ref{lem:network-compare}
+with $l=\sum_e t_e$ in the same proof. For fixed $q,\Gamma,p$ the
+comparison error at bounded profiles is $O((l+1)k^2/a_{\min})$
+when this quantity tends to zero. To transfer a small-error
+equivalent, the comparison error must be negligible on its scale.
+For instance, $ (l+1)k^2/a_{\min}=o(s_k^2)$ suffices for the
+finite-order entropy equivalents.
+
+\clearpage
+\AddToHook{env/thebibliography/begin}{\raggedright}
+\bibliographystyle{amsalpha}
+\bibliography{references}
+
+\end{document}

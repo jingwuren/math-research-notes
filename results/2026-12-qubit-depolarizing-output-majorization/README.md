@@ -2,7 +2,7 @@
 
 **Unverified research manuscript · December 25, 2026**
 
-[PDF](./qubit_depolarizing_output_majorization.pdf) · [LaTeX source](./qubit_depolarizing_output_majorization.tex) · [Bibliography](./qubit_depolarizing_output_majorization.bib) · [AI provenance and verification](./ai-provenance/README.md)
+[PDF](./qubit_depolarizing_output_majorization.pdf) · [LaTeX source](./main.tex) · [Bibliography](./qubit_depolarizing_output_majorization.bib) · [AI provenance and verification](./ai-provenance/README.md)
 
 The manuscript asks whether a pure product input majorizes every output of $\Omega_p^{\otimes n}$, where
 $$
@@ -16,7 +16,7 @@ Its comparison concerns the partial sums of the ordered output eigenvalues, also
 
 The general comparison for unrestricted inputs on five or more qubits remains open in the manuscript. The proofs are awaiting human mathematical verification.
 
-Build with `latexmk -pdf qubit_depolarizing_output_majorization.tex`. The [section files](./sections/) are part of the source.
+Build with `latexmk -pdf main.tex` in this directory.
 
 ## Citation
 

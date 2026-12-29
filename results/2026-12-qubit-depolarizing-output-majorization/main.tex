@@ -1,0 +1,1287 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{etoolbox}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+
+\apptocmd{\thebibliography}{\interlinepenalty=10000\emergencystretch=2.5em\relax}{}{}
+
+\numberwithin{equation}{section}
+\allowdisplaybreaks
+\setlength{\emergencystretch}{1.5em}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\ran}{ran}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\Hess}{Hess}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Unif}{Unif}
+\DeclareMathOperator{\In}{In}
+
+\newcommand{\bC}{\mathbb{C}}
+\newcommand{\bF}{\mathbb{F}}
+\newcommand{\bP}{\mathbb{P}}
+\newcommand{\bR}{\mathbb{R}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\cW}{\mathcal{W}}
+\newcommand{\fg}{\mathfrak{g}}
+\newcommand{\so}{\mathfrak{so}}
+\newcommand{\T}{\mathsf{T}}
+\newcommand{\F}{\mathrm{F}}
+\newcommand{\prodst}{\rho_{\mathrm{prod}}}
+\newcommand{\1}{\mathbf{1}}
+
+\title[Output majorization for qubit depolarizing channels]{Output majorization for tensor powers of qubit depolarizing channels}
+
+\thanks{Verification notice: this manuscript was compiled from AI-assisted mathematical derivations and has not yet undergone human mathematical verification.}
+
+\date{December 25, 2026}
+
+\subjclass[2020]{Primary 81P45, 15A42; Secondary 15B48, 81P70, 94A40}
+\keywords{Qubit depolarizing channel, spectral majorization, Ky Fan sums, stabilizer states, symmetric subspace, Schur--Weyl duality, commutator inequality, Schur complement}
+
+\begin{document}
+
+\begin{abstract}
+We study output majorization for tensor powers of the qubit depolarizing channel. We prove that, for four qubits and every physical noise parameter, the output of a pure product input majorizes that of any input state. More generally, the same comparison holds for every nonnegative linear combination of the embedded marginal layers. A key ingredient is a sharp commutator inequality for complex skew-symmetric matrices.
+
+For arbitrary blocklength, we establish majorization for convex combinations of local-unitary images of stabilizer states and of states supported on the symmetric subspace. These results extend, respectively, to correlated subsystem replacement noise and to nonnegative combinations of embedded marginal layers. Finally, at noise parameter $p = 1/2$, we prove a quantitative local majorization theorem near pure product states through any prescribed Hamming-weight shell of the product output, with a quadratic Ky Fan deficit and a neighborhood radius independent of the number of qubits.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and main results}\label{sec:intro}
+
+The qubit depolarizing channel acting in the Schr\"odinger picture on $M_2(\bC)$ is defined by
+\begin{equation}\label{eq:depol-def}
+\Omega_p(X) = (1 - p)X + \frac{p}{2}\Tr(X)I_2, \qquad p \in [0, 4/3].
+\end{equation}
+In terms of the Pauli matrices $\sigma_x, \sigma_y, \sigma_z$,
+\[
+\Omega_p(X) = \Bigl(1 - \frac{3p}{4}\Bigr)X + \frac{p}{4}\bigl(\sigma_x X \sigma_x + \sigma_y X \sigma_y + \sigma_z X \sigma_z\bigr),
+\]
+so $\Omega_p$ is completely positive and trace preserving precisely for $p \in [0, 4/3]$. King's multiplicativity theorem \cite{Kin03} establishes the optimality of pure product inputs for the minimum output R\'enyi entropies of $\Omega_p^{\otimes n}$ for every order $\alpha \ge 1$ and every $p \in [0, 4/3]$. This motivates a stronger spectral question: whether the entire output spectrum of $\Omega_p^{\otimes n}(\rho)$ is majorized by that of a pure product input.
+
+For Hermitian matrices $A, B \in M_d(\bC)$, let $\lambda_1^\downarrow(A) \ge \dots \ge \lambda_d^\downarrow(A)$ denote the eigenvalues of $A$ in nonincreasing order, and write $K_m(A) := \sum_{j=1}^m \lambda_j^\downarrow(A)$ for the $m$-th Ky Fan sum ($1 \le m \le d$, with $K_0(A) = 0$). We say that $A$ is majorized by $B$, written $A \prec B$, if $\Tr(A) = \Tr(B)$ and $K_m(A) \le K_m(B)$ for every $m = 1, \dots, d$. Setting
+\[
+\prodst := |0^n\rangle\langle 0^n|
+\]
+(with $n$ determined by context), does the inequality
+\begin{equation}\label{eq:main-conjecture}
+\Omega_p^{\otimes n}(\rho) \prec \Omega_p^{\otimes n}(\prodst)
+\end{equation}
+hold for every integer $n \ge 1$, every $n$-qubit density operator $\rho$, and every $p \in [0, 4/3]$? If \eqref{eq:main-conjecture} holds, then every Schur-concave spectral functional---including the von Neumann entropy and all R\'enyi entropies---is simultaneously minimized on pure product inputs.
+
+To see the spectral structure of the reference output in \eqref{eq:main-conjecture}, observe that for $0 \le p \le 1$,
+\[
+\Omega_p^{\otimes n}(\prodst) = \begin{pmatrix} 1 - p/2 & 0 \\ 0 & p/2 \end{pmatrix}^{\otimes n}.
+\]
+Its eigenvalues are
+\begin{equation}\label{eq:prod-spectrum}
+\Bigl(1 - \frac{p}{2}\Bigr)^{n - j}\Bigl(\frac{p}{2}\Bigr)^j, \qquad \text{with multiplicity } \binom{n}{j} \quad (0 \le j \le n),
+\end{equation}
+indexed by the Hamming weight $j$ of the computational basis vectors $|x\rangle$ ($x \in \{0, 1\}^n$). In particular, the reference eigenvalues are decreasing in the Hamming weight and cluster into degenerate shells of sizes $\binom{n}{j}$. Controlling only the largest eigenvalue ($m = 1$) does not determine the intermediate Ky Fan sums, and local perturbations near $\prodst$ naturally organize shell by shell.
+
+The common Hamming-weight ordering of product outputs suggests studying the individual marginal layers in the tensor expansion of $\Omega_p^{\otimes n}$. For $p \in [0, 1]$, expanding \eqref{eq:depol-def} across the $n$ sites yields
+\begin{equation}\label{eq:layer-expansion}
+\Omega_p^{\otimes n}(\rho) = \sum_{k=0}^n (1 - p)^k \Bigl(\frac{p}{2}\Bigr)^{n - k} H_k(\rho), \qquad
+H_k(\rho) := \sum_{\substack{J \subseteq [n] \\ |J| = k}} \rho_J \otimes I_{J^c},
+\end{equation}
+where $[n] = \{1, \dots, n\}$, $\rho_J = \Tr_{J^c}(\rho)$ is the reduced state on $J$, and the tensor factors of $\rho_J \otimes I_{J^c}$ occupy their original positions. For $p \in (1, 4/3]$, the spin-flip reflection $R^{\otimes n}(A) = \sigma_y^{\otimes n} A^\T \sigma_y^{\otimes n}$ renders $\Omega_p^{\otimes n}(\rho)$ isospectral to $\Omega_{2 - p}^{\otimes n}(\rho)$ with $2 - p \in [2/3, 1)$ (Lemma~\ref{lem:reflection}), so \eqref{eq:main-conjecture} on $[0, 1]$ implies it on the full physical range $[0, 4/3]$.
+
+Two distinct difficulties obstruct a general proof of \eqref{eq:main-conjecture}. First, \eqref{eq:layer-expansion} links depolarizing output majorization to the spin-alignment problem of Leditzky et al.\ \cite{LLSSS23} and its majorization strengthening formulated by Alhejji and Knill \cite{AK24} (see also \cite{Alh26}), where one replaces the compatible marginals $\rho_J$ by arbitrary states $\sigma_J$ on each subset $J$. Song and Chen \cite{SC26} disproved that unconstrained majorization conjecture at $n = 3$ using incompatible two-qubit states, while establishing the compatible three-qubit inequality; Zhang \cite{Zha26} subsequently proved the four-qubit two-site layer inequality $H_2(\rho) \prec H_2(\prodst)$. Any proof of \eqref{eq:main-conjecture} must therefore retain global compatibility among the reduced states $\rho_J$. Second, on the asymptotic side, Song, Wang, Tomamichel, and Fang \cite{SWTF26} proved an approximate output majorization theorem for arbitrary $n$-qubit inputs via shifted log-determinants and anti-concentration estimates, yielding tight higher-order expansions for classical capacity. The approximate majorization theorem provides uniform asymptotic control, but does not settle the exact Ky Fan inequalities at a fixed blocklength.
+
+In this paper, we address \eqref{eq:main-conjecture} along three complementary directions: arbitrary inputs on four qubits, structured input classes at arbitrary blocklength, and uniform local majorization near pure product states.
+
+\subsection{Exact majorization for four qubits}
+
+Our first main theorem settles \eqref{eq:main-conjecture} for all four-qubit inputs and all physical noise parameters, together with the stronger marginal-layer comparison.
+
+\begin{theorem}\label{thm:four-qubit}
+Let $\rho$ be any four-qubit density operator. For every $p \in [0, 4/3]$,
+\begin{equation}\label{eq:four-qubit-channel}
+\Omega_p^{\otimes 4}(\rho) \prec \Omega_p^{\otimes 4}(\prodst).
+\end{equation}
+More generally, for every choice of nonnegative real weights $c_0, c_1, c_2, c_3, c_4 \ge 0$,
+\begin{equation}\label{eq:four-qubit-layers}
+\sum_{k=0}^4 c_k H_k(\rho) \prec \sum_{k=0}^4 c_k H_k(\prodst).
+\end{equation}
+\end{theorem}
+
+Because the product layers $H_k(\prodst)$ share a common decreasing ordering by Hamming weight, \eqref{eq:four-qubit-layers} reduces to proving $H_k(\rho) \prec H_k(\prodst)$ for each $k$ on pure four-qubit states. The cases $k = 0, 1, 4$ are immediate, and the two-site layer $k = 2$ was proved in \cite{Zha26} (we include a short analytic proof in Section~\ref{subsec:n4-h2}). The main difficulty lies in the three-site marginal layer $H_3$. Its reference spectrum is $(4, 1^{\times 4}, 0^{\times 11})$, while $0 \preceq H_3(\rho) \preceq 4I$ and $\Tr H_3(\rho) = 8$, so the remaining ranks $m = 2, 3, 4$ reduce to the positive-part trace inequality
+\[
+\Tr\bigl(H_3(\rho) - I\bigr)_+ \le 3.
+\]
+By grouping the four qubits into two pairs, we relate this estimate to a bipartite transpose-reduction inequality (Theorem~\ref{thm:bipartite-transpose}) in arbitrary local dimensions $d_A, d_B \ge 2$, which in turn follows from a sharp commutator inequality for complex skew-symmetric matrices (Theorem~\ref{thm:skew-commutator}).
+
+\subsection{Majorization for structured inputs}
+
+Having established majorization for arbitrary four-qubit inputs, we next consider input classes for which \eqref{eq:main-conjecture} holds at arbitrary blocklength $n$. For any collection of nonnegative weights $w = (w_E)_{E \subseteq [n]}$ indexed by subsets of $[n]$, define the correlated random subsystem replacement map
+\begin{equation}\label{eq:correlated-replacement}
+\Lambda_w(\rho) := \sum_{E \subseteq [n]} w_E \Bigl(\rho_{E^c} \otimes \frac{I_2^{\otimes |E|}}{2^{|E|}}\Bigr),
+\end{equation}
+which is a quantum channel whenever $\sum_{E \subseteq [n]} w_E = 1$.
+
+\begin{theorem}\label{thm:stabilizer}
+Let $n \ge 1$, let $w = (w_E)_{E \subseteq [n]}$ be any collection of nonnegative real weights, and let $\rho$ be any convex combination of local-unitary images of $n$-qubit pure stabilizer states. Then
+\begin{equation}\label{eq:stabilizer-correlated}
+\Lambda_w(\rho) \prec \Lambda_w(\prodst).
+\end{equation}
+In particular, for every $p \in [0, 4/3]$,
+\begin{equation}\label{eq:stabilizer-depol}
+\Omega_p^{\otimes n}(\rho) \prec \Omega_p^{\otimes n}(\prodst).
+\end{equation}
+\end{theorem}
+
+Unlike the marginal-layer comparison in Theorem~\ref{thm:four-qubit}, the weights $w_E$ in Theorem~\ref{thm:stabilizer} need not depend only on the size $|E|$ of the replaced subsystem, nor need they be normalized.
+
+A different class of inputs arises from the symmetric tensor representations of $\mathrm{SU}(2)$. Recall that requiring a density operator $\rho$ to satisfy $\supp(\rho) \subseteq \Sym^n(\bC^2)$ is strictly stronger than requiring $\rho$ to be permutation invariant.
+
+\begin{theorem}\label{thm:symmetric}
+Let $n \ge 1$, and let $\rho$ be any convex combination of local-unitary images of $n$-qubit density operators supported on $\Sym^n(\bC^2)$. For every choice of nonnegative real weights $c_0, c_1, \dots, c_n \ge 0$,
+\begin{equation}\label{eq:symmetric-layers}
+\sum_{k=0}^n c_k H_k(\rho) \prec \sum_{k=0}^n c_k H_k(\prodst).
+\end{equation}
+In particular, for every $p \in [0, 4/3]$,
+\begin{equation}\label{eq:symmetric-depol}
+\Omega_p^{\otimes n}(\rho) \prec \Omega_p^{\otimes n}(\prodst).
+\end{equation}
+\end{theorem}
+
+\subsection{Local majorization near product states}
+
+Our fourth theorem concerns arbitrary pure inputs close to the pure product manifold at $p = 1/2$. For a pure $n$-qubit state $|\psi\rangle \in (\bC^2)^{\otimes n}$, define its closest-product infidelity by
+\begin{equation}\label{eq:infidelity-def}
+e(\psi)^2 := 1 - \max_{|v\rangle \text{ product}} |\langle v, \psi \rangle|^2,
+\end{equation}
+where the maximum runs over all unit product vectors $|v\rangle = |v_1\rangle \otimes \dots \otimes |v_n\rangle$.
+
+\begin{theorem}\label{thm:fixed-shell}
+For every integer $s \ge 1$, there exist explicit constants $c_s, e_s > 0$, depending only on $s$, with the following property. Let $n \ge \max(2, 2s - 1)$ and let $|\psi\rangle$ be an $n$-qubit pure state satisfying $e(\psi) \le e_s$. Then, for every
+\[
+1 \le m \le \sum_{q=0}^s \binom{n}{q},
+\]
+we have
+\begin{equation}\label{eq:fixed-shell-deficit}
+\Bigl(\frac{4}{3}\Bigr)^n \Bigl(K_m\bigl(\Omega_{1/2}^{\otimes n}(|\psi\rangle\langle\psi|)\bigr) - K_m\bigl(\Omega_{1/2}^{\otimes n}(\prodst)\bigr)\Bigr) \le -\frac{c_s}{2} m e(\psi)^2.
+\end{equation}
+\end{theorem}
+
+Concretely, setting $r = 1/3$, $n_0(s) = \max(2, 2s - 1)$, $N_s = 256 s$, and $\delta_s = (1 - r)r^s$, the proof establishes \eqref{eq:fixed-shell-deficit} with
+\begin{equation}\label{eq:fixed-shell-constants}
+c_s = \frac{2 r^s}{3 \sum_{q=0}^s \binom{N_s - 1}{q}}, \qquad
+e_s = \frac{c_s \delta_s^2}{80}.
+\end{equation}
+In particular, $K_m(\Omega_{1/2}^{\otimes n}(|\psi\rangle\langle\psi|)) \le K_m(\Omega_{1/2}^{\otimes n}(\prodst))$ holds for all ranks through shell $s$, with strict inequality whenever $|\psi\rangle$ is entangled and $e(\psi) \le e_s$. Expanding near an optimal product state eliminates the first-order perturbation inside each Hamming-weight shell; we then establish a strictly negative second-order bound for the relevant Ky Fan sums and control the higher-order remainder uniformly in $n$.
+
+Two main limitations remain open. First, for unrestricted inputs at $n \ge 5$, any bipartition separates the sites into blocks of unequal parity ($2 \mid 3$ or $1 \mid 4$ at $n = 5$), so the real two-qubit spin-flip pairing behind Theorem~\ref{thm:four-qubit} does not directly extend, leaving both the individual layer bounds $H_k(\rho) \prec H_k(\prodst)$ and \eqref{eq:main-conjecture} open for general inputs at $n \ge 5$. Second, in Theorem~\ref{thm:fixed-shell}, the explicit radius $e_s$ in \eqref{eq:fixed-shell-constants} decreases rapidly as $s$ increases, so it remains open whether a uniform neighborhood covers all $2^n$ ranks simultaneously or extends to general $p \in (0, 4/3) \setminus \{1\}$.
+
+\medskip
+\noindent\textbf{Organization of the paper.}
+Section~\ref{sec:prelim} records the shared variational formulas, spin-flip reflection across $p = 1$, and marginal-layer ordering. Section~\ref{sec:four-qubit} proves Theorem~\ref{thm:four-qubit} by reducing the three-site layer to the bipartite transpose-reduction inequality and the skew-symmetric commutator inequality, and then closing the two-site layer. Sections~\ref{sec:stabilizer} and \ref{sec:symmetric} prove Theorems~\ref{thm:stabilizer} and \ref{thm:symmetric}, respectively. Section~\ref{sec:local-shell} proves Theorem~\ref{thm:fixed-shell}. Appendix~\ref{app:commutator} gives the complete proof of the skew-symmetric commutator inequality, and Appendix~\ref{app:coefficients} proves the auxiliary scalar coefficient bounds used in Section~\ref{sec:local-shell}.
+\section{Preliminaries}\label{sec:prelim}
+
+This section collects the basic properties of Ky Fan sums, spin-flip reflection, and embedded marginal layers used throughout the paper. Throughout, $I_d$ denotes the $d \times d$ identity matrix on $\bC^d$, $I_2^{\otimes k}$ denotes the identity on $k$ qubits when the subsystem size is displayed, and $I$ denotes the identity on the ambient space when no ambiguity arises.
+
+\subsection{Ky Fan sums and positive-part trace bounds}
+
+For a Hermitian matrix $A \in M_d(\bC)$, let $\lambda_1^\uparrow(A) \le \dots \le \lambda_d^\uparrow(A)$ denote its eigenvalues in nondecreasing order. By Ky Fan's variational principle \cite{Fan51} (see also \cite[Chapter~II]{Bha97}), the $m$-th Ky Fan sum ($1 \le m \le d$) satisfies
+\begin{equation}\label{eq:kyfan-var}
+\begin{aligned}
+K_m(A) &= \max\bigl\{\Tr(PA) : P \text{ orthogonal projection of rank } m\bigr\} \\
+&= \max\bigl\{\Tr(EA) : 0 \preceq E \preceq I,\; \Tr(E) = m\bigr\}.
+\end{aligned}
+\end{equation}
+Consequently, $K_m$ is convex, positively homogeneous, unitarily invariant, and subadditive:
+\begin{equation}\label{eq:kyfan-subadd}
+K_m(A + B) \le K_m(A) + K_m(B),
+\end{equation}
+with equality whenever $A$ and $B$ share an $m$-dimensional spectral subspace corresponding to their $m$ largest eigenvalues. Moreover, majorization is preserved under direct sums: if $A_r \prec B_r$ for $r = 1, \dots, M$, then $\bigoplus_{r=1}^M A_r \prec \bigoplus_{r=1}^M B_r$ \cite[Chapter~5]{MOA11}.
+
+For any Hermitian matrix $A \in M_d(\bC)$ and threshold $t \in \bR$, denote by $(A - tI)_+$ the positive part of $A - tI$. From \eqref{eq:kyfan-var} we obtain the positive-part trace identity
+\begin{equation}\label{eq:hinge-var}
+\Tr(A - tI)_+ = \max_{0 \preceq E \preceq I} \Tr\bigl(E(A - tI)\bigr) = \max_{0 \le m \le d}\bigl(K_m(A) - mt\bigr).
+\end{equation}
+Thus an inequality $\Tr(A - tI)_+ \le C$ is equivalent to $K_m(A) \le mt + C$ for every $0 \le m \le d$. In particular, whenever $Z \succeq 0$ satisfies $Z \succeq A - tI$, we have $\Tr(A - tI)_+ \le \Tr(Z)$.
+
+\subsection{Local-unitary covariance, reflection, and marginal layers}
+
+A linear map $\Phi$ on $n$-qubit operators is local-unitary covariant if
+\[
+\Phi(U \rho U^*) = U \Phi(\rho) U^*
+\]
+for every product unitary $U = U_1 \otimes \dots \otimes U_n$ with $U_i \in U(2)$. The depolarizing power $\Omega_p^{\otimes n}$, every embedded marginal layer $H_k$ in \eqref{eq:layer-expansion}, and every correlated replacement map $\Lambda_w$ in \eqref{eq:correlated-replacement} are local-unitary covariant, since $\Tr_E(U \rho U^*) = U_{E^c} \rho_{E^c} U_{E^c}^*$. By unitary invariance and convexity of $K_m$, whenever a local-unitary covariant linear map $\Phi$ satisfies $\Phi(\rho) \prec \Phi(\prodst)$ on a class of pure states, the same majorization extends automatically to all convex combinations of local-unitary images of states in that class.
+
+The parameter interval $p \in (1, 4/3]$ reduces to $[2/3, 1)$ by the following reflection identity.
+
+\begin{lemma}\label{lem:reflection}
+The linear map $R(X) := \Tr(X)I_2 - X$ on $M_2(\bC)$ satisfies $R(X) = \sigma_y X^\T \sigma_y$ and $R \circ \Omega_{2 - p} = \Omega_p$ for all $p \in \bR$. Consequently, for every $n \ge 1$, every $n$-qubit density operator $\rho$, and every $p \in [2/3, 4/3]$, the operators $\Omega_p^{\otimes n}(\rho)$ and $\Omega_{2 - p}^{\otimes n}(\rho)$ are isospectral.
+\end{lemma}
+
+\begin{proof}
+Evaluating on $\{I_2, \sigma_x, \sigma_y, \sigma_z\}$ gives $R(I_2) = I_2 = \sigma_y I_2^\T \sigma_y$ and $R(\sigma_\alpha) = -\sigma_\alpha = \sigma_y \sigma_\alpha^\T \sigma_y$, proving $R(X) = \sigma_y X^\T \sigma_y$. For any $X \in M_2(\bC)$,
+\[
+R\bigl(\Omega_{2 - p}(X)\bigr) = \Tr(X)I_2 - \Bigl((p - 1)X + \frac{2 - p}{2}\Tr(X)I_2\Bigr) = \Omega_p(X).
+\]
+Hence $\Omega_p^{\otimes n}(\rho) = \sigma_y^{\otimes n} \bigl(\Omega_{2 - p}^{\otimes n}(\rho)\bigr)^\T \sigma_y^{\otimes n}$, which has the same spectrum as $\Omega_{2 - p}^{\otimes n}(\rho)$.
+\end{proof}
+
+We next record the common diagonal ordering of the reference layers $H_k(\prodst)$ and dispose of the elementary layers $k = 0, 1, n$.
+
+\begin{lemma}\label{lem:layer-ordering}
+Let $n \ge 1$, and denote by $|x\rangle$ ($x \in \{0, 1\}^n$) the computational basis of $(\bC^2)^{\otimes n}$, with Hamming weight $|x| = \sum_{i=1}^n x_i$.
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2.2em]
+\item For every $k \in \{0, 1, \dots, n\}$, $H_k(\prodst)$ is diagonal in the computational basis with entries
+\[
+\langle x | H_k(\prodst) | x \rangle = \binom{n - |x|}{k},
+\]
+which are nonincreasing in $|x|$. Consequently, if an $n$-qubit state $\rho$ satisfies $H_k(\rho) \prec H_k(\prodst)$ for every $k \in \{0, 1, \dots, n\}$, then
+\[
+\sum_{k=0}^n c_k H_k(\rho) \prec \sum_{k=0}^n c_k H_k(\prodst)
+\]
+for all $c_0, \dots, c_n \ge 0$, and hence $\Omega_p^{\otimes n}(\rho) \prec \Omega_p^{\otimes n}(\prodst)$ for all $p \in [0, 4/3]$.
+\item For every $n$-qubit density operator $\rho$, the layers $k = 0, 1, n$ satisfy $H_k(\rho) \prec H_k(\prodst)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (i), a $k$-subset $J \subseteq [n]$ contributes $1$ to $\langle x | (|0^J\rangle\langle 0^J| \otimes I_{J^c}) | x \rangle$ precisely when $x_i = 0$ for all $i \in J$, giving $\binom{n - |x|}{k}$ in total. Since this quantity is nonincreasing in $|x|$ for every $k$, all operators $H_k(\prodst)$ share the same maximizing $m$-dimensional computational subspaces for every $1 \le m \le 2^n$. Ky Fan subadditivity \eqref{eq:kyfan-subadd} with $c_k \ge 0$ therefore yields
+\[
+K_m\Bigl(\sum_{k=0}^n c_k H_k(\rho)\Bigr) \le \sum_{k=0}^n c_k K_m(H_k(\rho)) \le \sum_{k=0}^n c_k K_m\bigl(H_k(\prodst)\bigr) = K_m\Bigl(\sum_{k=0}^n c_k H_k(\prodst)\Bigr).
+\]
+Equality of traces holds since $\Tr H_k(\rho) = \binom{n}{k} 2^{n - k}$ is independent of $\rho$. The depolarizing inequality follows on $[0, 1]$ from \eqref{eq:layer-expansion} and on $(1, 4/3]$ from Lemma~\ref{lem:reflection}.
+
+For (ii), $H_0(\rho) = I = H_0(\prodst)$ and $H_n(\rho) = \rho \prec \prodst$. For $k = 1$, by local-unitary covariance we may diagonalize each one-qubit marginal as $\rho_i = (1 - d_i)|0\rangle\langle 0| + d_i |1\rangle\langle 1|$ with $d_i \in [0, 1/2]$. Writing $\sigma_x^s = \bigotimes_{i=1}^n \sigma_x^{s_i}$ for $s \in \{0, 1\}^n$ and setting $p_i(0) = 1 - d_i$, $p_i(1) = d_i$, we obtain
+\[
+H_1(\rho) = \sum_{s \in \{0,1\}^n} \Bigl(\prod_{i=1}^n p_i(s_i)\Bigr) \sigma_x^s H_1(\prodst) \sigma_x^s,
+\]
+so convexity and unitary invariance of $K_m$ give $H_1(\rho) \prec H_1(\prodst)$.
+\end{proof}
+\section{Exact majorization for four qubits}\label{sec:four-qubit}
+
+This section proves Theorem~\ref{thm:four-qubit}. By Lemma~\ref{lem:layer-ordering}, the theorem reduces to proving $H_3(\rho) \prec H_3(\prodst)$ and $H_2(\rho) \prec H_2(\prodst)$ for every four-qubit pure state $\rho$. We begin by showing how the three-site layer $H_3$ reduces to a bipartite positive-part trace inequality and, through an off-diagonal Lie-algebra embedding, to a sharp commutator inequality on complex skew-symmetric matrices. We then prove the two-site layer inequality and assemble Theorem~\ref{thm:four-qubit}.
+
+\subsection{Reduction to the three-site layer}\label{subsec:n4-reduction}
+
+By Lemma~\ref{lem:layer-ordering}(i), the reference operator $H_3(\prodst)$ has eigenvalues $(4, 1^{\times 4}, 0^{\times 11})$ and trace $8$. For any four-qubit state $\rho$, we have $0 \preceq H_3(\rho) \preceq 4I$ and $\Tr H_3(\rho) = 8$, which immediately settle rank $m = 1$ ($K_1(H_3(\rho)) \le 4$) and all ranks $5 \le m \le 16$ ($K_m(H_3(\rho)) \le 8$). The remaining three ranks $m = 2, 3, 4$ ask for $K_m(H_3(\rho)) \le m + 3$, which by \eqref{eq:hinge-var} follow from the positive-part trace bound
+\[
+\Tr\bigl(H_3(\rho) - I\bigr)_+ \le 3.
+\]
+
+To analyze $H_3(\rho)$, expand each single-qubit partial trace in Pauli operators via $\rho_{i^c} \otimes I_i = \frac{1}{2}\bigl(\rho + \sum_{\alpha \in \{x, y, z\}} \sigma_i^\alpha \rho \sigma_i^\alpha\bigr)$ and sum over $i = 1, 2, 3, 4$:
+\begin{equation}\label{eq:h3-pauli}
+H_3(\rho) = 2\rho + \frac{1}{2}\sum_{i = 1}^4 \sum_{\alpha \in \{x, y, z\}} \sigma_i^\alpha \rho \sigma_i^\alpha.
+\end{equation}
+In particular, since every summand $\sigma_i^\alpha \rho \sigma_i^\alpha$ is positive semidefinite, \eqref{eq:h3-pauli} immediately yields $H_3(\rho) \succeq 2\rho$.
+
+The Pauli expansion \eqref{eq:h3-pauli} suggests grouping the four qubits into two pairs $A = \{1, 2\}$ and $B = \{3, 4\}$. On a two-qubit Hilbert space $\bC^4$, the antiunitary spin-flip operator $\Theta_2(v) := (\sigma_y \otimes \sigma_y)\bar{v}$ satisfies $\Theta_2^2 = (\sigma_y \bar{\sigma}_y)^{\otimes 2} = I_4$, so $\bC^4$ admits an orthonormal basis $\{|b_\mu\rangle\}_{\mu=1}^4$ fixed by $\Theta_2$ (such as the magic Bell basis). By Lemma~\ref{lem:reflection}, every weight-one Pauli operator $P$ on a qubit pair obeys $\Theta_2 P \Theta_2 = R^{\otimes 2}(P) = -P$, so its matrix elements in $\{|b_\mu\rangle\}$ satisfy $\overline{\langle b_\mu | P | b_\nu \rangle} = -\langle b_\mu | P | b_\nu \rangle$. The six weight-one Pauli operators on a pair are therefore purely imaginary Hermitian---hence skew-symmetric---in $\{|b_\mu\rangle\}$, and their action can be expressed through the unnormalized transpose-reduction map
+\begin{equation}\label{eq:W-def}
+\cW_d(X) := \Tr(X) I_d - X^\T \qquad (X \in M_d(\bC)),
+\end{equation}
+where $X^\T$ denotes transposition in a fixed orthonormal basis of $\bC^d$.
+
+\begin{lemma}\label{lem:h3-reduction}
+Partition the four qubits into two pairs $A = \{1, 2\}$ and $B = \{3, 4\}$, each equipped with a $\Theta_2$-invariant orthonormal basis. Then every four-qubit density operator $\rho$ satisfies
+\begin{equation}\label{eq:h3-as-M}
+H_3(\rho) = 2\rho + M_\rho, \qquad
+M_\rho := (\cW_4 \otimes \id)(\rho) + (\id \otimes \cW_4)(\rho).
+\end{equation}
+In particular, if $\Tr(M_\rho - I)_+ \le 1$ holds for every four-qubit pure state $\rho$, then $\Tr(H_3(\rho) - I)_+ \le 3$ for every pure state $\rho$, and $H_3(\rho) \prec H_3(\prodst)$ for every four-qubit density operator $\rho$.
+\end{lemma}
+
+\begin{proof}
+In a $\Theta_2$-invariant basis $\{|b_\mu\rangle\}_{\mu=1}^4$ of $\bC^4$, the six normalized weight-one Pauli operators $\{P/2\}$ form an orthonormal basis of the six-dimensional space of complex $4 \times 4$ skew-symmetric matrices with respect to the Frobenius inner product. Because the completely positive map $X \mapsto \sum_r S_r X S_r^*$ is independent of the choice of orthonormal basis $\{S_r\}$ of that subspace, evaluating it in the standard basis $\{2^{-1/2} i (E_{\mu\nu} - E_{\nu\mu}) : 1 \le \mu < \nu \le 4\}$ gives, for every $X \in M_4(\bC)$,
+\[
+\sum_{\substack{i \in A \\ \alpha \in \{x, y, z\}}} \sigma_i^\alpha X \sigma_i^\alpha
+= 4 \sum_{1 \le \mu < \nu \le 4} \frac{1}{2}(E_{\mu\nu} - E_{\nu\mu}) X (E_{\nu\mu} - E_{\mu\nu})
+= 2\bigl(\Tr(X) I_4 - X^\T\bigr) = 2\cW_4(X).
+\]
+Substituting this identity on pairs $A$ and $B$ into \eqref{eq:h3-pauli} yields \eqref{eq:h3-as-M}.
+
+If $\rho$ is pure and $\Tr(M_\rho - I)_+ \le 1$, then the positive operator $Z := 2\rho + (M_\rho - I)_+$ satisfies $Z \succeq 2\rho + (M_\rho - I) = H_3(\rho) - I$, so \eqref{eq:hinge-var} gives
+\[
+\Tr\bigl(H_3(\rho) - I\bigr)_+ \le \Tr(Z) = 2\Tr(\rho) + \Tr(M_\rho - I)_+ \le 3.
+\]
+Hence $K_m(H_3(\rho)) \le m + 3$ for $m = 2, 3, 4$. Together with the bounds for $m = 1$ and $5 \le m \le 16$, this yields $H_3(\rho) \prec H_3(\prodst)$ for pure states, and hence for all four-qubit density operators by convexity of $K_m$.
+\end{proof}
+
+\subsection{A bipartite transpose-reduction inequality}
+
+The bound $\Tr(M_\rho - I)_+ \le 1$ required in Lemma~\ref{lem:h3-reduction} holds in arbitrary bipartite dimensions.
+
+\begin{theorem}[Bipartite transpose-reduction inequality]\label{thm:bipartite-transpose}
+Let $d_A, d_B \ge 2$, and let $\sigma$ be any density operator on $\bC^{d_A} \otimes \bC^{d_B}$. With $\cW_d$ defined in \eqref{eq:W-def} relative to fixed orthonormal bases of $\bC^{d_A}$ and $\bC^{d_B}$, set
+\begin{equation}\label{eq:bipartite-M}
+M_\sigma := (\cW_{d_A} \otimes \id)(\sigma) + (\id \otimes \cW_{d_B})(\sigma)
+= I_{d_A} \otimes \sigma_B - \sigma^{\T_A} + \sigma_A \otimes I_{d_B} - \sigma^{\T_B}.
+\end{equation}
+Then
+\begin{equation}\label{eq:bipartite-hinge}
+\Tr(M_\sigma - I)_+ \le 1.
+\end{equation}
+\end{theorem}
+
+Theorem~\ref{thm:bipartite-transpose} is proved by embedding the bipartite state coefficient matrix into the complex orthogonal Lie algebra $\fg := \so(N, \bC) = \{X \in M_N(\bC) : X^\T = -X\}$ with $N = d_A + d_B$, endowed with the Frobenius inner product $\langle A, B \rangle = \Tr(A^* B)$ and norm $\|A\|_\F = \Tr(A^* A)^{1/2}$. For $X \in \fg$, define the inner derivation $D_X \colon \fg \to \fg$ by $D_X(Y) = [X, Y] = XY - YX$ and set $T_X := D_X^* D_X$. Because $(A^*)^\T = \bar{A} = -A^*$ whenever $A \in \fg$, the algebra $\fg$ is adjoint-closed and $D_X^* = D_{X^*}$ on $\fg$. The proof below invokes the commutator inequality of Theorem~\ref{thm:skew-commutator}, stated in the next subsection.
+
+\begin{proof}[Proof of Theorem~\ref{thm:bipartite-transpose}]
+By convexity of $A \mapsto \Tr(A - I)_+$ and linearity of $\sigma \mapsto M_\sigma$, it suffices to treat a pure state $\sigma = |\psi\rangle\langle\psi|$. Represent $|\psi\rangle = \sum_{r=1}^{d_A}\sum_{s=1}^{d_B} \Psi_{rs} |r\rangle_A \otimes |s\rangle_B$ by its $d_A \times d_B$ coefficient matrix $\Psi$ ($\|\Psi\|_\F = 1$), and represent any test vector $|\phi\rangle \in \bC^{d_A} \otimes \bC^{d_B}$ by its $d_A \times d_B$ coefficient matrix $\Phi$. Since $\sigma_A = \Psi\Psi^*$ and $\sigma_B = (\Psi^*\Psi)^\T$, entrywise computation gives
+\[
+\langle \phi | (I_{d_A} \otimes \sigma_B) | \phi \rangle = \|\Phi \Psi^*\|_\F^2, \qquad
+\langle \phi | \sigma^{\T_A} | \phi \rangle = \langle (\Phi \Psi^*)^\T, \Phi \Psi^* \rangle,
+\]
+whence
+\[
+\langle \phi | (I_{d_A} \otimes \sigma_B - \sigma^{\T_A}) | \phi \rangle = \frac{1}{2}\bigl\|\Phi \Psi^* - (\Phi \Psi^*)^\T\bigr\|_\F^2.
+\]
+By the same calculation on subsystem $B$,
+\[
+\langle \phi | (\sigma_A \otimes I_{d_B} - \sigma^{\T_B}) | \phi \rangle = \frac{1}{2}\bigl\|\Psi^* \Phi - (\Psi^* \Phi)^\T\bigr\|_\F^2.
+\]
+
+Set $N = d_A + d_B \ge 4$ and decompose $\fg = \so(N, \bC) = \fg_{\mathrm{diag}} \oplus \fg_{\mathrm{off}}$ orthogonally according to the $d_A + d_B$ block partition. Embed $\Psi$ and $\Phi$ isometrically into $\fg_{\mathrm{off}}$ via
+\[
+X := \frac{1}{\sqrt{2}} \begin{pmatrix} 0 & \bar{\Psi} \\ -\Psi^* & 0 \end{pmatrix}, \qquad
+Y := \frac{1}{\sqrt{2}} \begin{pmatrix} 0 & \Phi \\ -\Phi^\T & 0 \end{pmatrix},
+\]
+so $\|X\|_\F = 1$ and $\|Y\|_\F = \|\Phi\|_\F$. Block multiplication gives
+\[
+[X, Y] = \frac{1}{2} \begin{pmatrix} \Phi \Psi^* - (\Phi \Psi^*)^\T & 0 \\ 0 & (\Psi^* \Phi)^\T - \Psi^* \Phi \end{pmatrix},
+\]
+and therefore
+\[
+\langle Y, T_X Y \rangle = \|[X, Y]\|_\F^2 = \frac{1}{4}\bigl\|\Phi \Psi^* - (\Phi \Psi^*)^\T\bigr\|_\F^2 + \frac{1}{4}\bigl\|\Psi^* \Phi - (\Psi^* \Phi)^\T\bigr\|_\F^2 = \frac{1}{2}\langle \phi | M_\sigma | \phi \rangle.
+\]
+Hence $T_X|_{\fg_{\mathrm{off}}}$ is unitarily equivalent to $\frac{1}{2} M_\sigma$.
+
+Because $X, X^* \in \fg_{\mathrm{off}}$, both $D_X$ and $D_X^*$ exchange $\fg_{\mathrm{off}}$ and $\fg_{\mathrm{diag}}$, so $T_X = D_X^* D_X$ preserves each subspace. For any $W \in \fg$, the identities $D_X^*(W^*) = -(D_X W)^*$ and $D_X((D_X W)^*) = -(T_X W)^*$ give $T_X((D_X W)^*) = (D_X(T_X W))^*$. Since $W \mapsto W^*$ preserves both $\fg_{\mathrm{off}}$ and $\fg_{\mathrm{diag}}$, for every eigenvalue $\lambda > 0$ of $T_X$, the antilinear isometry $W \mapsto \lambda^{-1/2}(D_X W)^*$ maps the $\lambda$-eigenspace of $T_X|_{\fg_{\mathrm{off}}}$ bijectively onto the $\lambda$-eigenspace of $T_X|_{\fg_{\mathrm{diag}}}$. The positive spectra of $T_X|_{\fg_{\mathrm{off}}}$ and $T_X|_{\fg_{\mathrm{diag}}}$ therefore coincide with multiplicities. Applying Theorem~\ref{thm:skew-commutator} gives
+\[
+\Tr(M_\sigma - I)_+ = 2 \Tr_{\fg_{\mathrm{off}}}\Bigl(T_X - \frac{1}{2} I\Bigr)_+ = \Tr_{\fg}\Bigl(T_X - \frac{1}{2} I\Bigr)_+ \le 1. \qedhere
+\]
+\end{proof}
+
+\begin{remark}
+Since $M_\sigma \succeq 0$ and $\Tr(M_\sigma) = d_A + d_B - 2$, Theorem~\ref{thm:bipartite-transpose} implies that $M_\sigma$ is majorized by $(2, 1^{\times(d_A + d_B - 4)}, 0, \dots, 0)$, which is attained by any product state $|u \otimes v\rangle$ with isotropic local vectors $u^\T u = v^\T v = 0$.
+\end{remark}
+
+\subsection{A sharp commutator inequality}
+
+The remaining ingredient in the proof of Theorem~\ref{thm:bipartite-transpose} is the following positive-part trace inequality on $\fg = \so(N, \bC)$.
+
+\begin{theorem}[Skew-matrix commutator inequality]\label{thm:skew-commutator}
+For every integer $N \ge 4$ and every $X \in \so(N, \bC)$ with $\|X\|_\F = 1$,
+\begin{equation}\label{eq:skew-commutator}
+\Tr_{\fg}\Bigl(T_X - \frac{1}{2} I\Bigr)_+ \le 1.
+\end{equation}
+\end{theorem}
+
+The bound \eqref{eq:skew-commutator} is sharp for every $N \ge 4$: taking
+\[
+X = \frac{1}{2}\diag(J, J, 0), \qquad J = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix},
+\]
+with an $(N - 4) \times (N - 4)$ zero block, we have $\|X\|_\F = 1$ and $X$ has eigenvalues $\pm i/2$ (each with multiplicity $2$) and $0$ (with multiplicity $N - 4$). Under the isometric identification $\fg \cong \Lambda^2 \bC^N$ (where $D_X$ acts as $X \otimes I + I \otimes X$), the eigenvalues of $T_X$ are $|\mu_r + \mu_s|^2$ over unordered pairs of eigenvalues of $X$. Thus $T_X$ has eigenvalue $1$ with multiplicity $2$, eigenvalue $1/4$ with multiplicity $4(N - 4)$, and all remaining eigenvalues $0$, giving $\Tr_{\fg}(T_X - \frac{1}{2}I)_+ = 2(1 - 1/2) = 1$.
+
+To prove Theorem~\ref{thm:skew-commutator}, we study a maximizer of $G(X) = \Tr_{\fg}(T_X - \frac{1}{2} I)_+$ on the unit sphere $S \subset \fg$ and, among all such maximizers, choose one minimizing $\|[X^*, X]\|_\F^2$. Adapting Tang's differential-geometric method for the Lu--Wenzel conjecture \cite{Tan26} together with Bony's maximum propagation principle \cite{Bon69}, we reduce the problem to two cases in which the singular values of the commutator map $D_X$ can be determined explicitly: a normal matrix ($[X^*, X] = 0$) and a nonnormal matrix of rank two. The complete proof is given in Appendix~\ref{app:commutator}.
+
+\subsection{The two-site layer and proof of Theorem~\ref{thm:four-qubit}}\label{subsec:n4-h2}
+
+The two-site layer comparison $H_2(\rho) \prec H_2(\prodst)$ was proved by Zhang \cite{Zha26} via a scalar estimate for the lower spectral tail. We include a short self-contained proof and then assemble Theorem~\ref{thm:four-qubit}.
+
+\begin{proposition}\label{prop:n4-h2}
+For every four-qubit density operator $\rho$,
+\[
+H_2(\rho) \prec H_2(\prodst).
+\]
+\end{proposition}
+
+\begin{proof}
+By convexity of $K_m$, assume $\rho = |\psi\rangle\langle\psi|$ is pure. By Lemma~\ref{lem:layer-ordering}(i), $H_2(\prodst)$ has spectrum $(6, 3^{\times 4}, 1^{\times 6}, 0^{\times 5})$ and trace $24$. Its Ky Fan sums are $3(m + 1)$ for $1 \le m \le 5$, $13 + m$ for $6 \le m \le 10$ (equivalently, bottom $(16 - m)$-eigenvalue sum $11 - m$), and $24$ for $11 \le m \le 16$.
+
+\medskip
+\noindent\emph{Ranks $1 \le m \le 5$.}
+Partition the six unordered pairs of $\{1, 2, 3, 4\}$ into three perfect matchings: $\{\{1, 2\}, \{3, 4\}\}$, $\{\{1, 3\}, \{2, 4\}\}$, and $\{\{1, 4\}, \{2, 3\}\}$. For any bipartition $A \sqcup B$ into two pairs, writing $\rho_A$ and $\rho_B$ as convex mixtures of pure two-qubit states expresses $\rho_A \otimes I_4 + I_4 \otimes \rho_B$ as a convex mixture of $(U_A \otimes U_B)$-conjugates of $|00\rangle\langle 00|_A \otimes I_4 + I_4 \otimes |00\rangle\langle 00|_B$ with $U_A, U_B \in U(4)$. The latter operator has spectrum $(2, 1^{\times 6}, 0^{\times 9})$, whose $m$-th Ky Fan sum is $m + 1$ for $1 \le m \le 7$. Ky Fan subadditivity \eqref{eq:kyfan-subadd} over the three matchings yields $K_m(H_2(\rho)) \le 3(m + 1)$ for $1 \le m \le 5$.
+
+\medskip
+\noindent\emph{Ranks $11 \le m \le 16$.}
+Since $H_2(\rho) \succeq 0$ and $\Tr H_2(\rho) = 24$, we have $K_m(H_2(\rho)) \le 24$.
+
+\medskip
+\noindent\emph{Ranks $6 \le m \le 10$.}
+Expanding the global spin flip $\bar{\rho} := R^{\otimes 4}(\rho) = (\Tr(\cdot)I_2 - \id)^{\otimes 4}(\rho)$ gives
+\begin{equation}\label{eq:four-qubit-flip}
+\bar{\rho} = I - H_1(\rho) + H_2(\rho) - H_3(\rho) + \rho,
+\end{equation}
+or equivalently $H_2(\rho) - (H_1(\rho) - I) = H_3(\rho) - \rho + \bar{\rho}$. The Pauli expansion \eqref{eq:h3-pauli} gives $H_3(\rho) \succeq 2\rho \succeq \rho$. Since $\bar{\rho} \succeq 0$, \eqref{eq:four-qubit-flip} implies $H_2(\rho) \succeq H_1(\rho) - I$. Combining this with $H_2(\rho) \succeq 0$, Weyl monotonicity yields the eigenvalue-wise lower bound $\lambda_r^\uparrow(H_2(\rho)) \ge (\lambda_r^\uparrow(H_1(\rho) - I))_+$ for every $r = 1, \dots, 16$.
+
+In local eigenbases of the four one-qubit marginals, write $\rho_i = I_2/2 + u_i \sigma_z$ with $u_i \in [0, 1/2]$. Then $H_1(\rho) - I = I + \sum_{i=1}^4 u_i \sigma_z^{(i)}$ has eigenvalues $1 + \sum_{i=1}^4 \varepsilon_i u_i$ ($\varepsilon \in \{\pm 1\}^4$). Pairing antipodal sign vectors $\pm\varepsilon$ partitions these sixteen eigenvalues into eight pairs $\{1 - a_j, 1 + a_j\}_{j=1}^8$, where $a_j \ge 0$ runs over the moduli of the eight signed sums with $\varepsilon_1 = +1$. We claim the scalar lower-tail bound
+\begin{equation}\label{eq:clipped-pair}
+\sum_{j=1}^8 (1 - a_j)_+ \ge 3, \qquad \text{equivalently} \qquad \sum_{j=1}^8 \min(a_j, 1) \le 5.
+\end{equation}
+Relabel the sites so that $1/2 \ge h_1 \ge h_2 \ge h_3 \ge h_4 \ge 0$, and put $x := h_1 + h_2 + h_3 \in [0, 3/2]$. The eight numbers $a_j$ consist of $x \pm h_4$ together with
+\[
+h_1 + h_2 - h_3 \pm h_4, \qquad h_1 - h_2 + h_3 \pm h_4, \qquad |(2h_1 - x) \pm h_4|.
+\]
+Each of the latter six quantities lies in $[0, 1]$ by $1/2 \ge h_1 \ge h_2 \ge h_3 \ge h_4 \ge 0$, and their sum is $4h_1 + 2\max(|2h_1 - x|, h_4)$. Using $\min(t, 1) = (t + 1 - |t - 1|)/2$ on $x \pm h_4$ gives
+\[
+\min(x + h_4, 1) + \min(x - h_4, 1) = x + 1 - \max(|x - 1|, h_4),
+\]
+whence
+\[
+\sum_{j=1}^8 \min(a_j, 1) = 4h_1 + x + 1 + 2\max(|2h_1 - x|, h_4) - \max(|x - 1|, h_4).
+\]
+We check the three possibilities for $\max(|2h_1 - x|, h_4)$:
+\begin{itemize}[leftmargin=2em]
+\item If it equals $h_4$, then $-\max(|x - 1|, h_4) \le -h_4$ gives at most $4h_1 + x + 1 + h_4 \le 2 + 3/2 + 1 + 1/2 = 5$.
+\item If it equals $2h_1 - x$, then $-\max(|x - 1|, h_4) \le 0$ and $x \ge h_1$ give at most $8h_1 - x + 1 \le 7h_1 + 1 \le 9/2 < 5$.
+\item If it equals $x - 2h_1$, then $-\max(|x - 1|, h_4) \le -|x - 1|$ gives at most $3x + 1 - |x - 1|$, which equals $4x \le 4$ on $x \le 1$ and $2x + 2 \le 5$ on $1 \le x \le 3/2$.
+\end{itemize}
+This proves \eqref{eq:clipped-pair}.
+
+The sixteen eigenvalues of $(H_1(\rho) - I)_+$ consist of the eight numbers $(1 - a_j)_+ \in [0, 1]$ followed by the eight numbers $1 + a_j \ge 1$. For $m \in \{6, 7, 8\}$, the $16 - m$ smallest eigenvalues include all eight values $(1 - a_j)_+$ and $8 - m$ values $1 + a_j \ge 1$, giving a sum of at least $3 + (8 - m) = 11 - m$. For $m \in \{9, 10\}$, they omit $m - 8$ values $(1 - a_j)_+ \le 1$, again giving at least $3 - (m - 8) = 11 - m$. Hence the $16 - m$ smallest eigenvalues of $H_2(\rho)$ sum to at least $11 - m$, so $K_m(H_2(\rho)) \le 24 - (11 - m) = 13 + m$ for $6 \le m \le 10$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:four-qubit}]
+Let $\rho$ be any four-qubit density operator. Lemma~\ref{lem:layer-ordering}(ii) gives $H_k(\rho) \prec H_k(\prodst)$ for $k \in \{0, 1, 4\}$, Proposition~\ref{prop:n4-h2} gives $k = 2$, and Lemma~\ref{lem:h3-reduction} together with Theorem~\ref{thm:bipartite-transpose} gives $k = 3$. Applying Lemma~\ref{lem:layer-ordering}(i) establishes both \eqref{eq:four-qubit-channel} and \eqref{eq:four-qubit-layers}.
+\end{proof}
+\section{Stabilizer inputs}\label{sec:stabilizer}
+
+In this section we prove Theorem~\ref{thm:stabilizer}. By local-unitary covariance of $\Lambda_w$ and convexity of Ky Fan sums, it suffices to consider an $n$-qubit pure stabilizer state $|s\rangle$.
+
+\subsection{Symplectic syndrome distribution}
+
+Identify the $n$-qubit Pauli group modulo phases $\{\pm 1, \pm i\}$ with the $2n$-dimensional symplectic vector space $V := \bF_2^{2n}$ equipped with the standard nondegenerate alternating bilinear form
+\[
+\omega\bigl((x, z), (x', z')\bigr) := x \cdot z' + z \cdot x' \pmod 2, \qquad x, z, x', z' \in \bF_2^n.
+\]
+For each $v = (x, z) \in V$, choose the Hermitian representative Pauli operator
+\[
+P(v) := \bigotimes_{i=1}^n \bigl(i^{x_i z_i} \sigma_x^{x_i} \sigma_z^{z_i}\bigr),
+\]
+so that $P(v)^2 = I$ and $P(u) P(v) = (-1)^{\omega(u, v)} P(v) P(u)$. For any subset $E \subseteq [n]$, let $V_E \subseteq V$ denote the $2|E|$-dimensional symplectic subspace of vectors supported on the coordinates of $E$. Since the single-qubit uniform Pauli twirl satisfies $(X + \sigma_x X \sigma_x + \sigma_y X \sigma_y + \sigma_z X \sigma_z)/4 = \Tr(X) I_2/2$, replacing the qubits in $E$ by the maximally mixed state admits the representation
+\begin{equation}\label{eq:pauli-twirl}
+\rho_{E^c} \otimes \frac{I_2^{\otimes |E|}}{2^{|E|}} = \frac{1}{4^{|E|}} \sum_{v \in V_E} P(v) \rho P(v).
+\end{equation}
+
+Recall \cite{Got97} that an $n$-qubit pure stabilizer state $|s\rangle \in (\bC^2)^{\otimes n}$ is the unique unit vector (up to global phase) fixed by an abelian stabilizer group $\cS$ of order $2^n$ in the $n$-qubit Pauli group with $-I \notin \cS$. Choose independent generators $g_1, \dots, g_n \in \cS$ with $g_j = \pm P(s_j)$. Their binary images $s_1, \dots, s_n \in V$ span the associated binary Lagrangian subspace $S := \operatorname{span}_{\bF_2}\{s_1, \dots, s_n\} \subset V$, which satisfies $\dim_{\bF_2} S = n$ and $S^\perp = S$ with respect to $\omega$. Define the linear syndrome map $\sigma \colon V \to \bF_2^n$ by
+\[
+\sigma(v)_j := \omega(s_j, v) \qquad (j = 1, \dots, n),
+\]
+and put $L_i := \sigma(V_{\{i\}})$ for $i \in [n]$ and $L_E := \sigma(V_E) = \sum_{i \in E} L_i \subseteq \bF_2^n$ for $E \subseteq [n]$. For any subspace $L \subseteq \bF_2^n$, denote by $\Unif(L)$ the uniform probability measure on $L$, viewed as a function $\bF_2^n \to [0, 1]$ assigning mass $|L|^{-1}$ to each $y \in L$ and $0$ outside $L$.
+
+\begin{lemma}\label{lem:stabilizer-syndrome}
+Let $|s\rangle$ be an $n$-qubit pure stabilizer state and let $w = (w_E)_{E \subseteq [n]}$ be nonnegative real weights. Then the eigenvalues of $\Lambda_w(|s\rangle\langle s|)$ coincide (with multiplicities) with the values of
+\begin{equation}\label{eq:syndrome-mixture}
+\mu(y) := \sum_{E \subseteq [n]} w_E\,\Unif(L_E)(y), \qquad y \in \bF_2^n.
+\end{equation}
+Moreover, $\dim_{\bF_2} L_E \ge |E|$ for every subset $E \subseteq [n]$.
+\end{lemma}
+
+\begin{proof}
+Since $s_1, \dots, s_n$ are linearly independent and $\omega$ is nondegenerate, $\ker(\sigma) = S^\perp = S$ has dimension $n$, so $\sigma \colon V \to \bF_2^n$ is surjective. For every $v \in V$ and $j \in \{1, \dots, n\}$,
+\[
+g_j P(v)|s\rangle = (-1)^{\omega(s_j, v)} P(v) g_j |s\rangle = (-1)^{\sigma(v)_j} P(v)|s\rangle.
+\]
+The $2^n$ sign patterns $\{(-1)^y : y \in \bF_2^n\}$ therefore label mutually orthogonal nonzero joint eigenspaces of $(g_1, \dots, g_n)$ in $(\bC^2)^{\otimes n}$, so each joint eigenspace is one-dimensional, spanned by a unit vector $|s_y\rangle$. Thus $P(v)|s\rangle\langle s|P(v) = |s_{\sigma(v)}\rangle\langle s_{\sigma(v)}|$ for every $v \in V$.
+
+For each $E \subseteq [n]$, the surjective linear map $\sigma|_{V_E} \colon V_E \to L_E$ has fibers of constant size $|V_E| / |L_E|$. Substituting this into \eqref{eq:pauli-twirl} and summing with weights $w_E$ gives
+\[
+\Lambda_w(|s\rangle\langle s|) = \sum_{y \in \bF_2^n} \Bigl(\sum_{E \subseteq [n]} w_E\,\Unif(L_E)(y)\Bigr) |s_y\rangle\langle s_y|,
+\]
+proving \eqref{eq:syndrome-mixture}. Finally, because $\omega$ restricts to a nondegenerate symplectic form on the $2|E|$-dimensional subspace $V_E$, the subspace $S \cap V_E$ is isotropic in $V_E$, so $\dim_{\bF_2}(S \cap V_E) \le |E|$. By rank--nullity, $\dim_{\bF_2} L_E = \dim_{\bF_2} V_E - \dim_{\bF_2}(S \cap V_E) \ge |E|$.
+\end{proof}
+
+By contrast, on the product reference state $\prodst = |0^n\rangle\langle 0^n|$,
+\[
+(\prodst)_{E^c} \otimes \frac{I_2^{\otimes |E|}}{2^{|E|}} = \sum_{x \in C_E} \frac{1}{2^{|E|}} |x\rangle\langle x|,
+\qquad C_E := \operatorname{span}_{\bF_2}\{e_i : i \in E\},
+\]
+where $\{e_1, \dots, e_n\}$ is the standard basis of $\bF_2^n$. Hence $\Lambda_w(\prodst) = \diag(\mu_{\mathrm{prod}})$ in the computational basis, with reference weight function
+\begin{equation}\label{eq:mu-prod-def}
+\mu_{\mathrm{prod}}(x) := \sum_{E \subseteq [n]} w_E\,\Unif(C_E)(x), \qquad x \in \bF_2^n.
+\end{equation}
+The majorization \eqref{eq:stabilizer-correlated} therefore reduces to the classical comparison
+\begin{equation}\label{eq:stabilizer-target}
+\sum_{E \subseteq [n]} w_E\,\Unif(L_E) \prec \sum_{E \subseteq [n]} w_E\,\Unif(C_E),
+\end{equation}
+where we write $f \prec g$ for nonnegative functions on $\bF_2^n$ if $\diag(f) \prec \diag(g)$.
+
+\subsection{Independent representatives and simultaneous compression}
+
+To compare the general subspaces $L_E$ with the coordinate cubes $C_E$ in \eqref{eq:stabilizer-target}, we first choose a common basis of $\bF_2^n$ so that $C_E \subseteq L_E$ holds simultaneously for every $E \subseteq [n]$. The dimension bound $\dim_{\bF_2}(\sum_{i \in E} L_i) \ge |E|$ of Lemma~\ref{lem:stabilizer-syndrome} is precisely the hypothesis of Rado's linear transversal theorem \cite{Rad42}; we include its short inductive proof for completeness.
+
+\begin{lemma}\label{lem:rado}
+Let $L_1, \dots, L_n$ be subspaces of a finite-dimensional vector space $W$ over $\bF_2$ satisfying $\dim(\sum_{i \in E} L_i) \ge |E|$ for every $E \subseteq [n]$. Then there exist linearly independent vectors $v_1, \dots, v_n \in W$ with $v_i \in L_i$ for each $i = 1, \dots, n$.
+\end{lemma}
+
+\begin{proof}
+We induct on $n$, the case $n = 1$ being immediate from $\dim L_1 \ge 1$. Assume $n \ge 2$ and that the claim holds for fewer than $n$ subspaces in any $\bF_2$-vector space.
+
+\medskip
+\noindent\emph{Case 1: some nonempty proper subset $J \subsetneq [n]$ satisfies $\dim(\sum_{j \in J} L_j) = |J|$.}
+Set $U := \sum_{j \in J} L_j$. By induction inside $U$, choose linearly independent $v_j \in L_j$ ($j \in J$), forming a basis of $U$. In $W / U$, put $\bar{L}_i := (L_i + U)/U$ for $i \in [n] \setminus J$. Every $T \subseteq [n] \setminus J$ satisfies
+\[
+\dim\Bigl(\sum_{i \in T} \bar{L}_i\Bigr) = \dim\Bigl(\sum_{k \in J \cup T} L_k\Bigr) - |J| \ge |J \cup T| - |J| = |T|.
+\]
+Choosing linearly independent cosets $\bar{v}_i \in \bar{L}_i$ ($i \notin J$) by induction and lifting them to representatives $v_i \in L_i$ yields a linearly independent family $\{v_1, \dots, v_n\}$.
+
+\medskip
+\noindent\emph{Case 2: every nonempty proper subset $J \subsetneq [n]$ satisfies $\dim(\sum_{j \in J} L_j) \ge |J| + 1$.}
+Pick any nonzero $v_n \in L_n$, set $U := \operatorname{span}\{v_n\}$, and put $\bar{L}_i := (L_i + U)/U$ for $i = 1, \dots, n - 1$. Every nonempty $J \subseteq \{1, \dots, n - 1\}$ satisfies $\dim(\sum_{j \in J} \bar{L}_j) \ge \dim(\sum_{j \in J} L_j) - 1 \ge |J|$, so induction in $W / U$ and lifting representatives $v_i \in L_i$ again yields linearly independent vectors $v_1, \dots, v_n$.
+\end{proof}
+
+Applying Lemma~\ref{lem:rado} to $L_1, \dots, L_n \subseteq \bF_2^n$ supplies a basis $(v_1, \dots, v_n)$ with $v_i \in L_i$. Passing to coordinates in this basis permutes $\bF_2^n$ without changing the spectrum of $\mu$, and ensures $C_E \subseteq L_E$ for every $E \subseteq [n]$.
+
+Next we compress all component subspaces $L_E$ simultaneously onto coordinate cubes containing $C_E$. Recall by the Hardy--Littlewood--P\'olya characterization \cite[Chapter~2]{MOA11} that for real vectors $x, y \in \bR^d$, $x \prec y$ holds if and only if $x = Dy$ for some doubly stochastic matrix $D$. For each coordinate $i \in [n]$, let $\pi_i \colon \bF_2^n \to \bF_2^n$ denote the projection setting coordinate $i$ to $0$, and define the coordinate compression operator $\cC_i$ on subspaces $L \subseteq \bF_2^n$ by
+\[
+\cC_i(L) := \begin{cases}
+L, & \text{if } e_i \in L,\\
+\pi_i(L), & \text{if } e_i \notin L.
+\end{cases}
+\]
+
+\begin{lemma}\label{lem:coord-compress}
+Let $\{L_E\}_{E \subseteq [n]}$ be subspaces of $\bF_2^n$ with $C_E \subseteq L_E$ for every $E \subseteq [n]$, and let $\mu = \sum_{E \subseteq [n]} w_E\,\Unif(L_E)$ with $w_E \ge 0$.
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2.2em]
+\item For each $i \in [n]$, the compressed mixture $\mu^{(i)} := \sum_{E \subseteq [n]} w_E\,\Unif(\cC_i(L_E))$ satisfies $\mu \prec \mu^{(i)}$.
+\item Applying $\cC_1, \dots, \cC_n$ sequentially produces coordinate subspaces $\cC_n \cdots \cC_1(L_E) = C_{F_E}$ with $E \subseteq F_E \subseteq [n]$ for every $E \subseteq [n]$, and $\tilde{\mu} := \sum_{E \subseteq [n]} w_E\,\Unif(C_{F_E})$ satisfies $\mu \prec \tilde{\mu}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (i), fix $i \in [n]$ and partition $\bF_2^n$ into the $2^{n - 1}$ disjoint pairs $\{x, x + e_i\}$ with $x_i = 0$. For any subspace $L \subseteq \bF_2^n$, set $a_L = \Unif(L)(x)$ and $b_L = \Unif(L)(x + e_i)$. If $e_i \in L$, then $a_L = b_L$ and $\cC_i(L) = L$ leaves the pair unchanged. If $e_i \notin L$, then $\ker(\pi_i) \cap L = \{0\}$, so $|\cC_i(L)| = |L|$; at most one of $x, x + e_i$ belongs to $L$, and if either does, its image under $\pi_i$ is $x \in \cC_i(L)$ while $x + e_i \notin \cC_i(L)$. Thus $\cC_i$ sorts every component pair into nonincreasing order:
+\[
+\bigl(\Unif(\cC_i(L))(x),\, \Unif(\cC_i(L))(x + e_i)\bigr)
+= \bigl(\max(a_L, b_L),\, \min(a_L, b_L)\bigr).
+\]
+Summing with weights $w_E \ge 0$, the mixture pair $(A, B) = (\mu(x), \mu(x + e_i))$ and the compressed pair $(A', B') = (\mu^{(i)}(x), \mu^{(i)}(x + e_i))$ satisfy
+\[
+A' + B' = A + B \qquad \text{and} \qquad A' = \sum_E w_E \max(a_{L_E}, b_{L_E}) \ge \max(A, B).
+\]
+Hence $(A, B) = D_x (A', B')$ for a $2 \times 2$ doubly stochastic matrix $D_x$. Taking the direct sum of $D_x$ over all $x$ with $x_i = 0$ produces a $2^n \times 2^n$ doubly stochastic matrix mapping $\mu^{(i)}$ to $\mu$, so $\mu \prec \mu^{(i)}$.
+
+For (ii), fix $E \subseteq [n]$ and put $L^{(0)} := L_E$ and $L^{(k)} := \cC_k(L^{(k - 1)})$ for $k = 1, \dots, n$. We verify by induction on $k \in \{0, \dots, n\}$ that: (a) for every $j \le k$, either $e_j \in L^{(k)}$ or every $v \in L^{(k)}$ has $v_j = 0$; and (b) $e_j \in L^{(k)}$ for every $j \in E$. Both hold at $k = 0$ since $C_E \subseteq L_E$. At step $k$, if $e_k \in L^{(k - 1)}$, then $L^{(k)} = L^{(k - 1)}$ and both properties persist. If $e_k \notin L^{(k - 1)}$, then $L^{(k)} = \pi_k(L^{(k - 1)})$, so every $v \in L^{(k)}$ has $v_k = 0$; for $j < k$, $\pi_k$ fixes $e_j$ and preserves $v_j = 0$, maintaining (a); and for $j \in E$, we have $e_j \in L^{(k - 1)}$ by induction, forcing $j \ne k$ and hence $e_j = \pi_k(e_j) \in L^{(k)}$, maintaining (b). At $k = n$, setting $F_E := \{j \in [n] : e_j \in L^{(n)}\}$ yields $E \subseteq F_E$ by (b) and $L^{(n)} = C_{F_E}$ by (a). Transitivity of majorization from (i) gives $\mu \prec \tilde{\mu}$.
+\end{proof}
+
+\subsection{Downset coupling and proof of Theorem~\ref{thm:stabilizer}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:stabilizer}]
+By Lemma~\ref{lem:stabilizer-syndrome}, \eqref{eq:mu-prod-def}, Lemma~\ref{lem:rado}, and Lemma~\ref{lem:coord-compress}, it suffices to prove $\tilde{\mu} \prec \mu_{\mathrm{prod}}$, where $\tilde{\mu} = \sum_{E \subseteq [n]} w_E\,\Unif(C_{F_E})$ with $E \subseteq F_E \subseteq [n]$.
+
+Equip $\{0, 1\}^n$ with the coordinatewise partial order: $x \le y$ if $x_i \le y_i$ for all $i \in [n]$. For every coordinate subspace $C_F$, $y \in C_F$ and $x \le y$ imply $x \in C_F$, so $\Unif(C_F)$ is coordinatewise nonincreasing on $\{0, 1\}^n$. Since $w_E \ge 0$, $\tilde{\mu}$ is also coordinatewise nonincreasing.
+
+Fix $m \in \{1, \dots, 2^n\}$. Order $\{0, 1\}^n$ by decreasing values of $\tilde{\mu}(x)$, breaking ties by increasing Hamming weight $|x|$ (and arbitrarily among ties in both), and let $A \subset \{0, 1\}^n$ consist of the first $m$ points. Then $A$ is a downset: if $y \in A$ and $x < y$ coordinatewise, then $\tilde{\mu}(x) \ge \tilde{\mu}(y)$ and $|x| < |y|$, so $x$ strictly precedes $y$ and hence $x \in A$.
+
+For each $E \subseteq [n]$, couple a random vector $X \sim \Unif(C_{F_E})$ to $Y \in C_E$ by setting all coordinates of $X$ outside $E$ to $0$. Because $E \subseteq F_E$, we have $Y \sim \Unif(C_E)$ and $Y \le X$ coordinatewise. Since $A$ is a downset, $\{X \in A\} \subseteq \{Y \in A\}$, so
+\[
+\Unif(C_{F_E})(A) = \bP(X \in A) \le \bP(Y \in A) = \Unif(C_E)(A).
+\]
+Multiplying by $w_E \ge 0$ and summing over $E \subseteq [n]$ gives
+\[
+K_m(\tilde{\mu}) = \sum_{x \in A} \tilde{\mu}(x) \le \sum_{x \in A} \mu_{\mathrm{prod}}(x) \le K_m(\mu_{\mathrm{prod}}).
+\]
+As $\sum_x \tilde{\mu}(x) = \sum_E w_E = \sum_x \mu_{\mathrm{prod}}(x)$, we obtain $\mu \prec \tilde{\mu} \prec \mu_{\mathrm{prod}}$, establishing \eqref{eq:stabilizer-target} and hence \eqref{eq:stabilizer-correlated}.
+
+For $p \in [0, 1]$, writing $\Omega_p(X) = (1 - p)X + p\bigl(\Tr(X)I_2/2\bigr)$ gives $\Omega_p^{\otimes n} = \Lambda_w$ with $w_E = p^{|E|}(1 - p)^{n - |E|} \ge 0$, proving \eqref{eq:stabilizer-depol} on $[0, 1]$. For $p \in (1, 4/3]$, Lemma~\ref{lem:reflection} reduces $\Omega_p^{\otimes n}$ to $\Omega_{2 - p}^{\otimes n}$ with $2 - p \in [2/3, 1)$, completing the proof.
+\end{proof}
+\section{Inputs supported on the symmetric subspace}\label{sec:symmetric}
+
+This section proves Theorem~\ref{thm:symmetric}. By local-unitary covariance of $H_k$ and convexity of Ky Fan sums, it suffices to consider a density operator $\rho$ with $\supp(\rho) \subseteq \Sym^n(\bC^2)$.
+
+\subsection{Schur--Weyl decomposition and singlet compression}
+
+Let $S_n$ act on $(\bC^2)^{\otimes n}$ by permuting tensor factors, and let $\mathrm{SU}(2)$ act diagonally by $U \mapsto U^{\otimes n}$. By Schur--Weyl duality, $(\bC^2)^{\otimes n}$ decomposes as a representation of $\mathrm{SU}(2) \times S_n$ into isotypic sectors
+\begin{equation}\label{eq:schur-weyl}
+(\bC^2)^{\otimes n} \cong \bigoplus_{\ell = 0}^{\lfloor n/2 \rfloor} \cU_{n - 2\ell} \otimes \cM_{n, \ell},
+\end{equation}
+where $\cU_r := \Sym^r(\bC^2)$ carries the $(r + 1)$-dimensional irreducible spin-$r/2$ representation of $\mathrm{SU}(2)$ ($r = n - 2\ell$), and $\cM_{n, \ell}$ carries the irreducible representation of $S_n$ associated with the two-row partition $(n - \ell, \ell)$, of dimension
+\[
+d_{n, \ell} := \binom{n}{\ell} - \binom{n}{\ell - 1},
+\]
+with $\binom{n}{-1} = 0$. Denote by $P_r$ the orthogonal projection of $(\bC^2)^{\otimes r}$ onto $\Sym^r(\bC^2)$, and by $|\psi^-\rangle := 2^{-1/2}(|01\rangle - |10\rangle)$ the two-qubit singlet vector, with orthogonal projection $P_- := |\psi^-\rangle\langle\psi^-|$.
+
+When $\supp(\rho) \subseteq \Sym^n(\bC^2)$, the marginal layer $H_k(\rho)$ commutes with $S_n$ and therefore decomposes under \eqref{eq:schur-weyl} into scalar multiples of the identity on each multiplicity space $\cM_{n, \ell}$. To identify the operator on each spin component, we select one copy of the corresponding irreducible representation by adjoining $\mathrm{SU}(2)$-invariant singlets.
+
+\begin{lemma}\label{lem:sym-singlet-compression}
+Let $n \ge 1$, and let $\rho$ be a density operator on $(\bC^2)^{\otimes n}$ with $\supp(\rho) \subseteq \Sym^n(\bC^2)$. For each $u \in \{0, 1, \dots, n\}$, denote by $\rho_u$ the common $u$-qubit reduced state of $\rho$ (supported on $\Sym^u(\bC^2)$). Then for every $k \in \{0, 1, \dots, n\}$,
+\begin{equation}\label{eq:Hk-block-decomp}
+H_k(\rho) \cong \bigoplus_{\ell = 0}^{\lfloor n/2 \rfloor} \bigl(H_{k, \ell}(\rho) \otimes I_{\cM_{n, \ell}}\bigr),
+\end{equation}
+where for $r = n - 2\ell$ the spin-$r/2$ block $H_{k, \ell}(\rho) \in \cB(\Sym^r(\bC^2))$ is given by
+\begin{equation}\label{eq:Hk-spin-block}
+H_{k, \ell}(\rho) = \sum_{u = \max(0, k - \ell)}^{\min(r, k)} \binom{\ell}{k - u} \binom{r}{u} P_r\bigl(\rho_u \otimes I_2^{\otimes (r - u)}\bigr) P_r.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since $\supp(\rho) \subseteq \Sym^n(\bC^2)$, $\rho$ commutes with $S_n$ and every $u$-qubit reduced state $\rho_J$ ($|J| = u$) equals $\rho_u$. By permutation covariance, $H_k(\rho)$ also commutes with $S_n$, so Schur's lemma applied to \eqref{eq:schur-weyl} yields \eqref{eq:Hk-block-decomp} for unique operators $H_{k, \ell}(\rho) \in \cB(\Sym^r(\bC^2))$.
+
+Fix $\ell \in \{0, \dots, \lfloor n/2 \rfloor\}$, set $r = n - 2\ell$, and define the isometric embedding
+\[
+V_\ell \colon \Sym^r(\bC^2) \hookrightarrow (\bC^2)^{\otimes n}, \qquad
+V_\ell |\phi\rangle := |\psi^-\rangle^{\otimes \ell} \otimes |\phi\rangle,
+\]
+placing the $\ell$ singlets on the disjoint pairs $e_1 = \{1, 2\}, \dots, e_\ell = \{2\ell - 1, 2\ell\}$ and $|\phi\rangle$ on the remaining $r$ qubits. Because $|\psi^-\rangle$ is $\mathrm{SU}(2)$-invariant, $V_\ell$ is an $\mathrm{SU}(2)$-equivariant isometry from the irreducible representation $\cU_r$ into $(\bC^2)^{\otimes n}$. By Schur's lemma for $\mathrm{SU}(2)$, its image lies in $\cU_r \otimes \cM_{n, \ell}$ and takes the form $\cU_r \otimes \bC|m_0\rangle$ for some unit vector $|m_0\rangle \in \cM_{n, \ell}$. Compressing \eqref{eq:Hk-block-decomp} by $V_\ell$ therefore recovers the spin block:
+\[
+H_{k, \ell}(\rho) = V_\ell^* H_k(\rho) V_\ell.
+\]
+
+Each embedded marginal map $X \mapsto X_J \otimes I_{J^c}$ is self-adjoint with respect to the Hilbert--Schmidt inner product, since $\Tr\bigl(B(X_J \otimes I_{J^c})\bigr) = \Tr(B_J X_J) = \Tr\bigl((B_J \otimes I_{J^c}) X\bigr)$. For any $|\phi_1\rangle, |\phi_2\rangle \in \Sym^r(\bC^2)$, moving each summand of $H_k$ onto $V_\ell |\phi_2\rangle\langle\phi_1| V_\ell^* = P_-^{\otimes \ell} \otimes |\phi_2\rangle\langle\phi_1|$ gives
+\[
+\langle \phi_1 | H_{k, \ell}(\rho) | \phi_2 \rangle
+= \sum_{\substack{J \subseteq [n] \\ |J| = k}} \Tr\Bigl(\Bigl(\bigl(P_-^{\otimes \ell} \otimes |\phi_2\rangle\langle\phi_1|\bigr)_J \otimes I_{J^c}\Bigr) \rho\Bigr).
+\]
+Consider the action of a $k$-subset $J$ on each singlet pair $e_m$ ($1 \le m \le \ell$):
+\begin{itemize}[leftmargin=2em]
+\item If $|J \cap e_m| = 2$, the factor on $e_m$ remains $P_-$. Because $P_-$ projects onto the antisymmetric subspace of $(\bC^2)^{\otimes 2}$ while $\supp(\rho) \subseteq \Sym^n(\bC^2)$, this factor annihilates $\rho$ and $J$ contributes $0$.
+\item If $|J \cap e_m| = 1$, tracing out the other qubit of $P_-$ yields $I_2/2$, and tensoring back the identity on the erased qubit gives $I_4/2$.
+\item If $|J \cap e_m| = 0$, tracing out both qubits yields $\Tr(P_-) = 1$ and tensoring back gives $I_4$.
+\end{itemize}
+Hence only subsets $J$ satisfying $|J \cap e_m| \le 1$ for every $m = 1, \dots, \ell$ can contribute. Let $t$ be the number of pairs with $|J \cap e_m| = 1$, and put $u = k - t$ for the size of $J_0 := J \cap \{2\ell + 1, \dots, n\}$, so $\max(0, k - \ell) \le u \le \min(r, k)$. Each of the $t$ pairs retaining a single qubit offers two choices of qubit and contributes a factor $1/2$; these factors cancel identically across all $2^t$ choices, leaving the combinatorial weight $\binom{\ell}{t} = \binom{\ell}{k - u}$ multiplying $I_2^{\otimes 2\ell}$ on the first $2\ell$ qubits. Summing over $t$ and $J_0$ therefore gives
+\[
+\langle \phi_1 | H_{k, \ell}(\rho) | \phi_2 \rangle
+= \sum_{u = \max(0, k - \ell)}^{\min(r, k)} \binom{\ell}{k - u} \sum_{\substack{J_0 \subseteq [r] \\ |J_0| = u}} \Tr\Bigl(\bigl((|\phi_2\rangle\langle\phi_1|)_{J_0} \otimes I_{J_0^c}\bigr)\rho_r\Bigr).
+\]
+Moving the $r$-qubit marginal map back onto $\rho_r$ and using permutation invariance of $\rho_r$ and $P_r$, each of the $\binom{r}{u}$ subsets $J_0$ produces $\langle \phi_1 | P_r(\rho_u \otimes I_2^{\otimes (r - u)}) P_r | \phi_2 \rangle$, establishing \eqref{eq:Hk-spin-block}.
+\end{proof}
+
+\subsection{Cloning majorization and proof of Theorem~\ref{thm:symmetric}}
+
+For integers $0 \le u \le r$, the completely positive map $\Phi_{u \to r} \colon \cB(\Sym^u(\bC^2)) \to \cB(\Sym^r(\bC^2))$ defined by
+\[
+\Phi_{u \to r}(\sigma) := \frac{u + 1}{r + 1} P_r\bigl(\sigma \otimes I_2^{\otimes (r - u)}\bigr) P_r
+\]
+is trace preserving (by Schur's lemma, $P_u \Tr_{r - u}(P_r) P_u = \frac{r+1}{u+1}\,P_u$) and coincides with Werner's universal $u \to r$ symmetric quantum cloning channel \cite{Wer98} (with $\Phi_{0 \to r}(1) = (r + 1)^{-1} P_r$). By the coherent-state majorization theorem of Lieb and Solovej---proved for $\mathrm{SU}(2)$ in \cite{LS14} and formulated for symmetric tensor representations of $\mathrm{SU}(N)$ in \cite[Theorem~4.2]{LS16}---every density operator $\sigma$ supported on $\Sym^u(\bC^2)$ satisfies $\Phi_{u \to r}(\sigma) \prec \Phi_{u \to r}(|0^u\rangle\langle 0^u|)$, or equivalently
+\begin{equation}\label{eq:lieb-solovej-cloning}
+P_r\bigl(\sigma \otimes I_2^{\otimes (r - u)}\bigr) P_r \prec P_r\bigl(|0^u\rangle\langle 0^u| \otimes I_2^{\otimes (r - u)}\bigr) P_r.
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:symmetric}]
+Assume $\supp(\rho) \subseteq \Sym^n(\bC^2)$, fix $k \in \{0, 1, \dots, n\}$, and fix an isotypic sector $\ell \in \{0, \dots, \lfloor n/2 \rfloor\}$ with $r = n - 2\ell$. By Lemma~\ref{lem:sym-singlet-compression},
+\[
+H_{k, \ell}(\rho) = \sum_{u = \max(0, k - \ell)}^{\min(r, k)} \binom{\ell}{k - u} \binom{r}{u} P_r\bigl(\rho_u \otimes I_2^{\otimes (r - u)}\bigr) P_r,
+\]
+and the same identity holds for $\prodst$ (since $|0^n\rangle \in \Sym^n(\bC^2)$) with $\rho_u = |0^u\rangle\langle 0^u|$.
+
+Majorization inequalities cannot in general be summed. Here, however, the reference cloning outputs share a common eigenvalue ordering in the orthonormal Dicke basis of $\Sym^r(\bC^2)$,
+\[
+|D_r^w\rangle := \binom{r}{w}^{-1/2} \sum_{\substack{x \in \{0, 1\}^r \\ |x| = w}} |x\rangle, \qquad w = 0, 1, \dots, r.
+\]
+Indeed, $|0^u\rangle\langle 0^u| \otimes I_2^{\otimes (r - u)}$ is diagonal in the computational basis and preserves Hamming weight, so each reference operator $P_r(|0^u\rangle\langle 0^u| \otimes I_2^{\otimes (r - u)}) P_r$ is diagonal in $\{|D_r^w\rangle\}_{w = 0}^r$ with diagonal entries
+\[
+\langle D_r^w | P_r\bigl(|0^u\rangle\langle 0^u| \otimes I_2^{\otimes (r - u)}\bigr) P_r | D_r^w \rangle
+= \frac{\binom{r - u}{w}}{\binom{r}{w}} = \frac{\binom{r - w}{u}}{\binom{r}{u}}.
+\]
+For every $0 \le u \le r$, this expression is nonincreasing in $w \in \{0, 1, \dots, r\}$, so all reference summands share the same maximizing spectral subspaces $\operatorname{span}\{|D_r^0\rangle, \dots, |D_r^{m - 1}\rangle\}$ for every $1 \le m \le r + 1$.
+
+Applying Ky Fan subadditivity \eqref{eq:kyfan-subadd} together with \eqref{eq:lieb-solovej-cloning} (each $\rho_u$ being supported on $\Sym^u(\bC^2)$) gives $H_{k, \ell}(\rho) \prec H_{k, \ell}(\prodst)$ for every $\ell = 0, \dots, \lfloor n/2 \rfloor$. Taking the direct sum over $\ell$ with multiplicities $d_{n, \ell}$ in \eqref{eq:Hk-block-decomp} yields $H_k(\rho) \prec H_k(\prodst)$ for every $k \in \{0, 1, \dots, n\}$. Lemma~\ref{lem:layer-ordering}(i) then establishes \eqref{eq:symmetric-layers} and \eqref{eq:symmetric-depol}.
+\end{proof}
+\section{Uniform local majorization}\label{sec:local-shell}
+
+This section proves Theorem~\ref{thm:fixed-shell}. Throughout the section we fix $p = 1/2$, put $r := 1/3$, and work with the normalized output map
+\[
+\cN(\rho) := \Bigl(\frac{4}{3}\Bigr)^n \Omega_{1/2}^{\otimes n}(\rho)
+= \sum_{J \subseteq [n]} \Bigl(\frac{2}{3}\Bigr)^{|J|} \Bigl(\frac{1}{3}\Bigr)^{n - |J|} \bigl(\rho_J \otimes I_{J^c}\bigr).
+\]
+Because $0 \preceq \rho_J \preceq I_J$ for every density operator $\rho$ and $\sum_{J \subseteq [n]} (2/3)^{|J|}(1/3)^{n - |J|} = 1$, we have the dimension-independent bound
+\begin{equation}\label{eq:norm-channel-bound}
+0 \preceq \cN(\rho) \preceq I \qquad \text{for every } n\text{-qubit density operator } \rho.
+\end{equation}
+On $\prodst = |0^n\rangle\langle 0^n|$, the normalized output is diagonal in the computational basis $\{|E\rangle : E \subseteq [n]\}$ (identifying subsets $E \subseteq [n]$ with binary strings):
+\[
+G_0 := \cN(\prodst) = \diag\bigl(r^{|E|}\bigr)_{E \subseteq [n]}.
+\]
+The $q$-th Hamming-weight shell consists of the $\binom{n}{q}$ basis vectors $|E\rangle$ with $|E| = q$, carrying unperturbed eigenvalue $r^q$.
+
+\subsection{Second-order perturbation near product states}
+
+Let $|\psi\rangle \in (\bC^2)^{\otimes n}$ be a unit vector with closest-product infidelity $e^2 = e(\psi)^2 = 1 - \max_{|v\rangle \text{ product}} |\langle v, \psi\rangle|^2$. By compactness of the pure product manifold, local-unitary covariance of $\cN$, and phase freedom, we expand near an optimal product state assumed to be $|0^n\rangle$ with $\langle 0^n, \psi\rangle = \sqrt{1 - e^2}$. When $e = 0$, Theorem~\ref{thm:fixed-shell} holds with equality. Assume $0 < e < 1$ and write
+\[
+|\psi\rangle = \sqrt{1 - e^2}\,|0^n\rangle + e|\eta\rangle, \qquad \|\eta\| = 1, \quad \langle 0^n, \eta\rangle = 0.
+\]
+Varying the $i$-th product factor to $\cos(t)|0\rangle + e^{i\theta}\sin(t)|1\rangle$ and differentiating $|\langle v, \psi\rangle|^2$ at $t = 0$ gives $2\sqrt{1 - e^2}\,e\operatorname{Re}(e^{-i\theta}\eta_{\{i\}}) = 0$ for all $\theta \in \bR$, so $\eta_{\{i\}} = 0$ for every $i \in [n]$. Thus $|\eta\rangle$ is supported exclusively on Hamming weights $j \ge 2$.
+
+Expanding $\cN(|\psi\rangle\langle\psi|)$ yields
+\begin{equation}\label{eq:Y-expansion}
+Y := \cN(|\psi\rangle\langle\psi|) = G_0 + e\sqrt{1 - e^2}\,B_1 + e^2 B_2,
+\end{equation}
+where $B_1 := \cN(|0^n\rangle\langle\eta| + |\eta\rangle\langle 0^n|)$ and $B_2 := \cN(|\eta\rangle\langle\eta| - \prodst)$. By \eqref{eq:norm-channel-bound}, $-I \preceq B_2 \preceq I$, so $\|B_2\| \le 1$; writing $|0^n\rangle\langle\eta| + |\eta\rangle\langle 0^n| = |\phi_+\rangle\langle\phi_+| - |\phi_-\rangle\langle\phi_-|$ with $|\phi_\pm\rangle = 2^{-1/2}(|0^n\rangle \pm |\eta\rangle)$ similarly yields $\|B_1\| \le 1$ (in particular $\|B_1\| \le 2$). Because $|\eta\rangle$ has weights $j \ge 2$, the operator $B_1$ maps shell $q$ only to shells $q \pm j$ ($j \ge 2$), so every diagonal shell block $(B_1)_{qq}$ vanishes.
+
+For each shell $q \in \{0, 1, \dots, n\}$, let $R := \{E \subseteq [n] : |E| \ne q\}$ be its complement and define the second-order effective shell operator
+\begin{equation}\label{eq:effective-shell-def}
+\cE_q(\eta) := (B_2)_{qq} + (B_1)_{qR}\bigl(r^q I_R - (G_0)_{RR}\bigr)^{-1}(B_1)_{Rq}.
+\end{equation}
+Our main quadratic objective for a fixed shell $s \ge 1$ is to establish the inequality
+\begin{equation}\label{eq:second-order-goal}
+\sum_{\ell = 0}^{q - 1} \Tr\bigl(\cE_\ell(\eta)\bigr) + K_k\bigl(\cE_q(\eta)\bigr) \le -c_s m,
+\qquad m = \sum_{\ell = 0}^{q - 1}\binom{n}{\ell} + k,
+\end{equation}
+for all $0 \le q \le s$, $1 \le k \le \binom{n}{q}$, and $n \ge n_0(s)$. For a rank $m$ terminating in shell $q$, the second-order correction to $K_m(Y) - K_m(G_0)$ consists of the traces of the preceding shells together with the top $k$ eigenvalues of $\cE_q(\eta)$. An estimate on $\cE_q(\eta)$ alone does not suffice, because $\cE_q(\eta)$ itself can have positive eigenvalues; we therefore use the negative traces of the preceding shells to control the positive contributions from shell $q$.
+
+To evaluate \eqref{eq:effective-shell-def}, first take a unit vector $|\eta\rangle$ of homogeneous Hamming weight $j \ge 2$, and set
+\begin{equation}\label{eq:tcl-def}
+t := r^j, \qquad c := \frac{(4/9)^j}{1 - r^j}, \qquad L := 1 - t - c.
+\end{equation}
+For each $1 \le h \le j$, define the $h$-body lowering Gram matrix $\Gamma_h$ indexed by $h$-subsets $A, B \subseteq [n]$ by
+\[
+\Gamma_h(A, B) := \sum_{\substack{|T| = j - h \\ T \cap (A \cup B) = \varnothing}} \eta_{A \cup T}\,\overline{\eta_{B \cup T}},
+\]
+and for $1 \le h \le \min(q, j)$ and $0 \le a \le h$, define the shell-$q$ matrix $M_{q, h}^{(a)}$ by
+\begin{equation}\label{eq:lifted-gram-def}
+M_{q, h}^{(a)}(E, F) := \sum_{\substack{Q \subseteq E \cap F \\ |Q| = q - h}} \binom{|(E \cap F) \setminus Q|}{a}\,\Gamma_h(E \setminus Q, F \setminus Q) \qquad (|E| = |F| = q).
+\end{equation}
+The following lemma expresses $\cE_q(\eta)$ as a real linear combination of the positive semidefinite matrices $M_{q, h}^{(a)}$.
+
+\begin{lemma}\label{lem:effective-shell}
+Let $2 \le j \le n$ and let $|\eta\rangle$ be a unit vector supported on Hamming weight $j$.
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2.2em]
+\item For all $1 \le h \le \min(q, j)$ and $0 \le a \le h$, the matrix $M_{q, h}^{(a)}$ is positive semidefinite with trace
+\begin{equation}\label{eq:lift-trace}
+\Tr\bigl(M_{q, h}^{(a)}\bigr) = \binom{h}{a}\binom{n - h}{q - h}\binom{j}{h}.
+\end{equation}
+\item On every shell $q \in \{0, 1, \dots, n\}$, the second-order effective operator satisfies $\cE_q(\eta) = r^q F_{q, j}(\eta)$, where
+\begin{equation}\label{eq:Fqj-formula}
+F_{q, j}(\eta) = -L I + \sum_{h = 1}^{\min(q, j)} \sum_{a = 0}^h g_{h, a}\, M_{q, h}^{(a)}, \qquad
+g_{h, a} := 4^h t + (-2)^a c - \1_{h = j,\, a = 0}\, r^{-j} c.
+\end{equation}
+\item For a general unit vector $|\eta\rangle = \sum_{j = 2}^n \sqrt{w_j}\,|\eta^{(j)}\rangle$ decomposed into homogeneous weight-$j$ unit components with $\sum_{j=2}^n w_j = 1$,
+\[
+\cE_q(\eta) = \sum_{j = 2}^n w_j\, r^q F_{q, j}(\eta^{(j)}).
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (i), $\Gamma_h$ is the Gram matrix of the vectors $v_A$ indexed by $(j - h)$-subsets $T$ with $(v_A)_T = \eta_{A \cup T}\1_{T \cap A = \varnothing}$, so $\Gamma_h \succeq 0$. For each fixed $Q$ of size $q - h$, the mask $\binom{|A \cap B|}{a} = \sum_{|C| = a} \1_{C \subseteq A}\1_{C \subseteq B}$ on $h$-subsets $A, B \subseteq [n] \setminus Q$ is a sum of rank-one positive semidefinite matrices. By the Schur product theorem, its entrywise product with $\Gamma_h$ is positive semidefinite; summing the embedded blocks over $Q$ yields $M_{q, h}^{(a)} \succeq 0$. On the diagonal ($E = F$), each $h$-subset $A = E \setminus Q$ appears for $\binom{n - h}{q - h}$ choices of $Q \subseteq [n] \setminus A$ with factor $\binom{h}{a}$, and $\sum_{|A| = h} \Gamma_h(A, A) = \binom{j}{h}\sum_{|S| = j} |\eta_S|^2 = \binom{j}{h}$, proving \eqref{eq:lift-trace}.
+
+For (ii), conjugate the single-qubit normalized output map $\cN_1(X) = \frac{2}{3} X + \frac{1}{3}\Tr(X) I_2$ by the inverse square root $G_{0,1}^{-1/2} = \diag(1, r^{-1/2})$. The conjugated map $\widetilde{\cN}_1(X) := G_{0,1}^{-1/2}\cN_1(X)G_{0,1}^{-1/2}$ acts on matrix units as
+\[
+\begin{aligned}
+\widetilde{\cN}_1(|0\rangle\langle 0|) &= I_2, &\qquad
+\widetilde{\cN}_1(|1\rangle\langle 1|) &= \diag(r, r^{-1}), \\
+\widetilde{\cN}_1(|1\rangle\langle 0|) &= \frac{2}{\sqrt{3}}|1\rangle\langle 0|, &\qquad
+\widetilde{\cN}_1(|0\rangle\langle 1|) &= \frac{2}{\sqrt{3}}|0\rangle\langle 1|.
+\end{aligned}
+\]
+Setting $\widetilde{B}_1 = G_0^{-1/2} B_1 G_0^{-1/2}$ and $\widetilde{B}_2 = G_0^{-1/2} B_2 G_0^{-1/2}$, \eqref{eq:effective-shell-def} becomes
+\[
+r^{-q}\cE_q(\eta) = (\widetilde{B}_2)_{qq} + \sum_{E' \in R} \frac{r^{|E'|}}{r^q - r^{|E'|}} (\widetilde{B}_1)_{q, E'}(\widetilde{B}_1)_{E', q}.
+\]
+Fix two subsets $E, F$ of size $q$ and let $d := |E \setminus F| = |F \setminus E|$.
+
+In the direct term $\widetilde{\cN}(|\eta\rangle\langle\eta|)_{E, F}$, a basis pair $|S\rangle\langle T|$ ($|S| = |T| = j$) contributes only if $S = (E \setminus F) \cup W$ and $T = (F \setminus E) \cup W$ for some subset $W$ of size $j - d$ disjoint from $E \triangle F$. The sites in $E \triangle F$ contribute $(4/3)^d = (4r)^d$, while each site of $W$ contributes $r$ if outside $E \cap F$ and $r^{-1} = 9r$ if inside $E \cap F$, giving the factor
+\[
+4^d r^j \cdot 9^{|W \cap E \cap F|} = t\,4^d (1 + 8)^{|W \cap E \cap F|} = t\,4^d \sum_{K \subseteq W \cap E \cap F} 8^{|K|}.
+\]
+Interchanging the sums over $W$ and $K \subseteq E \cap F$ and setting $h = d + |K|$, $Q = (E \cap F) \setminus K$ (so $|Q| = q - h$ and $|(E \cap F) \setminus Q| = h - d$) turns the factor into $t\,4^h 2^{h - d}$. Expanding $2^{h - d} = \sum_{a = 0}^h \binom{h - d}{a}$ yields the $h = 0$ scalar contribution $t I$ plus $\sum_{h = 1}^{\min(q, j)}\sum_{a = 0}^h 4^h t\,M_{q, h}^{(a)}$. Subtracting $\widetilde{\cN}(\prodst)_{qq} = I$ gives $-I$ on the scalar part.
+
+In the off-diagonal second-order contribution, $\widetilde{B}_1$ couples shell $q$ only to shells $q + j$ (upward) and $q - j$ (downward, when $q \ge j$). On shell $q + j$, the prefactor is
+\[
+\frac{r^{q + j}}{r^q - r^{q + j}}\Bigl(\frac{4}{3}\Bigr)^j = \frac{(4/9)^j}{1 - r^j} = c,
+\]
+and the intermediate subset is $E' = E \cup S = F \cup T$ with $S = (F \setminus E) \cup W$, $T = (E \setminus F) \cup W$, $|W| = j - d$, and $W \cap (E \cup F) = \varnothing$. Removing the exclusion $W \cap (E \cap F) = \varnothing$ by inclusion--exclusion over $K \subseteq E \cap F$ and setting $h = d + |K|$, $Q = (E \cap F) \setminus K$ yields the coefficient $c(-1)^{h - d}$. Expanding $(-1)^{h - d} = (1 - 2)^{h - d} = \sum_{a = 0}^h \binom{h - d}{a}(-2)^a$ gives the $h = 0$ scalar contribution $+c I$ together with $\sum_{h = 1}^{\min(q, j)}\sum_{a = 0}^h (-2)^a c\,M_{q, h}^{(a)}$. On shell $q - j$ (when $q \ge j$), the intermediate subset is $Q = E \setminus S = F \setminus T \subseteq E \cap F$ of size $q - j$ with prefactor
+\[
+\frac{r^{q - j}}{r^q - r^{q - j}}\Bigl(\frac{4}{3}\Bigr)^j = -r^{-j} c,
+\]
+contributing $-r^{-j} c\,M_{q, j}^{(0)}$. Combining $(-1 + t + c)I = -L I$ with the $h \ge 1$ terms yields \eqref{eq:Fqj-formula}.
+
+For (iii), distinct input weights $j \ne j'$ contribute zero to $(B_2)_{qq}$ because $\cN$ preserves the weight difference $|E| - |F| = |S| - |T|$. In the off-diagonal second-order contribution, the intermediate shells $q \pm j$ and $q \pm j'$ are disjoint whenever $j \ne j'$ and $j, j' \ge 2$, so all cross terms between distinct input weights vanish.
+\end{proof}
+
+Before treating general shells, the first shell $q = 1$ illustrates directly how the preceding shell absorbs positive terms inside the current shell. For a homogeneous unit vector $|\eta\rangle$ of weight $j \ge 2$, Lemma~\ref{lem:effective-shell}(ii) gives $\cE_0(\eta) = -L$ and, since $M_{1, 1}^{(0)} = \Gamma_1$ and $M_{1, 1}^{(1)} = \diag(\Gamma_1)$,
+\[
+r^{-1}\cE_1(\eta) = -L I + (4t + c)\Gamma_1 + (4t - 2c)\diag(\Gamma_1).
+\]
+For every $j \ge 2$, one checks directly that $4t - 2c \le 0$, $\Tr\Gamma_1 = j$, $j(4t + c) \le 4/3$, and $L \ge 2/3$. Dropping the nonpositive diagonal term and bounding $K_k(\Gamma_1)$ by $\Tr\Gamma_1 = j$ therefore yields, for every $1 \le k \le n$,
+\[
+\cE_0(\eta) + K_k\bigl(\cE_1(\eta)\bigr)
+\le -r L k - L + r j(4t + c)
+\le -r L k - \frac{2}{3} + \frac{4}{9}
+= -r L k - \frac{2}{9}.
+\]
+Although $\cE_1(\eta)$ alone may have positive eigenvalues, combining it with the negative shell-$0$ trace $\cE_0(\eta) = -L$ produces a strictly negative bound for all $n \ge 2$. Higher shells require the combinatorial trace comparison developed next.
+
+\subsection{Quadratic estimates for Ky Fan sums}
+
+Observe that in \eqref{eq:Fqj-formula}, the $h = j, a = 0$ coefficient vanishes identically:
+\[
+g_{j, 0} = 4^j t + c - r^{-j} c = \Bigl(\frac{4}{3}\Bigr)^j - \frac{(4/9)^j}{1 - r^j}\cdot\frac{1 - r^j}{r^j} = 0.
+\]
+For a homogeneous weight $j \ge 2$, define the positive trace coefficients
+\[
+C_h := \sum_{a = 0}^h \binom{h}{a} (g_{h, a})_+ \quad (1 \le h \le j), \qquad
+U_u := \binom{j}{u}\sum_{h = 1}^u \binom{u}{h} C_h \quad (1 \le u \le j).
+\]
+Also set $b_0 := L = 1 - r^j - c$, $b_l := \binom{j}{l}(r^l - r^{j - l})$ for $1 \le l < j/2$, and
+\[
+V_u := r^{-u} \sum_{l = 0}^{\min(u - 1,\, j - u)} b_l \qquad (1 \le u \le j).
+\]
+Since $r^j$ and $c = (4/9)^j/(1 - r^j)$ both decrease with $j \ge 2$, $L$ increases strictly with $j \ge 2$, with $L = 2/3$ at $j = 2$; hence $b_0 \ge 2/3 > 0$ and $b_l > 0$ for all $1 \le l < j/2$.
+
+\begin{lemma}\label{lem:vandermonde}
+Fix an integer $j \ge 2$ and let $|\eta\rangle$ be a unit vector of Hamming weight $j$. Adopt the convention $\binom{M}{k} = 0$ whenever $k < 0$ or $k > M$.
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2.2em]
+\item For every shell $q \in \{1, \dots, n\}$ and every $1 \le k \le \binom{n}{q}$,
+\begin{equation}\label{eq:vandermonde-envelope}
+\sum_{\ell = 0}^{q - 1} r^\ell \Tr\bigl(F_{\ell, j}(\eta)\bigr) + K_k\bigl(r^q F_{q, j}(\eta)\bigr)
+\le -r^q L k + r^q \sum_{u = 1}^j (U_u - V_u) \binom{n - j}{q - u}.
+\end{equation}
+\item The scalar coefficients satisfy $U_u \le V_u$ for every $1 \le u \le j - 1$, and $U_{j - 1} + U_j \le V_{j - 1} + V_j$.
+\item Consequently, for every integer $n \ge 2q - 1$ (with $q \ge 1$) and every $1 \le k \le \binom{n}{q}$,
+\begin{equation}\label{eq:minimal-n-curvature}
+\sum_{\ell = 0}^{q - 1} r^\ell \Tr\bigl(F_{\ell, j}(\eta)\bigr) + K_k\bigl(r^q F_{q, j}(\eta)\bigr) \le -r^q L k \le -\frac{2}{3} r^q k.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+Notice that the final two coefficients $u = j - 1$ and $u = j$ cannot be compared individually: already at $j = 2$, direct evaluation gives $U_1 = 4/3 < 2 = V_1$ and $U_2 = 20/3 > 6 = V_2$, while the sum satisfies $U_1 + U_2 = 8 = V_1 + V_2$. Pairing the last two terms in \eqref{eq:vandermonde-envelope} via the monotonicity $\binom{n - j}{q - j + 1} \ge \binom{n - j}{q - j}$ is precisely what requires $n \ge 2q - 1$.
+
+\begin{proof}[Proof of Lemma~\ref{lem:vandermonde}]
+For (i), dropping the nonpositive terms in \eqref{eq:Fqj-formula} and bounding the $k$-th Ky Fan sum of the remaining positive operators by their trace via \eqref{eq:lift-trace} gives
+\[
+K_k\bigl(F_{q, j}(\eta)\bigr)
+\le -L k + \sum_{h = 1}^j C_h \binom{j}{h}\binom{n - h}{q - h}.
+\]
+Expanding $\binom{n - h}{q - h} = \sum_{u = h}^j \binom{j - h}{u - h}\binom{n - j}{q - u}$ by Vandermonde's identity and using $\binom{j}{h}\binom{j - h}{u - h} = \binom{j}{u}\binom{u}{h}$ yields
+\[
+\sum_{h = 1}^j C_h \binom{j}{h}\binom{n - h}{q - h} = \sum_{u = 1}^j U_u \binom{n - j}{q - u}.
+\]
+To evaluate the preceding-shell trace, sum $\binom{h}{a} g_{h, a}$ over $a = 0, \dots, h$ to obtain $8^h t + (-1)^h c - \1_{h = j} r^{-j} c$. Using $\sum_{\ell = 0}^n \binom{n - h}{\ell - h}(rz)^\ell = (rz)^h (1 + rz)^{n - h}$ and $-L = -1 + t + c$, the generating polynomial of the full-shell traces is
+\begin{align*}
+\sum_{\ell = 0}^n r^\ell \Tr\bigl(F_{\ell, j}(\eta)\bigr) z^\ell
+&= -L(1 + rz)^n + \sum_{h = 1}^j \binom{j}{h}\bigl(8^h t + (-1)^h c\bigr)(rz)^h (1 + rz)^{n - h} - c z^j (1 + rz)^{n - j} \\
+&= (1 + rz)^{n - j}\bigl[t(1 + 3z)^j - (1 + rz)^j + c(1 - z^j)\bigr],
+\end{align*}
+since $1 + 9rz = 1 + 3z$. Expanding $t(1 + 3z)^j - (1 + rz)^j = \sum_{l = 0}^j \binom{j}{l}(r^{j - l} - r^l) z^l$ and pairing $l$ with $j - l$ writes the bracketed polynomial as
+\[
+\sum_{0 \le l < j/2} b_l\bigl(z^{j - l} - z^l\bigr)
+= -(1 - z)\sum_{0 \le l < j/2} b_l \sum_{u = l + 1}^{j - l} z^{u - 1}
+= -(1 - z)\sum_{u = 1}^j \Bigl(\sum_{l = 0}^{\min(u - 1,\, j - u)} b_l\Bigr) z^{u - 1}.
+\]
+Dividing by $1 - z$ and extracting the coefficient of $z^{q - 1}$ yields
+\[
+\sum_{\ell = 0}^{q - 1} r^\ell \Tr\bigl(F_{\ell, j}(\eta)\bigr)
+= -\sum_{u = 1}^j \Bigl(\sum_{l = 0}^{\min(u - 1,\, j - u)} b_l\Bigr) r^{q - u}\binom{n - j}{q - u}
+= -r^q \sum_{u = 1}^j V_u \binom{n - j}{q - u}.
+\]
+Adding the two expressions proves \eqref{eq:vandermonde-envelope}.
+
+Part (ii) is proved by elementary scalar estimates in Appendix~\ref{app:coefficients}.
+
+For (iii), every term $1 \le u \le j - 2$ in \eqref{eq:vandermonde-envelope} is nonpositive by (ii). For the final pair $u = j - 1, j$, if $q < j$ then $\binom{n - j}{q - j} = 0$ and the pair is nonpositive since $U_{j - 1} \le V_{j - 1}$. If $q \ge j$, then $n \ge 2q - 1$ implies $n - j \ge 2(q - j) + 1$ (since $j \ge 2$), whence $\binom{n - j}{q - j + 1} \ge \binom{n - j}{q - j}$. Rewriting the pair as
+\[
+(U_{j - 1} - V_{j - 1})\Bigl(\binom{n - j}{q - j + 1} - \binom{n - j}{q - j}\Bigr)
++ \bigl(U_{j - 1} + U_j - V_{j - 1} - V_j\bigr)\binom{n - j}{q - j} \le 0
+\]
+yields \eqref{eq:minimal-n-curvature}.
+\end{proof}
+
+Lemma~\ref{lem:vandermonde}(iii) provides a deficit proportional to the rank $k$ within the current shell. To control the higher-order perturbation remainder uniformly in $n$, we need a quadratic Ky Fan deficit proportional to the total rank $m = \sum_{\ell < q} \binom{n}{\ell} + k$, as stated in \eqref{eq:second-order-goal}.
+
+\begin{proposition}\label{prop:uniform-curvature}
+Fix $s \ge 1$ and let $n_0(s) = \max(2, 2s - 1)$, $N_s = 256 s$, and $c_s$ be as in \eqref{eq:fixed-shell-constants}. For every integer $n \ge n_0(s)$, every unit direction $|\eta\rangle$ supported on Hamming weights $j \ge 2$, and every rank $m = \sum_{\ell = 0}^{q - 1}\binom{n}{\ell} + k$ with $0 \le q \le s$ and $1 \le k \le \binom{n}{q}$,
+\begin{equation}\label{eq:uniform-curvature}
+\sum_{\ell = 0}^{q - 1} \Tr\bigl(\cE_\ell(\eta)\bigr) + K_k\bigl(\cE_q(\eta)\bigr) \le -c_s m.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:effective-shell}(iii) and Ky Fan subadditivity over the squared weight masses $w_j$, assume $|\eta\rangle$ is homogeneous of weight $j \ge 2$. When $q = 0$ ($m = 1$), $\cE_0(\eta) = -L \le -2/3 \le -c_s$, since $\sum_{\ell = 0}^s \binom{N_s - 1}{\ell} \ge 1 + (256 s - 1) = 256 s$. Assume $1 \le q \le s$.
+
+\medskip
+\noindent\emph{Case 1: $n_0(s) \le n < N_s$.}
+Since $n \ge 2s - 1 \ge 2q - 1$, Lemma~\ref{lem:vandermonde}(iii) gives an upper bound of $-(2/3) r^q k \le -(2/3) r^s$. Because $m \le \sum_{\ell = 0}^s \binom{n}{\ell} \le \sum_{\ell = 0}^s \binom{N_s - 1}{\ell}$, we obtain $-(2/3) r^s \le -c_s m$.
+
+\medskip
+\noindent\emph{Case 2: $n \ge N_s = 256 s$.}
+First bound $\binom{j}{h} C_h$ uniformly over all $j \ge 2$. For $h = 1$, we have $j C_1 = j(4t + c) \le 4/3$ (checked in Appendix~\ref{app:coefficients}). For $h \ge 2$, using $C_h \le 8^h r^j + 3^h c$, $(1 - r^j)^{-1} \le 9/8$, and the series $\sum_{j \ge h} \binom{j}{h} a^j = a^h / (1 - a)^{h + 1}$ gives
+\[
+\binom{j}{h} C_h \le 8^h \sum_{j = h}^\infty \binom{j}{h}\Bigl(\frac{1}{3}\Bigr)^j + \frac{9}{8}\cdot 3^h \sum_{j = h}^\infty \binom{j}{h}\Bigl(\frac{4}{9}\Bigr)^j
+= \frac{3}{2}\cdot 4^h + \frac{81}{40}\Bigl(\frac{12}{5}\Bigr)^h \le 4 \cdot 4^h.
+\]
+Put $B := \binom{n}{q - 1}$ and $\beta := q/(n - q)$. Since $n \ge 256 s \ge 256 q$, we have $\beta \le 1/255$. For all integers $d \ge 0$ and $h \ge 1$ with $d + h \le q$, successive binomial ratios give
+\[
+\frac{\binom{n - h}{q - d - h}}{\binom{n}{q - 1}}
+= \frac{\binom{n - h}{q - d - h}}{\binom{n - h}{q - h}} \cdot \frac{\binom{n - h}{q - h}}{\binom{n - h + 1}{q - h}} \cdot \frac{\binom{n - h + 1}{q - h}}{\binom{n}{q - 1}}
+\le \beta^d \cdot 1 \cdot \beta^{h - 1} = \beta^{d + h - 1},
+\]
+using $r'/(n - h - r' + 1) \le (q - h)/(n - q + 1) < \beta$ for $r' \le q - h$ and $(q - 1 - a)/(n - a) < \beta$ for $a \ge 0$.
+
+Dropping negative $g_{h, a}$ terms in \eqref{eq:Fqj-formula} on all shells $\ell \le q$ and retaining only the negative scalar contributions on shells $q - 1$ and $q$, we bound the left-hand side of \eqref{eq:uniform-curvature} divided by $r^q B$ by
+\[
+-3L - \frac{L k}{B}
++ \frac{1}{B}\sum_{h = 1}^q \binom{j}{h} C_h \binom{n - h}{q - h}
++ \frac{1}{B}\sum_{d = 1}^{q - 1} 3^d \sum_{h = 1}^{q - d} \binom{j}{h} C_h \binom{n - h}{q - d - h}.
+\]
+Using $L \ge 2/3$, $\binom{n - 1}{q - 1} \le B$, and the uniform coefficient bounds, the current-shell $h = 1$ term is at most $4/3$, the current-shell $h \ge 2$ sum is at most
+\[
+\sum_{h = 2}^q 4 \cdot 4^h \beta^{h - 1} < \frac{64\beta}{1 - 4\beta} =: T,
+\]
+and the preceding-shell sum over $d \ge 1$ is at most $\sum_{d = 1}^\infty (3\beta)^d(4/3 + T) = \frac{3\beta}{1 - 3\beta}(4/3 + T)$. At $\beta \le 1/255$, we have $T \le 64/251$ and $T + \frac{3\beta}{1 - 3\beta}(4/3 + T) < 1/3$. Thus the normalized upper bound is at most
+\[
+-2 - \frac{2k}{3B} + \frac{4}{3} + \frac{1}{3} = -\frac{1}{3} - \frac{2k}{3B},
+\]
+so the left-hand side of \eqref{eq:uniform-curvature} is at most $-r^q(B + 2k)/3$. Since $q - 1 < n/2$, $\binom{n}{\ell} \le B$ for every $0 \le \ell \le q - 1$, whence $m = \sum_{\ell = 0}^{q - 1} \binom{n}{\ell} + k \le q B + k \le s(B + 2k)$. Therefore
+\[
+-\frac{1}{3} r^q(B + 2k) \le -\frac{r^s}{3s} m \le -c_s m,
+\]
+since $\sum_{\ell = 0}^s \binom{N_s - 1}{\ell} \ge 256 s > 2s$.
+\end{proof}
+
+\subsection{Uniform perturbation estimates}\label{subsec:uniform-pert}
+
+To transfer Proposition~\ref{prop:uniform-curvature} from the second-order effective matrices $\cE_q(\eta)$ to the actual spectrum of $Y = G_0 + e\sqrt{1 - e^2}\,B_1 + e^2 B_2$ uniformly in $n$, we use a Schur-complement inertia reduction that preserves eigenvalue ordering including multiplicities.
+
+\begin{lemma}\label{lem:schur-perturbation}
+Fix $s \ge 1$, set $\delta_s := (1 - r)r^s = 2 \cdot 3^{-(s + 1)}$, and suppose $n \ge s$ and $0 < e < \delta_s / 100$. Let $Y$ be as in \eqref{eq:Y-expansion}. Then:
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2.2em]
+\item For each $q \in \{0, \dots, s\}$, the $d_q := \binom{n}{q}$ eigenvalues of $Y$ arising from shell $q$ lie in $(r^q - \delta_s/2, r^q + \delta_s/2)$ and remain strictly separated and ordered by shell.
+\item Writing these $d_q$ eigenvalues in nonincreasing order as $\lambda_{q, j} = r^q + z_{q, j}$ ($1 \le j \le d_q$), we have
+\begin{equation}\label{eq:shell-eig-error}
+\bigl|z_{q, j} - e^2 \lambda_j^\downarrow\bigl(\cE_q(\eta)\bigr)\bigr| \le \frac{40 e^3}{\delta_s^2}
+\qquad (0 \le q \le s,\; 1 \le j \le d_q).
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Put $f := \sqrt{1 - e^2}$. Recall from \eqref{eq:Y-expansion} that $\|B_1\| \le 2$, $\|B_2\| \le 1$, and $(B_1)_{qq} = 0$ for every shell $q$. For each $q \in \{0, \dots, s\}$, the unperturbed eigenvalue $r^q$ of $G_0$ is separated from all other shells by at least $\delta_s = r^s - r^{s + 1}$. Since $\|Y - G_0\| \le 2e + e^2 < 3e < \delta_s / 2$, Weyl's perturbation theorem yields (i) together with $|z_{q, j}| \le 2e + e^2$.
+
+For (ii), fix $q \in \{0, \dots, s\}$, let $R$ be the complement of shell $q$, and put $D_q := r^q I_R - (G_0)_{RR}$. Every diagonal entry of $D_q$ satisfies $|(D_q)_{EE}| \ge \delta_s$. Define the diagonal matrices $W := |D_q|^{-1/2}$ ($\|W\|^2 \le \delta_s^{-1}$) and $J := \sgn(D_q)$, so $W^{-1} J W^{-1} = D_q$ and $W J W = D_q^{-1}$. For any real shift $z$ with $|z| \le 2e + e^2$, partition $(r^q + z)I - Y$ across shell $q$ and $R$:
+\[
+(r^q + z)I - Y = \begin{pmatrix} z I_q - e^2 (B_2)_{qq} & -e X \\ -e X^* & W^{-1}\bigl(J + K(z)\bigr)W^{-1} \end{pmatrix},
+\]
+where
+\[
+X := f (B_1)_{qR} + e (B_2)_{qR}, \qquad
+K(z) := W\bigl(z I_R - e f (B_1)_{RR} - e^2 (B_2)_{RR}\bigr)W.
+\]
+Using $|z| \le 2e + e^2$ and $e < \delta_s / 100$ gives $\|K(z)\| \le (|z| + 2e + e^2)/\delta_s \le 6e / \delta_s < 1/4$. In particular, $J + K(z)$ is invertible and, by homotopy $t \mapsto J + t K(z)$ ($t \in [0, 1]$), has the same inertia as $J$: the number of negative eigenvalues of $W^{-1}(J + K(z))W^{-1}$ equals $M_{< q} := \sum_{\ell = 0}^{q - 1} \binom{n}{\ell}$, independent of $z$. Defining the normalized Schur effective operator
+\[
+S_q(z) := (B_2)_{qq} + X W\bigl(J + K(z)\bigr)^{-1} W X^*,
+\]
+Haynsworth's inertia additivity formula \cite{Hay68} yields
+\begin{equation}\label{eq:haynsworth}
+\In\bigl((r^q + z)I - Y\bigr) = \In(J) + \In\bigl(z I_q - e^2 S_q(z)\bigr).
+\end{equation}
+
+Take $z = z_{q, j}$ for any $1 \le j \le d_q$. Because $(r^q + z_{q, j})I - Y$ is singular, $z_{q, j} / e^2$ is an eigenvalue of $S_q(z_{q, j})$, yielding the improved shift bound
+\[
+\frac{|z_{q, j}|}{e^2} \le \|S_q(z_{q, j})\| \le 1 + \frac{\|X\|^2}{\delta_s(1 - \|K(z_{q, j})\|)} \le 1 + \frac{4(2 + e)^2}{3\delta_s} \le \frac{13}{\delta_s}.
+\]
+Substituting $|z_{q, j}| \le 13 e^2 / \delta_s$ back into $K(z_{q, j})$ and using $e < \delta_s / 100$ gives
+\[
+\|K(z_{q, j})\| \le \frac{e}{\delta_s}\Bigl(2 + e\Bigl(1 + \frac{13}{\delta_s}\Bigr)\Bigr) \le \frac{3e}{\delta_s},
+\]
+and therefore $\|(J + K(z_{q, j}))^{-1} - J\| \le \|K(z_{q, j})\|/(1 - \|K(z_{q, j})\|) \le 4e / \delta_s$. Comparing $S_q(z_{q, j})$ with $\cE_q(\eta) = (B_2)_{qq} + (B_1)_{qR} W J W (B_1)_{Rq}$ via $X = f(B_1)_{qR} + e(B_2)_{qR}$ gives
+\[
+\|S_q(z_{q, j}) - \cE_q(\eta)\|
+\le \frac{4e + 5e^2}{\delta_s} + \frac{(2 + e)^2}{\delta_s}\cdot\frac{4e}{\delta_s}
+= \frac{e}{\delta_s^2}\bigl(\delta_s(4 + 5e) + 4(2 + e)^2\bigr)
+\le \frac{40 e}{\delta_s^2}.
+\]
+
+Finally, let $n_-(A)$ and $n_{\le 0}(A)$ denote the numbers of strictly negative and nonpositive eigenvalues of a Hermitian matrix $A$. By (i), all $M_{< q}$ eigenvalues of $Y$ in shells below $q$ strictly exceed $r^q + z_{q, j}$, so
+\[
+n_-\bigl((r^q + z_{q, j})I - Y\bigr) \le M_{< q} + j - 1 \qquad \text{and} \qquad
+n_{\le 0}\bigl((r^q + z_{q, j})I - Y\bigr) \ge M_{< q} + j.
+\]
+Since $n_-(J) = n_{\le 0}(J) = M_{< q}$, \eqref{eq:haynsworth} gives $n_-(z_{q, j} I_q - e^2 S_q(z_{q, j})) \le j - 1$ and $n_{\le 0}(z_{q, j} I_q - e^2 S_q(z_{q, j})) \ge j$. Hence $z_{q, j} = e^2 \lambda_j^\downarrow(S_q(z_{q, j}))$ exactly, and Weyl's inequality between $S_q(z_{q, j})$ and $\cE_q(\eta)$ establishes \eqref{eq:shell-eig-error}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:fixed-shell}]
+Recall from \eqref{eq:fixed-shell-constants} the constants $r = 1/3$, $n_0(s) = \max(2, 2s - 1)$, $N_s = 256 s$, and
+\[
+\delta_s = (1 - r)r^s, \qquad c_s = \frac{2 r^s}{3\sum_{q=0}^s \binom{N_s - 1}{q}}, \qquad e_s = \frac{c_s \delta_s^2}{80}.
+\]
+Since $c_s < 1/384$ and $\delta_s \le 2/9$, we have $e_s < \delta_s / 100$. Take $n \ge n_0(s)$ and a pure state $|\psi\rangle$ with $0 < e = e(\psi) \le e_s$, and write $m = \sum_{\ell = 0}^{q - 1}\binom{n}{\ell} + k$ with $0 \le q \le s$ and $1 \le k \le \binom{n}{q}$. By Lemma~\ref{lem:schur-perturbation}, the shells of $Y$ remain strictly ordered, and summing \eqref{eq:shell-eig-error} over all eigenvalues in shells $0, \dots, q - 1$ together with the top $k$ eigenvalues in shell $q$ yields
+\[
+K_m(Y) - K_m(G_0)
+\le e^2\Bigl(\sum_{\ell = 0}^{q - 1} \Tr\bigl(\cE_\ell(\eta)\bigr) + K_k\bigl(\cE_q(\eta)\bigr)\Bigr) + \frac{40 m e^3}{\delta_s^2}.
+\]
+Applying Proposition~\ref{prop:uniform-curvature} and $40 e / \delta_s^2 \le 40 e_s / \delta_s^2 = c_s / 2$ gives
+\[
+K_m(Y) - K_m(G_0) \le \Bigl(-c_s + \frac{40 e}{\delta_s^2}\Bigr) m e^2 \le -\frac{c_s}{2} m e^2,
+\]
+proving \eqref{eq:fixed-shell-deficit}.
+\end{proof}
+
+\appendix
+\section{Proof of the commutator inequality}\label{app:commutator}
+
+This appendix provides the complete proof of Theorem~\ref{thm:skew-commutator} on $\fg = \so(N, \bC)$ ($N \ge 4$), equipped with the Frobenius inner product $\langle A, B \rangle = \Tr(A^* B)$ and norm $\|A\|_\F = \Tr(A^* A)^{1/2}$. Recall that $D_X(Y) = [X, Y]$, $D_X^* = D_{X^*}$, and $T_X = D_X^* D_X$ on $\fg$. As noted in the proof of Theorem~\ref{thm:bipartite-transpose}, for every eigenvalue $\lambda > 0$ of $T_X$, the antilinear map $Y \mapsto \lambda^{-1/2}(D_X Y)^*$ preserves the $\lambda$-eigenspace of $T_X$ isometrically and squares to $-I$ there.
+
+Let $S := \{X \in \fg : \|X\|_\F = 1\}$ be the unit sphere, and let $U \subset S$ be an open subset on which the $r$ largest eigenvalues of $T_X$ (counted with multiplicity) remain strictly positive and strictly separated from the remaining eigenvalues. On $U$, let $P(X)$ be the orthogonal spectral projection of $T_X$ onto the span of its $r$ largest eigenvectors, and define the smooth real-valued function $F(X) := \Tr_{\fg}(P(X) T_X)$.
+
+Fix $X \in U$, write $D = D_X$ and $P = P(X)$, and choose an orthonormal eigenbasis $\{q_k\}$ of $T_X$ on $\fg$ partitioned into selected indices $I$ ($q_i \in \ran P$, eigenvalues $\alpha_i > 0$) and omitted indices $O$ ($q_j \in \ker P$, eigenvalues $\beta_j \ge 0$, with $\alpha_i > \beta_j$ for all $i \in I$, $j \in O$). Define the complex orthogonal projection $\Pi Y := Y - \langle X, Y \rangle X$ onto $X^\perp \subset \fg$, together with
+\[
+L := \sum_{i \in I} D_{q_i}^* D_{q_i}, \qquad
+J := L X - F(X) X, \qquad
+B := D P D^*,
+\]
+and the bracket coefficients
+\[
+u_{aij} := \Tr\bigl((D q_a)[q_i, q_j]\bigr), \qquad
+\cS := \sum_{a, i \in I,\, j \in O} \left(|u_{aij} - u_{iaj}|^2 + \frac{\beta_j |u_{aij}|^2}{\alpha_i - \beta_j} + \frac{\beta_j |u_{iaj}|^2}{\alpha_a - \beta_j}\right).
+\]
+Fix an orthonormal basis $\{f_m\}$ of $\fg$ and define smooth tangent vector fields on $U$ by $Z_m(X) := \Pi(X) D_X P(X) f_m$. Since $Z_m \perp_{\bC} X$, both $Z_m$ and $i Z_m$ are tangent to $S$. The following differential identity adapts \cite[Sections~2--4]{Tan26} to the adjoint-closed skew-symmetric Lie algebra $\fg$.
+
+\begin{lemma}\label{lem:skew-diff-id}
+At every $X \in U$, the Riemannian gradient of $F$ on $S$ is $\nabla_S F = 2J$, and the spherical Hessian satisfies
+\begin{equation}\label{eq:skew-diff-id}
+\sum_{m} \bigl(\Hess_S F(Z_m, Z_m) + \Hess_S F(i Z_m, i Z_m)\bigr) + 4\,dF(\Pi B X)
+= 4\bigl(\cS + \|J\|_\F^2\bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $Y \in \fg$ satisfy $\langle X, Y \rangle = 0$, so both $Y$ and $iY$ are tangent to $S$ at $X$. Consider the curve
+\[
+X(t) = (X + tY)\bigl(1 + t^2\|Y\|_\F^2\bigr)^{-1/2} = X + tY - \frac{1}{2}t^2\|Y\|_\F^2 X + O(t^3)
+\]
+on $S$. Since $X'(0) = Y$ and $X''(0) = -\|Y\|_\F^2 X$ is normal to $T_X S$, we have $(F \circ X)'(0) = dF(Y)$ and $(F \circ X)''(0) = \Hess_S F(Y, Y)$. Expanding $T_{X(t)} = T_0 + t T_1 + \frac{1}{2} t^2 T_2 + O(t^3)$ gives
+\[
+T_1 = D_Y^* D + D^* D_Y, \qquad T_2 = 2 D_Y^* D_Y - 2\|Y\|_\F^2 T_X.
+\]
+By Rayleigh--Schr\"odinger perturbation theory for the isolated spectral sum $F(X(t))$,
+\[
+dF(Y) = \Tr_{\fg}(P T_1) = 2\operatorname{Re}\sum_{i \in I} \langle D_Y q_i, D q_i \rangle = 2\operatorname{Re}\sum_{i \in I} \langle D_{q_i} Y, D_{q_i} X \rangle = 2\operatorname{Re}\langle Y, L X \rangle.
+\]
+Since $\langle X, L X \rangle = \sum_{i \in I} \|[q_i, X]\|_\F^2 = F(X)$, we have $J = LX - F(X)X \perp_{\bC} X$ and $dF(Y) = 2\operatorname{Re}\langle Y, J \rangle$ for all $Y \in T_X S$, proving $\nabla_S F = 2J$.
+
+For the second derivative along $X(t)$, internal couplings inside $I$ cancel pairwise, leaving
+\[
+\Hess_S F(Y, Y) = \Tr_{\fg}(P T_2) + 2\sum_{i \in I,\, j \in O} \frac{|\langle q_j, T_1 q_i \rangle|^2}{\alpha_i - \beta_j}.
+\]
+Here $\Tr_{\fg}(P T_2) = 2\langle Y, (L - F(X)I)Y \rangle$ is invariant under $Y \mapsto iY$. In the perturbation sum, $\langle q_j, T_1 q_i \rangle = \langle D_Y q_j, D q_i \rangle + \langle D q_j, D_Y q_i \rangle$; replacing $Y$ by $iY$ multiplies the first summand by $-i$ and the second by $+i$, so the parallelogram law cancels the cross terms:
+\[
+\Hess_S F(Y, Y) + \Hess_S F(iY, iY)
+= 4\langle Y, (L - F(X)I)Y \rangle + 4\sum_{i \in I,\, j \in O} \frac{|\langle D_Y q_j, D q_i \rangle|^2 + |\langle D q_j, D_Y q_i \rangle|^2}{\alpha_i - \beta_j}.
+\]
+By the antilinear spectral pairing, $\tilde{q}_i := \alpha_i^{-1/2}(D q_i)^*$ ($i \in I$) form an orthonormal eigenbasis of $\ran P$ with eigenvalues $\alpha_i$, and $\tilde{q}_j := \beta_j^{-1/2}(D q_j)^*$ ($j \in O$, $\beta_j > 0$) form an orthonormal eigenbasis of the positive omitted subspace with eigenvalues $\beta_j$. Using $\langle D_Y q_j, W \rangle = \Tr([q_j^*, Y^*]W) = \langle Y, [W, q_j^*] \rangle$ with $W = D q_i = \alpha_i^{1/2}\tilde{q}_i^*$ gives $|\langle D_Y q_j, D q_i \rangle|^2 = \alpha_i |\langle Y, [\tilde{q}_i^*, q_j^*] \rangle|^2$. Likewise, $|\langle D q_j, D_Y q_i \rangle|^2 = \beta_j |\langle Y, [q_i^*, \tilde{q}_j^*] \rangle|^2$ for all $j \in O$ (both sides vanishing when $\beta_j = 0$). Summing over $i \in I$ and $j \in O$ in the paired eigenbases yields
+\begin{equation}\label{eq:paired-hessian}
+\Hess_S F(Y, Y) + \Hess_S F(iY, iY) = 4\langle Y, \cL Y \rangle,
+\end{equation}
+where
+\[
+\cL := L - F(X)I + \sum_{i \in I,\, j \in O} \frac{\alpha_i + \beta_j}{\alpha_i - \beta_j}\bigl|[q_i^*, q_j^*]\bigr\rangle\bigl\langle [q_i^*, q_j^*]\bigr|.
+\]
+
+Contracting \eqref{eq:paired-hessian} over $Z_m = \Pi D P f_m$ and using $\sum_m |D P f_m\rangle\langle D P f_m| = D P D^* = B$ gives
+\[
+\sum_m \bigl(\Hess_S F(Z_m, Z_m) + \Hess_S F(iZ_m, iZ_m)\bigr) = 4\Tr_{\fg}(\Pi B \Pi \cL).
+\]
+For every $i \in I$ and $j \in O$,
+\[
+\langle [q_i^*, q_j^*], X \rangle = \Tr([q_j, q_i] X) = -\langle q_j^*, D q_i \rangle = -\alpha_i^{1/2}\langle \tilde{q}_i, q_j \rangle = 0.
+\]
+Hence $\cL X = (L - F(X)I)X = J$ and $\langle X, \cL X \rangle = \langle X, J \rangle = 0$. Expanding $\Pi = I - |X\rangle\langle X|$ gives
+\[
+\Tr_{\fg}(\Pi B \Pi \cL) = \Tr_{\fg}(B \cL) - 2\operatorname{Re}\langle J, B X \rangle = \Tr_{\fg}(B \cL) - dF(\Pi B X),
+\]
+so \eqref{eq:skew-diff-id} is equivalent to $\Tr_{\fg}(B \cL) = \cS + \|J\|_\F^2$.
+
+Writing $B = \sum_{a \in I} |D q_a\rangle\langle D q_a|$, we have $\Tr_{\fg}(B) = F(X)$, and Parseval's identity in the orthonormal basis $\{q_j^* : j \in I \cup O\}$ of $\fg$ (using $[q_i, D q_a] \in \fg$ and $\langle q_j^*, [q_i, D q_a] \rangle = -u_{aij}$) yields $\Tr_{\fg}(B L) = \sum_{a, i \in I}\sum_{j \in I \cup O} |u_{aij}|^2$. Together with $\langle [q_i^*, q_j^*], D q_a \rangle = -u_{aij}$, this gives
+\begin{equation}\label{eq:tr-BL}
+\Tr_{\fg}(B \cL)
+= \sum_{a, i, j \in I} |u_{aij}|^2 + 2\sum_{a, i \in I,\, j \in O} \frac{\alpha_i}{\alpha_i - \beta_j}|u_{aij}|^2 - F(X)^2.
+\end{equation}
+Since $u_{aij} = \Tr(X[q_a, [q_i, q_j]])$ and $u_{aij} = -u_{aji}$, the Jacobi identity gives
+\begin{equation}\label{eq:jacobi-u}
+u_{aij} - u_{iaj} + u_{jai} = u_{aij} + u_{ija} + u_{jai} = 0 \qquad (a, i, j \in I \cup O).
+\end{equation}
+Squaring $|u_{aij} - u_{iaj}| = |u_{jai}|$ and summing over $(a, i, j) \in I^3$ yields
+\begin{equation}\label{eq:I3-identity}
+2\operatorname{Re}\sum_{a, i, j \in I} u_{aij}\overline{u_{iaj}} = \sum_{a, i, j \in I} |u_{aij}|^2.
+\end{equation}
+Next set $B_i := D q_i$ and $A_i := q_i^*$ for $i \in I$. Evaluating the basis-independent tensor $\sum_{i \in I} D q_i \otimes q_i^*$ in the paired eigenbasis $\{\tilde{q}_i\}$ (which satisfies $D \tilde{q}_i = -\alpha_i^{1/2} A_i$ and $\tilde{q}_i^* = \alpha_i^{-1/2} B_i$) gives the swap antisymmetry $\sum_{i \in I} B_i \otimes A_i = -\sum_{i \in I} A_i \otimes B_i$. In particular, $LX = \sum_{i \in I} [B_i, A_i] = 2\sum_{i \in I} B_i A_i$. Since $u_{aij} = \langle q_j^*, [B_a, A_i^*] \rangle$, Parseval's identity over $j \in I \cup O$ gives
+\[
+\sum_{a, i \in I} \sum_{j \in I \cup O} u_{aij}\overline{u_{iaj}}
+= \sum_{a, i \in I} \Tr\bigl([A_a, B_i^*][B_a, A_i^*]\bigr).
+\]
+Expanding the product of commutators, the swap antisymmetry $\sum_a A_a \otimes B_a = -\sum_a B_a \otimes A_a$ and trace cyclicity yield
+\[
+\sum_{a, i \in I} \Tr\bigl(A_a B_i^* B_a A_i^* + B_i^* A_a A_i^* B_a\bigr)
+= \sum_{a, i \in I} \Tr\bigl(-B_a B_i^* A_a A_i^* + A_a A_i^* B_a B_i^*\bigr) = 0,
+\]
+while the remaining two terms sum to $\|\sum_{a \in I} B_a A_a\|_\F^2 + \|\sum_{a \in I} A_a B_a\|_\F^2 = \frac{1}{2}\|LX\|_\F^2$. Therefore
+\begin{equation}\label{eq:parseval-LX}
+2\operatorname{Re}\sum_{a, i \in I} \sum_{j \in I \cup O} u_{aij}\overline{u_{iaj}} = \|LX\|_\F^2 = \|J\|_\F^2 + F(X)^2.
+\end{equation}
+Subtracting \eqref{eq:parseval-LX} from \eqref{eq:tr-BL}, cancelling the $I^3$ sums by \eqref{eq:I3-identity}, symmetrizing in $(a, i)$, and writing $\alpha_i/(\alpha_i - \beta_j) = 1 + \beta_j/(\alpha_i - \beta_j)$ yields $\Tr_{\fg}(B \cL) - \|J\|_\F^2 = \cS$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:skew-commutator}]
+Set $G(X) := \Tr_{\fg}(T_X - \frac{1}{2} I)_+$ and $E(X) := \|[X^*, X]\|_\F^2$ on the compact sphere $S \subset \fg$. Among all global maximizers of $G$ on $S$, choose $X_0$ minimizing $E(X)$. If $G(X_0) = 0$, then \eqref{eq:skew-commutator} holds trivially; assume $G(X_0) > 0$. Let $r \ge 1$ be the number of eigenvalues of $T_{X_0}$ strictly greater than $1/2$, and choose an open neighborhood $U \subset S$ of $X_0$ on which the top $r$ eigenvalues of $T_X$ remain strictly above $1/2$ and strictly separated from the rest of the spectrum. Let $P(X)$ and $F(X) = \Tr_{\fg}(P(X)T_X)$ be as in Lemma~\ref{lem:skew-diff-id}. By \eqref{eq:hinge-var}, every $X \in U$ satisfies
+\[
+F(X) - \frac{r}{2} = \Tr_{\fg}\Bigl(P(X)\Bigl(T_X - \frac{1}{2}I\Bigr)\Bigr) \le G(X) \le G(X_0) = F(X_0) - \frac{r}{2},
+\]
+so $X_0$ maximizes $F$ on $U$, and $M := \{X \in U : F(X) = F(X_0)\}$ is contained in the global maximum set of $G$ on $S$.
+
+At $X_0$, maximality of $F$ gives $dF = 0$ and $\Hess_S F(Z, Z) \le 0$ for all $Z \in T_{X_0} S$. Hence the left-hand side of \eqref{eq:skew-diff-id} is nonpositive at $X_0$, forcing $\cS = 0$ and $J = 0$. From $\cS = 0$ and \eqref{eq:jacobi-u}, we obtain $u_{jai} = u_{iaj} - u_{aij} = 0$ for all $a, i \in I$ and $j \in O$. Writing $C_0 := D_{X_0}^* X_0 = [X_0^*, X_0]$, for every omitted eigenvector $q_j$ ($j \in O$) the stationarity relation $F(X_0) X_0 = L X_0 = \sum_{i \in I}[D_{X_0} q_i, q_i^*]$ and $D_{X_0} q_i = \alpha_i^{1/2}\tilde{q}_i^*$ give
+\[
+F(X_0)\langle q_j, C_0 \rangle = \langle D_{X_0} q_j, F(X_0) X_0 \rangle = \sum_{i \in I} \alpha_i^{1/2} \overline{\Tr\bigl((D_{X_0} q_j)[q_i, \tilde{q}_i]\bigr)} = 0,
+\]
+since each $\tilde{q}_i \in \ran P(X_0) = \operatorname{span}\{q_a : a \in I\}$ and every $u_{jia} = 0$ (including omitted eigenvalues $\beta_j = 1/2$). Because $F(X_0) > 0$, we conclude that $C_0 \in \ran P(X_0)$.
+
+Rewriting $\Hess_S F(V, V) = V^2 F - dF(\nabla_V V)$ turns \eqref{eq:skew-diff-id} into the degenerate elliptic inequality
+\[
+\sum_{m} \bigl(Z_m^2 F + (i Z_m)^2 F\bigr) + Y F = 4\bigl(\cS + \|J\|_\F^2\bigr) \ge 0 \qquad \text{on } U,
+\]
+where $Y = 4\Pi B X - \sum_m (\nabla_{Z_m} Z_m + \nabla_{i Z_m}(i Z_m))$ is a smooth tangent vector field on $U$. By Bony's maximum propagation theorem \cite[Theorem~2.1 and Corollary~2.1]{Bon69} (see also \cite[Appendix~A]{Tan26}), every integral curve in $U$ starting in $M$ of any smooth real linear combination of $\{Z_m, i Z_m\}$ remains in $M$. Expanding $-C(X) = -[X^*, X]$ in $\{f_m\}$ shows that
+\[
+V(X) := -\Pi(X) D_X P(X) C(X)
+\]
+is such a smooth real linear combination on $U$. Let $\gamma(t)$ be the integral curve of $V$ with $\gamma(0) = X_0$. Then $\gamma(t) \in M$ for small $|t|$, so $E(\gamma(t)) \ge E(X_0)$. At $t = 0$, since $P(X_0) C_0 = C_0$ and $\langle X_0, D_{X_0} C_0 \rangle = \|C_0\|_\F^2 = E(X_0)$, we have $V(X_0) = -D_{X_0} C_0 + E(X_0) X_0$. Using Hermiticity of $C_0$,
+\begin{align*}
+\left.\frac{d}{dt} E(\gamma(t))\right|_{t=0}
+&= 2\operatorname{Re}\bigl\langle C_0, [V(X_0)^*, X_0] + [X_0^*, V(X_0)] \bigr\rangle \\
+&= 4\operatorname{Re}\bigl\langle D_{X_0} C_0, V(X_0) \bigr\rangle
+= -4\|D_{X_0} C_0 - E(X_0) X_0\|_\F^2.
+\end{align*}
+Minimality of $E$ along $\gamma$ forces $[X_0, C_0] = E(X_0) X_0$. If $C_0 \ne 0$, applying $D_{X_0}^*$ gives $T_{X_0} C_0 = E(X_0) C_0$; since $C_0 \in \ran P(X_0)$ is nonzero, we obtain $E(X_0) > 1/2$. We now evaluate $G(X_0)$ in the two remaining cases.
+
+\medskip
+\noindent\emph{Case 1: normal endpoint ($C_0 = 0$).}
+Write $X = X_0 = A + i B$ with $A, B \in \so(N, \bR)$. Since $[X^*, X] = 2i[B, A] = 0$, the real skew-symmetric matrices $A$ and $B$ commute and are simultaneously block-diagonalizable over $O(N)$ into $m = \lfloor N/2 \rfloor$ blocks $z_p \bigl(\begin{smallmatrix} 0 & 1 \\ -1 & 0 \end{smallmatrix}\bigr)$ ($p = 1, \dots, m$, $z_p \in \bC$), plus a $1 \times 1$ zero block when $N$ is odd. Here $2\sum_{p=1}^m |z_p|^2 = 1$, and the eigenvalues of $X$ on $\bC^N$ are $\{i z_p, -i z_p\}_{p=1}^m$ (plus $0$ when $N$ is odd). Under the isometric identification $\Lambda^2 \bC^N \xrightarrow{\sim} \so(N, \bC)$ sending $u \wedge v \mapsto 2^{-1/2}(u v^\T - v u^\T)$, the derivation $D_X$ acts by $u \wedge v \mapsto (Xu)\wedge v + u \wedge (Xv)$ because $X^\T = -X$. The eigenvalues of $T_X$ on $\fg$ are therefore $|\mu_r + \mu_s|^2$ over unordered pairs of eigenvalues of $X$: $0$ with multiplicity $m$; $|z_p + z_q|^2$ and $|z_p - z_q|^2$, each with multiplicity $2$, for $1 \le p < q \le m$; and, if $N$ is odd, $|z_p|^2$ with multiplicity $2$ for each $p$.
+
+Because $|z_p|^2 \le 1/2$, the odd-$N$ eigenvalues contribute zero to $G(X)$. Setting $w_p := \sqrt{2}\,z_p$ gives $\sum_{p=1}^m |w_p|^2 = 1$ and
+\[
+G(X) = \sum_{1 \le p < q \le m} \Bigl(\bigl(|w_p + w_q|^2 - 1\bigr)_+ + \bigl(|w_p - w_q|^2 - 1\bigr)_+\Bigr).
+\]
+By the parallelogram law, $|w_p + w_q|^2 + |w_p - w_q|^2 = 2(|w_p|^2 + |w_q|^2) \le 2$, so at most one sign strictly exceeds $1$ for each pair. Let $\cE$ be the set of $k$ pairs $e = \{p, q\}$ ($p < q$) having a unique sign $\sigma_e \in \{+1, -1\}$ with $|w_p + \sigma_e w_q|^2 > 1$, and put $v_e = e_p + \sigma_e e_q \in \bR^m$. Then
+\[
+\sum_{e \in \cE} |w_p + \sigma_e w_q|^2 = \sum_{e \in \cE} |\langle v_e, w \rangle|^2 \le \Bigl\|\sum_{e \in \cE} v_e v_e^\T\Bigr\| = \|G_{\cE}\|,
+\]
+where $(G_{\cE})_{e, f} = \langle v_e, v_f \rangle$ is the $k \times k$ Gram matrix of $\{v_e : e \in \cE\}$. Every diagonal entry of $G_{\cE}$ is $2$ and every off-diagonal entry has modulus at most $1$, so Gershgorin's bound gives $\|G_{\cE}\| \le k + 1$, and hence $G(X) \le (k + 1) - k = 1$.
+
+\medskip
+\noindent\emph{Case 2: nonnormal endpoint ($C_0 \ne 0$, $[X_0, C_0] = E_0 X_0$, $E_0 = \|C_0\|_\F^2 > 1/2$).}
+Write $X = X_0$, $C = C_0$, and $E = E_0$. Diagonalize the Hermitian matrix $C$ in an orthonormal basis of $\bC^N$ with eigenvalues $\lambda_1, \dots, \lambda_N$. Then $[X, C] = E X$ reads $(\lambda_t - \lambda_r) X_{rt} = E X_{rt}$, so every nonzero entry $X_{rt}$ satisfies $\lambda_t - \lambda_r = E$. Let $s = \operatorname{rank}(X)$, which is a positive even integer since $X^\T = -X$. A nonzero term in the determinant of an invertible $s \times s$ submatrix of $X$ gives $s$ distinct row indices $r_k$ and $s$ distinct column indices $c_k$ with $\lambda_{c_k} - \lambda_{r_k} = E$. Summing over $k = 1, \dots, s$ expresses $sE = \sum_{r=1}^N \alpha_r \lambda_r$ with $\alpha_r \in \{-1, 0, 1\}$ and $\sum_{r=1}^N \alpha_r^2 \le 2s$. By Cauchy--Schwarz, $(sE)^2 \le 2s \|C\|_\F^2 = 2s E$, so $sE \le 2$. Since $E > 1/2$, we obtain $s < 4$, hence $s = 2$.
+
+Choosing an orthonormal basis $\{u, v\}$ of $W := \ran X$ and absorbing a phase into $u$, we write $X = 2^{-1/2}(u v^\T - v u^\T)$. Then $X X^* = \frac{1}{2} P_W$ and $X^* X = \frac{1}{2} P_{\bar{W}}$ with $\bar{W} = \operatorname{span}\{\bar{u}, \bar{v}\}$, so $C = \frac{1}{2}(P_{\bar{W}} - P_W)$. From $C X = X(C - E I)$, the range $W$ is $C$-invariant, so $P_W$ commutes with $C$ and hence with $P_{\bar{W}}$. Consequently,
+\[
+E = \|C\|_\F^2 = \frac{1}{4}\Tr\bigl((P_{\bar{W}} - P_W)^2\bigr) = 1 - \frac{1}{2}\dim(W \cap \bar{W}).
+\]
+Since $E > 1/2$, we must have $W \perp \bar{W}$.
+
+Decompose $\bC^N = \bar{W} \oplus W \oplus U$ orthogonally, with $\dim U = N - 4$. The operator $X$ maps the orthonormal basis $\{\bar{v}, \bar{u}\}$ of $\bar{W}$ to $2^{-1/2}\{u, -v\}$ in $W$ and kills $W \oplus U$. Under $\fg \cong \Lambda^2 \bC^N$, the action of $D_X$ decomposes orthogonally across the six subspaces of $\Lambda^2(\bar{W} \oplus W \oplus U)$:
+\begin{itemize}[leftmargin=2em]
+\item on $\Lambda^2 \bar{W}$ (dimension $1$), $D_X(\bar{u} \wedge \bar{v}) = 2^{-1/2}(\bar{u}\wedge u - v\wedge \bar{v}) \in \bar{W}\wedge W$, of squared norm $1$;
+\item on $\bar{W}\wedge W$ (dimension $4$), $D_X$ sends $\bar{u}\wedge u$ and $\bar{v}\wedge v$ to $2^{-1/2} u\wedge v \in \Lambda^2 W$ and kills $\bar{u}\wedge v$ and $\bar{v}\wedge u$, giving one squared singular value $1$ and three zeros;
+\item on $\bar{W}\wedge U$ (dimension $2(N - 4)$), $D_X$ maps $\bar{u}\wedge e_k \mapsto -2^{-1/2} v\wedge e_k$ and $\bar{v}\wedge e_k \mapsto 2^{-1/2} u\wedge e_k$ into $W\wedge U$, giving $2(N - 4)$ squared singular values $1/2$;
+\item on $W\wedge U$, $\Lambda^2 W$, and $\Lambda^2 U$, $D_X$ vanishes.
+\end{itemize}
+Because the ranges on the first three subspaces lie in the mutually orthogonal spaces $\bar{W}\wedge W$, $\Lambda^2 W$, and $W\wedge U$, the nonzero spectrum of $T_X$ consists of $1$ (multiplicity $2$) and $1/2$ (multiplicity $2(N - 4)$). Thus $G(X) = 2(1 - 1/2) = 1$.
+\end{proof}
+\section{Auxiliary coefficient estimates}\label{app:coefficients}
+
+This appendix supplies the scalar coefficient inequalities of Lemma~\ref{lem:vandermonde}(ii). Recall that $r = 1/3$, $j \ge 2$, and
+\[
+t = r^j, \qquad c = \frac{(4/9)^j}{1 - r^j}, \qquad L = 1 - t - c, \qquad
+g_{h, a} = 4^h t + (-2)^a c - \1_{h = j,\, a = 0}\, r^{-j} c,
+\]
+with $C_h = \sum_{a = 0}^h \binom{h}{a} (g_{h, a})_+$, $U_u = \binom{j}{u}\sum_{h = 1}^u \binom{u}{h} C_h$, $b_0 = L$, $b_l = \binom{j}{l}(r^l - r^{j - l})$ ($1 \le l < j/2$), and $V_u = r^{-u}\sum_{l = 0}^{\min(u - 1,\, j - u)} b_l$ for $1 \le u \le j$.
+
+\begin{proof}[Proof of Lemma~\ref{lem:vandermonde}\textup{(ii)}]
+For every $1 \le h \le j$, keeping every even-$a$ term in $g_{h, a}$ and bounding each odd-$a$ positive part by $4^h t$ gives
+\[
+C_h \le 8^h t + \frac{c}{2}\bigl(3^h + (-1)^h\bigr) - \1_{h = j}(4^j t + c),
+\]
+where the final subtraction accounts for the exact cancellation $g_{j, 0} = 0$. Summing $\binom{u}{h} C_h$ over $1 \le h \le u$ (and dropping the negative $h = 0$ correction $-(t + c)$) yields, for every $1 \le u \le j - 1$,
+\begin{equation}\label{eq:ruUu-bound}
+r^u U_u \le \binom{j}{u}\Bigl(r^{j - u} + \frac{c}{2}\Bigl(\frac{4}{3}\Bigr)^u\Bigr)
+= \binom{j}{u} r^{j - u}(1 + \gamma), \qquad
+\gamma := \frac{(4/3)^j (4/9)^u}{2(1 - r^j)}.
+\end{equation}
+We verify $U_u \le V_u$ ($1 \le u \le j - 1$) and $U_{j - 1} + U_j \le V_{j - 1} + V_j$ by cases on $u$.
+
+\medskip
+\noindent\emph{Case 1: $u = 1$ ($j \ge 2$).}
+Since $c/t = (4/3)^j/(1 - 3^{-j}) \ge 2$ for all $j \ge 2$, we have $g_{1, 1} = 4t - 2c \le 0$. Thus $C_1 = 4t + c$ and $r U_1 = j(4t + c)/3$. Because the successive ratios satisfy $(j + 1)t_{j + 1}/(j t_j) \le 1/2$ and $(j + 1)c_{j + 1}/(j c_j) \le (3/2)(4/9) = 2/3$, the quantity $j C_1 = j(4t + c)$ decreases strictly with $j \ge 2$, attaining $4/3$ at $j = 2$. Hence $r U_1 \le 4/9 < 2/3 \le L = r V_1$.
+
+\medskip
+\noindent\emph{Case 2: $2 \le u \le j/2$ ($j \ge 4$).}
+Put $d := j - 2u \ge 0$. Since $\min(u - 1, j - u) = u - 1$, we have $r^u V_u \ge b_{u - 1} = \binom{j}{u - 1} r^{u - 1}(1 - r^{d + 2})$. Dividing \eqref{eq:ruUu-bound} by $\binom{j}{u - 1} r^{u - 1}$, using $(j - u + 1)/u = 1 + (d + 1)/u \le (d + 3)/2$, and noting that
+\[
+3^{-d}\gamma = \frac{(64/81)^u}{2(1 - r^j)}\Bigl(\frac{4}{9}\Bigr)^d \le \frac{(64/81)^2}{2(1 - 3^{-4})}\Bigl(\frac{4}{9}\Bigr)^d = \frac{128}{405}\Bigl(\frac{4}{9}\Bigr)^d,
+\]
+we obtain
+\[
+\frac{r^u U_u}{\binom{j}{u - 1} r^{u - 1}}
+\le \frac{d + 3}{6}\Bigl(3^{-d} + \frac{128}{405}\Bigl(\frac{4}{9}\Bigr)^d\Bigr).
+\]
+Both $(d + 3)3^{-d}$ and $(d + 3)(4/9)^d$ decrease for $d \ge 0$ (since $(4/3)(4/9) < 1$), so evaluating at $d = 0$ bounds the right-hand side by $(1 + 128/405)/2 = 533/810 < 8/9 = 1 - r^2 \le 1 - r^{d + 2}$. Thus $U_u < V_u$.
+
+\medskip
+\noindent\emph{Case 3: $j/2 < u \le j - 2$ ($j \ge 5$).}
+Put $h := j - u \ge 2$ and $d := j - 2h = 2u - j \ge 1$. Because $\min(u - 1, j - u) = h$ and $h < j/2$, both $b_h$ and $b_{h - 1}$ appear in $r^u V_u$, so $r^u V_u \ge b_h + b_{h - 1}$. Subtracting $b_h = \binom{j}{h} r^h(1 - r^d)$ from \eqref{eq:ruUu-bound} yields
+\[
+\frac{r^u U_u - b_h}{\binom{j}{h} r^h} \le 3^{-d} + \gamma
+= 3^{-d} + \frac{(64/81)^h}{2(1 - r^j)}\Bigl(\frac{16}{27}\Bigr)^d
+\le 3^{-d} + \frac{8}{25}\Bigl(\frac{16}{27}\Bigr)^d,
+\]
+since $(64/81)^h / [2(1 - r^j)] \le (64/81)^2 / [2(1 - 3^{-5})] = 1024/3267 < 8/25$. On the other hand, since $h \ge 2$ and $d \ge 1$,
+\[
+\frac{b_{h - 1}}{\binom{j}{h} r^h} = \frac{3h}{h + d + 1}(1 - r^{d + 2}) \ge \frac{6}{d + 3}(1 - r^3) = \frac{52}{9(d + 3)}.
+\]
+Because $(d + 3)\bigl(3^{-d} + (8/25)(16/27)^d\bigr)$ decreases for $d \ge 1$ (as $(5/4)(16/27) < 1$), its value at $d = 1$ is $4(1/3 + 128/675) = 1412/675 < 52/9$. Hence $r^u U_u - b_h < b_{h - 1}$, proving $U_u < V_u$.
+
+\medskip
+\noindent\emph{Case 4: $u = j - 1$ and $u = j$.}
+For $j = 2$ and $j = 3$, direct evaluation gives
+\[
+(U_1, U_2) = \Bigl(\frac{4}{3}, \frac{20}{3}\Bigr), \quad (V_1, V_2) = (2, 6) \qquad (j = 2),
+\]
+and
+\[
+(U_2, U_3) = \Bigl(\frac{344}{39}, \frac{956}{39}\Bigr), \quad (V_2, V_3) = \Bigl(\frac{540}{39}, \frac{918}{39}\Bigr) \qquad (j = 3),
+\]
+both satisfying $U_{j - 1} \le V_{j - 1}$ and $U_{j - 1} + U_j \le V_{j - 1} + V_j$. For $j \ge 4$, subtracting $4^j t + c$ from $C_j$ and using $r^j 9^j t = 1$, $r^j 4^j t = (4/9)^j$, and $c - (4/9)^j = ct$ yields
+\[
+r^j(U_j - V_j) \le \bigl(1 - (4/9)^j - t^2 + \tfrac{c}{2}(4/3)^j - 2ct\bigr) - (1 - t - c)
+= t - t^2 - ct + \frac{c}{2}\Bigl(\frac{4}{3}\Bigr)^j
+< t + \frac{c}{2}\Bigl(\frac{4}{3}\Bigr)^j.
+\]
+At $u = j - 1$, $r^{j - 1} V_{j - 1} = b_0 + b_1 = L + j(r - r^{j - 1})$, while \eqref{eq:ruUu-bound} gives $r^{j - 1} U_{j - 1} \le j r + \frac{jc}{2}(4/3)^{j - 1}$. Subtracting gives
+\[
+r^{j - 1}(V_{j - 1} - U_{j - 1}) \ge L - j r^{j - 1} - \frac{j c}{2}\Bigl(\frac{4}{3}\Bigr)^{j - 1}.
+\]
+Because $r^{j - 1}(U_j - V_j) = 3 r^j(U_j - V_j) < 3t + 2c(4/3)^{j - 1}$, both $U_{j - 1} \le V_{j - 1}$ and $U_{j - 1} + U_j \le V_{j - 1} + V_j$ follow from
+\[
+j r^{j - 1} + 3t + \frac{c}{2}\Bigl(\frac{4}{3}\Bigr)^{j - 1}(j + 4) \le L.
+\]
+At $j = 4$, the left-hand side equals $6121/10935 < 14/25$ while $L = 128/135 > 9/10$. Each term on the left decreases strictly with $j \ge 4$ (since $((j + 5)/(j + 4))(16/27) \le (9/8)(16/27) < 1$), whereas $L$ increases with $j$, completing the proof.
+\end{proof}
+
+\bibliographystyle{amsplain}
+\bibliography{qubit_depolarizing_output_majorization}
+
+\end{document}

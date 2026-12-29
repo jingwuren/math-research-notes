@@ -1,0 +1,1735 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,hmargin=24mm,vmargin=23mm,headsep=5mm]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor}
+\definecolor{navy}{RGB}{25,66,109}
+\usepackage[colorlinks,linkcolor=navy,citecolor=navy,urlcolor=navy,
+  pdftitle={Entropy Decay and Cutoff for Ramanujan Quantum Expanders}]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\numberwithin{equation}{section}
+
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\ran}{ran}
+\DeclareMathOperator{\Fix}{Fix}
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\vct}{vec}
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\spr}{spr}
+\DeclareMathOperator{\spec}{spec}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prb}{\mathbb{P}}
+\newcommand{\cb}{\mathrm{cb}}
+\newcommand{\cp}{\mathrm{cp}}
+\newcommand{\HH}{\mathcal{H}}
+\newcommand{\NN}{\mathcal{N}}
+\newcommand{\EE}{\mathcal{E}}
+\newcommand{\TT}{\mathcal{T}}
+\newcommand{\MM}{\mathcal{M}}
+\newcommand{\LL}{\mathcal{L}}
+\newcommand{\II}{\mathcal{I}}
+\newcommand{\DD}{\mathcal{D}}
+\newcommand{\PP}{\mathcal{P}}
+\newcommand{\FF}{\mathcal{F}}
+\newcommand{\Sym}{\mathsf{S}}
+\newcommand{\PhiN}{\mathsf{\Phi}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\proj}[1]{\lvert #1\rangle\langle #1\rvert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\given}{\mathbin{\Vert}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\RePart}{\operatorname{Re}}
+\newcommand{\ind}{\mathbf{1}}
+
+\allowdisplaybreaks[2]
+\raggedbottom
+
+\title[Entropy decay and cutoff for Ramanujan quantum expanders]{Entropy Decay and Cutoff for\\ Ramanujan Quantum Expanders}
+\date{}
+
+\begin{document}
+
+\begin{abstract}
+The entropy rate $h_m=(1-2/m)\log(m-1)$ of the regular tree determines
+both entropy decay and cutoff for inverse-paired quantum expanders
+of fixed degree $m\ge3$ with an asymptotic Ramanujan bound. For the
+$k$-copy moment channel $T$ in dimension $d$, as
+$C=\binom{d^2+k-1}{k}\to\infty$ we prove
+\[
+  2\alpha_c(I-T)\sim t_1(\epsilon)^{-1}
+  \sim t_\diamond(\epsilon)^{-1}\sim h_m/\log C .
+\]
+Here $\alpha_c$ is the complete modified logarithmic Sobolev constant,
+and the mixing times refer to complete relative entropy and diamond
+distance at fixed accuracy. For memory dimension $r$, the same
+law holds with $\log C$ replaced by the maximum initial relative
+entropy at that level. Under a quantitative spectral bound, the
+two mixing times have different second-order corrections. We compute
+them for six explicit single-qubit gates as the tensor degree grows.
+
+One-step entropy losses alone cannot predict these mixing times.
+For fixed $k$ and even $m\ge4$, a single independent Haar rotation of
+an inverse-paired Haar walk preserves the loss for every input, every
+memory and every order $1\le p\le\infty$. It almost surely changes both
+leading mixing times from $(\log C)/h_m$ to $(\log C)/\log m$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and main results}\label{sec:intro}
+
+A simple random walk on the $m$-regular tree moves away from the
+root at speed $1-2/m$. Each additional level multiplies the number
+of possible locations by $m-1$. The resulting entropy rate and the
+spectral radius of the walk are
+\[
+  h_m=(1-2/m)\log(m-1),\qquad s_m=2\sqrt{m-1}/m.
+\]
+For nonbipartite Ramanujan graphs~\cite{LPS88} of fixed degree $m\ge3$
+with $n\to\infty$ vertices,
+the spectral bound $s_m$ forces total variation cutoff at
+$(\log n)/h_m$ by the theorem of Lubetzky and Peres~\cite{LP16}.
+Ozawa~\cite{Oz20} gave an entropic proof for asymptotically
+Ramanujan graphs.
+
+We show that the same tree entropy rate determines three constants
+for quantum walks with inverse pairs. It fixes the leading mixing time
+in diamond distance, the leading time to erase relative entropy in
+the presence of an arbitrary quantum memory, and the optimal
+continuous entropy-decay exponent. The analogue of the number of
+vertices is the rank of the Choi matrix of the Haar twirl. This choice
+of dimension reflects the entanglement available to a worst-case input.
+
+\subsection*{The Ramanujan bound and the tree entropy rate}
+
+For integers $d \ge 2$ and $k \ge 1$, set $\HH = (\C^d)^{\otimes k}$ and $N = d^k$. Given $U_1,\dots,U_m \in U(d)$, write $V_j = U_j^{\otimes k}$ and define the $k$-copy moment channel and the $k$-copy Haar twirl on $M_N(\C)$ by
+\begin{equation}\label{eq:intro-channels}
+  T(X) = \frac{1}{m}\sum_{j=1}^m V_j X V_j^*,
+  \qquad
+  E_k(X) = \int_{U(d)} U^{\otimes k} X (U^{\otimes k})^* \dd U.
+\end{equation}
+Both maps are completely positive, trace preserving, and unital, with $E_k T = T E_k = E_k$. Following Hastings and Harrow~\cite{HH09}, the ensemble is a \emph{quantum tensor product expander} of degree $m$ and spectral gap $\delta_k = 1 - s > 0$ if
+\begin{equation}\label{eq:intro-gap}
+  \norm{T - E_k}_{2\to 2} \le s = 1 - \delta_k < 1,
+  \qquad
+  \norm{X}_2^2 = \Tr(X^* X).
+\end{equation}
+A tuple is \emph{inverse-paired} if the labels admit an involution
+$j\mapsto\bar j$ with $\Ad(V_{\bar j})=\Ad(V_j^*)$. This allows
+repetitions, scalar phases and self-inverse labels. We call such a
+family asymptotically Ramanujan if $s\le s_m+o(1)$.
+Throughout, logarithms are natural and
+\[
+ C=C_{d,k}=\binom{d^2+k-1}{k},\qquad L=\Lambda_{d,k}=\log C .
+\]
+
+At memory dimension $r$ put $\TT=T\otimes\id_{M_r}$,
+$\EE=E_k\otimes\id_{M_r}$ and $\sigma=\EE\rho$ for a joint state
+$\rho$ on $\HH\otimes\C^r$. We write
+$D(\rho\given\sigma)=\Tr[\rho(\log\rho-\log\sigma)]$
+for Umegaki relative entropy. All inverses and logarithms are
+evaluated on supports. By Section~\ref{sec:twirl}, the smallest
+constant $c_r$ such that $\rho\le c_r\EE\rho$ for every state
+satisfies $c_r\le C$, and the largest possible $D(\rho\given\sigma)$
+is $\log c_r$. Taking all finite $r$ gives the largest value $L$.
+For integers $t\ge0$ define the worst errors at level $r$ by
+\[
+ d_{\mathrm{tr}}^{(r)}(t)=\sup_\rho\tfrac12\norm{\TT^t\rho-\EE\rho}_1,
+ \qquad
+ \DD_1^{(r)}(t)=\sup_\rho D(\TT^t\rho\given\EE\rho).
+\]
+Their suprema over $r$ are $d_\diamond(t)=\tfrac12\norm{T^t-E_k}_\diamond$
+and $\DD_1(t)$. Write $t_{\mathrm{tr}}^{(r)}(\epsilon)$ and
+$t_{\mathrm{ent}}^{(r)}(\epsilon)$ for the first times when the
+respective errors are at most $\epsilon$, and $t_\diamond(\epsilon)$
+and $t_1(\epsilon)$ for the unrestricted times. Cutoff at
+$\tau\to\infty$ means that for each fixed $0<\xi<1$ the trace
+distance tends to one and relative entropy diverges at
+$\lfloor(1-\xi)\tau\rfloor$, while both tend to zero at
+$\lceil(1+\xi)\tau\rceil$.
+
+In continuous time
+we use the rate-one generator $\LL=I-T$ and suppress its amplification
+by the identity. For faithful $\rho$ the entropy production is
+\[
+ \II_\LL(\rho)=-\left.\frac{d}{dt}\right|_{t=0}
+      D(e^{-t\LL}\rho\given\EE\rho)=\Tr[(\LL\rho)\log\rho].
+\]
+At level $r$ let $\alpha^{(r)}(\LL)$ be the largest constant in the
+modified logarithmic Sobolev inequality
+\begin{equation}\label{eq:intro-cmlsi-def}
+  2\alpha^{(r)}(\LL)D(\rho\given\EE\rho)\le\II_\LL(\rho),
+  \qquad \alpha_c(\LL)=\inf_{r\ge1}\alpha^{(r)}(\LL).
+\end{equation}
+The complete entropy-decay exponent is $2\alpha_c(\LL)$.
+For symmetric semigroups the gap bound of
+\cite[Corollary~4.13]{GJLL25} gives $\alpha_c(\LL)\ge
+\lambda(\LL)/(2\log(10C))$, where $\lambda(\LL)$ denotes the
+spectral gap. The next theorem identifies the leading constant for
+asymptotically Ramanujan walks.
+
+\begin{theorem}[The tree entropy rate]\label{thm:main-cmlsi}
+Fix $m\ge3$ and let $C\to\infty$. For each fixed $0<\epsilon<1$
+the following assertions hold.
+\begin{enumerate}
+  \item[\emph{(i)}] If the walk is inverse-paired and $s\le s_m+o(1)$,
+  then it exhibits diamond and complete relative entropy cutoff at
+  $\tau=L/h_m$, and
+  \begin{equation}\label{eq:intro-unify}
+    2\alpha_c(I-T)
+    \sim\frac{1}{t_1(\epsilon)}
+    \sim\frac{1}{t_\diamond(\epsilon)}
+    \sim\frac{h_m}{L}.
+  \end{equation}
+  For any sequence of finite memory dimensions $r$ with
+  $L_r=\log c_r\to\infty$, both level-$r$ errors exhibit cutoff at
+  $L_r/h_m$, with
+  \begin{equation}\label{eq:intro-cmlsi-limit}
+    t_{\mathrm{tr}}^{(r)}(\epsilon)
+    \sim t_{\mathrm{ent}}^{(r)}(\epsilon)
+    \sim\frac{1}{2\alpha^{(r)}(I-T)}
+    \sim\frac{L_r}{h_m}.
+  \end{equation}
+  In particular, for fixed $k$ and $r=\lceil d^{k\theta}\rceil$,
+  $0\le\theta\le1$,
+  \[
+   \frac{t_{\mathrm{ent}}^{(r)}(\epsilon)}{t_1(\epsilon)}
+   \sim\frac{t_{\mathrm{tr}}^{(r)}(\epsilon)}{t_\diamond(\epsilon)}
+   \sim\frac{\alpha_c(I-T)}{\alpha^{(r)}(I-T)}
+   \longrightarrow\frac{1+\theta}{2}.
+  \]
+  The same cutoff and mixing-time statements hold for
+  $e^{-t(I-T)}$ in continuous time.
+  \item[\emph{(ii)}] For fixed $k$ and independent Haar generators
+  $U_1,\ldots,U_m$, almost surely both criteria exhibit cutoff at
+  $L/\log m$ as $d\to\infty$. In particular,
+  \begin{equation}\label{eq:intro-sym-cut}
+    t_\diamond(\epsilon)\sim t_1(\epsilon)\sim\frac{L}{\log m}.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+Section~\ref{sec:twirl} gives $L_r\ge L/2$ and, in the example in
+(i), $L_r/L\to(1+\theta)/2$. Corollary~\ref{cor:memory-threshold}
+determines the least memory dimension attaining either unrestricted
+error at every time,
+\[
+  r_*=\binom{d+k-1}{k}.
+\]
+Each irreducible factor has a multiplicity space on which the gates
+act trivially. The memory needs to supply only the missing Schmidt
+dimensions.
+
+For inverse pairs, counting reduced words of typical length
+$(1-2/m)t+o(t)$ predicts $h_m t\sim L_r$. Independent generators
+give $m^t$ words. In the continuous entropy-decay estimate $h_m$
+enters through the profile of Gou\"ezel, Math\'eus and
+Maucourant~\cite{GMM15}. Proposition~\ref{prop:pinching} separates
+large eigenvalues relative to a noncommuting reference at a cost
+uniform in the memory.
+
+\subsection*{One-step contraction with a quantum memory}
+
+At $k=1$, entangling the input maximally with a $d$-dimensional
+memory doubles the initial relative entropy from $\log d$ to
+$2\log d$. The output still has rank at most $m$, so each pure
+input gains at most $\log m$ of entropy.
+
+Write $D_1=D$ and, for $1<p<\infty$ with $p'=p/(p-1)$, use the
+sandwiched R\'enyi divergence~\cite{MLDSFT13,WWY14}
+\begin{equation}\label{eq:intro-renyi-def}
+  D_p(\rho\given\sigma)
+  = \frac{1}{p-1}\log\Tr\!\left[\bigl(\sigma^{-1/(2p')}\rho\,\sigma^{-1/(2p')}\bigr)^p\right].
+\end{equation}
+Set $D_\infty(\rho\given\sigma)=\inf\{\log c:\rho\le c\sigma\}$.
+For $1\le p\le\infty$ define the level-$r$ and complete coefficients by
+\[
+  \eta_p^{(r)}(T)
+  = \sup_{\substack{\rho \in \mathcal{S}(\HH \otimes \C^r)\\ D_p(\rho \given \EE\rho) > 0}}
+    \frac{D_p(\TT\rho \given \EE\rho)}{D_p(\rho \given \EE\rho)},
+  \qquad
+  \eta_{c,p}(T) = \sup_{r \ge 1}\eta_p^{(r)}(T),
+\]
+with shorthand $\eta_p=\eta_p^{(1)}$, $\eta^{(r)} = \eta_1^{(r)}$, $\eta = \eta^{(1)}$, and $\eta_c = \eta_{c,1}$.
+The Pimsner--Popa index of $\EE$ is $c_r$ and its supremum over
+$r$ is the complete index $C_{\cb}(E_k)$~\cite{PP86,GJL20}.
+At fixed positive gap, Gao and Guo~\cite{GG26} give a lower bound
+of order $1/\log C_{\cb}(E_k)$ for the fraction of relative entropy
+lost per step.
+
+\begin{theorem}[One-step contraction]\label{thm:main-contraction}
+Let $d \ge 2$, $k \ge 1$, and let $T$ be the $k$-copy moment channel~\eqref{eq:intro-channels} with Kraus rank $R = \dim\Span\{V_1,\dots,V_m\}$ satisfying~\eqref{eq:intro-gap}.
+\begin{enumerate}
+  \item[\emph{(i)}] The completely bounded Pimsner--Popa index and Choi rank of $E_k$ coincide and equal
+  \begin{equation}\label{eq:intro-index}
+    C = C_{\cb}(E_k) = \rank J(E_k) = \binom{d^2+k-1}{k}.
+  \end{equation}
+  With $L = \log C$, every finite ancilla dimension $r \ge 1$ and every state $\rho \in \mathcal{S}(\HH \otimes \C^r)$ satisfy
+  \begin{equation}\label{eq:intro-umegaki}
+    D(\TT\rho \given \EE\rho)
+    \le \left(1 - \frac{2\delta_k}{2+L}\right) D(\rho \given \EE\rho),
+    \qquad
+    \frac{2\delta_k}{2+L}
+    \le 1 - \eta_c(T)
+    \le \frac{\log R}{L}
+    \le \min\!\left\{1, \frac{\log m}{L}\right\}.
+  \end{equation}
+  \item[\emph{(ii)}] Let $p\in\{1,2\}$ and let
+  $r\in\N\cup\{\infty\}$ vary arbitrarily, with $c_\infty=C$
+  and $\eta_p^{(\infty)}=\eta_{c,p}$. If $m\to\infty$, $m=o(c_r)$
+  and $2\log(1/s)\ge(1-o(1))\log m$, then
+  \begin{equation}\label{eq:intro-uniform}
+    1 - \eta_p^{(r)}(T) = (1 + o(1))\frac{\log m}{\log c_r}.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+At one copy,~\eqref{eq:intro-umegaki} reads
+\[
+  \frac{\delta_1}{1+\log d}\le 1-\eta_c(T)
+       \le\frac{\log m}{2\log d}.
+\]
+Part (ii) shows when the upper bound is attained to leading order.
+For fixed $k$ and fixed $m\ge14$ with $s\le s_m+o(1)$, the presence
+of a memory strictly increases both contraction coefficients for large
+$d$ (Corollary~\ref{cor:memory}). Section~\ref{sec:renyi} gives
+finite-dimensional bounds for all $1<p<\infty$.
+
+\subsection*{Identical one-step entropy losses and distinct mixing times}
+
+Even the collection of one-step losses over \emph{all} inputs, memories
+and orders leaves the leading mixing time undetermined. For $p>1$ and
+for completely positive order $\le_{\cp}$ we also use
+\[
+ \DD_p(t)=\sup_{r,\rho}D_p(\TT^t\rho\given\EE\rho),\qquad
+ \varepsilon_{\mathrm{rel}}(t)=\inf\{u\ge0:(1-u)E_k\le_{\cp} T^t\le_{\cp}(1+u)E_k\}.
+\]
+Write $t_p(\epsilon)$ and $t_{\mathrm{rel}}(\epsilon)$ for the corresponding
+first times at error at most $\epsilon$. We display the channel and
+suppress the fixed tolerance in the next statement.
+
+\begin{theorem}[Rotation of the walk]\label{thm:main-rotate}
+Let $S=\Ad(W^{\otimes k})T$ for any moment channel $T$ and any
+$W\in U(d)$. For every finite memory $r$, every joint state $\rho$,
+and every $1\le p\le\infty$,
+\begin{equation}\label{eq:rotation-identical}
+  D_p((S\otimes\id_{M_r})\rho\given\EE\rho)
+      =D_p(\TT\rho\given\EE\rho).
+\end{equation}
+In particular, $\eta_p^{(r)}(S)=\eta_p^{(r)}(T)$ at every level,
+including $r=\infty$.
+
+Now fix $k\ge1$ and even $m\ge4$. At each $d$, take
+$U_1,\ldots,U_{m/2},W$ independent Haar unitaries, and let $T$
+average the $k$-copy conjugations by $U_i$ and $U_i^*$.
+Almost surely for all large $d$, $T$ and $S$ have Kraus rank $m$,
+identical singular values on $\ker E_k$, and
+$\norm{T-E_k}_{2\to2}=\norm{S-E_k}_{2\to2}=s_m+o(1)$.
+For every fixed $\epsilon\in(0,1)$,
+\begin{align*}
+  t_\diamond(T) &\sim t_1(T) \sim \frac{\log C}{h_m},
+  & t_\diamond(S) &\sim t_p(S) \sim \frac{\log C}{\log m} \quad (1 \le p \le 2), \\
+  t_p(S) &\le \left(\frac{2}{p'} + o(1)\right)\frac{\log C}{\log m} \quad (2 < p < \infty),
+  & t_{\mathrm{rel}}(S) &\le (2 + o(1))\frac{\log C}{\log m},
+\end{align*}
+and every displayed mixing time of $S$ is strictly smaller in leading order than the corresponding time of $T$.
+\end{theorem}
+
+\subsection*{Second-order mixing times}
+
+A short reduced word can leave the state supported on a small
+subspace. Diamond distance detects the probability of these words.
+Relative entropy also weights a length $j$ below threshold by
+roughly $\log C-j\log(m-1)$ (Section~\ref{sec:windows}).
+
+\begin{theorem}[Second-order terms]\label{thm:main-window}
+Fix $m \ge 3$ and consider a family of inverse-paired degree-$m$ moment channels $T$ with $C \to \infty$ satisfying $\varepsilon_s = \operatorname{arcosh}\max\{1, s/s_m\} = O((\log L)/L)$ (as holds whenever $s \le s_m$). Put $\ell = \log(m-1)$, $v = (m-2)/m$, $\tau = L/(v\ell) = L/h_m$, and denote the standard normal distribution function by $\PhiN$. For every fixed $\epsilon \in (0,1)$,
+\begin{align}
+  t_\diamond(\epsilon)
+  &= \tau + \frac{s_m}{v}\sqrt{\tau}\,\PhiN^{-1}(1-\epsilon) + o(\sqrt{\tau}),
+  \label{eq:intro-win-dia}\\
+  t_1(\epsilon)
+  &= \tau + \frac{s_m}{v}\sqrt{\tau\!\left(\log\tau - 2\log\log\tau
+      + \log\frac{\ell^2 s_m^2}{2\pi\epsilon^2} + o(1)\right)}.
+  \label{eq:intro-win-ent}
+\end{align}
+\end{theorem}
+
+Diamond distance changes on the central-limit scale. The contribution
+of shorter words moves the entropy transition later and makes it
+narrower. For fixed $0<\epsilon_1<\epsilon_2<1$, the width below
+means the difference between the two mixing times at these tolerances.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Criterion & Displacement from $\tau$ & Width \\
+\midrule
+Diamond distance & $O(\sqrt\tau)$ & $\Theta(\sqrt\tau)$ \\
+Relative entropy & $\Theta(\sqrt{\tau\log\tau})$ & $\Theta(\sqrt{\tau/\log\tau})$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Indeed, rationalizing the difference of the square roots
+in~\eqref{eq:intro-win-ent} gives width asymptotic to
+$(s_m/v)\log(\epsilon_2/\epsilon_1)\sqrt{\tau/\log\tau}$.
+
+The six gates below satisfy the spectral hypothesis for every $k$.
+
+\begin{corollary}[Six single-qubit gates]\label{cor:lps}
+For Pauli matrices $X,Y,Z$, take the gates
+\[
+ \mathcal S=\left\{\frac{I\pm2iX}{\sqrt5},\
+                    \frac{I\pm2iY}{\sqrt5},\
+                    \frac{I\pm2iZ}{\sqrt5}\right\}.
+\]
+For $d=2$ and $k\to\infty$, put $C_k=\binom{k+3}{3}$ and
+$\tau_k=3\log C_k/(2\log5)\sim 9\log k/(2\log5)$.
+For every fixed $0<\epsilon<1$,
+\[
+ t_\diamond(\epsilon)\sim t_1(\epsilon)
+ \sim\frac{1}{2\alpha_c(I-T)}\sim\tau_k .
+\]
+More precisely,
+\begin{align*}
+ t_\diamond(\epsilon)&=\tau_k+
+ \frac{\sqrt5}{2}\sqrt{\tau_k}\,\PhiN^{-1}(1-\epsilon)
+ +o(\sqrt{\tau_k}),\\
+ t_1(\epsilon)&=\tau_k+\frac{\sqrt5}{2}\sqrt{\tau_k
+ \left(\log\tau_k-2\log\log\tau_k+
+ \log\frac{5(\log5)^2}{18\pi\epsilon^2}+o(1)\right)} .
+\end{align*}
+\end{corollary}
+
+\begin{proof}
+The six gates lie in $SU(2)$ and occur in inverse pairs. On the Bloch
+sphere they act as rotations about the three coordinate axes with
+angle $\pm2\arctan 2$, whose cosine is $-3/5$. These are the norm-five
+quaternions $1\pm2\mathbf i$, $1\pm2\mathbf j$, $1\pm2\mathbf k$
+under the normalized embedding of Lubotzky, Phillips and Sarnak
+\cite[(2.4) and Theorem~2.1]{LPS87}. Their Hecke operator is a
+\emph{sum} of six rotations, with norm at most $2\sqrt5$ on the
+orthogonal complement of the constants in $L^2(S^2)$.
+
+Under vectorization, conjugation on $k$ copies acts by
+$U^{\otimes k}\otimes\overline U^{\otimes k}$. Scalar phases cancel,
+so its restriction to $SU(2)$ factors through $SO(3)$ and has the
+same invariant subspace as the $U(2)$ action, namely $\ran E_k$.
+Every nontrivial irreducible representation of $SO(3)$ occurs on
+the spherical harmonics of some integer degree $j\ge1$. Hence the
+same Hecke bound applies on every summand of $\ker E_k$, independently
+of its multiplicity. After dividing by six we obtain
+$\norm{T-E_k}_{2\to2}\le\sqrt5/3=s_6$ for every $k$.
+Thus $\varepsilon_s=0$. Theorems~\ref{thm:main-cmlsi}
+and~\ref{thm:main-window} give the claims with $v=2/3$,
+$\ell=\log5$ and $h_6=(2/3)\log5$.
+\end{proof}
+
+\begin{remark}
+For qubits, matching either error at all times requires $r\ge k+1$
+by Corollary~\ref{cor:memory-threshold}. At time zero, omitting memory
+costs only $O(1/k)$ in relative entropy. For $\lambda=(k-j,j)$ with
+$1\le j\le k/2$, the dimension formulas give
+$f_\lambda/d_\lambda=\binom{k}{j}/(k-j+1)\ge1$. Thus only the
+symmetric block contributes to $C_k-c_r$ in~\eqref{eq:cr}, giving
+\[
+ c_r=\binom{k+3}{3}-(k+1)(k+1-r)_+,\qquad
+ \log C_k-\log c_1\sim\frac6k\quad(k\to\infty).
+\]
+\end{remark}
+
+\section{One-step contraction}\label{sec:contraction}
+
+Write $E=E_k$, $\NN=\ran\EE$ and $\sigma=\EE\rho$ at a fixed
+finite level $r$. We call $Z$ centered if $\EE Z=0$. Haar averaging
+is the trace-preserving conditional expectation onto the commutant.
+Each $V_j\otimes I_r$ commutes with $\NN$, so $\TT$, $\TT^*$ and $\EE$
+are $\NN$-bimodule maps and fix $\NN$ pointwise. Applying
+\eqref{eq:intro-gap} entrywise on the ancillary factor gives
+$\norm{\TT-\EE}_{2\to2}\le s$ and hence $\Fix(\TT)=\NN$.
+
+\subsection{The index and the memory dimension}\label{sec:twirl}
+
+For $k = 1$, $E_1(X) = \Tr(X)I_d/d$ and $(E_1 \otimes \id_{M_r})\rho = (I_d/d) \otimes \Tr_{\C^d}\rho$. For $k = 2$, let $F(x \otimes y) = y \otimes x$ on $\C^d \otimes \C^d$ and put $P_\pm = (I \pm F)/2$ with $n_\pm = \Tr P_\pm = d(d \pm 1)/2$. Schur--Weyl duality gives~\cite[Eqs.~(60)--(61)]{GL21}
+\begin{equation}\label{eq:twirl-two}
+  \Fix(E_2) = \Span\{P_+, P_-\},
+  \qquad
+  E_2(X) = \frac{\Tr(P_+ X)}{n_+}P_+ + \frac{\Tr(P_- X)}{n_-}P_-.
+\end{equation}
+The index at level $r$ is defined by
+\[
+  c_r = \inf\{c\ge1 : X\le c\EE(X)\ \text{for all }X\ge0\},
+  \qquad C_{\cb}(E)=\sup_{r\ge1}c_r.
+\]
+For the Choi matrix use the unnormalized vector
+$\Omega_N=\sum_{a=1}^N e_a\otimes e_a$, write
+$\vct(A)=(A\otimes I_N)\Omega_N$ and set
+$J(\Phi)=(\Phi\otimes\id_{M_N})(\proj{\Omega_N})$.
+
+\begin{proposition}\label{prop:ordinary}
+Let a compact group act on $\HH$ by $\bigoplus_i \pi_i\otimes I_{b_i}$
+with inequivalent irreducibles $\pi_i$ of dimensions $n_i$ and positive
+multiplicities $b_i$. For its twirl $E$,
+\begin{equation}\label{eq:cr}
+ c_r=\sum_i n_i\min(n_i,b_i r),\qquad
+ C_{\cb}(E)=\sum_i n_i^2=\rank J(E).
+\end{equation}
+For the $k$-copy Haar twirl, $C_{\cb}(E_k)=\binom{d^2+k-1}{k}$.
+\end{proposition}
+
+\begin{proof}
+By Schur's lemma the amplified commutant is
+$\bigoplus_i I_{n_i}\otimes M_{b_i r}(\C)$. In the single ambient
+matrix block, the $i$th summand has size $b_i r$ and multiplicity
+$n_i$. The index formula~\cite[Eq.~(14)]{GJL20} gives its contribution
+$n_i\min(n_i,b_i r)$. For $b_i r\ge n_i$ in every summand this
+sums to $\sum_i n_i^2$.
+
+By Choi's theorem~\cite{Choi75}, the complete index is the least
+$c$ satisfying
+\begin{equation}\label{eq:choi-sdp}
+ cJ(E)\ge \proj{\Omega_N}.
+\end{equation}
+Write $J=J(E)$. Its range is the span of the vectorized group
+operators by continuity, so $\Omega_N\in\ran J$. Conjugating
+by $(J^+)^{1/2}$, with $J^+$ the inverse on the support, gives
+\[
+ C_{\cb}(E)=\ip{\Omega_N}{J^+\Omega_N}
+ =\Tr\bigl(J^+\EE(\proj{\Omega_N})\bigr)
+ =\Tr(J^+J)=\rank J .
+\]
+Here $r=N$, and $J^+$ lies in the range of the self-adjoint projection
+$\EE$ because $J=\EE(\proj{\Omega_N})$.
+
+For $E_k$, reordering factors identifies $\vct(U^{\otimes k})$
+with $(\vct U)^{\otimes k}$. A linear functional vanishing on all
+these vectors defines a homogeneous polynomial $f$ vanishing on
+$U(d)$. For $U$ unitary and $H$ Hermitian the entire function
+$z\mapsto f(Ue^{zH})$ vanishes on $i\R$, hence at $1$.
+Polar decomposition and continuity give $f=0$ on $M_d(\C)$.
+Thus the span is $\operatorname{Sym}^k(\C^{d^2})$, of dimension
+$\binom{d^2+k-1}{k}$.
+\end{proof}
+
+At one copy $c_1=d$ and $C=d^2$. At two copies both multiplicities
+in~\eqref{eq:twirl-two} are one, so $c_1=d^2$ and
+$C=n_+^2+n_-^2=d^2(d^2+1)/2$. In general~\eqref{eq:cr} gives
+$c_r\le c_{2r}\le2c_r$ and
+\begin{equation}\label{eq:squeeze}
+ \min\{C,r\sqrt C\}\le c_r\le\min\{C,rN\}.
+\end{equation}
+Indeed $\min(n_i,b_i r)\ge n_i\min(1,r/\sqrt C)$ since
+$n_i\le\sqrt C$, and $\sum_i n_i b_i=N$.
+For fixed $k$, $r=\lceil N^\theta\rceil$ and $0\le\theta\le1$,
+the bounds $N^2/k!\le C\le N^2$ yield
+\begin{equation}\label{eq:log-cr}
+ \log c_r=(1+\theta)\log N+O_k(1)
+          =\frac{1+\theta}{2}\log C+O_k(1).
+\end{equation}
+
+\begin{corollary}\label{cor:memory-threshold}
+For $\lambda\vdash k$ with at most $d$ rows, let
+$d_\lambda,f_\lambda$ be the dimensions of the unitary and symmetric
+group factors in Schur--Weyl duality. Put
+\[
+ r_*=\max_\lambda\left\lceil d_\lambda/f_\lambda\right\rceil
+     =\binom{d+k-1}{k}.
+\]
+For any moment channel~\eqref{eq:intro-channels}, in discrete or
+continuous time, each of the identities
+\[
+ d_{\mathrm{tr}}^{(r)}(t)=d_\diamond(t),\qquad
+ \DD_1^{(r)}(t)=\DD_1(t)
+\]
+holds for all $t\ge0$ if and only if $r\ge r_*$.
+\end{corollary}
+
+\begin{proof}
+In the permutation action on $\HH$, the irreducible character
+$\chi_\lambda$ occurs $d_\lambda$ times. Each permutation $\pi$
+fixes $d^{c(\pi)}$ basis words, where $c(\pi)$ counts cycles.
+Since $|\chi_\lambda|\le f_\lambda$, character orthogonality gives
+\[
+ \frac{d_\lambda}{f_\lambda}
+ =\frac1{k!}\sum_{\pi\in S_k}
+ \frac{\overline{\chi_\lambda(\pi)}}{f_\lambda}d^{c(\pi)}
+ \le\frac1{k!}\sum_{\pi\in S_k}d^{c(\pi)}
+ =\dim\operatorname{Sym}^k(\C^d).
+\]
+Equality holds at $\lambda=(k)$, so~\eqref{eq:cr} gives $c_r=C$
+exactly when $r\ge r_*$.
+
+By purification and data processing it suffices to consider pure inputs.
+In each block their Schmidt support on the multiplicity space,
+including the memory, has dimension at most $d_\lambda$.
+For $r\ge r_*$ it embeds isometrically into $\C^{f_\lambda r}$.
+The direct sum of these isometries, tensored with the identities on
+the irreducible factors, intertwines every $U^{\otimes k}$ on the
+supported blocks. It preserves all coherences between blocks and
+maps both outputs isometrically, including for the Poisson mixture.
+Thus both errors attain their unrestricted values at every time.
+Minimality follows from the initial errors in Lemma~\ref{lem:choi}.
+\end{proof}
+
+\begin{lemma}\label{lem:choi}
+At every finite memory dimension there is a unit vector $w_r$ with
+$\EE(\proj{w_r})=Q_r/c_r$ for a rank-$c_r$ projection $Q_r\in\NN$.
+The initial errors are
+\[
+ d_{\mathrm{tr}}^{(r)}(0)=1-1/c_r,\qquad
+ \DD_1^{(r)}(0)=\log c_r .
+\]
+At $r=N$ one may take $J=J(E_k)$, $Q=\supp J$ and
+\begin{equation}\label{eq:choi-witness}
+ w=C^{-1/2}(J^+)^{1/2}\Omega_N,\qquad
+ \EE(\proj{w})=Q/C.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+With $a_i=\min(n_i,b_i r)$ in~\eqref{eq:cr}, choose orthonormal
+families $(e_{i,\ell})$ and $(f_{i,\ell})$ in the irreducible and
+amplified multiplicity spaces and put
+\[
+ w_r=c_r^{-1/2}\bigoplus_i\sqrt{n_i}
+        \sum_{\ell=1}^{a_i}e_{i,\ell}\otimes f_{i,\ell}.
+\]
+The $i$th multiplicity marginal is $n_i/c_r$ times a rank-$a_i$
+projection. Twirling tensors it with $I_{n_i}/n_i$, proving the
+flatness assertion. For any input $\rho$, $\sigma=\EE\rho\ge\rho/c_r$.
+Thus $\sigma$ is a mixture with weight $1/c_r$ on $\rho$, giving
+trace distance at most $1-1/c_r$. Applying operator monotonicity of $\log$ to
+$c_r\sigma+\varepsilon I\ge\rho+\varepsilon I$ and letting
+$\varepsilon\downarrow0$ gives $D(\rho\given\sigma)\le\log c_r$.
+Both bounds are equalities
+on $\proj{w_r}$. Finally $\norm{w}=1$ by the computation
+after~\eqref{eq:choi-sdp}, and bimodularity gives~\eqref{eq:choi-witness}.
+\end{proof}
+
+For example, at two copies
+\[
+ J(E_2)=\sum_{\pm}n_\pm^{-1}P_\pm\otimes P_\pm^{\mathsf T},
+ \qquad w=\frac{n_+ w_++n_- w_-}{\sqrt C},
+ \qquad w_\pm=\frac{\vct(P_\pm)}{\sqrt{n_\pm}}.
+\]
+The Kraus rank $R=\rank J(T)=\dim\Span\{V_1,\dots,V_m\}$ satisfies
+$2\le R\le\min(m,C)$ under~\eqref{eq:intro-gap}.
+If a pure state $\proj{w_0}$ satisfies $\EE(\proj{w_0}) = Q_0/h$ for a rank-$h$ projection $Q_0 \in \NN$ ($h > 1$), then $\omega = \TT(\proj{w_0})$ is supported on $Q_0$ and has rank at most $R$. With $S_1(\omega) = -\Tr(\omega\log\omega)$ and $S_p(\omega) = (1-p)^{-1}\log\Tr\omega^p$ ($p > 1$), scalar Jensen yields $S_p(\omega) \le \log R$ and hence
+\begin{equation}\label{eq:flat-rank}
+  D_p(\omega \given Q_0/h) = \log h - S_p(\omega) \ge \log h - \log R.
+\end{equation}
+Dividing by $\log h$ on $w_r$ and $w$ gives
+\begin{equation}\label{eq:rank-fixed}
+  1 - \eta_p^{(r)}(T) \le \min\!\left\{1, \frac{\log R}{\log c_r}\right\}
+  \qquad (1 \le p < \infty,\ r \in \N \cup \{\infty\}).
+\end{equation}
+The opposite extreme is a small perturbation of $I_N/N$. Take a
+centered Hermitian $H$ attaining the singular norm, which exists by
+splitting a maximizer into Hermitian real and imaginary parts.
+Expanding $D_p((I_N+tH)/N\given I_N/N)=pt^2\Tr(H^2)/(2N)+O(t^3)$
+and adjoining a pure ancilla gives
+$\eta_p^{(r)}(T)\ge\norm{T-E}_{2\to2}^2$ at every level.
+
+\subsection{Entropy loss from a singular-value gap}\label{sec:loss}
+
+The singular norm controls perturbations of a scalar state. At a
+general equilibrium $\sigma$ the Hessian of relative entropy depends
+on $\sigma$ and need not commute with the input. We compare this
+Hessian along the segment from $\sigma$ to $\rho$.
+
+Set $X=\rho-\sigma$, $\delta=1-s$ and
+\[
+ \Delta=D(\rho\given\sigma)-D(\TT\rho\given\sigma)
+       =S(\TT\rho)-S(\rho),
+\]
+where $S=S_1$. The equality follows from $\EE\TT\rho=\EE\rho$.
+We work on $\supp\sigma$, which every $V_j\otimes I_r$ preserves.
+It suffices to prove the bounds for faithful inputs, since
+$(1-\varepsilon)\rho+\varepsilon\sigma$ keeps the reference fixed
+and the divergences are continuous on this support.
+
+For $A>0$ let $\MM_{A,u}Z=(1-u)AZ+uZA$ and
+$\mathcal K_A=D\log(A)=\int_0^1\MM_{A,u}^{-1}\dd u$.
+In an eigenbasis of $A$ the latter integral multiplies each
+entry by the divided difference of $\log$.
+The Bogoliubov--Kubo--Mori (BKM) form
+$\gamma_A(Z)=\ip{Z}{\mathcal K_A Z}$ is jointly convex in $(A,Z)$
+by the variational formula
+\begin{equation}\label{eq:var-inv}
+  \ip{Z}{M^{-1}Z} = \sup_W\bigl\{2\RePart\ip{Z}{W} - \ip{W}{MW}\bigr\}
+  \qquad (M > 0)
+\end{equation}
+For equal-trace $A,B>0$ and $Z=A-B$ the BKM representation
+\cite[Eq.~(2.5)]{GJLL25} is
+\begin{equation}\label{eq:bkm}
+  D(A \given B) = \int_0^1 (1-t)\,\gamma_{B+tZ}(Z)\dd t.
+\end{equation}
+The formula for general common trace follows by homogeneity.
+We first improve the comparison at $t=0$ by testing the variational
+formula only in centered directions.
+
+\begin{lemma}\label{lem:center}
+Put $c = c_{2r} \ge 2$ and $\beta_c = \int_0^1 \frac{1-t}{1+t(c-2)}\dd t = \frac{(c-1)\log(c-1) - c + 2}{(c-2)^2}$ (with $\beta_2 = 1/2$). Then $D(\rho \given \sigma) \ge \beta_c\,\gamma_\sigma(X)$, and the same inequality holds with $C$ in place of $c$.
+\end{lemma}
+
+\begin{proof}
+For centered $Z$ ($\EE Z = 0$), applying the positive map $(c\EE - \id) \otimes \id_{M_2}$ to $\bigl(\begin{smallmatrix} I & Z^* \\ Z & ZZ^* \end{smallmatrix}\bigr) \ge 0$ gives
+\[
+  \begin{pmatrix} (c-1)I & -Z^* \\ -Z & c\,\EE(ZZ^*) - ZZ^* \end{pmatrix} \ge 0.
+\]
+The Schur complement yields $ZZ^* \le (c-1)\EE(ZZ^*)$, and the same holds for $Z^*$. Tracing against $\rho$ gives $\ip{Z}{\MM_{\rho,u}Z} \le (c-1)\ip{Z}{\MM_{\sigma,u}Z}$, so $\ip{Z}{\MM_{\sigma+tX,u}Z} \le (1 + t(c-2))\ip{Z}{\MM_{\sigma,u}Z}$. Since $[\EE, \MM_{\sigma,u}] = 0$ by bimodularity, $Z_0 = \MM_{\sigma,u}^{-1}X$ is centered. Testing~\eqref{eq:var-inv} for $M = \MM_{\sigma+tX,u}$ at $W = Z_0/(1 + t(c-2))$ yields $\ip{X}{\MM_{\sigma+tX,u}^{-1}X} \ge \ip{X}{\MM_{\sigma,u}^{-1}X}/(1 + t(c-2))$. Integrating in $u$ and applying~\eqref{eq:bkm} proves $D(\rho \given \sigma) \ge \beta_c\,\gamma_\sigma(X)$; monotonicity of $\beta_c$ in $c$ gives the complete version.
+\end{proof}
+
+Set $\PP = \TT^*\TT$, so $\norm{\PP|_{\ker\EE}}_{2\to 2} \le s^2$. The entropy difference lemma~\cite[Lemma~2.1]{GJLL25} applies
+to the unital trace-preserving map $\TT$. Its iteration gives
+$D(\rho\given\PP^j\rho)\le j\Delta$ for $j\ge1$. On the other hand
+the tangent inequality for $\log$ gives
+\[
+ D(\rho\given\PP^j\rho)
+ \ge D(\rho\given\sigma)-\ip{X}{\mathcal K_\sigma\PP^j X}
+ \ge D(\rho\given\sigma)-s^{2j}\gamma_\sigma(X).
+\]
+Here $\mathcal K_\sigma\sigma=I$ removes the trace-zero linear term,
+and bimodularity lets us apply the spectral estimate to the centered
+vector $\mathcal K_\sigma^{1/2}X$. Lemma~\ref{lem:center} yields
+\begin{equation}\label{eq:integer}
+  j\Delta \ge \bigl(1 - s^{2j}/\beta_{c_{2r}}\bigr)D(\rho \given \sigma)
+  \qquad (j = 1,2,\dots).
+\end{equation}
+Putting $F(c,s) = \sup_{j \in \N}(1 - s^{2j}/\beta_c)/j$ ($F(c,0) = 1$), we obtain $1 - \eta^{(r)}(T) \ge F(c_{2r},s)$. For fixed $0 < s < 1$ and $c \to \infty$, we have
+\begin{equation}\label{eq:F-asym}
+  F(c,s) = (1 + o(1))\frac{2\log(1/s)}{\log c}.
+\end{equation}
+Indeed, with $u = 2\log(1/s)$, $\ell_c = \log c$, and $v_c = \log(1/\beta_c) = \ell_c - \log\ell_c + O(1/\ell_c)$, taking $j = \lceil(v_c + \log\ell_c)/u\rceil$ gives $(1 - 1/\ell_c)u/(v_c + \log\ell_c + u) \le F(c,s) \le u/v_c$.
+
+When $\log(1/s)$ is comparable to $\log c$, rounding $j$ to an
+integer costs a fixed fraction of the bound. We instead compare
+the input and output integrands in~\eqref{eq:bkm}. The two
+regimes of the comparison meet at the point where the square root
+and logarithm have the same logarithmic derivative. More precisely,
+put $g_0(x) = (1+x)\log(1+x)/x$ ($g_0(0) = 1$) and $M(x) = \max\{2, g_0(x)\}$. Since $g_0'(x) > 0$, there is a unique $x_* > 0$ with $g_0(x_*) = 2$. Define the following profile, which is $C^1$ on $(0,\infty)$,
+\begin{equation}\label{eq:psi-profile}
+  \Psi(x) =
+  \begin{cases}
+    \log(1+x_*)\sqrt{x/x_*}, & 0 \le x \le x_*, \\
+    \log(1+x), & x \ge x_*,
+  \end{cases}
+  \qquad
+  \frac{x\Psi'(x)}{\Psi(x)} = \frac{1}{M(x)} \quad (x > 0).
+\end{equation}
+
+\begin{theorem}[Continuous Hessian comparison]\label{thm:comparison}
+Fix $r \ge 1$ and set $h = \min\{c_r, c_{2r}-1\}$ (or $h = C - 1$ at the complete level). Then
+\begin{align}
+  D(\rho \given \sigma) - D(\TT\rho \given \sigma)
+  &\ge D(\rho \given \sigma + s^2 X), \label{eq:line}\\
+  \eta^{(r)}(T)
+  &\le \frac{\Psi(s^2 h)}{\Psi(h)}
+  \le s^{2/M(h)}
+  \le 1 - \frac{2\delta}{M(h)}. \label{eq:profile}
+\end{align}
+In particular, if $s^2(C-1) \ge x_*$, then $1 - \eta_c(T) \ge -\log\bigl(s^2 + (1-s^2)/C\bigr)/\log C$.
+\end{theorem}
+
+\begin{proof}
+For $s=0$ one has $\TT=\EE$ and both conclusions are immediate.
+Assume $s>0$ and $\rho>0$. Fix $u \in [0,1]$, omit $u$ from $\MM_{A,u}$, let $P = \EE$ on Hilbert--Schmidt space, and set $H = \MM_\sigma$, $z = H^{-1/2}X$, $B = H^{-1/2}\MM_\rho H^{-1/2}$, and $B' = H^{-1/2}\MM_{\TT\rho} H^{-1/2}$. Then $Pz = 0$ and $PBP = P$ by bimodularity. On $\ran P \oplus \ker P$, write
+\[
+  B = \begin{pmatrix} I & U \\ U^* & D_0 \end{pmatrix},
+  \qquad
+  A = D_0 - U^* U \ge 0,
+  \qquad
+  0 \le D_0 \le hI,
+\]
+using $\rho \le c_r\sigma$ for $D_0 \le c_r I$ and the proof of Lemma~\ref{lem:center} for $D_0 \le (c_{2r}-1)I$.
+
+Kadison--Schwarz for the unital average $\TT^*$ gives $(\TT^* Z)(\TT^* Z)^* \le \TT^*(ZZ^*)$ and its adjoint counterpart; tracing against $\rho$ yields $\TT\MM_\rho\TT^* \le \MM_{\TT\rho}$ and hence $\TT B\TT^* \le B'$. Since $\TT$ preserves $\ran P \oplus \ker P$ with norm at most $s$ on $\ker P$, we also have $\TT(P + s^{-2}(I-P))\TT^* \le I$. Putting $v = t/(1-t)$ ($0 \le t < 1$), $K = P + s^{-2}(I-P) + vB$, and $K' = I + vB'$, we get $\TT K\TT^* \le K'$, so $(K')^{-1/2}\TT K^{1/2}$ is a contraction. Taking its
+adjoint product gives $\TT^*(K')^{-1}\TT\le K^{-1}$. Eliminating the upper block $(1+v)I$ of $K$ yields the Schur complement $s^{-2}I + K_t$ on $\ker P$, where $K_t = tD_0 + \frac{t^2}{1-t}A$ (and $I + K_t$ for $I + vB$). With $Y_b(t) = (I + bK_t)^{-1}$, the BKM integrands at parameter $u$ obey
+\begin{align}
+  (1-t)\ip{X}{\MM_{\sigma+tX}^{-1}X} &= \ip{z}{Y_1(t)z}, \notag\\
+  (1-t)\ip{\TT X}{\MM_{\sigma+t\TT X}^{-1}\TT X}
+  &\le \ip{z}{(s^{-2}I + K_t)^{-1}z}
+  = s^2\ip{z}{Y_{s^2}(t)z}. \label{eq:schur}
+\end{align}
+Since $K_{bt} \le bK_t$ for $0 \le b \le 1$, we have $Y_{s^2}(t) \le Y_1(s^2 t)$; integrating over $t \in [0,1]$ bounds the output integral by $\int_0^{s^2}\ip{z}{Y_1(\tau)z}\dd\tau$. The remaining integral over $[s^2,1]$, integrated in $u$, equals $D(\rho \given \sigma + s^2 X)$ by an affine change of variable in~\eqref{eq:bkm}, proving~\eqref{eq:line}.
+
+To compare the two integrals in~\eqref{eq:schur} without losing
+a constant, interpolate the scalar multiplier of $K_t$. Define $F_z(b) = b\int_0^1 \ip{z}{Y_b(t)z}\dd t$ ($0 < b \le 1$), so $F_z'(b) = \int_0^1 \ip{z}{Y_b(t)^2 z}\dd t$ by $\partial_b(bY_b) = Y_b^2$. Fix $b \in (0,1]$, set $x = bh$ and $Y = Y_b(t)$, and differentiate in $t$ to obtain
+\[
+  (tY)' = Y^2 - J_t,
+  \qquad
+  J_t = bY(tK_t' - K_t)Y = \frac{bt^2}{(1-t)^2}YAY \ge 0.
+\]
+With $G(t) = g_0(xt)$, we have $1 - tG'(t) = G(t)/(1+xt)$ and $bK_t - xtI \le \frac{bt^2}{1-t}A$, whence
+\begin{align*}
+  Y - (tGY)'
+  &= GJ_t + \frac{G}{1+xt}Y(bK_t - xtI)Y
+  \le \frac{2(1-t) + (1+x)t}{1+xt}GJ_t
+  \le M(x)\,J_t.
+\end{align*}
+The last step follows because $\phi(y) = y/\log(1+y) = \int_0^1 (1+y)^a\dd a$ is concave on $[0,\infty)$ with $\phi(0) = 1$, so the chord bound $\phi(xt) \ge (1-t) + t\phi(x)$ multiplied by $M(x) = \max\{2, (1+x)/\phi(x)\}$ gives $M(x)\phi(xt) \ge 2(1-t) + (1+x)t$. Integrating $Y - (tGY)' \le M(x)J_t$ on $[0,\tau]$ ($\tau < 1$) and using $G(\tau) \le M(x)$ together with $\tau Y(\tau) + \int_0^\tau J_t\dd t = \int_0^\tau Y^2\dd t$ yields $\int_0^\tau Y\dd t \le M(x)\int_0^\tau Y^2\dd t$. Pairing with $z$, multiplying by $b$, and letting $\tau \uparrow 1$ gives $F_z(b) \le bM(bh)F_z'(b)$. By~\eqref{eq:psi-profile}, $b \mapsto F_z(b)/\Psi(bh)$ is nondecreasing; comparing $b = s^2$ and $b = 1$ and integrating~\eqref{eq:schur} in $u$ gives the first bound in~\eqref{eq:profile}. Integrating $1/M(bh) \ge 1/M(h)$ against $\dd b/b$ on $[s^2,1]$ and using concavity of $s \mapsto s^{2/M(h)}$ yields the remaining bounds.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-contraction}\emph{(i)}]
+Proposition~\ref{prop:ordinary} gives~\eqref{eq:intro-index}. Since
+$\log C\le C-1$, we have $g_0(C-1)=L+L/(C-1)\le1+L$
+and $M(C-1)\le 2+L$. The profile bound~\eqref{eq:profile} and
+the rank test~\eqref{eq:rank-fixed} yield~\eqref{eq:intro-umegaki}.
+\end{proof}
+
+\subsection{Sandwiched R\'enyi contraction}\label{sec:renyi}
+
+\begin{proposition}[Bounds at arbitrary order]\label{prop:renyi-bounds}
+Under the assumptions of Theorem~\ref{thm:main-contraction},
+fix $1<p<\infty$. Put $g=1-s^2$, $\kappa_p=\min\{1,p-1\}$,
+$a=2\delta_k/(2+L)$ and $b_p=\max\{a,\kappa_p g\}$. Then
+  \begin{equation}\label{eq:intro-renyi}
+    \frac{-\log\bigl(1 - b_p(1 - C^{-\kappa_p})\bigr)}{(p-1)L}
+    \le 1 - \eta_{c,p}(T)
+    \le \min\!\left\{\frac{\log R}{L}, \frac{\log R}{(p-1)\log(C/R)}\right\},
+  \end{equation}
+  omitting the second upper bound if $R = C$. At $p = 2$, the lower bound reduces to $1 - \eta_{c,2}(T) \ge -\log\bigl(s^2 + (1-s^2)/C\bigr)/L$.
+\end{proposition}
+
+For bounded $m$ and gap bounded below,~\eqref{eq:intro-renyi} gives
+$1-\eta_{c,p}(T)\asymp 1/(\max\{1,p-1\}\log C)$ uniformly over $p>1$
+as $C\to\infty$. To prove the lower bound, we first estimate the
+drop in a trace power and then pass to the logarithm.
+
+With $a,b_p,g$ as above, take nonzero $X \ge 0$ on $\HH \otimes \C^r$ and put $Y = \EE X$, $A = \Tr X^p$, $A_0 = \Tr Y^p$, and $B = \Tr(\TT X)^p$. We first prove
+\begin{equation}\label{eq:power}
+  \frac{B}{A} \le 1 - b_p\!\left(1 - \left(\frac{A_0}{A}\right)^{\kappa_p/(p-1)}\right).
+\end{equation}
+For scalars $x, y \ge 0$, weighted AM--GM gives $p x y^{p-1} \le 2(xy)^{p/2} + (p-2)y^p$ for $p \ge 2$ and $p x y^{p-1} \le (2-p)x^p + 2(p-1)(xy)^{p/2}$ for $1 < p \le 2$, whence $x^p + (p-1)y^p - p x y^{p-1} \ge \kappa_p(x^{p/2} - y^{p/2})^2$. Summing with eigenbasis overlaps for $X_j = (V_j \otimes I_r)X(V_j \otimes I_r)^*$ and $\TT X$, averaging over $j$, and putting $Z = X^{p/2}$ gives
+\[
+  A - B
+  \ge \frac{\kappa_p}{m}\sum_{j=1}^m \norm{X_j^{p/2} - (\TT X)^{p/2}}_2^2
+  \ge \kappa_p\bigl(A - \norm{\TT Z}_2^2\bigr)
+  \ge \kappa_p g\bigl(A - \norm{\EE Z}_2^2\bigr).
+\]
+In an eigenbasis $(e_i)$ of $\EE Z$, set $\varphi_i(W) = \ip{e_i}{(\EE W)e_i}$. For $1 < p \le 2$, scalar Jensen twice yields $\norm{\EE Z}_2^2 \le \sum_i \varphi_i(X)^p \le A_0$. For $p > 2$, writing $t^{p/2} = t^{p/(2(p-1))}t^{p(p-2)/(2(p-1))}$ and applying H\"older first inside $\varphi_i$ and then to the sum over $i$ yields
+\begin{align*}
+  \norm{\EE Z}_2^2
+  &\le \sum_i \varphi_i(X)^{p/(p-1)}\varphi_i(X^p)^{(p-2)/(p-1)} \\
+  &\le \left(\sum_i \varphi_i(X)^p\right)^{1/(p-1)}\!\left(\sum_i \varphi_i(X^p)\right)^{(p-2)/(p-1)}
+  \le A_0^{1/(p-1)} A^{(p-2)/(p-1)}.
+\end{align*}
+This proves~\eqref{eq:power} with $\kappa_p g$ in place of $b_p$. This estimate loses a factor $p-1$ as $p\downarrow1$.
+To recover uniform control, we express the power deficit as a positive
+average of entropy deficits. For $1 < p < 2$, substituting $t = xu$ into $h(x) = x\log x$ gives $p(p-1)x^{p-2} = c_p\int_0^\infty t^{p-2} h''(x+t)\dd t$ with $c_p = p(p-1)/\int_0^\infty u^{p-2}(1+u)^{-1}\dd u > 0$. Integrating twice from $1$ to $x$ leaves affine terms that cancel
+in the trace difference. Since $\EE(X+tI)=Y+tI$, the mixed term
+$\Tr[(X-Y)\log(Y+tI)]$ vanishes as well. Thus
+\[
+  A - A_0 = c_p\int_0^\infty t^{p-2} D(X + tI \given Y + tI)\dd t.
+\]
+Applying~\eqref{eq:intro-umegaki} to $(X+tI)/\Tr(X+tI)$ and integrating gives $B - A_0 \le (1-a)(A - A_0)$, completing~\eqref{eq:power}.
+
+Now set $X = \sigma^{-1/(2p')}\rho\,\sigma^{-1/(2p')}$ on $\supp\sigma$, so that $Y = \sigma^{1/p}$, $A_0 = 1$, and
+\[
+ \TT X = \sigma^{-1/(2p')}(\TT\rho)\sigma^{-1/(2p')}.
+\]
+By Jensen's inequality in an eigenbasis of $Y$ we have $A \ge 1$. For the upper bound, observe that for $p > 1$,
+\begin{equation}\label{eq:order-power}
+  0 \le H \le cK
+  \quad\Longrightarrow\quad
+  \Tr H^p \le c^{p-1}\Tr(H K^{p-1}).
+\end{equation}
+Indeed, on $\supp K$, $H^{1/2}K^{-1}H^{1/2} \le cI$, so any unit eigenvector $u$ of $H$ with eigenvalue $\lambda > 0$ obeys $\ip{u}{K^{-1}u} \le c/\lambda$; Jensen for the convex function $t \mapsto t^{1-p}$ applied to $K^{-1}$ gives $\ip{u}{K^{p-1}u} \ge (\lambda/c)^{p-1}$, and multiplying by $c^{p-1}\lambda$ and summing yields~\eqref{eq:order-power}. Since $X \le c_r Y$ and $\Tr(XY^{p-1}) = 1$, we get $A \le c_r^{p-1} \le C^{p-1}$. Setting $D_p^{\mathrm{in}} = (\log A)/(p-1) \in [0,\log c_r]$ and $D_p^{\mathrm{out}} = (\log B)/(p-1)$,~\eqref{eq:power} gives $(p-1)(D_p^{\mathrm{in}} - D_p^{\mathrm{out}}) \ge f(D_p^{\mathrm{in}})$ where $f(t) = -\log(1 - b_p + b_p e^{-\kappa_p t})$ is concave with $f(0) = 0$. The chord bound $f(t) \ge t f(L)/L$ proves the lower bound in~\eqref{eq:intro-renyi}. At $p = 2$, $e^{D_2^{\mathrm{out}}} - 1 = \norm{\TT(X-Y)}_2^2 \le s^2(e^{D_2^{\mathrm{in}}} - 1)$ directly gives
+\begin{equation}\label{eq:fixed2}
+  1 - \eta_2^{(r)}(T) \ge -\frac{\log\bigl(s^2 + (1-s^2)/c_r\bigr)}{\log c_r}
+  \qquad (r \in \N \cup \{\infty\}).
+\end{equation}
+
+To detect the slower contraction at high orders, we want a projection
+whose image still has eigenvalue one while its Haar average has
+small norm. The first condition asks for a subspace containing all
+backward images of a single vector. We tune that vector by a positive
+operator in the fixed algebra to enforce the second condition.
+
+\begin{lemma}\label{lem:projection}
+At $r = N$, let $Q = \supp J(E_k)$ be as in Lemma~\ref{lem:choi}. There exists a projection $P \le Q$ with $1 \le \rank P \le R$, $\norm{\TT P}_\infty = 1$, and $\EE P \le (R/C)Q$.
+\end{lemma}
+
+\begin{proof}
+Put $W_j = V_j \otimes I_N$ and let $Z_0 : \C^R \to \ran Q$ be an isometry onto $\Span\{W_j^* w : 1 \le j \le m\} \subseteq \ran Q$ (which has dimension $R$ since $W_j^* w = C^{-1/2}(J^+)^{1/2}\vct(V_j^*)$ and $(J^+)^{1/2}$ is invertible on $\ran J$). For $\varepsilon > 0$, minimize $\log\det(Z_0^* D Z_0 + \varepsilon I_R) - \frac{R}{C}\log\det_Q D$ over $D \in Q\NN Q$ with $D > 0$ on $\ran Q$ and $\Tr D = 1$. Boundary blow-up guarantees a minimizer $D = D_\varepsilon$. With $G = Z_0^* D Z_0 + \varepsilon I_R$, stationarity in traceless Hermitian directions of $Q\NN Q$ and tracing against $D$ yield
+\[
+  \EE(Z_0 G^{-1} Z_0^*) = \frac{R}{C}D^{-1} - \lambda Q,
+  \qquad
+  \lambda = \varepsilon\Tr G^{-1} > 0.
+\]
+Setting $A_\varepsilon = D^{1/2}Z_0$ and $P_\varepsilon = A_\varepsilon G^{-1} A_\varepsilon^*$, bimodularity gives $\EE P_\varepsilon \le (R/C)Q$, while singular value decomposition gives $0 \le P_\varepsilon \le Q$ and $\norm{(I - P_\varepsilon)A_\varepsilon}_\infty \le \sup_{t \ge 0}\frac{\varepsilon t}{t^2 + \varepsilon} = \sqrt{\varepsilon}/2$. Along a subsequence $\varepsilon \downarrow 0$ with $D_\varepsilon \to D_0$ and $P_\varepsilon \to P_0$, we have $(I - P_0)D_0^{1/2}Z_0 = 0$. Letting $P$ project onto $V = \ran(D_0^{1/2}Z_0)$, positivity of $I - P_0$ forces $P_0$ to be block diagonal on $V \oplus V^\perp$, so $P \le P_0$ and $\EE P \le (R/C)Q$. Finally $v = \sqrt{C}\,D_0^{1/2}w$ is a unit vector ($\Tr D_0 = 1$) with $W_j^* v = \sqrt{C}\,D_0^{1/2}(W_j^* w) \in \ran P$ for every $j$, whence $(\TT P)v = v$, $\norm{\TT P}_\infty = 1$, and $1 \le \rank P \le R$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:renyi-bounds}]
+Only the second upper bound for $R < C$ remains. Take $P$ from Lemma~\ref{lem:projection}, set $Y = \EE P$, $t = \Tr P \in [1,R]$, and $\rho = Y^{(p-1)/2} P Y^{(p-1)/2}/\Tr Y^p$, so $\sigma = \EE\rho = Y^p/\Tr Y^p$. As $P \le CY$, we have $\sigma^{-1/(2p')}\rho\,\sigma^{-1/(2p')} = (\Tr Y^p)^{-1/p} P$ and $\sigma^{-1/(2p')}(\TT\rho)\sigma^{-1/(2p')} = (\Tr Y^p)^{-1/p}\TT P$. Using $\Tr Y^p \le (R/C)^{p-1}t$ and $\Tr(\TT P)^p \ge 1$ gives $D_p^{\mathrm{in}} \ge \log(C/R) > 0$ and $D_p^{\mathrm{in}} - D_p^{\mathrm{out}} \le (\log R)/(p-1)$; dividing completes the proof.
+\end{proof}
+
+\subsection{Dependence on memory size}\label{sec:scaling}
+
+We first determine the sharp R\'enyi-$2$ leading constant at fixed Ramanujan degree without assuming inverse-pairing symmetry.
+
+\begin{proposition}\label{prop:dyck}
+Fix $m \ge 3$ and allow $r \in \N \cup \{\infty\}$ to be fixed or vary with $c_r \to \infty$. If $s \le s_m + o(1)$, where $s_m = 2\sqrt{m-1}/m$, then
+\begin{equation}\label{eq:p2-sharp}
+  \lim \bigl(1 - \eta_2^{(r)}(T)\bigr)\log c_r = 2\log(1/s_m).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The lower limit follows from~\eqref{eq:fixed2}. For the upper limit, take the flat-reference pure state $\omega_0 = \proj{w_r}$ (or $\proj{w}$ at $r = \infty$) with reference $Q_r/c_r$, set $\PP = \TT^*\TT$, and put $\mu_j = \ip{\omega_0}{\PP^j\omega_0}$. Each summand in the word expansion of $\mu_j$ is a nonnegative squared overlap $m^{-2j}|\ip{w_r}{W_{a_j}^* W_{b_j}\cdots W_{a_1}^* W_{b_1} w_r}|^2$. Reading $b_1, a_1, \dots, b_j, a_j$ into a stack that pops whenever a letter matches the top label, the stack height always has the same parity as the index read, so odd stack entries are unstarred and even ones are starred; every pop cancels an adjacent inverse pair. For each of the $\frac{1}{j+1}\binom{2j}{j}$ Dyck paths of length $2j$, choosing a label different from the top at each up-step ($\ge m-1$ choices) and copying the top at each down-step yields distinct $2j$-tuples reducing to the identity. Using $\binom{2j}{j} \ge 4^j/(2j+1)$ gives
+\begin{equation}\label{eq:dyck-moment}
+  \mu_j \ge \frac{1}{j+1}\binom{2j}{j}\left(\frac{m-1}{m^2}\right)^j
+  \ge \frac{s_m^{2j}}{(j+1)(2j+1)}.
+\end{equation}
+Pick $t \to \infty$ with $t = o(\log c_r)$ and test $\rho = \PP^t\omega_0$. Its input and output purities are $\mu_{2t}$ and $\mu_{2t+1}$. Since $(\mu_j)$ are moments of a probability measure on $[0,1]$, log-convexity gives $\mu_{2t+1}/\mu_{2t} \ge \mu_{2t}^{1/(2t)} \ge s_m^2\exp(-O((\log t)/t))$. Thus $D_2(\rho \given Q_r/c_r) = \log(c_r\mu_{2t}) = (1 - o(1))\log c_r$ while the one-step loss is $\log(\mu_{2t}/\mu_{2t+1}) \le 2\log(1/s_m) + o(1)$, proving the upper limit in~\eqref{eq:p2-sharp}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-contraction}\emph{(ii)}]
+Put $c = c_r$ and $\omega = \TT(\proj{w_r})$ (or $\TT(\proj{w})$). Cauchy--Schwarz and orthogonality of $\omega - Q_r/c$ to $Q_r/c$ give
+\[
+  \frac{1}{m} \le \frac{1}{R} \le \Tr\omega^2 \le \frac{1}{c} + s^2\!\left(1 - \frac{1}{c}\right).
+\]
+Under $m \to \infty$, $m = o(c)$, and $2\log(1/s) \ge (1 - o(1))\log m$, this forces $s^2(c-1) \ge c/m - 1 \to \infty$ and $2\log(1/s) = (1 + o(1))\log m$. In Theorem~\ref{thm:comparison} we have $c - 1 \le h \le c$, so eventually $s^2 h \ge x_*$, and both Theorem~\ref{thm:comparison} ($p=1$) and~\eqref{eq:fixed2} ($p=2$) yield
+\[
+  \frac{\log(1+h) - \log(1+s^2 h)}{\log(1+h)}
+  \le 1 - \eta_p^{(r)}(T)
+  \le \frac{\log m}{\log c},
+\]
+whose outer sides match to $(1 + o(1))\log m / \log c$, proving~\eqref{eq:intro-uniform}.
+\end{proof}
+
+\begin{corollary}[Strict separation with memory]\label{cor:memory}
+Fix $k\ge1$ and $m\ge3$. Assume $s\le s_m+o(1)$ as $d\to\infty$.
+For $p=1,2$ and $m\ge14$,
+  \begin{equation}\label{eq:intro-separation}
+    \liminf_{d\to\infty}\frac{1 - \eta_p(T)}{1 - \eta_{c,p}(T)}
+    \ge \frac{4\log(1/s_m)}{\log m} > 1,
+  \end{equation}
+so $\eta_p(T)<\eta_{c,p}(T)$ for large $d$. For $p=2$ the ratio
+converges to $2$ for every fixed $m\ge3$.
+\end{corollary}
+
+\begin{proof}
+By~\eqref{eq:log-cr} at $\theta=0$ we have $\log C/\log c_1\to2$.
+The gap estimates~\eqref{eq:F-asym} and~\eqref{eq:fixed2} give
+$\liminf (1-\eta_p(T))\log c_1\ge2\log(1/s_m)$ for $p=1,2$.
+Indeed, one may first use any fixed upper bound on $s$ in $(s_m,1)$
+and then let it decrease to $s_m$. Comparing with
+$1-\eta_{c,p}(T)\le(\log m)/\log C$ from~\eqref{eq:rank-fixed}
+gives~\eqref{eq:intro-separation}. The lower bound exceeds one when
+$m^3>16(m-1)^2$, which holds for $m\ge14$ since $2744>2704$
+and $x^3/(x-1)^2$ increases on $(3,\infty)$. For $p=2$,
+Proposition~\ref{prop:dyck} at $r=1,\infty$ gives the exact limit
+for every fixed $m\ge3$.
+\end{proof}
+
+\begin{example}[Finite-dimensional separation on $\C^4$]\label{ex:weyl}
+On $\C^4$ ($k = 1$, $d = 4$), let $T$ average conjugations by the $15$ nonidentity products of the cyclic shift and $\operatorname{diag}(1, i, -1, -i)$. Then $T = (16E_1 - \id)/15$, $s = 1/15$, and on $w = \Omega_4/2$ the output is $(I_{16} - \proj{w})/15$. By~\eqref{eq:integer} ($j = 1$, $c_2 = 8$) and~\eqref{eq:fixed2} ($c_1 = 4$),
+\[
+  \eta_1(T) \le \frac{1}{225\,\beta_8} < 0.022,
+  \qquad
+  \eta_2(T) \le \frac{\log(76/75)}{\log 4} < 0.010,
+  \qquad
+  \eta_{c,p}(T) \ge \frac{\log(16/15)}{\log 16} > 0.023,
+\]
+certifying strict memory separation $\eta_p(T) < \eta_{c,p}(T)$ for $p = 1,2$.
+\end{example}
+
+For fixed $k$, Lancien~\cite[Corollary~3.5]{L26} gives
+$s\le(2+o(1))/\sqrt m$ with high probability for $m$ independent
+draws from an exact unitary $2k$-design when
+$m\ge(\log d)^{4+\varepsilon}$ with fixed $\varepsilon>0$.
+This realizes~\eqref{eq:intro-uniform} whenever $m=o(c_r)$.
+The fixed-degree Haar examples are treated in Section~\ref{sec:fixedcut}.
+\section{Mixing and cutoff}\label{sec:cutoff}
+
+After $t$ steps the Kraus rank is at most $R^t$. For independent
+Haar generators this count predicts the mixing time. For inverse-paired
+walks it overlooks the shortening of words by cancellations. We first
+give estimates that can be applied either to the full walk or to the
+average over words of a prescribed reduced length.
+
+Write $E = E_k$, $C = \binom{d^2+k-1}{k}$, $L = \log C$, $R = \rank J(T) \le \min(m,C)$, and $s_t = \norm{T^t - E}_{2\to 2} \le s^t$. Recall the worst-case error profiles $d_\diamond(t)$, $\DD_p(t)$ ($1 \le p < \infty$), and $\varepsilon_{\mathrm{rel}}(t)$, and their mixing times $t_\diamond(\epsilon)$, $t_p(\epsilon)$, and $t_{\mathrm{rel}}(\epsilon)$.
+
+\subsection{Bounds for arbitrary powers}\label{sec:multi-bounds}
+
+\begin{proposition}\label{prop:multi-bounds}
+Let $\rho_{\mathrm{sp}} = \spr(T - E)$. For every integer $t \ge 1$,
+\begin{align}
+  \max\bigl\{1 - R^t/C,\ \rho_{\mathrm{sp}}^t/2\bigr\}
+  &\le d_\diamond(t)
+  \le \tfrac{1}{2}\sqrt{C - 1}\,s_t,
+  \label{eq:multi-dia}\\
+  \max\bigl\{L - t\log R,\ \rho_{\mathrm{sp}}^{2t}/2\bigr\}
+  &\le \DD_p(t)
+  \le \log\!\bigl(1 + (C - 1)s_t^2\bigr)
+  \qquad (1 \le p \le 2),
+  \label{eq:multi-ent}\\
+  e^{(p-1)\DD_p(t)} - 1
+  &\le \frac{p(p-1)}{2}(C - 1)s_t^2\bigl(1 + (C - 1)s_t\bigr)^{p-2}
+  \qquad (2 \le p < \infty),
+  \label{eq:multi-high}\\
+  \max\bigl\{\ind_{\{R^t < C\}},\ C/R^t - 1,\ \rho_{\mathrm{sp}}^t\bigr\}
+  &\le \varepsilon_{\mathrm{rel}}(t)
+  \le (C - 1)s_t.
+  \label{eq:multi-cp}
+\end{align}
+The lower bound in~\eqref{eq:multi-ent} holds for all $p \ge 1$. Moreover, for each $r \ge 1$ and state $\rho \in \mathcal{S}(\HH \otimes \C^r)$ with $\sigma = \EE\rho$,
+\begin{equation}\label{eq:multi-state}
+  D(\TT^t\rho \given \sigma)
+  \le \min\!\left\{(1 - a)^t D(\rho \given \sigma),\
+      \frac{s_t^2}{\beta_C}D(\rho \given \sigma),\
+      \log\!\bigl(1 + (c_r - 1)s_t^2\bigr)\right\},
+\end{equation}
+where $a = 2\delta_k/(2+L)$. The upper bounds involving $s_t$ also apply to a single moment
+channel $\Psi$ upon replacing $T^t$ by $\Psi$ and $s_t$ by
+$\norm{\Psi-E}_{2\to2}$. The factor $(1-a)^t$ uses the contraction
+of the individual steps.
+\end{proposition}
+
+\begin{proof}
+For the rank lower bounds, on the Choi witness $w$ of Lemma~\ref{lem:choi}, $\omega_t = \TT^t(\proj{w})$ is supported in $Q$ and has rank at most $R^t$. Testing the projection onto $\supp\omega_t$ gives $d_\diamond(t) \ge 1 - R^t/C$ and $\varepsilon_{\mathrm{rel}}(t) \ge \max\{\ind_{\{R^t < C\}}, C/R^t - 1\}$, while~\eqref{eq:flat-rank} gives $\DD_p(t) \ge L - t\log R$ for all $p \ge 1$.
+
+For the spectral radius bounds, since $\Delta_t = T^t - E = (T - E)^t$ is Hermiticity-preserving, replacing any $X$ ($\norm{X}_1 \le 1$) by the Hermitian dilation $\widetilde{X} = \frac{1}{2}\bigl(\begin{smallmatrix} 0 & X \\ X^* & 0 \end{smallmatrix}\bigr)$ and using spectral decomposition shows that $2d_\diamond(t) = \norm{\Delta_t}_\diamond$ equals $\sup_{r,\rho} \norm{(\TT^t - \EE)\rho}_1$ over states $\rho$. Hence $2d_\diamond(t) \ge \norm{\Delta_t}_{1\to 1} \ge \rho_{\mathrm{sp}}^t$. Pinsker's inequality $D(\omega \given \sigma) \ge \frac{1}{2}\norm{\omega - \sigma}_1^2$ and monotonicity in $p$ give $\DD_p(t) \ge \DD_1(t) \ge 2d_\diamond(t)^2 \ge \rho_{\mathrm{sp}}^{2t}/2$. Testing the positive and negative spectral projections of $\TT^t\rho - \sigma$ under $-u\sigma \le \TT^t\rho - \sigma \le u\sigma$ gives $\varepsilon_{\mathrm{rel}}(t) \ge 2d_\diamond(t) \ge \rho_{\mathrm{sp}}^t$.
+
+For the upper bounds, fix $r \ge 1$ and $\rho$ with $\sigma = \EE\rho$, work on $Q_0 = \supp\sigma$, and set $\omega = \TT^t\rho$ and $A = \sigma^{-1/2}\omega\sigma^{-1/2}$. By bimodularity over $\NN$ and $\rho \le c_r\sigma$,
+\begin{equation}\label{eq:multi-chi}
+  \Tr\bigl[\sigma(A - Q_0)^2\bigr]
+  = \norm{\TT^t((\rho - \sigma)\sigma^{-1/2})}_2^2
+  \le s_t^2\bigl(\Tr(\rho^2\sigma^{-1}) - 1\bigr)
+  \le (c_r - 1)s_t^2.
+\end{equation}
+Trace Cauchy--Schwarz yields $\norm{\omega - \sigma}_1 = \norm{\sigma^{1/2}(A - Q_0)\sigma^{1/2}}_1 \le \sqrt{C - 1}\,s_t$, giving~\eqref{eq:multi-dia}.
+
+For~\eqref{eq:multi-cp}, set $H = \sigma^{-1/2}\rho\sigma^{-1/2}$, so $A = \TT^t(H)$, $\EE(H) = Q_0$, and $0 \le H \le C Q_0$. For any rank-one projection $Y \le Q_0$, put $\tau = \EE(Y)$, which satisfies $Y \le C\tau$. Since $\Tr[\tau(A - Q_0)] = 0$, bimodularity and~\eqref{eq:multi-chi} yield
+\[
+  \bigl|\Tr\bigl[Y(A - Q_0)\bigr]\bigr|
+  \le \norm{(Y - \tau)\tau^{-1/2}}_2\,\norm{\TT^t(\tau^{1/2}(H - Q_0))}_2
+  \le \sqrt{C - 1}\,s_t\,\norm{\tau^{1/2}(H - Q_0)}_2
+  \le (C - 1)s_t,
+\]
+using $\Tr(\tau H) = \Tr\tau = 1$ and $H^2 \le CH$ for $\norm{\tau^{1/2}(H - Q_0)}_2^2 \le C - 1$. Thus $-(C-1)s_t\sigma \le \omega - \sigma \le (C-1)s_t\sigma$ at every amplification, proving $\varepsilon_{\mathrm{rel}}(t) \le (C - 1)s_t$.
+
+Apply the Araki--Lieb--Thirring inequality~\cite[Theorem~1]{Aud08}
+to the product $\sigma^{1/(2p)} A \sigma^{1/(2p)}$ with exponent $p>1$.
+This gives
+\begin{equation}\label{eq:pinch-moment}
+  \Tr\bigl(\sigma^{1/(2p)} A \sigma^{1/(2p)}\bigr)^p \le \Tr(\sigma A^p).
+\end{equation}
+At $p = 2$,~\eqref{eq:multi-chi} and~\eqref{eq:pinch-moment} give $D_1(\omega \given \sigma) \le D_2(\omega \given \sigma) \le \log(1 + (c_r - 1)s_t^2)$, proving~\eqref{eq:multi-ent} and the last term of~\eqref{eq:multi-state} (the first two follow from~\eqref{eq:intro-umegaki} and~\eqref{eq:integer} at $j = 1$). For $p \ge 2$, since $0 \le A \le (1 + (C-1)s_t)Q_0$, applying Taylor's bound $x^p \le 1 + p(x-1) + \frac{p(p-1)}{2}(1+(C-1)s_t)^{p-2}(x-1)^2$ to $A$, tracing against $\sigma$, and using~\eqref{eq:multi-chi}--\eqref{eq:pinch-moment} proves~\eqref{eq:multi-high}.
+\end{proof}
+
+For $s=0$ a single step is exact. For $0<s<1$, with $h = \log(1/\epsilon)$ ($\epsilon \in (0,1)$), $\alpha_s = \log(1/s) > 0$, and $\lceil x\rceil_+ = \max\{0, \lceil x\rceil\}$, Proposition~\ref{prop:multi-bounds} yields the sufficient mixing times (setting $K_p = p 2^{p-3}$)
+\begin{align}
+  t_\diamond(\epsilon) &\le \left\lceil\frac{\log(C-1) + 2h - \log 4}{2\alpha_s}\right\rceil_+,
+  \qquad
+  t_{\mathrm{rel}}(\epsilon) \le \left\lceil\frac{\log(C-1) + h}{\alpha_s}\right\rceil_+,
+  \notag\\
+  t_p(\epsilon) &\le \left\lceil\frac{\log(C-1) - \log(e^\epsilon - 1)}{2\alpha_s}\right\rceil_+
+  \quad (1 \le p \le 2), \label{eq:suff-times-low}\\
+  t_p(\epsilon) &\le \left\lceil\max\!\left\{
+    \frac{\log(C-1) + h + \log K_p}{2\alpha_s},\
+    \frac{(p-1)\log(C-1) + h + \log K_p}{p\alpha_s}
+  \right\}\right\rceil_+
+  \quad (2 \le p < \infty). \label{eq:suff-times-high}
+\end{align}
+
+\begin{corollary}\label{cor:growing-cutoff}
+Let $C \to \infty$, $m \to \infty$, $\log m = o(L)$, and $2\log(1/s) \ge (1 - o(1))\log m$. Then $T$ exhibits diamond and complete relative entropy cutoff at $\tau = L/\log m$, with $\DD_1(\lfloor u\tau\rfloor)/L \to (1 - u)_+$ for every fixed $u \ge 0$.
+\end{corollary}
+
+\begin{proof}
+Insert $t = \lfloor(1-\xi)\tau\rfloor$ and $t = \lceil(1+\xi)\tau\rceil$ into~\eqref{eq:multi-dia}--\eqref{eq:multi-ent}, using $y_+ \le \log(1+e^y) \le y_+ + \log 2$ for the limiting profile.
+\end{proof}
+
+\begin{remark}[Approximate private quantum channels]\label{rem:privacy}
+For $k=1$, using independent secret labels to implement $T^t$
+costs $t\log_2 m$ bits of key~\cite{MTW00}. To achieve
+$\DD_1(t)\le\epsilon$,~\eqref{eq:multi-ent} requires at least
+$2\log_2 d-\epsilon/\log 2$ bits.
+\end{remark}
+
+\subsection{Fixed-degree cutoff for Ramanujan and independent Haar ensembles}\label{sec:fixedcut}
+
+For independent Haar generators and the rotated walk of
+Section~\ref{sec:non-det}, we will use the following norm estimate.
+
+\begin{lemma}[Haagerup {\cite[Lemma~1.4]{Haa79}}]\label{lem:haagerup}
+Let $\lambda$ be the left regular representation of a free group.
+If $f$ is supported on reduced words of length $n$, then
+$\norm{\sum_{|w|=n} f(w)\lambda(w)}\le(n+1)\norm{f}_2$.
+\end{lemma}
+
+We now determine the sharp cutoff times of inverse-paired Ramanujan ensembles across all four criteria, adapting the reduced-word tree analysis of Lubetzky and Peres~\cite{LP16}. Write
+\[
+  q = m - 1,
+  \qquad
+  v = \frac{m-2}{m},
+  \qquad
+  s_m = \frac{2\sqrt{q}}{m},
+  \qquad
+  \gamma_m = \log(1/s_m),
+  \qquad
+  h_m = v\log q.
+\]
+
+\begin{theorem}[Cutoff for inverse-paired Ramanujan ensembles]\label{thm:sym-cutoff}
+Fix $m \ge 3$ and let $T$ be a family of inverse-paired degree-$m$ moment channels with $C \to \infty$ and $s \le s_m + o(1)$.
+\begin{enumerate}
+  \item[\emph{(i)}] For every fixed $\epsilon \in (0,1)$,
+  \begin{align}
+    t_\diamond(\epsilon) \sim t_1(\epsilon) &\sim \frac{L}{h_m},
+    \label{eq:sym-cut-1}\\
+    t_p(\epsilon) &\sim \frac{L}{p'\log\!\bigl(m/(q^{1/p} + q^{1/p'})\bigr)}
+    \qquad (1 < p \le 2,\ p' = p/(p-1)).
+    \label{eq:sym-cut-mid}
+  \end{align}
+  \item[\emph{(ii)}] For each fixed $2 \le p < \infty$ and any sequence $\epsilon \in (0,1)$ with $h = \log(1/\epsilon)$,
+  \begin{equation}\label{eq:sym-cut-large}
+    t_p(\epsilon) \sim \frac{1}{\gamma_m}\max\!\left\{\frac{L+h}{2},\ \frac{(p-1)L+h}{p}\right\},
+    \qquad
+    t_{\mathrm{rel}}(\epsilon) \sim \frac{L+h}{\gamma_m}.
+  \end{equation}
+\end{enumerate}
+For fixed $\epsilon \in (0,1)$, each divergence $\DD_p$ ($1 \le p < \infty$) and $b$ tends to $0$ above any fixed multiple greater than $1$ of its cutoff time and diverges below any fixed positive multiple less than $1$; for $d_\diamond$ the lower limit is $1$.
+\end{theorem}
+
+\begin{proof}
+Cancel adjacent inverse pairs $(j,\bar{j})$ in a uniform random word of length $t$, keeping the formal reduced string of length $J_t$ with probabilities $P_{t,j} = \Prb(J_t = j)$. The strings form the vertices of a rooted $m$-regular tree,
+even if distinct strings evaluate to the same unitary. This explains
+both the radial transition probabilities and uniformity within spheres.
+Indeed, $J_0 = 0$, $J_t$ steps up from $0$ with probability $1$, and elsewhere steps up with probability $q/m$ and down with probability $1/m$. Conditional on $J_t = j$, the string is uniform on the sphere of $N_j$ formal reduced strings of length $j$ ($N_0 = 1$, $N_j = m q^{j-1}$ for $j \ge 1$). Letting $B_j$ be the average conjugation on this sphere ($B_0 = \id$), we have $T^t = \E[B_{J_t}]$.
+
+With $\varepsilon_s = \operatorname{arcosh}\max\{1, s/s_m\} = o(1)$, we first prove
+\begin{equation}\label{eq:sphere-bound}
+  \norm{B_j - E}_{2\to 2} \le (j + 1)q^{-j/2} e^{j\varepsilon_s}
+  \qquad (j \ge 0).
+\end{equation}
+Put $A_j = N_j B_j$ ($j \ge 1$). Counting cancellations yields $A_1 = mT = 2\sqrt{q}(T/s_m)$, $A_2 = A_1^2 - mI$, and $A_{j+1} = A_1 A_j - q A_{j-1}$ for $j \ge 2$. By induction on the Chebyshev polynomials of the second kind ($U_{-1} = 0$, $U_0 = 1$, $U_{j+1}(x) = 2x U_j(x) - U_{j-1}(x)$),
+\[
+  A_j = q^{j/2}\bigl[U_j(T/s_m) - q^{-1} U_{j-2}(T/s_m)\bigr]
+  \qquad (j \ge 1).
+\]
+On $\ker E$, $T$ is self-adjoint with $\spec(T/s_m) \subseteq [-\cosh\varepsilon_s, \cosh\varepsilon_s]$. Writing each eigenvalue as $(z + z^{-1})/2$ with $1 \le |z| \le e^{\varepsilon_s}$, the identity $U_j((z+z^{-1})/2) = \sum_{i=0}^j z^{j-2i}$ gives $|U_j| \le (j+1)e^{j\varepsilon_s}$, so $\norm{A_j|_{\ker E}}_{2\to 2} \le q^{j/2}(j+1)e^{j\varepsilon_s}(1 + q^{-1})$. Dividing by $N_j = m q^{j-1}$ cancels $1 + q^{-1} = m/q$ and proves~\eqref{eq:sphere-bound}.
+
+Couple $J_t$ from below with a sum $S_t$ of $t$ i.i.d.\ $\pm 1$ steps of mean $v$ by matching steps when $J_t > 0$ and forcing $+1$ at $0$. Then $J_t \ge S_t$, $\Prb(J_t \le (v-\gamma)t)$ is exponentially small for each $0 < \gamma < v$, $\sum_i \Prb(J_i = 0) < \infty$, and
+$0\le J_t-S_t\le 2\sum_{i<t}\ind_{\{J_i=0\}}$. Thus $J_t/t\to v$
+in probability.
+
+\emph{Trace distance and relative entropy at every memory dimension.}
+We prove~\eqref{eq:sym-cut-1} together with the mixing assertions
+of Theorem~\ref{thm:main-cmlsi}(i). In discrete time take $K_t=t$.
+In continuous time take $K_t$ independent of the walk with Poisson
+law of mean $t$. Since $e^{-t(I-T)}=e^{-t}\sum_{n\ge0}t^nT^n/n!$,
+both channels are averages of $B_j$ with $j=J_{K_t}$.
+In both cases $J_{K_t}/t\to v$ in probability and, for
+$0<\gamma<v$, $\Prb(J_{K_t}<(v-\gamma)t)\le e^{-ct}$ for some
+$c=c(m,\gamma)>0$ and all large $t$. Indeed, the Poisson count
+lies in $[(1-\delta)t,(1+\delta)t]$ except with exponentially small
+probability. Choose $\delta>0$ with $(v-\gamma)/(1-\delta)<v$
+and condition on this count to apply the discrete estimates.
+
+Fix $0<\xi<1$ and $L_r=\log c_r\to\infty$.
+At $t=(1+\xi)L_r/h_m$ (rounded up for discrete time), lengths
+$j<(1+\xi/2)L_r/\log q$ have exponentially small total probability.
+Their contribution to relative entropy is $o(1)$ by convexity and the
+level-$r$ bound $D\le L_r$. For all remaining lengths,
+\eqref{eq:multi-state} and~\eqref{eq:sphere-bound} bound the
+individual divergences by
+\[
+ \log\!\left(1+(c_r-1)(j+1)^2 q^{-j}e^{2j\varepsilon_s}\right)
+ \le \log\!\left(1+\exp(-\xi L_r/2+o(L_r))\right)=o(1).
+\]
+The factor multiplying $c_r-1$ decreases beyond the threshold for
+large $L_r$, so this estimate is uniform even for unbounded Poisson
+lengths. Pinsker's inequality gives the trace-distance upper bound.
+
+At $t=(1-\xi)L_r/h_m$ (rounded down in discrete time), lengths
+$j\le(1-\xi/2)L_r/\log q$ have probability $1-o(1)$. Apply all
+such words to the flat witness $w_r$ of Lemma~\ref{lem:choi} and project
+onto their span. This test accepts the output with probability
+$a=1-o(1)$. The span has dimension $O_m(c_r^{1-\xi/2})$ by summing
+$N_j$, so the reference $Q_r/c_r$ is accepted with probability
+$b=O_m(c_r^{-\xi/2})$. Thus the trace distance is at least
+$a-b\to1$ and binary data processing bounds relative entropy below
+by $a\log(1/b)-\log2\to\infty$. Taking $r=r_*$ recovers the complete
+errors by Corollary~\ref{cor:memory-threshold}.
+
+\emph{Sandwiched R\'enyi divergences for $1 < p \le 2$.} Set $\theta = (\log q)/p'$ and $M(\theta) = (q e^{-\theta} + e^\theta)/m = (q^{1/p} + q^{1/p'})/m$. Since $\norm{\sigma^{-1/(2p')}\omega\sigma^{-1/(2p')}}_p = e^{D_p(\omega \given \sigma)/p'}$, the triangle inequality,~\eqref{eq:multi-ent}, \eqref{eq:sphere-bound}, $(1+x)^{1/p'} \le 1 + x^{1/p'}$, and $J_t \ge S_t$ yield
+\[
+  e^{\DD_p(t)/p'}
+  \le 1 + C^{1/p'}(t+1)^{2/p'} e^{2t\varepsilon_s/p'}\,\E\bigl[e^{-\theta J_t}\bigr]
+  \le 1 + C^{1/p'}(t+1)^{2/p'} e^{2t\varepsilon_s/p'} M(\theta)^t.
+\]
+For the lower bound, on $\proj{w}$ the output $\omega_t$ mixes pure states with weights $P_{t,|u|}/N_{|u|}$. Diagonal Jensen on its Gram matrix gives $\Tr\omega_t^p \ge \sum_{j=0}^t P_{t,j}^p N_j^{1-p}$, so by $N_j \le (m/q)q^j$,
+\[
+  e^{\DD_p(t)/p'}
+  \ge C^{1/p'}\max_{0 \le j \le t} P_{t,j} N_j^{-1/p'}
+  \ge (q/m)^{1/p'}\frac{C^{1/p'}}{t+1}\,\E\bigl[e^{-\theta J_t}\bigr].
+\]
+Nonnegative paths of $S$ have probability under $J$ at least as large as under $S$. Tilting $S_t$ by $e^{-\theta S_t}/M(\theta)^t$ produces an i.i.d.\ walk $\widetilde{S}$ with upward probability $q^{1/p}/(q^{1/p}+q^{1/p'}) \ge 1/2$, so $\Prb(\widetilde{S}_t \ge 0) \ge 1/2$. Each path with $\widetilde{S}_t \ge 0$ has a cyclic rotation starting at its minimum that stays nonnegative, so at least $1/t$ of this mass stays nonnegative ($t \ge 1$). Thus $\E[e^{-\theta J_t}] \ge M(\theta)^t/(2t)$, proving~\eqref{eq:sym-cut-mid}.
+
+\emph{Orders $2 \le p < \infty$ and complete positivity error.} The upper bounds follow from~\eqref{eq:suff-times-low}--\eqref{eq:suff-times-high}. For the lower bounds, put $\omega_t = \TT^t(\proj{w})$ and $u_t = \Tr[\proj{w}(\omega_t - Q/C)]$. Self-adjointness gives $u_{2j} = \norm{\omega_j - Q/C}_2^2 \ge 0$. Each Dyck path of length $2j$ returning to $0$ contributes at least $(q/m^2)^j$ to $\Prb(J_{2j} = 0)$ (overlap $1$ with $\proj{w}$, all other overlaps nonnegative), so counting paths as in~\eqref{eq:dyck-moment} yields
+\[
+  u_{2j} \ge \frac{s_m^{2j}}{(2j+1)(j+1)} - \frac{1}{C} \qquad (j \ge 1).
+\]
+Given $0 < \gamma < s_m$, choose a fixed $j \ge 1$ so $u_{2j} \ge (s_m - \gamma)^{2j}$ for all large $C$. Viewing $(u_{2k})_{k \ge 1}$ as the moments of the spectral measure of $\TT^2$ at $\proj{w} - Q/C$ augmented by mass $1/C$ at $0$, Jensen's inequality gives
+\begin{equation}\label{eq:return-moment}
+  u_{2t} \ge (s_m - \gamma)^{2t} \qquad (t \ge j).
+\end{equation}
+For $p \ge 2$, testing $D_2$ on $\proj{w}$ gives $\DD_p(t) \ge \log(1 + C u_{2t})$. At even $t$, we have $u_t \ge 0$, $\varepsilon_{\mathrm{rel}}(t) \ge C u_t$, and the top eigenvalue of $C\omega_t$ on $\ran Q$ is at least $1 + C u_t$; summing $(1+y)^p \ge 1 + py + (y_+)^p$ ($y \ge -1$) over the eigenvalues $1 + y_i$ of $C\omega_t$ yields $e^{(p-1)\DD_p(t)} - 1 \ge C^{p-1} u_t^p$. Rounding odd $t$ up by $1$, invoking~\eqref{eq:return-moment}, and letting $\gamma \downarrow 0$ establishes~\eqref{eq:sym-cut-large}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-cmlsi}\emph{(ii)}]
+Under vectorization, conjugation by $U^{\otimes k}$ is equivalent to $U^{\otimes k} \otimes \overline{U}^{\otimes k}$, with $\ker E_k$ the orthogonal complement of invariant tensors. By Bordenave and Collins~\cite[Theorem~2 and Corollary~3]{BC24} (at fixed tensor degree $2k$, intersected over all $\ell \in \N$) and Lemma~\ref{lem:haagerup}, almost surely for every fixed $\ell \ge 1$,
+\[
+  \lim_{d\to\infty} s_\ell
+  = \left\|\left(\frac{1}{m}\sum_{j=1}^m \lambda(g_j)\right)^\ell\right\|
+  \le (\ell + 1)m^{-\ell/2}
+\]
+(see also~\cite[Proposition~1.8]{T24} for $k = 1$). Given $\xi \in (0,1)$, choose $\epsilon_0 \in (0,1)$ with $(1-\epsilon_0)(1+\xi) > 1$ and $\ell$ with $2(\ell+1) \le m^{\epsilon_0\ell/2}$. Submultiplicativity gives $s_t \le m^{-(1-\epsilon_0)(t-\ell)/2}$ for large $d$ and $t \ge \ell$. Proposition~\ref{prop:multi-bounds} then yields cutoff at $L/\log m$.
+
+To identify the one-step limit, put $\sum_j\lambda(g_j)$ and
+its adjoint in the off-diagonal blocks of a self-adjoint dilation.
+It is the adjacency operator of a disjoint union of $m$-regular trees,
+since a nonbacktracking cycle would give a nonempty reduced word
+equal to the identity. The tree adjacency norm $2\sqrt q$ gives
+$s\to s_m$ after normalization. For inverse-paired generators the
+free adjacency operator itself acts on the $m$-regular tree.
+\end{proof}
+
+\subsection{Rotation and one-step entropy losses}\label{sec:non-det}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-rotate}]
+For $W_r=W^{\otimes k}\otimes I_r$, the reference state
+$\sigma=\EE\rho$ satisfies $W_r\sigma W_r^*=\sigma$.
+Unitary invariance of relative entropy and of the sandwiched
+divergences gives
+\[
+ D_p(W_r\TT(\rho)W_r^*\given\sigma)
+ =D_p(\TT\rho\given W_r^*\sigma W_r)=D_p(\TT\rho\given\sigma).
+\]
+For $p=\infty$ the same equality follows by conjugating
+$\TT\rho\le c\sigma$ by $W_r$. The input divergence is unchanged.
+Dividing whenever it
+is positive and taking suprema proves the coefficient identities.
+This argument holds for every choice of generators and every $W$.
+
+Postcomposition by $\Ad(W^{\otimes k})$ acts unitarily on $\ker E_k$ and preserves the Kraus rank and all singular values on $\ker E_k$. To see that $\rank J(T) = m$ almost surely for $d > km$, test the diagonal unitaries $U_{i_0} = \operatorname{diag}(\exp(2\pi i j i_0/d))_{j=0}^{d-1}$ ($1 \le i_0 \le m/2$). On $e_j^{\otimes k}$, the $m$ operators $U_{i_0}^{\otimes k}, (U_{i_0}^*)^{\otimes k}$ have frequencies $\pm k i_0$, pairwise distinct modulo $d$, hence are linearly independent. Their Gram determinant is a nonzero real-analytic function on the connected manifold $U(d)^{m/2}$ and therefore vanishes only on a Haar-null set.
+
+By Bordenave and Collins~\cite[Theorem~2 and Corollary~3]{BC24} applied to $U_1,\dots,U_{m/2}, W$ on $\ker E_k$, almost surely $s(T) = s(S) \to s_m$, so Theorem~\ref{thm:sym-cutoff} governs $T$ with $t_\diamond(T) \sim t_1(T) \sim L/h_m$, $t_p(T) \sim L/(p'\gamma_m)$ ($2 < p < \infty$), and $t_{\mathrm{rel}}(T) \sim L/\gamma_m$. For $S^\ell$, the $m^\ell$ free-group words $w a_1 w a_2 \cdots w a_\ell$ ($a_i \in \{g_1^{\pm 1},\dots,g_{m/2}^{\pm 1}\}$) are distinct reduced words of length $2\ell$ with no adjacent cancellations, so Lemma~\ref{lem:haagerup} gives almost surely
+\[
+  \lim_{d\to\infty}\norm{S^\ell - E_k}_{2\to 2} \le (2\ell + 1)m^{-\ell/2}
+  \qquad (\ell \ge 1).
+\]
+Given $\xi \in (0,1)$, choosing $\ell$ large and applying submultiplicativity across blocks of length $\ell$ yields $\norm{S^t - E_k}_{2\to 2} \le m^{-(1-\xi)(t-\ell)/2}$ for large $d$ and $t \ge \ell$. Thus the upper estimates in Proposition~\ref{prop:multi-bounds}
+apply with $s_t\le e^{-\alpha(t-\ell)}$, where
+$\alpha=(1-\xi)(\log m)/2$. This adds at most $\ell$ steps to
+the sufficient times in~\eqref{eq:suff-times-low}--\eqref{eq:suff-times-high}
+with $\alpha_s$ replaced by $\alpha$. Now $\ell$ is fixed as $d\to\infty$.
+Combining the resulting bounds with the rank lower bounds and then
+letting $\xi\downarrow0$ gives the claims for $S$.
+
+Finally, $h_m = v\log q < \log m$ and $2\gamma_m < \log m$ (equivalent to $3m > 4$) strictly separate $t_\diamond$, $t_1$, $t_p$ ($p > 2$), and $t_{\mathrm{rel}}$. For $1 < p \le 2$, strict concavity of $\phi(\theta) = -\log((q e^{-\theta} + e^\theta)/m)$ with $\phi(0) = 0$ and $\phi'(0) = v$ gives $p'\phi((\log q)/p') < h_m < \log m$, separating $t_p$ as well.
+\end{proof}
+
+\begin{remark}[A two-copy example]\label{prop:nilpotent}
+The same equality of one-step losses occurs already at $d=k=2$.
+Let $P_u$ average the two-copy actions of rotations through
+$0,\pm2\pi/3$ about $u$ and set $T=P_uP_v$ for orthogonal unit
+vectors $u,v$. In the Pauli basis $\ker E_2$ consists of three
+vector representations and the traceless symmetric tensors.
+The cyclic average projects these onto the axis $u$ and the line
+through $Z_u=\sqrt{3/2}(uu^{\mathsf T}-I_3/3)$, respectively.
+Thus $T|_{\ker E_2}=-\ket{Z_u}\bra{Z_v}/2$ has eigenvalue $1/4$,
+since $\ip{Z_u}{Z_v}=(3(u\cdot v)^2-1)/2$. Its mixing time at
+each criterion is $\Theta(\log(1/\epsilon))$ by
+Proposition~\ref{prop:multi-bounds}. Rotating $u$ to $z$ with
+$z\cdot v=1/\sqrt3$ replaces $Z_u$ by $Z_z\perp Z_v$, so the
+rotated walk satisfies $S^2=E_2$. Both have singular norm $1/2$
+and Kraus rank nine. Indeed, in the representation
+$U^{\otimes2}\simeq 1\oplus R_U$ the nine products of the two
+rotations' spectral projections span the Kraus space by Fourier
+inversion. They are pairwise orthogonal in Hilbert--Schmidt norm,
+and all are nonzero since the transverse overlaps have moduli
+$1/2$ or $1/\sqrt2$ and the two fixed spaces share the scalar line.
+\end{remark}
+\section{Continuous entropy decay for Ramanujan walks}\label{sec:cmlsi}
+
+The mixing time describes how long a walk takes to approach
+equilibrium from its worst starting state. The logarithmic Sobolev
+constant asks how slowly entropy can decay at any instant.
+The link between these questions is the tree entropy rate $h_M$.
+For the upper bound we spread the input over reduced words of many
+lengths. For the lower bound we isolate the part of a state that can
+carry entropy of order $\log c_r$ with bounded entropy production.
+
+\subsection{The rate-one semigroup and quantitative statement}\label{sec:cmlsi-setup}
+
+Let $\Sym$ be a uniform inverse-paired average of $M \ge 3$ unitary conjugations $V_1,\dots,V_M$ in the $k$-copy twirling group (for example, $\Sym = T$ when $T$ is inverse-paired with $M = m$, or $\Sym = \frac{1}{2}(T+T^*)$ with $M = 2m$) satisfying $\norm{\Sym - E_k}_{2\to 2} < 1$, and put $\LL = I - \Sym$. Fixing $r \ge 1$, write $W_j = V_j \otimes I_r$, suppress $\id_{M_r}$ on $\Sym, \LL$, and define the entropy production of $\rho \in \mathcal{S}(\HH \otimes \C^r)$ by
+\begin{equation}\label{eq:ent-prod-sum}
+  \II_{\LL}(\rho)
+  = \frac{1}{M}\sum_{j=1}^M D(W_j \rho W_j^* \given \rho)
+  \quad\bigl(= \Tr[(\LL\rho)\log\rho] \text{ for faithful }\rho\bigr),
+\end{equation}
+with value $+\infty$ if $\supp(W_j\rho W_j^*) \not\subseteq \supp\rho$ for some $j$. If $\II_{\LL}(\rho) < \infty$, each $W_j$ preserves $\supp\rho$, so mixing $\rho$ with a vanishing multiple of $I/(Nr)$ gives convergence of both $\II_{\LL}$ and $D(\cdot \given \EE(\cdot))$; hence $\alpha^{(r)}(\LL)$ and $\alpha_c(\LL)$ in~\eqref{eq:intro-cmlsi-def} coincide with their infima over faithful states.
+
+For $\sigma=\EE\rho$, expanding the relative entropies and using
+$\Sym(\log\sigma)=\log\sigma$ gives
+\[
+  \II_{\LL}(\rho)
+  =D(\rho\given\sigma)-D(\Sym\rho\given\sigma)+D(\Sym\rho\given\rho).
+\]
+Dropping the last term and applying Theorem~\ref{thm:main-contraction}(i)
+gives
+\begin{equation}\label{eq:poisson-baseline}
+  \frac{1 - \norm{\Sym - E_k}_{2\to 2}}{2 + L}
+  \le \frac{1 - \eta_c(\Sym)}{2}
+  \le \alpha_c(\LL).
+\end{equation}
+To obtain the exact leading constant, introduce the scalar profile from~\cite[Theorem~1.2]{GMM15}:
+\begin{equation}\label{eq:gmm-F}
+  \FF(z) = 2\sqrt{1 - z^2}\operatorname{arctanh}\!\sqrt{1 - z^2}
+  \qquad (0 < z \le 1),
+\end{equation}
+which evaluates at $s_M = 2\sqrt{M-1}/M$ to $\FF(s_M) = \frac{M-2}{M}\log(M-1) = h_M$.
+
+\begin{theorem}[Quantitative CMLSI asymptotics]\label{thm:tree-cmlsi}
+Let $\Sym$ be a uniform inverse-paired average of $M \ge 3$ unitary conjugations with $\norm{\Sym - E_k}_{2\to 2} < 1$, and put $\LL = I - \Sym$. Allow $r \in \N \cup \{\infty\}$ to be fixed or vary with $c_r \to \infty$ ($c_\infty = C$, $\alpha^{(\infty)} = \alpha_c$), and set $L_r = \log c_r$.
+\begin{enumerate}
+  \item[\emph{(i)}] For any fixed $s_0 \in (0,1)$, as $c_r \to \infty$ with $\norm{\Sym - E_k}_{2\to 2} \le s_0$,
+  \begin{equation}\label{eq:tree-lower}
+    2 L_r \alpha^{(r)}(\LL) \ge \FF(s_0) - O_{s_0}(L_r^{-1/2}).
+  \end{equation}
+  \item[\emph{(ii)}] For fixed $M \ge 3$, as $c_r \to \infty$,
+  \begin{equation}\label{eq:tree-upper}
+    2 L_r \alpha^{(r)}(\LL) \le \frac{M-2}{M}\log(M-1) + O_M(L_r^{-1/2}).
+  \end{equation}
+\end{enumerate}
+For fixed $M$, if $\norm{\Sym-E_k}_{2\to2}\le s_M+o(1)$,
+then $2L_r\alpha^{(r)}(\LL)\to h_M$.
+\end{theorem}
+
+Fix a finite ancilla dimension $r \ge 1$ and a faithful state $\rho$ on $\HH \otimes \C^r$ with $\sigma = \EE\rho$, put $c = c_r$, $L_r = \log c_r$, and abbreviate $\II(\rho) = \II_{\LL}(\rho)$ (at the complete level, simply replace $c_r$ by $C$ throughout, with all constants independent of $r$).
+
+\subsection{Midpoint BKM estimate and dyadic spectral pinching}\label{sec:pinching}
+
+Recall from Section~\ref{sec:loss} that for $u \in [0,1]$, $\MM_{A,u} = (1-u)\mathsf{L}_A + u\mathsf{R}_A$, $\gamma_A(Z) = \int_0^1 \ip{Z}{\MM_{A,u}^{-1}Z}\dd u$, and the Schur-complement inequality~\eqref{eq:schur} applied to $\Sym$ at $s_0$ with $z = \MM_{\sigma,u}^{-1/2}(\rho - \sigma)$ and $R_t = (I + K_t)^{-1}$ reads
+\begin{align*}
+  (1-t)\ip{\rho - \sigma}{\MM_{\sigma+t(\rho-\sigma),u}^{-1}(\rho - \sigma)}
+  &= \ip{z}{R_t z}, \\
+  (1-t)\ip{\Sym(\rho - \sigma)}{\MM_{\sigma+t\Sym(\rho-\sigma),u}^{-1}\Sym(\rho - \sigma)}
+  &\le \ip{z}{(s_0^{-2}I + K_t)^{-1}z}.
+\end{align*}
+
+\begin{lemma}[Midpoint estimate]\label{lem:midpoint}
+Assume $\norm{\Sym - E_k}_{2\to 2} \le s_0 < 1$. Put $H = \rho + \sigma$, $G = \gamma_H(\rho - \sigma)$, and $g_1 = 1 - s_0^2$. Then
+\begin{equation}\label{eq:tree-mid}
+  \frac{g_1}{2}G \le D(\rho \given \sigma) - D(\Sym\rho \given \sigma) \le \II(\rho).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The upper bound follows from the identity
+preceding~\eqref{eq:poisson-baseline}. For the first, functional calculus on $(1+x)^{-1} - (s_0^{-2}+x)^{-1} = g_1/((1+x)(1+s_0^2 x)) \ge g_1(1+x)^{-2}$ gives $R_t - (s_0^{-2}I + K_t)^{-1} \ge g_1 R_t^2$. Since $(t R_t)' \le R_t^2$ from the proof of Theorem~\ref{thm:comparison}, integrating on $[0,1/2]$ bounds the integral over $[0,1]$ below by $\frac{g_1}{2}R_{1/2}$. At $t = 1/2$, $\sigma + \frac{1}{2}(\rho - \sigma) = H/2$ gives $\ip{z}{R_{1/2}z} = \ip{\rho-\sigma}{\MM_{H,u}^{-1}(\rho-\sigma)}$; integrating in $u$ proves~\eqref{eq:tree-mid}.
+\end{proof}
+
+We also record two comparisons for equal-trace positive definite operators $A, B > 0$ with $M_0 = (A+B)/2$:
+\begin{align}
+  \tfrac{1}{2}\norm{\sqrt{A} - \sqrt{B}}_2^2
+  &\le D(A \given M_0) + D(B \given M_0)
+  \le \gamma_{A+B}(A - B), \label{eq:tree-hell}\\
+  D(A \given B)
+  &\le \bigl(2\log(n+1) + \tfrac{1}{2}\bigr)\gamma_{A+B}(A - B)
+  \qquad\text{if } A \le nB\ (n \ge 2). \label{eq:ratio-bkm}
+\end{align}
+To prove~\eqref{eq:tree-hell}, the scalar identity $a\log(a/b) - a + b - (\sqrt{a}-\sqrt{b})^2 = 2\sqrt{ab}\,(x\log x - x + 1) \ge 0$ ($x = \sqrt{a/b}$) summed with eigenbasis overlaps gives $\norm{\sqrt{X} - \sqrt{Y}}_2^2 \le D(X \given Y)$, yielding the left side via the triangle inequality at $M_0$; for the right side, using $(1-t)M_0 + tA \ge \frac{1-t}{2}(A+B)$ in~\eqref{eq:bkm} gives $D(A \given M_0) \le \frac{1}{2}\gamma_{A+B}(A-B)$ and similarly for $B$. To prove~\eqref{eq:ratio-bkm}, observe that $(1-t)B + tA$ dominates $(t + \frac{1-2t}{n+1})(A+B)$ on $[0,1/2]$ and $(1-t)(A+B)$ on $[1/2,1]$; inserting these into~\eqref{eq:bkm} bounds the factor by $\frac{n+1}{n-1}\log((n+1)/2) + \frac{1}{2} \le 2\log(n+1) + \frac{1}{2}$.
+
+Pinching separately at every eigenvalue of $\sigma$ can cost a
+logarithm of the number of eigenvalues. The ancilla can make this
+number arbitrarily large. We only need blocks on which $\sigma$ varies
+by a factor of at most two. Grouping those blocks by residue class will
+reduce the cost to $O(\log\log c)$ times $G$ as $c\to\infty$.
+
+Let $\Pi$ denote pinching by the spectral projections of $\sigma$ on $[2^j, 2^{j+1})$ ($j \in \Z$), and set $n = \lceil\log_2(c + 1)\rceil + 2$.
+
+\begin{proposition}[Dyadic pinching uniformly in the memory dimension]\label{prop:pinching}
+For faithful $\rho$ with $\sigma = \EE\rho$, $H = \rho + \sigma$, and $G = \gamma_H(\rho - \sigma)$,
+\begin{equation}\label{eq:tree-pinch}
+  D(\rho \given \Pi\rho) \le \bigl(19 + 8\log(n + 1)\bigr)G.
+\end{equation}
+One may take $c=C$ at every finite memory dimension. The resulting
+constant depends only on the complete index, independently of the
+number and multiplicities of the eigenvalues of $\sigma$.
+\end{proposition}
+
+\begin{proof}
+Since $\Pi\sigma = \sigma$, subtracting $D(\Pi\rho \given \Pi H/2) + D(\sigma \given \Pi H/2) \ge 0$ from $D(\rho \given H/2) + D(\sigma \given H/2)$ and invoking~\eqref{eq:tree-hell} yields $D(\rho \given \Pi\rho) - D(H \given \Pi H) \le G$. Thus it suffices to bound $D(H \given \Pi H)$.
+
+Let $\Pi_0$ be the $n$-block pinching grouping the dyadic projections by residue classes modulo $n$, and put $H_0 = \Pi_0 H$ and $K = \Pi H$. Then $D(H \given K) = D(H \given H_0) + D(H_0 \given K)$ and $H \le n H_0$. Joint convexity of $\gamma$ gives $\gamma_{H_0}(H_0 - 2\sigma), \gamma_K(K - 2\sigma) \le G$, so splitting $H - H_0 = (H - 2\sigma) - (H_0 - 2\sigma)$ yields $\gamma_{H+H_0}(H - H_0) \le 4G$. By~\eqref{eq:ratio-bkm}, $D(H \given H_0) \le (2 + 8\log(n+1))G$.
+
+It remains to pinch within each residue class. The choice of $n$
+ensures that successive spectral intervals for the blocks of $K$
+in the same class are separated by a factor of at least two.
+To prove $D(H_0 \given K) \le 16 G$, note that $\sigma \le H \le (c+1)\sigma$ places the spectrum of each diagonal block $K_j$ of $K$ in $[2^j, 2^{j+1}(c+1)]$. Since $2^n \ge 4(c+1)$, consecutive spectral intervals within any residue class are separated by a factor of at least $2$. For $t > 0$, set $A_t = H_0 + tI$ and $B_t = K + tI$. We claim
+\begin{equation}\label{eq:tree-res}
+  \norm{t B_t^{-1} A_t B_t^{-1}}_\infty \le 6.
+\end{equation}
+Fixing one residue class and decomposing $v = \bigoplus_j v_j$, positivity of $H_0$ gives
+\[
+  \ip{v}{H_0 v} \le \Bigl(\sum_j \ip{v_j}{K_j v_j}^{1/2}\Bigr)^2.
+\]
+Applying this bound to $B_t^{-1}v$ and invoking Cauchy--Schwarz bounds $\ip{v}{t B_t^{-1} A_t B_t^{-1} v}/\norm{v}^2$ by
+\[
+  1 + \sum_j \sup_{k \in [2^j, 2^{j+1}(c+1)]} \frac{tk}{(k+t)^2}
+  \le 1 + \frac{1}{4} + 2\sum_{\ell \ge 0} 2^{-\ell}
+  < 6,
+\]
+where the geometric sums bound intervals strictly below $t$ via $tk/(k+t)^2 \le k/t$ and intervals strictly above $t$ via $tk/(k+t)^2 \le t/k$, while at most one interval contains $t$ (at most $1/4$).
+
+Set $X = H_0 - 2\sigma$ and $Y = K - 2\sigma$, so $\Pi(X - Y) = 0$. Truncating $\int_0^R t((a+t)^{-1} - (b+t)^{-1})\dd t = (b-a)\log R + a\log a - b\log b + O(R^{-1})$, summing over eigenvalues with $\Tr(H_0 - K) = 0$, letting $R \to \infty$, and expanding $A_t^{-1} - B_t^{-1} = -B_t^{-1}(X-Y)B_t^{-1} + B_t^{-1}(X-Y)A_t^{-1}(X-Y)B_t^{-1}$ (whose first term has zero trace) yields
+\[
+  D(H_0 \given K)
+  = \int_0^\infty t\Tr(A_t^{-1} - B_t^{-1})\dd t
+  = \int_0^\infty t\norm{A_t^{-1/2}(X - Y)B_t^{-1}}_2^2\dd t.
+\]
+By~\eqref{eq:tree-res} and $t A_t^{-1} \le I$, the integrand is bounded by $12\norm{A_t^{-1/2} X A_t^{-1/2}}_2^2 + 2\norm{Y B_t^{-1}}_2^2$. Within a dyadic block $bI \le \sigma < 2bI$, put $U = tI + 2\sigma$, $R_0 = U^{1/2} B_t^{-1/2}$, and $Z = I - R_0 R_0^*$. Then $Y B_t^{-1} = U^{1/2} Z U^{-1/2}$ and $\norm{Z}_2 = \norm{I - R_0^* R_0}_2 = \norm{B_t^{-1/2} Y B_t^{-1/2}}_2$. Since $\norm{U}_\infty \norm{U^{-1}}_\infty \le (t+4b)/(t+2b) \le 2$, summing over blocks gives $\norm{Y B_t^{-1}}_2^2 \le 2\norm{B_t^{-1/2} Y B_t^{-1/2}}_2^2$. Integrating in $t \in (0,\infty)$ yields $D(H_0 \given K) \le 12\gamma_{H_0}(X) + 4\gamma_K(Y) \le 16 G$. Combining all three bounds proves~\eqref{eq:tree-pinch}.
+\end{proof}
+
+\subsection{Estimating the entropy in the spectral tail}\label{sec:cutoff-lower}
+
+We apply the spectral gap to a truncated square root of the state.
+On the logarithmic scale we let the truncation vary over an interval
+of width $h$. The entropy discarded below the threshold costs
+$O(h)G$, and the variation of the truncation costs
+$O(1/h)$ times the entropy production. Taking $h=\sqrt{L_r}$ balances
+the two errors once the latter is multiplied by $L_r$.
+
+Put $A = \Pi\rho$. Since the spectral projections of $\sigma$ lie in $\NN$, we have $\EE A = \sigma$, $\II(A) \le \II(\rho)$ by joint convexity in~\eqref{eq:ent-prod-sum}, and $\norm{\sqrt{A} - \sqrt{\sigma}}_2^2 \le 2G$ by~\eqref{eq:tree-hell}. Assume $L_r = \log c \ge 16$ and put $h = \sqrt{L_r} \ge 4$. In each dyadic block $bI \le \sigma < 2bI$, diagonalize $A$ with eigenvalues $a_i > 0$ and define the block-diagonal positive operator $V$ with diagonal entries
+\[
+  f_i = \max\!\left\{0,\ \min\!\left\{1,\ h^{-1}\log(a_i/b) - 1\right\}\right\},
+  \qquad
+  V_{ii} = \sqrt{a_i}\,f_i,
+  \qquad
+  w_0 = \Tr(V^2).
+\]
+
+\begin{proof}[Proof of Theorem~\ref{thm:tree-cmlsi}\emph{(i)}]
+We first show that
+\begin{equation}\label{eq:tree-tail-mean}
+  D(A \given \sigma) \le (L_r + \log 2)w_0 + 4(h + 1)G,
+  \qquad
+  \norm{\EE V}_2^2 \le 8 e^{-h} G.
+\end{equation}
+In a block $bI \le \sigma < 2bI$ with eigenvalues $b_j \in [b, 2b)$ of $\sigma$, if $a_i \ge b e^{2h}$ then $f_i = 1$ and $A \le c\sigma < 2cbI$ gives $a_i\log(a_i/b_j) - a_i + b_j \le (L_r + \log 2)a_i$. Otherwise $x = \sqrt{a_i/b_j} < e^h$, and $(x^2\log x^2 - x^2 + 1)'' = 4(1 + \log x) \le 4(h+1)$ gives $a_i\log(a_i/b_j) - a_i + b_j \le 2(h+1)(\sqrt{a_i} - \sqrt{b_j})^2$. Here $A$ and $\sigma$ need not commute within the block.
+Multiplying each scalar estimate by $|\langle e_i,g_j\rangle|^2$,
+where $e_i,g_j$ are the respective eigenvectors, and summing yields
+the first bound in~\eqref{eq:tree-tail-mean}. For the second, $V \le e^{-h/2} b^{-1/2} A$ within each block implies $\EE V \le 2 e^{-h/2}\sqrt{b}\,I$, so, using $\Tr_{\mathrm{block}}(\EE V)=\Tr_{\mathrm{block}}V$
+and $\sqrt{a_i}\le e^{-h/2}b^{-1/2}a_i$ on the support of $V$,
+$\Tr_{\mathrm{block}}[(\EE V)^2] \le 2 e^{-h}\sum_{a_i \ge b e^h} a_i$. Since $h \ge 4$, $a_i \ge b e^h$ gives $(\sqrt{a_i} - \sqrt{b_j})^2 \ge (1 - \sqrt{2}e^{-2})^2 a_i \ge a_i/2$; summing over blocks yields $\norm{\EE V}_2^2 \le 4 e^{-h}\norm{\sqrt{A} - \sqrt{\sigma}}_2^2 \le 8 e^{-h}G$.
+
+In the chosen eigenbasis of $A$ set
+$p_{ij}=M^{-1}\sum_{\ell=1}^M |(W_\ell)_{ij}|^2$.
+This matrix is doubly stochastic by unitarity and symmetric by inverse
+pairing. Its entries vanish across blocks since each $W_\ell$ commutes
+with $\sigma$. For $(i,j)$ in the same block put
+\[
+  c_{ij} = \tfrac{1}{2}p_{ij}(a_i + a_j),
+  \qquad
+  z_{ij} = \frac{2\sqrt{a_i a_j}}{a_i + a_j},
+  \qquad
+  u_{ij} = \frac{a_i f_i^2 + a_j f_j^2}{a_i + a_j} \in [0,1].
+\]
+Then $\sum c u = w_0$ and $\II(A) = \frac{1}{2}\sum p_{ij}(a_i - a_j)(\log a_i - \log a_j) = \sum c\,\FF(z)$. Differentiating~\eqref{eq:gmm-F} with $v = \sqrt{1 - z^2}$ gives $\FF'(z) = -2/z - 2z\operatorname{arctanh}(v)/v < 0$ and $\FF''(z) = 2v^{-3}(v/(1-v^2) - \operatorname{arctanh}(v)) \ge 0$, so $\FF$ is decreasing and convex on $(0,1]$ with $\FF'(1^-) = -4$ and $\FF(z) \ge 4(1 - z)$.
+
+Whenever $a_i \ge a_j > 0$ in the same block, $f_i - f_j \le h^{-1}\log(a_i/a_j)$ gives $\sqrt{a_j}(f_i - f_j) \le \frac{2}{h}(\sqrt{a_i} - \sqrt{a_j})$ (as $\log t^2 \le 2(t-1)$ for $t = \sqrt{a_i/a_j} \ge 1$), while Cauchy--Schwarz gives $f_i - \sqrt{u_{ij}} \le \frac{a_j(f_i - f_j)}{a_i + a_j} \le \frac{1}{h}\frac{\log(a_i/a_j)}{1 + a_i/a_j} \le \frac{1}{h}$. Hence
+\[
+  0 \le \sqrt{a_i}f_i - \sqrt{a_j}f_j \le \left(\sqrt{u_{ij}} + \frac{3}{h}\right)(\sqrt{a_i} - \sqrt{a_j}).
+\]
+Squaring with $(\sqrt{u} + 3/h)^2 \le u + 9/h$ ($h \ge 4$), noting $\frac{1}{2}p_{ij}(\sqrt{a_i} - \sqrt{a_j})^2 = c_{ij}(1 - z_{ij}) \le \frac{1}{4}c_{ij}\FF(z_{ij})$, and applying the spectral gap $\norm{\Sym - E_k}_{2\to 2} \le s_0$ to $V - \EE V$ gives
+\[
+  (1 - s_0)\bigl(w_0 - \norm{\EE V}_2^2\bigr)
+  \le \ip{V}{(I - \Sym)V}
+  = \frac{1}{2}\sum_{i,j} p_{ij}(V_{ii} - V_{jj})^2
+  \le \sum c u(1 - z) + \frac{9}{4h}\II(A).
+\]
+Using the tangent $\FF(z) \ge \FF(s_0) + |\FF'(s_0)|((1-z) - (1-s_0))$ and~\eqref{eq:tree-tail-mean} yields
+\[
+  \II(\rho)
+  \ge \sum c u\,\FF(z)
+  \ge \FF(s_0)w_0 - |\FF'(s_0)|\left(8 e^{-h} G + \frac{9}{4h}\II(\rho)\right).
+\]
+Combining this with Lemma~\ref{lem:midpoint}, Proposition~\ref{prop:pinching},~\eqref{eq:tree-tail-mean}, and $D(\rho \given \sigma) = D(\rho \given A) + D(A \given \sigma)$ gives $D(\rho \given \sigma) \le \bigl(L_r/\FF(s_0) + O_{s_0}(\sqrt{L_r})\bigr)\II(\rho)$ uniformly in $r$, proving~\eqref{eq:tree-lower}.
+\end{proof}
+
+\subsection{A mixture of reduced words}\label{sec:cmlsi-upper}
+
+\begin{proof}[Proof of Theorems~\ref{thm:tree-cmlsi}\emph{(ii)} and~\ref{thm:main-cmlsi}\emph{(i)}]
+Take the unit vector $w_r$ of Lemma~\ref{lem:choi}. Its Haar
+output is $Q_r/c_r$, 
+with $w,Q$ at level $N$ for the complete estimate. Index products of $W_1,\dots,W_M$ by formal reduced words $u$ in the $M$ labels, cancelling adjacent inverse pairs (including repeated self-inverse labels). For $x > M - 1$, counting $M(M-1)^{j-1}$ words of length $j \ge 1$ gives
+\[
+  Z = \sum_u x^{-|u|} = \frac{x + 1}{x + 1 - M},
+  \qquad
+  p_u = \frac{x^{-|u|}}{Z},
+  \qquad
+  \rho_x = \sum_u p_u \omega_u,
+\]
+where $\omega_u = W_u\proj{w_r}W_u^*$. Then $\EE\rho_x = Q_r/c_r$. The span $V = \Span\{W_u w_r\}$ is reducing for $\{W_j\}$, so its projection $P_V$ lies in $\Fix(\Sym) = \NN$ and satisfies $Q_r/c_r = \EE(\proj{w_r}) \le P_V \le Q_r$, forcing $P_V = Q_r$; thus $\rho_x$ is faithful on $\ran Q_r$.
+
+The entropy bound for a pure-state ensemble gives
+$S(\rho_x)\le H(p)=\log Z-x(\log Z)'\log x$.
+For a countable ensemble, group the tail into a single state.
+Its weighted entropy is at most the tail mass times $\log c_r$,
+which tends to zero. Since the reference is flat on $\ran Q_r$,
+\begin{equation}\label{eq:word-ent-lb}
+  D(\rho_x \given Q_r/c_r)
+  \ge L_r - \log Z - \frac{Mx\log x}{(x+1)(x+1-M)}.
+\end{equation}
+
+For each $j \in \{1,\dots,M\}$, prepending $j$ and cancelling defines a bijection $\tau_j$ on reduced words with $W_j\omega_u W_j^* = \omega_{\tau_j u}$. Prepare $\omega_v$ from a classical label $v$. The label laws
+$(p_{\tau_j^{-1}v})_v$ and $(p_v)_v$ give $W_j\rho_x W_j^*$ and
+$\rho_x$, respectively. Data processing gives the following bound,
+with convergence justified by $p_u/p_{\tau_j u}\in\{x,1/x\}$
+and faithfulness on $\ran Q_r$ after truncation to sufficiently many
+words.
+\[
+  D(W_j \rho_x W_j^* \given \rho_x)
+  \le \sum_u p_u\log(p_u/p_{\tau_j u})
+  = \sum_u p_u(|\tau_j u| - |u|)\log x.
+\]
+Averaging over $j$, the empty word lengthens for all $M$ labels while every nonempty word shortens for exactly one label (average $1 - 2/M$). Using $p_\emptyset = 1/Z$ and $1 - 1/Z = M/(x+1)$ yields
+\begin{equation}\label{eq:word-ip-ub}
+  \II(\rho_x)
+  \le \left(1 - \frac{2(1 - 1/Z)}{M}\right)\log x
+  = \frac{x - 1}{x + 1}\log x.
+\end{equation}
+Taking $x = (M-1)(1 + L_r^{-1/2})$ gives $Z = O_M(\sqrt{L_r})$, mean length $O_M(\sqrt{L_r})$, and $\frac{x-1}{x+1}\log x = h_M + O_M(L_r^{-1/2})$. Dividing~\eqref{eq:word-ip-ub} by~\eqref{eq:word-ent-lb} proves~\eqref{eq:tree-upper}.
+
+When $\norm{\Sym - E_k}_{2\to 2} \le s_M + o(1)$, letting $s_0 \downarrow s_M$ after taking $\liminf$ in~\eqref{eq:tree-lower} matches~\eqref{eq:tree-upper} via $\FF(s_M) = h_M$, proving $\lim 2 L_r \alpha^{(r)}(\LL) = h_M$. Taking $\Sym=T$ and $M=m$, the trace and entropy cutoff
+proved in Section~\ref{sec:fixedcut} now gives~\eqref{eq:intro-unify}
+at the complete level and~\eqref{eq:intro-cmlsi-limit} at every
+finite level with $L_r\to\infty$.
+\end{proof}
+\section{Cutoff windows and large deviations}\label{sec:windows}
+
+For the inverse-paired walks of Theorem~\ref{thm:sym-cutoff},
+fix $m\ge3$, let $L=\log C\to\infty$ and take $s\le s_m+o(1)$.
+Write $q=m-1$, $\ell=\log q$, $v=(m-2)/m$,
+$s_m=\sqrt{1-v^2}$ and $\gamma_m=\log(1/s_m)$.
+For $T^t=\E[B_{J_t}]$ with $P_{t,j}=\Prb(J_t=j)$,
+the sphere bound~\eqref{eq:sphere-bound} gives
+$\norm{B_j-E_k}_{2\to2}\le(j+1)q^{-j/2}e^{j\varepsilon_s}$
+with $\varepsilon_s=\operatorname{arcosh}\max\{1,s/s_m\}=o(1)$.
+
+\subsection{Second-order cutoff windows}\label{sec:window-proof}
+
+The lower tail of the comparison walk $S_t$ has binomial rate function
+\[
+ I(z)=\frac{1+z}{2}\log\frac{m(1+z)}{2q}+
+      \frac{1-z}{2}\log\frac{m(1-z)}{2}
+ \qquad(0\le z\le v).
+\]
+In particular, $\Prb(J_t\le zt)\le\Prb(S_t\le zt)\le e^{-tI(z)}$
+by coupling and the Chernoff bound.
+
+The diamond error measures the probability that $J_t$ falls below
+$L/\ell$. The entropy error measures the expected shortfall.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-window}]
+Set $b_0 = L/\ell$, $\tau = b_0/v$, and consider $t \sim \tau$. Under the monotone coupling $0 \le J_t - S_t \le 2\sum_{i=0}^{t-1}\ind_{\{J_i = 0\}}$, exponential decay of $\Prb(J_i = 0)$ and Minkowski's inequality give
+\begin{equation}\label{eq:coupling-l2}
+  \sup_{t \ge 0}\norm{J_t - S_t}_{L_2} < \infty.
+\end{equation}
+
+\emph{Diamond window.} Because $\varepsilon_s = O((\log L)/L)$, we have $j\varepsilon_s = O(\log t)$ for $j \le t$. By~\eqref{eq:multi-dia} and~\eqref{eq:sphere-bound}, lengths $j > b_0 + A\log t$ contribute $o(1)$ to $d_\diamond(t)$ for a large constant $A$, while the span of outputs of $w$ of length $j \le b_0 - A\log t$ has Haar probability $O_m(t^{-A\ell}) = o(1)$. Hence $\Prb(J_t \le b_0 - A\log t) - o(1) \le d_\diamond(t) \le \Prb(J_t \le b_0 + A\log t) + o(1)$. By~\eqref{eq:coupling-l2} and the central limit theorem for $S_t$ (mean $vt$, standard deviation $s_m\sqrt{t}$), $d_\diamond(t) \to \PhiN(-z)$ whenever $z_t = (vt - b_0)/(s_m\sqrt{t}) \to z$, proving~\eqref{eq:intro-win-dia}.
+
+\emph{Complete relative entropy window.} Take $z_t > 0$ with $z_t^2 = \log t - 2\log\log t + O(1)$. We first show
+\begin{equation}\label{eq:truncated-exp}
+  \DD_1(t) = \ell\,\E\bigl[(b_0 - S_t)_+\bigr] + o(1).
+\end{equation}
+From $I(v - u) = u^2/(2s_m^2) + O_m(u^3)$ and the preceding tail bound, $\Prb(J_t \le b_0 + A\log t) \le \Prb(S_t \le b_0 + A\log t) = O((\log t)/\sqrt{t})$. By convexity,~\eqref{eq:multi-ent}, and~\eqref{eq:sphere-bound}, length $j$ contributes at most $\log(1 + \exp(L - j\ell + c_1\log t))$, which is $o(1)$ for $j > b_0 + A\log t$ ($A\ell \ge c_1 + 2$) and at most $\ell(b_0 - j)_+ + O(\log t)$ otherwise. Since $O(\log t)\cdot O((\log t)/\sqrt{t}) = o(1)$, we obtain $\DD_1(t) \le \ell\,\E[(b_0 - J_t)_+] + o(1)$.
+
+For the lower bound on $w$, write $\omega_t = \sum_{j \le b_0} P_{t,j}\omega_{t,j} + (1 - u)\widetilde{\omega}$ with $u = \Prb(J_t \le b_0) = O((\log t)/\sqrt{t})$. The entropy of a mixture exceeds its mean component entropy
+by at most the Shannon entropy of the weights, here bounded by
+$H_2(u)+u\log(t+1)=o(1)$ with $H_2$ the binary entropy. Since $S(\omega_{t,j}) \le j\ell + \log(m/q)$ and $S(\widetilde{\omega}) \le L$, subtracting from $L$ yields $\DD_1(t) \ge \ell\,\E[(b_0 - J_t)_+] - o(1)$. Cauchy--Schwarz and~\eqref{eq:coupling-l2} bound $|\E[(b_0 - S_t)_+] - \E[(b_0 - J_t)_+]| \le \norm{J_t - S_t}_{L_2}\sqrt{\Prb(S_t \le b_0)} = o(1)$, proving~\eqref{eq:truncated-exp}.
+
+Finally, set $Z_t = (vt - S_t)/(s_m\sqrt{t})$ and $\varphi(y) = (2\pi)^{-1/2} e^{-y^2/2}$. By Stirling's formula for the binomial probabilities of $S_t$ and the Taylor expansion of $I$, uniformly on lattice points $y \in [z_t, 4\sqrt{\log t}]$ (lattice spacing $\Delta y = 2/(s_m\sqrt{t})$), $\Prb(Z_t = y) = (1 + o(1))\,\Delta y\,\varphi(y)$, while the tail $y > 4\sqrt{\log t}$ has probability at most $t^{-8+o(1)}$ and contributes $o(1)$. By unimodality of $(y - z_t)\varphi(y)$ on $[z_t,\infty)$ with maximum $O(\varphi(z_t)/z_t)$, replacing the lattice sum by the integral incurs discretization error $O(\varphi(z_t)/z_t) = o(1)$ after multiplying by $\ell s_m\sqrt{t}$. Substituting $y = z_t + u/z_t$ yields
+\[
+  \int_{z_t}^\infty (y - z_t)\varphi(y)\dd y
+  = \frac{\varphi(z_t)}{z_t^2}\int_0^\infty u e^{-u - u^2/(2z_t^2)}\dd u
+  = (1 + o(1))\frac{\varphi(z_t)}{z_t^2},
+\]
+so $\DD_1(t) = (1 + o(1))\ell s_m\sqrt{t}\,\varphi(z_t)/z_t^2 + o(1)$. For any fixed $c \in \R$, taking $t$ to be the nearest integer to $\tau + \frac{s_m}{v}\sqrt{\tau(\log\tau - 2\log\log\tau + c)}$ gives
+\[
+  z_t^2 = \log t - 2\log\log t + c + o(1),
+  \qquad
+  \DD_1(t) \longrightarrow \frac{\ell s_m e^{-c/2}}{\sqrt{2\pi}}.
+\]
+Bracketing $c$ on either side of $\log(\ell^2 s_m^2/(2\pi\epsilon^2))$ and using monotonicity of $\DD_1(t)$ proves~\eqref{eq:intro-win-ent}.
+\end{proof}
+
+\subsection{A splitting inequality for sandwiched R\'enyi divergence}\label{sec:split}
+
+For $1<p<2$ we split the deviation from equilibrium by word
+length. We bound the contribution $X$ of short words at order $p$
+and the remaining contribution $Y$ by a quadratic estimate.
+
+\begin{lemma}[Splitting inequality]\label{lem:renyi-split}
+Let $1 < p < 2$ with $p' = p/(p-1) > 2$, and let $\omega, \sigma$ be states on a finite-dimensional space with $\sigma$ faithful. If $\omega - \sigma = X + Y$ with $X, Y$ self-adjoint, then
+\begin{equation}\label{eq:renyi-split}
+  e^{(p-1)D_p(\omega \given \sigma)} - 1
+  \le 2^p\norm{\sigma^{-1/(2p')} X \sigma^{-1/(2p')}}_p^p
+      + \frac{p^2}{2}\Tr(\sigma^{-1} Y^2).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Put $\widehat{H} = \sigma^{-1/(2p')} H \sigma^{-1/(2p')}$, $Z_0 = \sigma^{1/p'}$, and $B = Z - Z_0$ for $Z \ge 0$. Since $\widehat{\sigma} = Z_0^{p'-1}$ and $\Tr[Z_0(\widehat{X} + \widehat{Y})] = 0$, trace H\"older and Young (with equality at $Z = \widehat{\omega}^{\,p-1}$) give
+\[
+  e^{(p-1)D_p(\omega \given \sigma)} - 1
+  = \sup_{Z \ge 0}\bigl\{p\Tr\bigl[(\widehat{X} + \widehat{Y})B\bigr] - (p-1)\Delta\bigr\},
+  \qquad
+  \Delta = \Tr\bigl(Z^{p'} - Z_0^{p'} - p' Z_0^{p'-1} B\bigr).
+\]
+We use two bounds on the same remainder $\Delta$.
+\begin{equation}\label{eq:bregman-two}
+  \Delta \ge (p' - 1)\Tr\bigl(Z_0^{p'-2} B^2\bigr),
+  \qquad
+  \Delta \ge 2^{1-p'}\norm{B}_{p'}^{p'}.
+\end{equation}
+For the first, convexity of $u^{p'-1}$ gives $u^{p'} \ge u(1 + (p'-1)(u-1)) = 1 + p'(u-1) + (p'-1)(u-1)^2$ ($u \ge 0$); summing over eigenbasis overlaps of $Z, Z_0$ weighted by $\zeta_j^{p'}$ yields the trace inequality. For the second, the Clarkson--McCarthy inequality for Schatten
+norms~\cite[Eq.~(1.1)]{BL20} gives
+\[
+ \tfrac12\bigl(\Tr Z^{p'}+\Tr Z_0^{p'}\bigr)
+ \ge \Tr\bigl((Z+Z_0)/2\bigr)^{p'}+2^{-p'}\norm{B}_{p'}^{p'}.
+\]
+Use the tangent to $\Tr Z^{p'}$ at $Z_0$ to bound the midpoint
+term from below.
+
+Taking half of each bound in~\eqref{eq:bregman-two} and using $(p-1)(p'-1) = 1$ gives $(p-1)\Delta \ge (p-1)2^{-p'}\norm{B}_{p'}^{p'} + \frac{1}{2}\Tr(Z_0^{p'-2}B^2)$. Controlling $p\Tr(\widehat{X}B)$ by H\"older and maximizing $puv - (p-1)2^{-p'}v^{p'}$ gives $2^p\norm{\widehat{X}}_p^p$. For $\widehat{Y}$, Cauchy--Schwarz yields $|\Tr(\widehat{Y}B)|^2 \le \Tr(Z_0^{2-p'}\widehat{Y}^2)\Tr(Z_0^{p'-2}B^2)$; in an eigenbasis of $\sigma$ with eigenvalues $(a_i)$, Young's inequality $a_i^{-1/p}a_j^{-1/p'} \le a_i^{-1}/p + a_j^{-1}/p'$ bounds $\Tr(Z_0^{2-p'}\widehat{Y}^2) \le \Tr(\sigma^{-1}Y^2)$, and maximizing $puv - v^2/2$ yields $\frac{p^2}{2}\Tr(\sigma^{-1}Y^2)$.
+\end{proof}
+
+\subsection{Exact decay exponents and arbitrary-accuracy mixing times}\label{sec:exponents}
+
+To allow the tolerance to decrease with $C$, we need the rate on
+the entire interval $0\le z\le v$. Put $G(z)=z\ell+I(z)$.
+Then $I(0) = \gamma_m$, $I(v) = 0$, $I'(z) = \frac{1}{2}\log((1+z)/(q(1-z))) \le 0$, and both $G(z)$ and $z\ell/2 + I(z)$ are strictly increasing. For $x \ge 0$, define $R_1(t) = \DD_1(t)$, $R_p(t) = e^{(p-1)\DD_p(t)} - 1$ ($1 < p < 2$), and
+\begin{align}
+  F_\diamond(x) &= -I\bigl(\min\{x/\ell, v\}\bigr), \label{eq:exp-dia}\\
+  F_p(x) &= \max_{0 \le z \le v}\min\bigl\{x - z\ell - 2I(z),\ (p-1)(x - z\ell) - pI(z)\bigr\}
+  \qquad (1 \le p < 2). \label{eq:exp-p}
+\end{align}
+
+\begin{theorem}[Large-deviation decay exponents]\label{thm:exponents}
+Under the hypotheses of Theorem~\ref{thm:sym-cutoff}, as $C, t \to \infty$ with $L/t \to x \in [0,\infty)$,
+\[
+  \frac{\log d_\diamond(t)}{t} \longrightarrow F_\diamond(x),
+  \qquad
+  \frac{\log R_p(t)}{t} \longrightarrow F_p(x)
+  \qquad (1 \le p < 2).
+\]
+For $i \in \{\diamond\} \cup [1,2)$ and any sequence $\epsilon \in (0, \epsilon_0]$ ($\epsilon_0 < 1$ fixed), let $\tau_i$ be the unique positive solution of $-\tau_i F_i(L/\tau_i) = \log(1/\epsilon)$. Then $t_i(\epsilon)/\tau_i \to 1$, including when $\epsilon$ varies with $C$.
+\end{theorem}
+
+\begin{proof}
+Extend $I$ by zero on $[v,1]$. For $z = j/t$, the length probabilities $P_{t,j} = \Prb(J_t = j)$ satisfy
+\begin{equation}\label{eq:ld-bounds}
+  P_{t,j} \le e^{-t I(z)},
+  \qquad
+  P_{t,j} \ge \frac{e^{-t I(z)}}{t(t+1)}
+  \quad (z \le v,\ j \equiv t \bmod 2).
+\end{equation}
+For $z \le v$, coupling $J_t \ge S_t$ and exponential Markov at $\theta = -I'(z)$ give the upper bound. Tilting $S_t$ by $\theta = -I'(z)$ makes $j = zt$ a mode of probability at least $1/(t+1)$; cyclic rotation keeps a fraction $1/t$ nonnegative, untilting multiplies by $e^{-t I(z)}$, and reflection at $0$ only increases probabilities.
+
+\emph{Diamond norm.} By convexity,~\eqref{eq:multi-dia}, and~\eqref{eq:sphere-bound}, length $j$ contributes at most $P_{t,j}\min\{1, \sqrt{C}(j+1)q^{-j/2}e^{j\varepsilon_s}\}$, giving upper exponent $\max_{z \in [0,1]}(-I(z) + \min\{0, (x-z\ell)/2\}) = F_\diamond(x)$ by monotonicity of $I(z) + z\ell/2$. For the lower bound when $x=0$, round $t$ up to the next even
+integer $2j$. On the flat input $\proj{w}$, the excess return
+probability $u_{2j}$ is at most $d_\diamond(t)$ and at least
+$(s_m-\gamma)^{2j}$ by~\eqref{eq:return-moment} for every fixed
+$0<\gamma<s_m$ and large $j,C$. Letting $\gamma\downarrow0$
+gives the exponent $-\gamma_m$.
+For $x > 0$, fix $0 < z < \min\{x/\ell, v\}$, take $j \equiv t \bmod 2$ with $j/t \to z$, and let $\Pi$ project onto the span of the length-$j$ outputs of $w$, with $\rank\Pi \le N_j$ and $\alpha = \Tr(\Pi Q/C) \le N_j/C$. Pick $y \in (z,v)$ with $x - z\ell + I(y) > I(z)$. Lengths $i \le yt$ contribute at least $P_{t,j} - \alpha\Prb(J_t \le yt)$ to $\Tr[\Pi(\omega_t - Q/C)]$, where the subtracted term is exponentially smaller than $P_{t,j}$ by~\eqref{eq:ld-bounds}. Lengths $i > yt$ contribute in modulus at most $\sum_{i > yt} P_{t,i}\sqrt{N_j}(i+1)q^{-i/2}e^{i\varepsilon_s}$, whose exponent is at most $-I(y) - (y-z)\ell/2 < -I(z)$. Letting $z \uparrow \min\{x/\ell, v\}$ gives $F_\diamond(x)$.
+
+\emph{Divergence upper bounds.} For $1 < p < 2$, split $\TT^t\rho - \sigma = X + Y$ in Lemma~\ref{lem:renyi-split} by summing $P_{t,j}(B_j\rho - \sigma)$ over $G(j/t) \le L/t$ for $X$ and over $G(j/t) > L/t$ for $Y$. For each $j$ in $X$,~\eqref{eq:multi-ent} and~\eqref{eq:sphere-bound} bound the $p$-th power of the sandwiched norm by $2^p P_{t,j}^p(1 + C(j+1)^2 q^{-j} e^{2j\varepsilon_s})^{p-1}$, of upper exponent $(p-1)(L/t - z\ell) - pI(z) + o(1)$ (as $L/t \ge G(z) \ge z\ell$). For each $j$ in $Y$,~\eqref{eq:multi-chi} and~\eqref{eq:sphere-bound} give upper exponent $L/t - z\ell - 2I(z) + o(1)$ in $\Tr(\sigma^{-1}Y^2)$. Subtracting the first exponent from the second gives
+$(2-p)(L/t-G(z))$. Thus the split selects the smaller exponent at
+every $z$. Both exponents decrease on $[v,1]$. The triangle inequality
+in each norm costs at most a polynomial factor since there are $t+1$
+lengths. Lemma~\ref{lem:renyi-split} yields $\limsup (\log R_p(t))/t \le F_p(x)$. For $p = 1$, apply $\DD_1(t) \le R_p(t)/(p-1)$ and let $p \downarrow 1$.
+
+\emph{Divergence lower bounds.} When $x \le \gamma_m$, monotonicity gives $F_p(x) = x - 2\gamma_m$. On $w$,~\eqref{eq:multi-cp} places $\spec(C\omega_t)$ on $\ran Q$ inside $[0, 1 + (C-1)s^t]$; since $(u\log u)'' \ge (1+(C-1)s^t)^{-1}$ there,
+\[
+  \DD_1(t) \ge \frac{C u_{2t}}{2\bigl(1 + (C-1)s^t\bigr)}.
+\]
+Because $x \le \gamma_m$, the denominator is $e^{o(t)}$, so~\eqref{eq:return-moment} gives lower exponent $x - 2\gamma_m$ for $\DD_1$ and hence $R_p$. When $x > \gamma_m$, fix $z \in [0,v)$ with $G(z) < x$ and take $\Pi$ as above, with $b = \Tr(\Pi\omega_t) \ge P_{t,j}$ and $b/\alpha \to \infty$ exponentially. Binary data processing on $\{\Pi, Q-\Pi\}$ gives $\DD_1(t) \ge b\log(b/\alpha) - b$ and $R_p(t) \ge b^p\alpha^{1-p} - pb$ ($p > 1$), yielding lower exponent $(p-1)(x-z\ell) - pI(z)$. To see that these tests suffice, observe that on $G(z)\ge x$
+the minimum in~\eqref{eq:exp-p} is $x-z\ell-2I(z)$, decreasing in $z$.
+Any maximum there is at the boundary $G(z)=x$, which can be approached
+from below since $G(0)=\gamma_m<x$. Continuity gives $F_p(x)$.
+
+\emph{Inversion.} Each exponent is continuous and nondecreasing.
+Write $x_{i,0}$ for its first zero. Equations~\eqref{eq:exp-dia}
+and~\eqref{eq:exp-p} give $x_{\diamond,0}=x_{1,0}=v\ell$.
+For $1<p<2$, both entries of the minimum in~\eqref{eq:exp-p}
+are nonnegative precisely when $x\ge z\ell+p'I(z)$ since $p'>2$.
+Minimizing at $I'(z)=-\ell/p'$ yields
+\[
+ x_{p,0}=\min_{0\le z\le v}\{z\ell+p'I(z)\}
+ =-p'\log\bigl((q^{1/p}+q^{1/p'})/m\bigr).
+\]
+In this case $F_p$ is strictly increasing, as both slopes in $x$
+are at least $p-1$. For all criteria $-\tau F_i(L/\tau)$ increases
+strictly from zero to infinity for $\tau>L/x_{i,0}$. This gives
+existence and uniqueness.
+
+Set $h=\log(1/\epsilon)$ and pass to a subsequence with
+$h/L$ convergent in $[0,\infty]$. Fix $0<\xi<1$. If $h=o(L)$,
+then $\tau_i\sim L/x_{i,0}$. Theorem~\ref{thm:sym-cutoff}(i)
+excludes mixing at $(1-\xi)\tau_i$ for $\epsilon\le\epsilon_0$,
+and the error at $(1+\xi)\tau_i$ is exponentially small in $L$.
+Otherwise $L/\tau_i$ tends to a point in $[0,x_{i,0})$, so
+$h\asymp\tau_i$. By monotonicity of $F_i$, the predicted log errors
+at $(1\pm\xi)\tau_i$ bracket $-h$ with margin at least $\xi h$.
+This absorbs the $o(\tau_i)$ remainder and, for $p>1$, the change
+$\log(e^{(p-1)\epsilon}-1)=\log\epsilon+O_p(1)$. Let $\xi\downarrow0$.
+\end{proof}
+
+\subsection{Questions at fixed degree}\label{sec:open}
+
+For inverse-paired walks with $s\le s_m+o(1)$,
+\eqref{eq:F-asym}, \eqref{eq:poisson-baseline} and
+Theorem~\ref{thm:tree-cmlsi} give
+$2\log(1/s_m)-o(1)\le L(1-\eta_c(T))\le h_m+o(1)$.
+Does $L(1-\eta_c(T))$ have a universal limit? Does
+$\eta(T)<\eta_c(T)$ persist for fixed $k$ and $3\le m\le13$ as
+$d$ grows?
+
+For the rotated walk $S$ of Theorem~\ref{thm:main-rotate},
+does $2\alpha_c(I-S)t_1(S)\to1$ still hold? Rotation preserves
+all one-step entropy losses but removes the inverse pairing used to
+symmetrize~\eqref{eq:ent-prod-sum}.
+
+\bibliographystyle{amsalpha}
+\bibliography{references}
+
+\end{document}
