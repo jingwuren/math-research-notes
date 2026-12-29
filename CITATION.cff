@@ -9,12 +9,13 @@ authors:
     affiliation: "Wuhan University"
 repository-code: "https://github.com/jingwuren/math-research-notes"
 url: "https://github.com/jingwuren/math-research-notes"
-commit: "1e5a59eb5edeb1586a399b5a7fa2371726a4256f"
-date-released: "2026-12-25"
+commit: "ba72ecb316698fd37358013bf7d215b8cd4c1619"
+date-released: "2026-12-29"
 abstract: >-
   A collection of dated manuscripts, proof notes, and verification scripts on
   entropy inequalities, geometric diffusion, and quantum information, including
-  spectral majorization for quantum channels.
+  spectral majorization, symmetric-side-channel assistance, and block length
+  bounds for the qubit depolarizing channel.
   Manuscripts and documentation use CC BY 4.0. Verification code uses MIT.
 keywords:
   - mathematics
@@ -23,3 +24,5 @@ keywords:
   - modified logarithmic Sobolev inequalities
   - quantum information
   - spectral majorization
+  - quantum capacity
+  - depolarizing channel

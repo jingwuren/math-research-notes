@@ -8,6 +8,10 @@ Corollary 1.2 applies the conversion to the qubit depolarizing channel. The thre
 
 The source note carried no byline. The present draft preserves that status. Its references are embedded in the source.
 
+## Citation
+
+*Fixed Erasure Assistance and the First Positive Block Length*. Research note, December 29, 2026. [Versioned PDF](https://github.com/jingwuren/math-research-notes/blob/ba72ecb316698fd37358013bf7d215b8cd4c1619/results/2026-12-depolarizing-capacity-block-length/revision-2026-12-29/erasure/fixed_erasure.pdf).
+
 ## Rebuilding
 
 Run both commands twice from this directory with IEEEtran and pdfLaTeX installed.

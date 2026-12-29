@@ -52,4 +52,4 @@ latexmk -pdf -halt-on-error Depolarizing_Information_Loss.tex
 
 ## Citation
 
-Long Zhao. *Sharp Assisted Capacity Asymptotics and a Block Length Converse for the Qubit Depolarizing Channel*. Research manuscript, December 29, 2026. [Revision PDF](depolarizing_capacity.pdf).
+Long Zhao. *Sharp Assisted Capacity Asymptotics and a Block Length Converse for the Qubit Depolarizing Channel*. Research manuscript, December 29, 2026. [Versioned PDF](https://github.com/jingwuren/math-research-notes/blob/ba72ecb316698fd37358013bf7d215b8cd4c1619/results/2026-12-depolarizing-capacity-block-length/revision-2026-12-29/depolarizing_capacity.pdf).
