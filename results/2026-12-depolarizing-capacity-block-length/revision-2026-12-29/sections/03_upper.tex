@@ -1,0 +1,204 @@
+\section{Sharp asymptotics of the assisted capacity}\label{sec:qubit-capacity}
+\subsection{Upper bound on the assisted capacity}\label{subsec:upper}
+We give a proof of the converse direction of \cite[Thm.~1.2]{RS26}
+that also provides the local identities for the unassisted problem.
+The same frequency estimate will be used twice. Its proof appears
+in Section~\ref{sec:block-barrier}, where we need a more precise
+remainder.
+
+\emph{A lift from the receiver to the environment.}
+Take faithful states $\rho,\sigma$ on $RA$ and write $A_j,B_j$ for
+their coefficients in \eqref{eq:qubit-block-action}.
+For $X=X_0\otimes I_2+\sum_j X_j\otimes\sigma_j$ set
+$\Psi X=(X_j)_{j=1}^3$. On triples of matrices, with the sum
+Hilbert--Schmidt inner product, put
+\begin{align*}
+ P_L&=L_{\rho_R},& S_L&=\sum_j J_j L_{A_j},\\
+ P_R&=R_{\sigma_R},& S_R&=-\sum_j J_j R_{B_j},\\
+ P&=P_L+sP_R,& S&=S_L+sS_R .
+\end{align*}
+We have
+\begin{equation}\label{eq:spin-bounds}
+ -P_i\preceq S_i\preceq 2P_i,\qquad i=L,R .
+\end{equation}
+Indeed $J=\sum_j J_j\otimes\sigma_j$ obeys $J^2=2I-J$
+by Pauli multiplication, and
+$\sum_j J_j\otimes\sigma_j^\top=-J^\top$ has spectrum in $[-1,2]$.
+Apply the completely positive map
+$Y\mapsto\tr_A[\rho(I\otimes Y^\top)]$ on the second factor.
+This gives the left bound. Passing to the adjoint triple and using
+$J_j^\top=-J_j$ gives the right bound with $\sigma$.
+
+At $\Delta=0$ the matrices $T_j=N_j+J_j^0$ represent left
+multiplication by $\sigma_j$ in the Pauli basis, and
+$(\cD_q^c)^* T_j=\lambda\sigma_j$. To preserve this equality
+away from the boundary define
+\begin{equation}\label{eq:qubit-lift}
+\begin{aligned}
+ Z_j&=zN_j+yJ_j^0,\quad z=1+(40/9)\Delta,\\
+ y&=(\lambda-2\sqrt{p_0p}\,z)/(2p).
+\end{aligned}
+\end{equation}
+We test the error using two directions in the kernel of $(\cD_q^c)^*$,
+\begin{equation}\label{eq:qubit-null}
+ U_j=e_j-e_j^\dagger,\qquad V_j=N_j-\sqrt{p_0/p}\,J_j^0 .
+\end{equation}
+Write $Zx=\sum_j X_j\otimes Z_j$ for $x=(X_j)_j$ and likewise
+for $U,V$. Set $\ell=\lambda z$ and define
+\begin{equation}\label{eq:qubit-pencils}
+\begin{aligned}
+ \eta&=(\sqrt{p_0p}\,y-pz)/\ell,\quad H_i=P_i+\eta S_i,\\
+ H&=H_L+sH_R,\qquad W=H_L-sH_R .
+\end{aligned}
+\end{equation}
+As $\eta=1/4+O(\Delta)$, for small $\Delta$,
+\begin{equation}\label{eq:H-equiv-P}
+ P_i/2\preceq H_i\preceq 2P_i,\quad i=L,R .
+\end{equation}
+Let $\cJ_E=\cJ_s(\cD_q^c\rho,\cD_q^c\sigma)$,
+$\cJ_B=\cJ_s(\cD_q\rho,\cD_q\sigma)$, and put
+\begin{align*}
+ u_0&=(p_0+p)z^2+2py^2,\\
+ v_0&=2\sqrt{p_0p}\,zy+p(z^2+y^2),\\
+ w_*&=(p_0+p)z-2\sqrt{p_0p}\,y .
+\end{align*}
+
+\begin{lemma}\label{lem:qubit-identities}
+The lift satisfies $(\cD_q^c)^*Z_j=\lambda\sigma_j$ and
+\begin{equation}\label{eq:qubit-compressions}
+\begin{aligned}
+ Z^*\cJ_E Z&=u_0P+v_0S,& U^*\cJ_E Z&=\ell W,\\
+ V^*\cJ_E Z&=w_*P-\ell S,& V^*\cJ_E V&=(3p_0+p)P-\lambda S .
+\end{aligned}
+\end{equation}
+Moreover,
+\begin{equation}\label{eq:K-decomp}
+\begin{aligned}
+ U^*\cJ_E U&=(p_0+p)P+pS\\
+ &=\kappa_* H+\mu_*(w_*P-\ell S),
+\end{aligned}
+\end{equation}
+where $\mu_*=[\eta(p_0+p)-p]/(\ell+\eta w_*)=1/6+O(\Delta)$
+and $\kappa_*=p_0+p-\mu_*w_*=7/9+O(\Delta)$.
+\end{lemma}
+\begin{proof}
+The matching and kernel relations follow from
+\eqref{eq:qubit-complement}. For a real triple $a$ write
+$T_j(a)=a_1 e_j+a_2 e_j^\dagger+a_3 J_j^0$.
+Using $J_j J_k=\delta_{jk}I-|k\rangle\langle j|$ gives
+\begin{align*}
+ \tr[T_h(a)^\dagger D_0 T_l(b)]&=\delta_{hl} A(a,b),\\
+ \tr[T_h(a)^\dagger M_k T_l(b)]&=(J_k)_{hl} B(a,b),\\
+ A(a,b)&=p_0a_1b_1+pa_2b_2+2pa_3b_3,\\
+ B(a,b)&=p(a_2b_2+a_3b_3)\\
+ &\quad+\sqrt{p_0p}(a_1b_3+a_3b_1).
+\end{align*}
+Thus the left contribution is $A(a,b)P_L+B(a,b)S_L$.
+By cyclicity and $J_k^\top=-J_k$ the right contribution has
+$P_R,S_R$ instead, with entries 1 and 2 interchanged in both
+triples. Substitute $(z,z,y),(1,-1,0),(1,1,-\sqrt{p_0/p})$.
+Matching coefficients of $P,S$ gives \eqref{eq:K-decomp}.
+\end{proof}
+
+Let $X_s=\cJ_B^{-1}\cD_q(\rho-\sigma)$, $x_s=\Psi X_s$,
+$\widetilde X_s=X_{s,0}\otimes I_4+Zx_s$ and
+$R_s=\cD_q^c(\rho-\sigma)-\cJ_E\widetilde X_s$.
+By \eqref{eq:qubit-block-action} the receiver cost on triples has
+matrix $P+\lambda S$. Scalar costs agree by trace preservation.
+All mixed terms agree because the adjoints commute with reference
+multipliers on both sides and match on $Z_j$. The same observation
+for $U,V$ shows that $U^*R_s=-\ell W x_s$ and
+$V^*R_s=-(w_*P-\ell S)x_s$.
+For $z=1+a\Delta$ the linear coefficients of $u_0-1,v_0-\lambda$
+are $16/3+2a/3$ and $8-4a/3$. Requiring their ratio
+$(v_0-\lambda)/(u_0-1)$ to tend to $1/4$ gives $a=40/9$.
+Thus the cost increase on triples satisfies
+\begin{equation}\label{eq:gain-bound}
+\begin{aligned}
+ (u_0-1)P+(v_0-\lambda)S&=\Lambda\Delta H+O(\Delta^2)H,\\
+ \Lambda&=224/27.
+\end{aligned}
+\end{equation}
+The error is in quadratic form order uniformly by
+\eqref{eq:spin-bounds} and \eqref{eq:H-equiv-P}.
+
+\emph{The cost of localization.}
+Diagonalize the positive pair by congruence,
+$C_0^*H_LC_0=I$ and $C_0^*H_RC_0=\diag(e^{-r_j})$.
+For $s=e^r$, put $v(r)=(s/(1+s))^2$, so $d\nu=v\,dr$, and set
+\begin{equation}\label{eq:F-coords}
+\begin{aligned}
+ L(r)&=\diag\big(\sqrt{1+e^{r-r_j}}\big) C_0^{-1},\\
+ h(r)&=\diag\big(-\tanh((r-r_j)/2)\big),\\
+ F(r)&=\sqrt v\,L(r)x_s,\qquad R(r)=\sqrt v\,\cJ_E^{-1/2}R_s .
+\end{aligned}
+\end{equation}
+Then $L^*L=H$, $L^{-*}WL^{-1}=h$. Writing
+$I_*=\|F\|_{L^2}^2$, $\Gamma=\|R\|_{L^2}^2$, we get from
+\eqref{eq:complete-square} and \eqref{eq:gain-bound}
+\begin{equation}\label{eq:upperbalance}
+ D_B-D_E\le(\Lambda\Delta+C\Delta^2)I_*-\Gamma .
+\end{equation}
+Here $D_B,D_E$ include the common reference. Both fields are
+square integrable by \eqref{eq:rel-ent-int}, the bounded lift
+for fixed faithful states and \eqref{eq:H-equiv-P}.
+Let $\widehat F$ denote the unitary Fourier transform with kernel
+$e^{-\mathrm i\omega r}/\sqrt{2\pi}$. For every $0<\phi<\pi$,
+\begin{equation}\label{eq:F-strip-tail}
+ \int_{|\omega|>k}\|\widehat F(\omega)\|^2\,d\omega
+ \le C_\phi k^{-2} e^{-2\phi k}\qquad(k>0).
+\end{equation}
+Crucially, $C_\phi$ is independent of both states and the reference.
+
+To prove this, set $A=\cD_q\rho$, $B'=\cD_q\sigma$ and
+$\mathcal W(\zeta)=(L_A+\zeta R_{B'})^{-1}A$.
+Since $\mathcal W(s)=(I+sX_s)/(1+s)$, $F(r)=L(r)\Psi\mathcal W(e^r)$.
+This extends analytically to $|\Im r|<\pi$ with principal roots.
+It and its derivative decay exponentially at either end of each
+closed substrip, using $\Psi I=0$ at the left end.
+Since $A\succeq2p\,\rho_R\otimes I$ and similarly for $B'$,
+Pauli orthogonality and \eqref{eq:H-equiv-P} give
+$\Psi^*H_L\Psi\preceq C L_A$ and
+$\Psi^*H_R\Psi\preceq C R_{B'}$.
+On $r'=r\pm\mathrm i\phi$ set $\zeta=e^{r'}$.
+The estimate $|a+\zeta b|\ge\cos(\phi/2)(a+sb)$ gives
+\begin{align*}
+ L(r')^*L(r')&\preceq H_L+sH_R,\\
+ L'(r')^*L'(r')&\preceq C_\phi sH_R.
+\end{align*}
+In the mixed eigenbases of $A,B'$ the entries of $\mathcal W$
+are $a/(a+\zeta b)$ times the eigenvector overlaps.
+Differentiating the two factors in $F$ therefore bounds
+$\int\|F'(r')\|^2dr$ by $C_\phi$ times the sum, weighted by
+the squared overlaps, of
+\[
+ \int_0^\infty
+ \left[\frac{a^2sb}{(a+sb)^2}
+ +\frac{a^2s^2b^2}{(a+sb)^3}\right]\frac{ds}{s}
+ =\frac{3a}{2}.
+\]
+The weighted sum is $3\tr A/2=3/2$. Shift the contour for
+$\widehat{F'}$ down by $\phi$ on positive and up by $\phi$ on
+negative frequencies. Plancherel gives \eqref{eq:F-strip-tail}.
+
+Apply Lemma~\ref{lem:fourth-order} below with identity mask.
+Its hypotheses follow from the two residual equations above,
+with $\mathcal U=\cJ_E^{1/2}U L^{-1}$ and
+$\mathcal V=\cJ_E^{1/2}V L^{-1}$ as in \eqref{eq:edge-relations}.
+The proof of that lemma uses only these local identities.
+For fixed $\tau>0$ take $u=(1+\tau)\sqrt{7\Lambda\Delta}$.
+Since $\ell^2/(4\kappa_*)=1/7+O(\Delta)$, the first term in
+\eqref{eq:block-mult} absorbs the positive term in
+\eqref{eq:upperbalance} for small $\Delta$. Hence
+\[
+ D_B-D_E\le C_\phi k^{-2}e^{-2\phi k},\qquad
+ k=\pi/(2u)-O(1).
+\]
+Apply this uniform bound in \eqref{eq:qss-mi} with common
+reference $RU$ and pair $\rho_{RUA},\rho_R\otimes\rho_{UA}$.
+Letting $\phi\uparrow\pi$ and $\tau\downarrow0$ after taking
+the lower limit gives
+\begin{equation}\label{eq:qubit-liminf}
+ \liminf_{\Delta\downarrow0}\sqrt\Delta\ln\frac1{\Qss(\cD_q)}
+ \ge\frac{\pi^2}{\sqrt{7\Lambda}}=C_* .
+\end{equation}

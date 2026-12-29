@@ -2,6 +2,10 @@
 
 **Long Zhao · Manuscript · December 23, 2026**
 
+The [December 29 research revision](./revision-2026-12-29/) adds a matching assisted lower bound, the endpoint block length window, and bounds at the first zero of the unassisted capacity. [Revised PDF](./revision-2026-12-29/depolarizing_capacity.pdf) · [Finite checks](./revision-2026-12-29/supplement/) · [Separate fixed erasure note](./revision-2026-12-29/erasure/)
+
+## December 23 version
+
 [PDF](./stretched_exponential_depolarizing_capacity.pdf) · [LaTeX source](./stretched_exponential_depolarizing_capacity.tex) · [Bibliography](./stretched_exponential_depolarizing_capacity.bib) · [AI provenance and verification](./ai-provenance/README.md)
 
 Let $\mathcal D_q$ be the qubit depolarizing channel with total Pauli error probability $q=1/4-\Delta$. Theorem 1.1 shows that for every $0<c<C_* = 3\sqrt6\,\pi^2/56$ and all sufficiently small $\Delta>0$,

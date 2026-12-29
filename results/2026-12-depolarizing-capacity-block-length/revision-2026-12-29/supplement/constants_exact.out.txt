@@ -1,0 +1,3 @@
+Lift slope, gain and residual coefficient: 40/9 224/27 1/7
+Rectangle coefficients: 28/9 7/6
+The four forms of C_* agree exactly: 3*sqrt(6)*pi**2/56 = 1.29511578995336226252

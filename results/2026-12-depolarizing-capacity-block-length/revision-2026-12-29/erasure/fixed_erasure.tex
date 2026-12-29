@@ -1,0 +1,437 @@
+\ifdefined\TwoColumns
+  \documentclass[journal,10pt]{IEEEtran}
+\else
+  \documentclass[journal,onecolumn,12pt,draftclsnofoot]{IEEEtran}
+\fi
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools,amsthm}
+\usepackage{microtype}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1em}
+\renewcommand{\thesection}{\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\renewcommand{\thesectiondis}{\thesection.}
+\renewcommand{\thesubsectiondis}{\thesubsection.}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Qss}{Q_{\mathrm{ss}}}
+\newcommand{\Ac}{\mathcal A}
+\newcommand{\Dc}{\mathcal D}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\gN}{g_N}
+\newcommand{\kQ}[1]{k_Q^{(#1)}}
+\newcommand{\kP}[1]{k_P^{(#1)}}
+\newcommand{\dplus}{d_+}
+
+\title{Fixed Erasure Assistance and the\\First Positive Block Length}
+\author{}
+\hypersetup{pdftitle={Fixed Erasure Assistance and the First Positive Block Length}}
+\begin{document}
+\maketitle
+\begin{abstract}
+A symmetric side channel can require arbitrarily large output dimension to yield positive coherent information. We show that a fixed four-dimensional input erased independently with probability one half suffices to detect positivity over many uses. For channels of bounded dimensions, the least numbers of product uses yielding positive coherent and private information both grow as one plus the logarithm of the least sufficient side dimension. The proof converts a binary information advantage into an exact coherent information value by pairing complementary erasure patterns. A qubit erasure channel also detects positivity, with the same order of block length for private information. For the qubit depolarizing channel with total Pauli error probability $1/4-\Delta$ paired with the four-dimensional erasure channel, we use a binary ensemble and a converse from a companion paper to show that the natural logarithms of the reciprocal quantum and private capacities are both asymptotic to $3\sqrt6\,\pi^2/(56\sqrt\Delta)$. The first positive lengths grow only logarithmically in $1/\Delta$.
+\end{abstract}
+\begin{IEEEkeywords}
+Quantum capacity, private information, erasure channels, symmetric assistance.
+\end{IEEEkeywords}
+
+\section{Introduction and main results}
+
+A symmetric side channel gives its receiver and its environment identical marginal channels. Although it has zero capacity on its own, the coherent information of a product can increase with its dimension. Smith, Smolin and Winter~\cite{SSW} characterized the capacity with unrestricted symmetric assistance by a single-use optimization. Iyer et al.~\cite{Iyer} showed that even detecting positivity can require arbitrarily large side dimension. How many uses suffice if the side channel is fixed once and for all?
+
+Let $N:A\to B$ be a finite-dimensional channel with a Stinespring isometry into $BE$. Write $d_A,d_B,d_E$ for the respective dimensions and $L_0=\max(d_B,d_E)$. Let $\Ac_d$ be the partial trace of one arm of $\operatorname{Sym}^2(\C^d)$, so that $d$ is the dimension of a single output arm. For the optimized coherent information $I_c$ and private information $I_p$, defined in Section~\ref{sec:basic}, put
+\[
+ \begin{gathered}
+ Q_d(N)=I_c(N\otimes\Ac_d),\quad
+ \Qss(N)=\sup_d Q_d(N),\\
+ \dplus=\min\{d:Q_d(N)>0\}.
+ \end{gathered}
+\]
+The parameter $r$ denotes the \emph{input} dimension of the erasure channel
+\[
+ E_r(\omega)=\tfrac12\omega\oplus
+ \tfrac12\tr(\omega)|e\rangle\langle e|,\qquad T_r=N\otimes E_r,
+\]
+where the flag $|e\rangle$ is orthogonal to the input space. Set
+\[
+ \begin{aligned}
+ \kQ r&=\min\{k\ge1:I_c(T_r^{\otimes k})>0\},\\
+ \kP r&=\min\{k\ge1:I_p(T_r^{\otimes k})>0\}.
+ \end{aligned}
+\]
+Empty minima equal infinity. Entropies are in bits. The symbol $\ln$ denotes the natural logarithm.
+
+\begin{theorem}\label{thm:fixed}
+For each $r\in\{2,4\}$ we have
+\[
+ \Qss(N)>0\ \Longleftrightarrow\ Q(T_r)>0
+ \Longleftrightarrow\ P(T_r)>0,
+\]
+where $Q$ and $P$ denote quantum and private capacity. When $\dplus$ is finite,
+\begin{equation}\label{eq:length}
+\begin{aligned}
+ \frac{\ln\dplus-\ln(1+2d_A)}{\ln(4L_0)}
+ &\le \kP4\le\kQ4\\
+ &\le 3+4\log_2 d_A+9\log_2\dplus,\\[2pt]
+ \frac{\ln\dplus-\ln(1+2d_A)}{\ln(2L_0)}
+ &\le \kP2\\
+ &\le 3+3\log_2 d_A+9\log_2\dplus .
+\end{aligned}
+\end{equation}
+\end{theorem}
+
+Since all finite lengths are at least one, $\kQ4,\kP4,\kP2$ are each $\Theta(1+\ln\dplus)$ for bounded channel dimensions. The argument for $\kQ2$ proves finiteness. Its length can depend on the size of a positive information gap.
+
+Smith and Yard~\cite{SY} converted a private ensemble into coherent information using an erasure channel sized to its purification. Hirche~\cite[Prop.~4.3]{Hirche} characterized complete less-noisy dominance of the environment by vanishing private capacity for every finite half-erasure helper. Mergen~\cite[Sec.~I]{Mergen} describes the resulting connection with Yu's characterization of $\Qss=0$ and proves a positivity equivalence with symmetric qubit amplitude damping. His logarithmic construction for qubit channels approaching antidegradability uses a chain of small erasures whose complementary patterns cancel in pairs.
+
+Here we quantify both directions of the conversion for independent erasures using the least sufficient side dimension. We mask a binary label with the parity of independent bits, one per auxiliary register. The masked bit is independent of the signal together with any proper subset of those registers. Copies of a classical flag on the purifying registers make all but one pair of complementary erasure patterns cancel.
+
+For a concrete application let
+\[
+ \Dc_q(\rho)=(1-q)\rho+\tfrac q3\sum_{U=X,Y,Z}U\rho U^*,
+ \qquad 0\le q\le1 ,
+\]
+where $X,Y,Z$ are the Pauli matrices. Write $N_\Delta=\Dc_{1/4-\Delta}$ and $M_\Delta=N_\Delta\otimes E_4$. The latter channel has input dimension eight and output dimension ten.
+
+\begin{corollary}\label{cor:rate}
+For $r=2,4$ the quantum and private capacities of $\Dc_q\otimes E_r$ are positive exactly for $q<1/4$. As $\Delta\downarrow0$, for $U=Q,P$ one has
+\begin{equation}\label{eq:exponent}
+ \lim_{\Delta\downarrow0}\sqrt\Delta\,
+ \ln\frac{1}{U(M_\Delta)}
+   = C_* = \frac{3\sqrt6\,\pi^2}{56}.
+\end{equation}
+For $N=N_\Delta$, the lengths in \eqref{eq:length} satisfy
+\[
+ k_U^{(4)}
+ =\Theta\bigl(\ln(1/\Delta)\bigr)
+ =\Theta\bigl(\ln\ln(1/U(M_\Delta))\bigr),
+\]
+and $\kP2=\Theta(\ln(1/\Delta))$.
+\end{corollary}
+
+The threshold and logarithmic lengths use the positivity and dimension estimates of Iyer et al.~\cite{Iyer}. The exponent in \eqref{eq:exponent} uses two additional bounds from the companion manuscript~\cite{companion}, recorded in Section~\ref{sec:rates}. The threshold of the unassisted depolarizing channel remains a separate question.
+
+\section{Symmetric assistance and binary ensembles}\label{sec:basic}
+
+For a channel $V$ with complement $V^c$ put
+\[
+\begin{aligned}
+ h_V(\omega)&=S(V\omega)-S(V^c\omega),\qquad
+ I_c(V)=\max_\omega h_V(\omega),\\
+ I_p(V)&=\sup_{\{p_x,\omega_x\}}\left(
+ h_V(\bar\omega)-\sum_xp_x h_V(\omega_x)\right),
+\end{aligned}
+\]
+where $\bar\omega=\sum_xp_x\omega_x$. The last difference equals the difference of the two output Holevo informations. We allow finite ensembles of mixed states. Decomposing an optimal input into pure states gives $I_p(V)\ge I_c(V)\ge0$, since $h_V$ vanishes on pure states. By the coding theorems~\cite{Devetak},
+\[
+ Q(V)=\sup_k\frac{I_c(V^{\otimes k})}{k},\qquad
+ P(V)=\sup_k\frac{I_p(V^{\otimes k})}{k}.
+\]
+Both suprema equal limits by superadditivity. Thus positivity is equivalent to positivity on some finite block.
+
+\subsection{Symmetrization with a dimension bound}
+
+For a state on $RAJ$ apply the dilation of $N$ to $A$ and write
+\[
+\begin{aligned}
+ H_N(AJ)&=S(BJ)-S(EJ),\\
+ \gN(R;J)&=I(R:BJ)-I(R:EJ)\\
+ &=H_N(AJ)-H_N(ARJ).
+\end{aligned}
+\]
+The system $J$ is retained on both sides. We recall the dimension calculation of~\cite[Lemma~6.2]{Iyer}. For a state of rank $s$ with $\dim J=m$, take a purification on $RAJL$ with $\dim L=s$. In two copies of $J\oplus L$, superpose the placements $JL$ and $LJ$ of this vector with equal positive amplitudes. The result is symmetric and hence gives a valid purification for $N\otimes\Ac_{m+s}$. Tracing one arm removes the cross terms and leaves two orthogonal sectors of equal weight. The sector entropies cancel between the two outputs. Purity gives $H_N(AL)=-H_N(ARJ)$, so
+\begin{equation}\label{eq:sym}
+ Q_{m+s}(N)\ge \tfrac12[H_N(AJ)+H_N(AL)]
+ =\tfrac12\gN(R;J).
+\end{equation}
+
+Conversely, purify a joint input of $N$ and a channel $W$ with equal marginal channels into $d$-dimensional arms $J,J'$. The marginals on $RAJ$ and $RAJ'$ coincide, and $\rk\tau_{RAJ}\le d$. Purity gives $H_N(ARJ)=-H_N(AJ')=-H_N(AJ)$, hence $\gN(R;J)$ is twice the coherent information. With $\widehat Q_d$ the supremum over all such $W$, this proves
+\begin{equation}\label{eq:g}
+ Q_d\le\widehat Q_d\le Q_{2d},\qquad
+ 2\Qss(N)=\sup_{\tau_{RAJ}}\gN(R;J).
+\end{equation}
+In particular, the dimension bounds below also apply if $\dplus$ is defined by $\widehat Q_d$.
+
+In the difference for $N_1\otimes N_2$, insert $I(R:E_1B_2J)$. The resulting terms are $g_{N_1}(R;JB_2)$ and $g_{N_2}(R;JE_1)$ on the corresponding marginals. Equation~\eqref{eq:g} bounds the sum by $2\Qss(N_1)+2\Qss(N_2)$, and product states give equality of the suprema. Taking $R$ classical and $J$ trivial bounds $I_p(V)$ by $2\Qss(V)$. Also $I_c(V)\le Q_1(V)$. Since
+\[
+ |i\rangle\longmapsto
+ \tfrac1{\sqrt2}(|i,e\rangle+|e,i\rangle)
+\]
+dilates $E_r$ with identical marginals, $\Qss(E_r)=0$. By additivity and regularization,
+\begin{equation}\label{eq:upper}
+ Q(T_r)\le\Qss(N),\qquad
+ Q(T_r)\le P(T_r)\le 2\Qss(N).
+\end{equation}
+
+\subsection{Extracting a binary ensemble}
+
+\begin{lemma}\label{lem:binary}
+If $\dplus=d<\infty$, there is an equiprobable pair of states on $AF$ with $\dim F\le d_A d^3$ such that, for the classical letter $X$,
+\begin{equation}\label{eq:gap}
+ G=I(X:BF)-I(X:EF)>0.
+\end{equation}
+\end{lemma}
+\begin{IEEEproof}
+Choose a joint input with strictly positive coherent information and purify it minimally. The input of the side channel embeds into two $d$-dimensional arms. Thus $\dim R\le d_A d^2$. In the converse construction of \eqref{eq:g} set $F=RJ$ and
+\[
+ \rho_{AF}=\tau_{ARJ},\qquad
+ \sigma_{AF}=\tau_R\otimes\tau_{AJ}.
+\]
+Then $\dim F\le d_A d^3$. Each marginal kernel projection annihilates the support of $\rho$, so $\rho\le c\sigma$ for some finite $c$. The same order holds for both output pairs. In bits,
+\[
+ D(\rho_{BF}\Vert\sigma_{BF})-
+ D(\rho_{EF}\Vert\sigma_{EF})=\gN(R;J)>0.
+\]
+For either output pair $\rho',\sigma'$ let $\omega_p=p\rho'+(1-p)\sigma'$. Its binary Holevo information is
+\[
+ \chi(p)=pD(\rho'\Vert\sigma')-D(\omega_p\Vert\sigma').
+\]
+The second term is analytic near zero on the support of $\sigma'$. Its value and first derivative vanish there, the derivative being $\tr(\rho'-\sigma')/\ln 2$. Thus the gap equals $p\gN(R;J)+O(p^2)$ and is positive for small $p>0$.
+
+It follows that the function $H_N(AF)$ fails convexity on the segment joining $\rho$ and $\sigma$. If it were midpoint convex on every subsegment, dyadic approximation and continuity would give convexity. A violating midpoint yields the desired pair.
+\end{IEEEproof}
+
+This reduction preserves the sign. To transfer a rate we will use the original ensemble directly.
+
+\section{Four-dimensional erasures}
+
+\begin{proposition}\label{prop:code}
+Take any binary ensemble on $AF$ with gap $G$ as in \eqref{eq:gap}, probabilities $p_0=p\in(0,1)$, $p_1=1-p$, and conditional states $\rho_0,\rho_1$. Set $m=\dim F$, $r_x=\rk\rho_x$ and
+\[
+ a=\max(1,\lceil\log_2m\rceil),\qquad
+ 2^b\ge 2^{a-1}(r_0+r_1),\quad b\ge 1 .
+\]
+For $k=a+b$, there exists an input to $T_4^{\otimes k}$ with coherent information exactly $2^{-k}G$. One can choose
+\begin{equation}\label{eq:cost}
+ k\le3+\log_2 d_A+3\log_2m.
+\end{equation}
+\end{proposition}
+\begin{IEEEproof}
+Embed $F$ in $a$ qubits $F_i$. Take independent fair bits $W_i$, independent of $XAF$, and define
+\[
+ R=X\oplus W_1\oplus\cdots\oplus W_a,\qquad
+ J_i=(F_i,W_i).
+\]
+Write $[a]=\{1,\ldots,a\}$ and $J_S=\bigotimes_{i\in S}J_i$. For a proper subset $S\subsetneq[a]$, a missing mask makes $R$ uniform even conditional on $X,W_S$. Since the masks are independent of the conditional quantum state, $R$ is independent of $AJ_S$. With all masks known, $R$ relabels $X$ bijectively. The chain rule gives
+\begin{equation}\label{eq:mask}
+\begin{aligned}
+ I(R:BJ_{[a]})&=1-H_2(p)+I(X:BF),\\
+ I(R:EJ_{[a]})&=1-H_2(p)+I(X:EF),
+\end{aligned}
+\end{equation}
+where $H_2$ denotes binary entropy. The common term accounts for the information in the masks alone.
+
+Write $J=J_{[a]}$ and $\pi(w)=\bigoplus_iw_i$. Given $R=z$, the state on $AJ$, in tensor order $AF^aW^a$, is
+\[
+ \omega_z=2^{1-a}\sum_w p_{z\oplus\pi(w)}
+ \rho_{z\oplus\pi(w)}\otimes |w\rangle\langle w| .
+\]
+Its rank is $2^{a-1}(r_0+r_1)$ by the orthogonal mask blocks. Purify $\omega_z$ on $AJL$ by a vector $\phi_z$, with $L$ consisting of $b$ qubits. Pair every $L_j$ with a flag qubit $C_j$ to form $P_j=(C_j,L_j)$. Prepare
+\begin{equation}\label{eq:encode}
+ |\Psi\rangle=\tfrac{1}{\sqrt2}\sum_{z=0}^1
+ |z\rangle_R |z\rangle_{C_1}\cdots|z\rangle_{C_b}
+ |\phi_z\rangle_{AJL}.
+\end{equation}
+Here $R$ purifies the channel input. Tracing all $P_j$ removes the cross terms because $b\ge1$, recovering the intended classical-quantum state on $RAJ$.
+
+Send $A$ through $N$ and the $k$ registers $J_i,P_j$ through independent copies of $E_4$. The erasure flags give orthogonal sectors on both sides, all with probability $2^{-k}$. For the pattern in which the receiver gets $J_S P_T$, the entropy difference is
+\begin{align*}
+ D(S,T)&=S(BJ_SP_T)-S(EJ_{S^c}P_{T^c})\\
+ &=S(BJ_SP_T)-S(RBJ_SP_T)
+\end{align*}
+by purity before erasure. If $\varnothing\ne T\subsetneq[b]$, a discarded flag removes the coherence between the two labels in \eqref{eq:encode}. A retained flag distinguishes them perfectly. Consequently $D(S,T)=0$.
+
+For the remaining patterns, purity on the complementary side gives
+\[
+\begin{aligned}
+ D(S,\varnothing)&=I(R:BJ_S)-1,\\
+ D(S^c,[b])&=1-I(R:EJ_S).
+\end{aligned}
+\]
+As $S$ ranges over all subsets, each remaining pattern occurs once. Every proper $S$ contributes zero to the paired sum by independence. For $S=[a]$, equation~\eqref{eq:mask} gives $G$. Averaging gives $2^{-k}G$. Padding the remaining $k-1$ uses of $N$ with independent pure inputs leaves this value unchanged.
+
+Finally $r_0+r_1\le 2d_A m$. Taking $b=\lceil\log_2(2^a d_A m)\rceil$ gives $b\le1+a+\log_2(d_A m)$, and $a\le1+\log_2m$ yields \eqref{eq:cost}.
+\end{IEEEproof}
+
+Combining Lemma~\ref{lem:binary} with \eqref{eq:cost} gives the first upper bound in \eqref{eq:length}. Together with \eqref{eq:upper}, this proves the positivity equivalences for $r=4$.
+
+\subsection{The converse for private information}
+
+Suppose $I_p(T_r^{\otimes k})>0$. A finite ensemble with positive gap yields a binary ensemble with positive gap on the entire input. Indeed, split the letters into two groups of positive probability. The original gap is the gap between their conditional means plus the two within-group gaps weighted by the group probabilities. Iterating until all leaves are singletons writes the gap as a positive linear combination of binary gaps. At least one binary gap must be positive.
+
+Use the resulting binary register $X$ and write $J_i$ for the $r$-dimensional erasure inputs. Expanding the mutual informations over the independent erasure flags, and reindexing the environment patterns by complementation, gives the gap
+\begin{align*}
+ &2^{-k}\sum_{S\subseteq[k]}\big[I(X:B^kJ_S)-I(X:E^kJ_S)\big]\\
+ &\hspace{1em}=2^{-k}\sum_S\sum_{i=1}^k\gN(X;F_{i,S}),\qquad
+ F_{i,S}=J_SB_{<i}E_{>i}.
+\end{align*}
+Each difference replaces $E_i$ by $B_i$ with the indicated systems held fixed. Before applying the $i$th channel, the state on $XA_i F_{i,S}$ has rank at most $2d_A f$, where
+\[
+ f=\dim F_{i,S}=r^{|S|}d_B^{i-1}d_E^{k-i}
+ \le r^k L_0^{k-1}.
+\]
+A positive summand therefore gives, by \eqref{eq:sym},
+\begin{equation}\label{eq:private}
+ \dplus\le(1+2d_A)r^k L_0^{k-1}.
+\end{equation}
+Taking logarithms yields both lower bounds in \eqref{eq:length}.
+
+For coherent information one can also use a quantum reference $R$. By \eqref{eq:g} and its proof, twice the coherent information equals the same sum with $R$ replacing $X$, since the entire erasure channel has identical marginal channels. For $s=|S|$, the discarded systems $J_{S^c}E_{<i}B_{>i}$ purify $RA_iF_{i,S}$. Its rank is at most $r^{k-s}d_E^{i-1}d_B^{k-i}$. A positive summand now gives
+\[
+ \dplus\le(r^s+r^{k-s})L_0^{k-1}
+ \le (r^k+1)L_0^{k-1}.
+\]
+This argument conditions the construction in~\cite[Thm.~5.11]{Iyer} on the erasure pattern.
+
+\section{Qubit erasures}
+
+Sending the two qubits of each $J_i$ independently can separate a mask from its quantum register. We use two different constructions for qubit erasures.
+
+\subsection{Positivity of coherent information}
+
+For odd $t\ge3$, encode two logical qubits into $t$ physical qubits by a uniformly Clifford-conjugated stabilizer code, starting with generators $Z_3,\ldots,Z_t$. We work modulo Pauli phases. The centralizer of the stabilizer has size $2^{t+2}$. Clifford conjugation is transitive on nonidentity Paulis, since local Clifford operations send every nonidentity factor to $Z$, and controlled additions and permutations reduce the resulting string to $Z_1$. Each fixed nonidentity Pauli therefore commutes with the whole random stabilizer with probability $(2^{t+2}-1)/(4^t-1)$.
+
+For a known erased set of size $e<t/2$, declare failure if the set supports a nonidentity centralizing Pauli. Otherwise every nonidentity Pauli on the erased set has zero compression to the code, by anticommutation with a stabilizer generator. Expanding in the Pauli basis, the erased marginal of each encoded matrix unit $|i\rangle\langle j|$ equals $\delta_{ij}I/2^e$. Thus the coefficient vectors of the codewords on the retained side, in an erased-side basis and multiplied by $2^{e/2}$, are orthonormal over both indices. A local isometry extracts the logical index exactly, including for entangled inputs.
+
+Declare erasure whenever $e>t/2$ or the test fails. The former event has probability $1/2$. The average probability of the latter on $e<t/2$ is bounded by
+\begin{align*}
+ &\sum_{e<t/2} 2^{-t}\binom te(4^e-1)
+ \frac{2^{t+2}-1}{4^t-1}\\
+ &\quad\le4\max_e\left[2^{-t}\tbinom te\right]
+ \sum_{j\ge0}2^{-1-2j}=O(t^{-1/2}),
+\end{align*}
+by the union bound and the central binomial estimate. Choose a code no worse than the mean. The decoder discards the output on failure and inserts the orthogonal flag. Its success probability is independent of the input, so the induced channel is exactly a four-dimensional erasure with erasure probability $1/2+O(t^{-1/2})$. A related finite-block erasure simulation appears in~\cite[Prop.~S2]{Xiong}.
+
+Fix a positive block from Proposition~\ref{prop:code} and encode each four-dimensional register separately. The decoded state including its reference converges in trace norm to the ideal output in fixed dimensions. By continuity, the coherent information $-S(R\mid\text{receiver})$ stays positive for sufficiently large finite $t$. Receiver processing cannot increase this quantity by strong subadditivity. The encoder is isometric and extra uses of $N$ can be padded by pure inputs. This proves $Q(T_2)>0$ whenever $\Qss(N)>0$. The converse follows from \eqref{eq:upper}.
+
+\subsection{A logarithmic length for private information}
+
+Take the equiprobable pair $\rho_\pm$ from Lemma~\ref{lem:binary} and pad $F$ to $a=\max(1,\lceil\log_2 m\rceil)$ qubits. Write $D=(\rho_+-\rho_-)/2$. We seek two states that retain a positive gap when every qubit arrives and coincide on every proper subset.
+
+With $|\Phi^\pm\rangle=(|00\rangle\pm|11\rangle)/\sqrt2$, define an isometry $V$ and a linear map $\mathcal L$ on the Pauli basis by
+\[
+\begin{aligned}
+ V|0\rangle&=|\Phi^+\rangle|0\rangle,\quad
+ V|1\rangle=|\Phi^-\rangle|1\rangle,\\
+ \mathcal L(I)&=XXZ,\qquad \mathcal L(X)=XYY,\\
+ \mathcal L(Y)&=-XYX,\qquad \mathcal L(Z)=ZZZ .
+\end{aligned}
+\]
+Juxtaposition denotes tensor products. Acting on the two codewords gives $\mathcal L(P)V=VP$ for all four basis elements. Each image vanishes under the partial trace over any one qubit. Set
+\[
+ W=I_A\otimes V^{\otimes a},\qquad
+ H=(\id_A\otimes\mathcal L^{\otimes a})(D).
+\]
+Since $HW=WD$ and $H$ is Hermitian, $H=WDW^*\oplus H_\perp$ on the code and its orthogonal complement. Both blocks have trace zero. The complement has dimension $u=d_A(8^a-2^a)$. For sufficiently small $\eta>0$, the operators
+\[
+ \sigma_\pm=\eta W\rho_\pm W^*\oplus
+ \left[(1-\eta)I_\perp/u\ \pm\eta H_\perp\right]
+\]
+are states, since $\eta\|H_\perp\|\le(1-\eta)/u$. Their difference is $2\eta H$. On any proper subset of the $3a$ physical qubits their marginals coincide, even with $A$ retained.
+
+With all qubits retained, the two blocks remain distinguishable on the auxiliary system after either output map, and their weights are independent of the letter. The code contributes $\eta G$. The other block has normalized input Holevo information bounded by
+\[
+ \frac{u}{\ln 2}
+ \left(\frac{\eta}{1-\eta}\right)^2\tr(H_\perp^2),
+\]
+by diagonalizing against the uniform mean and using $\ln(1+x)\le x$. This bounds the environment contribution by data processing. The receiver contribution is nonnegative. Reindexing the environment patterns as in \eqref{eq:private}, we obtain a private information lower bound of
+\[
+ 2^{-3a}\left[\eta G-
+ \frac{u\eta^2}{(1-\eta)\ln 2}\tr(H_\perp^2)\right]>0
+\]
+for small enough $\eta$. Padding the unused inputs of $N$ gives $\kP2\le3a$. Since $m\le d_A\dplus^3$, this completes Theorem~\ref{thm:fixed}.
+
+\section{Depolarizing channels near the threshold}\label{sec:rates}
+
+\subsection{Positivity and dimension}
+
+The Bloch multiplier of $\Dc_q$ is $1-4q/3$. In the replacement convention of~\cite{Iyer} the boundary $q=1/4$ thus has noise parameter $1/3$. The full diamond distance from $N_\Delta$ to $\Dc_{1/4}$ is $2\Delta$. Indeed, the differences of Pauli weights are $\Delta,-\Delta/3,-\Delta/3,-\Delta/3$. The triangle inequality gives the upper bound and a normalized Bell input attains it since the four Bell projectors are orthogonal.
+
+For $0\le q<1/4$, Iyer et al.~\cite[Thms.~4.9 and 5.17 and the remark on p.~54]{Iyer} give $\Qss(\Dc_q)>0$ and, for $\Delta$ sufficiently small,
+\[
+ c\Delta^{-1/2}\le \dplus(N_\Delta)
+ \le C\Delta^{-1/2}
+\]
+with positive absolute constants. Applying Theorem~\ref{thm:fixed} gives positivity for $r=2,4$ and the orders $\Theta(\ln(1/\Delta))$ in Corollary~\ref{cor:rate}.
+
+At $q=1/4$, the channel
+\[
+ \rho\longmapsto\tfrac23\Pi_{\mathrm{sym}}(\rho\otimes I)
+ \Pi_{\mathrm{sym}},\qquad
+ \Pi_{\mathrm{sym}}=(I+\operatorname{Swap})/2,
+\]
+has marginals $2\rho/3+I/6$ on states. At $q=1$, choose a Pauli basis uniformly, measure in that basis, and prepare the opposite eigenstate on both arms. Each marginal has multiplier $-1/3$. Mixing these two channels realizes identical marginals $\Dc_q$ for every $q\in[1/4,1]$. In a dilation, the environment of either arm can then reproduce the receiver output. Data processing gives $g_{\Dc_q}\le0$, and \eqref{eq:g} and \eqref{eq:upper} yield zero for both product capacities.
+
+\subsection{Transfer of the exponent}
+
+We specify the two estimates used from the companion manuscript~\cite[Thm.~1.1 and its proof]{companion}. First,
+\[
+ \liminf_{\Delta\downarrow0}\sqrt\Delta\,
+ \ln\frac{1}{\Qss(N_\Delta)}\ge C_* .
+\]
+Second, for every $\varepsilon>0$ there is a finite $K_\varepsilon$ such that, for all sufficiently small $\Delta>0$, the finite-dimensional realization in~\cite[Sec.~3]{companion} gives a binary ensemble on $AF$ with
+\begin{equation}\label{eq:ratewitness}
+ \dim F\le K_\varepsilon\Delta^{-1/2},\qquad
+ G_\Delta\ge \exp[-(C_*+\varepsilon)/\sqrt\Delta].
+\end{equation}
+Here $G_\Delta$ denotes the gap \eqref{eq:gap} in bits. Dividing a gap in nats by $\ln 2$ preserves this lower bound. The ensemble estimate is needed because Lemma~\ref{lem:binary} alone controls only the sign.
+
+By \eqref{eq:upper}, the lower limits in \eqref{eq:exponent} are at least $C_*$. Fix $\varepsilon>0$. Apply Proposition~\ref{prop:code} directly to \eqref{eq:ratewitness}. Since $d_A=2$, the resulting block has
+\[
+ k\le4+3\log_2 K_\varepsilon+
+ \tfrac32\log_2(1/\Delta).
+\]
+The coding theorem gives
+\[
+ P(M_\Delta)\ge Q(M_\Delta)
+ \ge\frac{G_\Delta}{k\,2^k}.
+\]
+The factor $2^{-k}$ is the weight of one erasure pattern, and division by $k$ converts the block value to a rate. At fixed $\varepsilon$, $\sqrt\Delta\,\ln(k\,2^k)\to0$. The upper limits are therefore at most $C_*+\varepsilon$. Sending $\varepsilon$ to zero proves \eqref{eq:exponent}. Finally,
+\[
+ \ln\ln\frac1{U(M_\Delta)}
+ =\tfrac12\ln(1/\Delta)+\ln C_*+o(1),
+\]
+which proves the remaining length estimate. The same method leaves open the sharp decay exponent with a qubit erasure channel and the order of its first positive coherent information length.
+
+\section*{Supplementary material}
+The accompanying scripts verify the paired entropy identity for two binary priors on a four-register example and check the three-qubit Pauli construction, including all proper retained subsets. The proofs above do not depend on numerical tolerances.
+
+\section*{Use of artificial intelligence}
+OpenAI Codex assisted with mathematical editing, reconstruction of proofs from research notes, comparison with related work, and \LaTeX{} typesetting.
+
+\begin{thebibliography}{9}
+\bibitem{SSW} G.~Smith, J.~A. Smolin, and A.~Winter,
+``The quantum capacity with symmetric side channels,''
+\emph{IEEE Trans. Inf. Theory}, vol.~54, no.~9, pp.~4208--4217, 2008.
+\href{https://arxiv.org/abs/quant-ph/0607039}{arXiv:quant-ph/0607039}.
+\bibitem{Iyer} S.~Iyer, S.~Ghosal, R.~G. Ahmed, A.~Meiburg, and G.~Smith,
+``Symmetric-side channels, Fisher informations and dimensionality,''
+preprint, Dec.~2026. \href{https://arxiv.org/abs/2612.21041v1}{arXiv:2612.21041v1}.
+\bibitem{SY} G.~Smith and J.~Yard,
+``Quantum communication with zero-capacity channels,''
+\emph{Science}, vol.~321, no.~5897, pp.~1812--1815, 2008.
+See also the supplementary material in
+\href{https://arxiv.org/abs/0807.4935v2}{arXiv:0807.4935v2}.
+\bibitem{Hirche} C.~Hirche,
+``Quantum estimation, channel orders, and private capacity,''
+2026. \href{https://arxiv.org/abs/2610.03706}{arXiv:2610.03706}.
+\bibitem{Mergen} G.~Mergen,
+\href{https://www.gokhanmergen.com/agentic-information-theory/papers/superactivation-qubit-channels.html}{``A universal qubit partner for superactivation of quantum capacity,''}
+\emph{Agentic Information Theory}, preprint, Dec.~20, 2026, updated Dec.~26, 2026.
+\bibitem{companion} L.~Zhao, ``Sharp assisted capacity asymptotics and a block length converse for the qubit depolarizing channel,'' companion manuscript, 2026.
+\bibitem{Devetak} I.~Devetak,
+``The private classical capacity and quantum capacity of a quantum channel,''
+\emph{IEEE Trans. Inf. Theory}, vol.~51, no.~1, pp.~44--55, 2005.
+\href{https://arxiv.org/abs/quant-ph/0304127}{arXiv:quant-ph/0304127}.
+\bibitem{Xiong} C.~Xiong, S.~Kim, S.~Luo, L.~Zhang, S.-M.~Fei, and J.~Wu,
+``Magic can superactivate quantum capacity,''
+2026. \href{https://arxiv.org/abs/2611.09594}{arXiv:2611.09594}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,89 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\allowdisplaybreaks[2]
+\newtheorem{lemma}{Lemma}
+\newtheorem{assumption}{Hypothesis}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\bC}{\mathbb C}
+\newcommand{\bE}{\mathbb E}
+\newcommand{\bR}{\mathbb R}
+\hypersetup{pdftitle={Mutual information loss for the qubit depolarizing channel}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Mutual information loss for the qubit depolarizing channel}\\[4pt]
+Proof extract from Sections 5 and 6 \enspace$\cdot$\enspace 29 December 2026
+\end{center}
+\noindent
+Write $N_s(X)=sX+(1-s)(\tr X)I_2/2$, $B_s=N_s^{\otimes n}$,
+$L=2^n$, $Z_s=\sqrt{1-s^2}$ and $h_n=\sqrt{n\ln(2n)}$.
+For a state $\rho$ on $RA^n$ put
+$J_s=I(R:B_s)$ in nats, with $B_s$ acting on $A^n$.
+Retentions lie in a fixed compact interval $\mathcal I\subset(0,1)$.
+We isolate the spectral input proved in Lemma 5.2 of the full manuscript.
+
+\begin{assumption}\label{lem:loss-spectrum}
+For every orthogonal pair of unit inputs $u,z$ set
+$\psi=|0\rangle u+|1\rangle z$.
+For $s\in\mathcal I$ there is a projection $P$ with
+\[
+ M=L(\id_2\otimes B_s)(\psi\psi^\dagger)\succeq Z_s^n e^{-Ch_n}(I-P),
+ \qquad \operatorname{rank}P\le L/(2n^6).
+\]
+The constant $C$ depends only on $\mathcal I$.
+\end{assumption}
+
+\begin{lemma}\label{lem:loss}
+Under Hypothesis~\ref{lem:loss-spectrum}, for fixed $\kappa>0$ and
+$w,v=w+\kappa/n$ in $\mathcal I$ one has
+\begin{equation}\label{eq:loss-contraction}
+ J_w\le(1-Z_w^n e^{-C h_n}) J_v
+\end{equation}
+uniformly over mixed inputs and arbitrary finite references.
+The constant may depend on $\kappa$ and $\mathcal I$.
+\end{lemma}
+\input{sections/contraction}
+
+\subsection*{Two applications}
+\emph{Relative entropy.}
+Use a classical label selecting arbitrary inputs $\rho,\sigma$
+with probabilities $p,1-p$. Since receiver outputs are faithful,
+the divergence from the second output to the average has zero first derivative at $p=0$. Therefore
+\[
+ \lim_{p\downarrow0}J_s/p=D(B_s\rho\|B_s\sigma).
+\]
+If $D(B_v\rho\|B_v\sigma)\le D(E_v\rho\|E_v\sigma)$ at the
+cleaner channel, writing $E_s$ for a complement of $B_s$, we obtain
+\[
+ D(B_w\rho\|B_w\sigma)\le(1-Z_w^n e^{-C h_n})D(E_w\rho\|E_w\sigma).
+\]
+Indeed $E_v$ is obtained from a complement $E_w$ by discarding the
+environment of the final degradation $B_{w/v}$.
+For $w=2/3+4\Delta/3$ the qualitative comparison holds when
+$nf(\Delta)\le b$, where $C_*=3\sqrt6\pi^2/56$, $f(y)=e^{-C_*/\sqrt y}/y$ and $f(0)=0$.
+Its derivative is bounded near zero. Taking $nf(\Delta)\le b/2$
+and a fixed sufficiently small $\kappa$ gives
+$n f(\Delta+3\kappa/(4n))\le b$, as required.
+
+\emph{Coherent information.}
+If $I_c(B_v,\rho)\le0$ for all inputs, let $R$ purify the input.
+Use $J_s=S(\rho)+I_c(B_s,\rho)$ to deduce
+\[
+ -I_c(B_w,\rho)\ge Z_w^n e^{-Ch_n}S(\rho).
+\]
+At the first zero, the required inequality at $v$ follows
+from the reciprocal block length estimate at an interior threshold
+and from the preceding window at the cloning boundary.
+The equal mixture of $|0^n\rangle$ and $|1^n\rangle$ has classical
+decision error at most $Z_w^n/2$ by geometric means. Thus its deficit
+is at most the binary entropy of $Z_w^n/2$, giving the matching
+exponential base. In particular, for $t_c=1-4q_c/3$,
+\[
+ \lim_{n\to\infty}\left(\inf_{S(\rho)>0}
+ \frac{-I_c(B_{t_c},\rho)}{S(\rho)}\right)^{1/n}=\sqrt{1-t_c^2}.
+\]
+\end{document}

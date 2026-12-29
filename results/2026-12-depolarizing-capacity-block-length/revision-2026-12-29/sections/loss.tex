@@ -1,0 +1,232 @@
+\section{A quantitative loss of mutual information}\label{sec:loss}
+
+Write $N_s(X)=sX+(1-s)(\tr X)I_2/2$ and
+$B_s=N_s^{\otimes n}$. For a state $\rho$ on $RA^n$, let $J_s$
+denote the mutual information between $R$ and the output of $B_s$
+on $A^n$. Set
+\[
+ L=2^n,\qquad Z_s=\sqrt{1-s^2},\qquad
+ h_n=\sqrt{n\ln(2n)} .
+\]
+Constants below may depend on a fixed compact interval
+$\mathcal I\subset(0,1)$ of retentions. We use natural logarithms
+in this section. Changing the information unit rescales both sides
+of the comparison equally.
+
+\begin{lemma}\label{lem:loss}
+Fix $\kappa>0$. For every $n\ge1$ and $w,v\in\mathcal I$
+with $v=w+\kappa/n$, we have
+\begin{equation}\label{eq:loss-contraction}
+ J_w\le \big(1-Z_w^n e^{-C h_n}\big)J_v .
+\end{equation}
+Here $C$ depends only on $\mathcal I$ and $\kappa$. The state may
+be mixed and the finite reference dimension is arbitrary.
+\end{lemma}
+
+The factor $Z_s^n$ comes from the determinant of a product output.
+To retain that factor for a quantum reference we first control
+two orthogonal input vectors, then apply the resulting variance
+estimate to the receiver blocks of an operator on the joint system.
+
+\subsection{A spectral estimate for two inputs}
+
+\begin{lemma}\label{lem:loss-spectrum}
+Let $u,z$ be orthogonal unit vectors on $A^n$ and put
+\[
+ \psi=|0\rangle u+|1\rangle z,\qquad
+ M=L(\id_2\otimes B_s)(\psi\psi^\dagger).
+\]
+Uniformly for $s\in\mathcal I$, there is a projection $P$ with
+\begin{equation}\label{eq:loss-spectrum}
+ M\succeq Z_s^n e^{-C h_n}(I-P),\qquad
+ \operatorname{rank} P\le L/(2n^6).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\emph{Determinants of compressions.}
+For $X\succeq0$ in dimension $m$ put
+$d_m(X)=m(\det X)^{1/m}$. We first prove
+\begin{equation}\label{eq:loss-det}
+ d_L(B_s(X))\ge Z_s^n\tr X .
+\end{equation}
+Let $Y=\left(\begin{smallmatrix}A&X\\ X^\dagger&D\end{smallmatrix}\right)$
+be positive with blocks of size $m$, and $Y'=(N_s\otimes\id)(Y)$.
+We claim that
+\[
+ d_{2m}(Y')\ge Z_s\sqrt{d_m(2A)d_m(2D)} .
+\]
+By continuity take $Y\succ0$. Congruence by the same invertible
+matrix on both blocks scales the two sides equally, so normalize
+$A+D=I$. Write $X=\sqrt A K\sqrt D$ with $\|K\|_\infty\le1$.
+Put $b=(1-s)/2$, $a=b+s$, and
+\[
+ R_U=sU(bI+sU)^{-1},\qquad G=\sqrt{R_A}K\sqrt{R_D}.
+\]
+The diagonal blocks of $Y'$ are $bI+sA,bI+sD$.
+The Schur complement gives
+\[
+ \det Y'=\det(bI+sA)\det(bI+sD)\det(I-GG^\dagger).
+\]
+We have $\|G\|_\infty\le s/a<1$. For $j\ge1$, Schatten
+H\"older and the arithmetic-geometric mean inequality give
+\begin{align*}
+ \tr (GG^\dagger)^j
+ &\le \sqrt{(\tr R_A^{2j})(\tr R_D^{2j})}\\
+ &\le (\tr R_A^{2j}+\tr R_D^{2j})/2 .
+\end{align*}
+The series for $\ln\det(I-GG^\dagger)$ thus yields
+$\det(I-GG^\dagger)\ge
+\sqrt{\det(I-R_A^2)\det(I-R_D^2)}$. On a common eigenvector of
+$A,D$ with eigenvalues $\lambda,1-\lambda$, the resulting
+factor in the lower bound for $\det Y'$ is
+\[
+ b\sqrt{b(b+2s)+4s^2 r}\ \ge\ 4ab r,\qquad
+ r=\lambda(1-\lambda).
+\]
+Indeed, the ratio of the left side to $r$ decreases up to $1/4$,
+where it equals $4ab=Z_s^2$. Multiplying the factors gives
+$\det Y'\ge Z_s^{2m}\det A\det D$.
+Choose a measurement axis perpendicular to the reduced Bloch
+vector of the first qubit of the input. Its two diagonal blocks
+then have equal trace. Applying the claim after the other $n-1$
+channels proves \eqref{eq:loss-det} by induction, starting with
+$d_1(x)=x$. In particular, for every unit vector $y\in\bC^2$,
+the compression $M_y=(\langle y|\otimes I)M(|y\rangle\otimes I)$
+satisfies
+\begin{equation}\label{eq:loss-compress}
+ L^{-1}\ln\det M_y\ge n\ln Z_s ,
+\end{equation}
+since the corresponding input vector has norm one.
+
+\emph{Concentration of the logarithm.}
+Set $F=\ln M$ and $D=L^{-1}\tr_B F$, tracing out the receiver.
+The event of replacing every qubit gives $M\succeq(1-s)^n I$
+because the first marginal of $\psi\psi^\dagger$ is $I_2$.
+Together with $\tr M=2L$ this gives $\|F\|_\infty\le C_0 n$.
+A single-site Pauli $U_i$ on the receiver permutes local Pauli
+probabilities, so for $c=\max_{s\in\mathcal I}\ln[(1+3s)/(1-s)]$,
+\begin{equation}\label{eq:loss-local}
+ \begin{aligned}
+ e^{-c}M&\preceq U_i M U_i^\dagger\preceq e^c M,\\
+ \|U_i F U_i^\dagger-F\|_\infty&\le c .
+ \end{aligned}
+\end{equation}
+The last bound uses operator monotonicity of the logarithm.
+
+Let $U$ be a product of independent uniform Paulis. Reveal its
+factors successively and take the conditional means of
+$UFU^\dagger$. This martingale starts at $D\otimes I$ by the
+Pauli twirl. Each difference $X$ has norm at most $c$ by
+\eqref{eq:loss-local}, since changing one factor changes the
+conjugate by at most $c$. For real $\lambda$ the chord bound
+on $[-c,c]$ gives
+\[
+ \bE[e^{\lambda X}\mid\text{past}]
+ \preceq \cosh(\lambda c)I\preceq e^{\lambda^2c^2/2}I .
+\]
+Apply Golden--Thompson to the previous centered sum and the
+last difference, then condition and iterate. Unitary invariance
+of the trace and commutation of $U$ with $D\otimes I$ give
+\[
+ \tr e^{\lambda(F-D\otimes I)}\le 2L e^{n\lambda^2 c^2/2}.
+\]
+Taking $\lambda=\pm h/(nc^2)$ bounds the number of eigenvalues
+of $F-D\otimes I$ outside $[-h,h]$ by $4Le^{-h^2/(2nc^2)}$.
+Choose $h=C_1 h_n$ so that this is at most $r=L/(100n^{10})$.
+
+Let $\alpha\ge\beta$ be the eigenvalues of $D$. Splitting off
+the exceptional spectrum writes $F$ as $D\otimes I$ plus a
+matrix of norm at most $h$ and one of rank at most $r$.
+In each group of $L$ decreasingly ordered eigenvalues of $F$,
+all but at most $r$ lie within $h$ of the corresponding center
+$\alpha$ or $\beta$. Indeed, by interlacing, the last perturbation
+can shift indices in the two bounds by at most its positive and
+negative ranks, whose sum is at most $r$.
+
+It remains to show $\beta\ge n\ln Z_s-O(h)$. If
+$g=\alpha-\beta\le4h$, at most $2r$ eigenvalues of any $M_y$
+exceed $e^{\beta+5h}$, by compression. Their logarithms are at
+most $C_0 n$, so \eqref{eq:loss-compress} gives the bound.
+For $g>4h$ we construct a direction $y$ suppressing the upper
+interval.
+
+\emph{Separating the two intervals.}
+Let $H,K$ be the spectral projections of $F$ within $h$ of
+$\alpha,\beta$, respectively, and $R=I-H-K$. Then
+$\operatorname{rank}R\le2r$ and $\operatorname{rank}K\ge L-r$.
+Compressing \eqref{eq:loss-local} to $K$ and using
+$M\succeq e^{\alpha-h}H$ gives
+\[
+ \|KU_i H\|_\infty\le e^{c/2-g/2+h}.
+\]
+For any product Pauli $U$, the matrix $KUH$ is the sum of a
+matrix of norm at most $ne^{c/2-g/2+h}$ and one of rank at most
+$2nr$. Indeed, insert $I=H+K+R$ immediately after the leftmost
+factor of $U$. The $H$ term obeys the local norm bound, the $R$
+term has rank at most $2r$, and the $K$ term repeats the problem
+with one fewer factor. The same estimates hold for $HUK$ by
+adjoints. The remaining terms $HUR$ and $RUH$ in $[H,U]$ cost
+rank at most $4r$ together.
+
+Let $A$ be either diagonal block of $H$ in the two-dimensional
+reference basis, or the Hermitian real or imaginary part of its
+upper off-diagonal block. Taking the corresponding blocks of
+$[H,U]$ gives, now on the receiver,
+\begin{align*}
+ [A,U]&=J_U+E_U,\qquad \operatorname{rank}J_U\le16nr,\\
+ \|E_U\|_\infty&\le \epsilon:=2ne^{c/2-g/2+h}.
+\end{align*}
+We next approximate $A$ by a scalar. Let $\mu$ be a median
+of its eigenvalues, $Q$ its spectral projection on
+$(-\infty,\mu]$, and $P_d$ that on $[\mu+d,\mu+2d)$ for
+$d\ge10\epsilon$. Write $X=P_d UQ$ and $m=\mu+3d/2$.
+Using subscripts for restrictions, we have
+\[
+ X=\big[P_d[A,U]Q-(A_{P_d}-mI)X\big](mI-A_Q)^{-1}.
+\]
+The inverse has norm at most $2/(3d)$ and $X$ is a contraction.
+Thus $X$ has at most $16nr$ singular values greater than $1/2$,
+since the part other than the rank contribution has norm at
+most $1/3+2\epsilon/(3d)$. The Pauli twirl gives
+\begin{align*}
+ \tfrac12\operatorname{rank}P_d
+ &\le \bE_U\tr X^\dagger X
+ =L^{-1}(\operatorname{rank}P_d)(\operatorname{rank}Q)\\
+ &\le16nr+\tfrac14\operatorname{rank}P_d .
+\end{align*}
+Sum over $d=10\epsilon\,2^j$ for $j\ge0$ with $d\le2$.
+There are $O(n)$ intervals because $g\le 2C_0n$. Since
+$\|A\|_\infty\le1$, repeating for $-A$ proves that all but
+$O(n^2r)$ eigenvalues lie within $10\epsilon$ of $\mu$.
+
+Combining the four approximations gives a Hermitian $2\times2$
+matrix $T$ with
+\[
+ H=T\otimes I+E+J,\quad
+ \|E\|_\infty\le C_2\epsilon,\quad
+ \operatorname{rank}J\le C_2 n^2r.
+\]
+For large $n$ the kernels of $H$ and $J$ intersect nontrivially,
+since $K$ has rank at least $L-r$. Hence there is a unit vector
+$y$ with $\|Ty\|\le C_2\epsilon$. The equations
+$J(y\otimes x)=R(y\otimes x)=0$ define a subspace of $x$ of
+codimension $O(n^2r)$. For its unit vectors,
+$\|H(y\otimes x)\|\le2C_2\epsilon$, whence
+\begin{align*}
+ \langle x,M_y x\rangle
+ &\le4C_2^2\epsilon^2 e^{\alpha+h}+e^{\beta+h}\\
+ &\le C_3 n^2 e^{\beta+3h}.
+\end{align*}
+By min--max at most $O(n^2r)$ eigenvalues exceed this bound,
+and each logarithm is at most $C_0 n$. Applying
+\eqref{eq:loss-compress} gives $\beta\ge n\ln Z_s-O(h)$.
+Taking $P$ on the exceptional eigenvalues of $F$ proves
+\eqref{eq:loss-spectrum} since $2r\le L/(2n^6)$.
+The bound $M\succeq(1-s)^n I$ covers the finitely many shorter
+lengths by increasing $C$.
+\end{proof}
+
+\subsection{From two inputs to a quantum reference}
+
+\input{sections/contraction}

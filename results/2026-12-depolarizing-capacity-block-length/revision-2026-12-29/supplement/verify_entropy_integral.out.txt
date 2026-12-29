@@ -1,0 +1,3 @@
+Bob Z*chi, integrated h^2 and h^4 terms (nats) 0.118599898333272 0.116684315140132 0.00191558319313974
+Eve Z*chi, integrated h^2 and h^4 terms (nats) 0.118216895594132 0.116684315140132 0.00153258045399998
+PASS one-node Schur complement bounds for x>=0 and integrated cancellation to 1e-45

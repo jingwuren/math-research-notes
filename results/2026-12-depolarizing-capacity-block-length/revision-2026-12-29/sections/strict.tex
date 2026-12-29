@@ -1,0 +1,37 @@
+\subsection{Strict comparison for arbitrary pairs}
+\begin{proof}[Proof of Corollary~\ref{cor:strict}]
+We need the qualitative comparison at a slightly cleaner channel.
+Let $f(y)=e^{-C_*/\sqrt y}/y$ for $y>0$ and $f(0)=0$.
+Its derivative is bounded by $M$ on $[0,\Delta_0]$.
+Assume $\Delta\le\Delta_0/2$ and $nf(\Delta)\le b/2$,
+using the original constants of Theorem~\ref{thm:block}.
+Choose a fixed $\kappa>0$ with $3\kappa/4\le\Delta_0/2$ and
+$3M\kappa/4\le b/2$. Then
+\[
+ \Delta'=\Delta+3\kappa/(4n),\qquad
+ nf(\Delta')\le nf(\Delta)+3M\kappa/4\le b.
+\]
+Thus the theorem applies at $v=t+\kappa/n$. Both retentions
+lie in a fixed compact subinterval of $(0,1)$.
+
+Apply Lemma~\ref{lem:loss} with $w=t$ and a classical reference
+labeling $\rho,\sigma$ with probabilities $p,1-p$. For $s=t,v$
+the receiver outputs are faithful. As $p\downarrow0$,
+\[
+ J_s=pD(B_s\rho\|B_s\sigma)+O(p^2).
+\]
+Indeed the divergence from $B_s\sigma$ to the average has zero
+first derivative at $p=0$, and the other term is smooth there.
+Divide \eqref{eq:loss-contraction} by $p$ and pass to the limit.
+With $\alpha=Z_t^n e^{-Ch_n}$ this yields
+\[
+ D_B\le(1-\alpha)D(B_v\rho\|B_v\sigma).
+\]
+By Theorem~\ref{thm:block} the last divergence is bounded above by
+the corresponding environment divergence at $v$. Since
+$B_t=B_{t/v}\circ B_v$, a dilation of $B_t$ can keep the
+environment of $B_v$ and the extra environment. Tracing out the
+latter and applying data processing bounds the environment
+divergence at $v$ by $D_E$. The result follows from
+$D_B\le(1-\alpha)D_E$ and $0<\alpha<1$. Infinite $D_E$ is immediate.
+\end{proof}

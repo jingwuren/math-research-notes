@@ -1,0 +1,146 @@
+\section{Preliminaries}\label{sec:prelim}
+\subsection{Operational quantities}
+All spaces are finite dimensional. Write $S$ for von Neumann
+entropy in bits. For a channel $\cN$ with complement $\cN^c$ define
+\begin{align*}
+ I_c(\cN,\rho)&=S(\cN\rho)-S(\cN^c\rho),\\
+ I_c(\cN)&=\max_{\rho} I_c(\cN,\rho).
+\end{align*}
+Pure inputs give zero. The coding theorem \cite{Llo97,Sho02,Dev05}
+and superadditivity give
+\begin{equation}\label{eq:lsd}
+ Q(\cN)=\lim_{n\to\infty}\frac{I_c(\cN^{\otimes n})}{n}
+       =\sup_{n\ge1}\frac{I_c(\cN^{\otimes n})}{n}.
+\end{equation}
+Indeed, repeating a length-$n$ input $m$ times multiplies its
+coherent information by $m$. The private information $I_p(\cN)$
+is the supremum of $\chi_B-\chi_E$ over finite input ensembles,
+where $\chi$ is output entropy minus average output entropy.
+
+Let $\cA_d$ embed its input into the symmetric subspace of
+$\bC^d\otimes\bC^d$ and trace out the second arm. Thus the input
+dimension is $d(d+1)/2$, whereas each arm has dimension $d$. Set
+$Q_d(\cN)=I_c(\cN\otimes\cA_d)$. Embedding each arm isometrically
+shows that $Q_d$ increases weakly with $d$. By \cite{SSW08},
+$Q\le\Qss=\sup_d Q_d$. For a state $\rho_{RUA}$ let $\omega_{RUBE}$
+be the output of a Stinespring isometry on $A$. In natural units
+write $I(R:B)=D(\omega_{RB}\|\omega_R\otimes\omega_B)$, where
+$D(\alpha\|\beta)=\tr\alpha(\ln\alpha-\ln\beta)$ is infinite unless
+$\supp\alpha\subseteq\supp\beta$. The same reference gives
+\begin{equation}\label{eq:qss-mi}
+ 2\ln(2)\,\Qss(\cN)=\sup_{\rho_{RUA}}
+ \big[I(R:UB)-I(R:UE)\big]
+\end{equation}
+by \cite{SSW08}, with $R,U$ arbitrary finite systems. For fixed
+$R,U$ the expression is continuous, so faithful inputs suffice.
+
+\begin{lemma}\label{lem:dom-implies-zero}
+If the relative entropy at the receiver never exceeds that at
+the environment for any pair of input states, then
+$I_c(\cN)=I_p(\cN)=0$.
+\end{lemma}
+\begin{proof}
+Apply the comparison to each ensemble member and its average.
+Averaging and dividing by $\ln 2$ gives $\chi_B\le\chi_E$.
+A one-member ensemble gives equality. For a pure-state ensemble
+the two average conditional entropies coincide, so $\chi_B-\chi_E$
+equals the coherent information of its average input.
+\end{proof}
+
+\subsection{Quadratic variational formulas}
+For rectangular matrices from $\cH_2$ to $\cH_1$, put
+$\langle X,Y\rangle_{\HS}=\tr X^\dagger Y$ and use
+$\|\cdot\|_2,\|\cdot\|_\infty$ for Hilbert--Schmidt and operator
+norms. We omit the subscript on inner products when clear.
+Write $L_A X=AX$, $R_B X=XB$ and
+$\cJ_s(A,B)=L_A+sR_B$. We use $\preceq$ for the positive
+semidefinite order.
+
+\begin{lemma}\label{lem:var-compare}
+Let $A>0$ on $\cH_1$, $B>0$ on $\cH_2$, $s>0$ and
+$\cJ=\cJ_s(A,B)$. Then for all rectangular $X,Y$,
+\begin{equation}\label{eq:square}
+\begin{aligned}
+ \langle Y,\cJ^{-1}Y\rangle
+ &=2\Re\langle X,Y\rangle-\langle X,\cJ X\rangle\\
+ &\quad+\|\cJ^{-1/2}(Y-\cJ X)\|_2^2 .
+\end{aligned}
+\end{equation}
+The first line has unique maximizer $X=\cJ^{-1}Y$.
+\end{lemma}
+\begin{proof}
+Expand the squared norm, using positivity and self-adjointness
+of $\cJ$. For nonnegative weights the same argument applies on
+the range of $\cJ$ with inverses restricted to that range,
+provided $Y$ belongs to it.
+\end{proof}
+
+For faithful states $\rho,\sigma$, write $Y=\rho-\sigma$,
+$d\nu(s)=s\,ds/(1+s)^2$. The relative entropy and its Hessian
+(the Bogoliubov--Kubo--Mori metric) satisfy
+\cite{Pet96,LR99,Fre23,HT24}
+\begin{align}
+ D(\rho\|\sigma)&=\int_0^\infty
+ \langle Y,\cJ_s(\rho,\sigma)^{-1}Y\rangle\,d\nu(s),
+ \label{eq:rel-ent-int}\\
+ \gamma_\rho(K)&=\int_0^\infty
+ \langle K,\cJ_s(\rho,\rho)^{-1}K\rangle\frac{ds}{1+s}.
+ \label{eq:bkm-int}
+\end{align}
+Indeed, in the left and right eigenbases the first identity reduces to
+\[
+ \int_0^\infty\frac{(a-b)^2}{a+sb}\,d\nu(s)=a\ln(a/b)-a+b .
+\]
+The squared overlaps of the two eigenbases form a doubly stochastic
+matrix, so the linear terms cancel. For traceless Hermitian $K$,
+the second derivative of $D(\rho+uK\|\sigma)$ at zero equals
+$\tr K\,(\mathrm d\ln)_\rho[K]$. The logarithmic divided difference
+$\int_0^\infty ds/[(1+s)(a+sb)]$ gives \eqref{eq:bkm-int}.
+Taylor's formula now reads
+\begin{equation}\label{eq:bkm-taylor}
+ D(\rho\|\sigma)=\int_0^1(1-u)\gamma_{\sigma+uY}(Y)\,du .
+\end{equation}
+
+For two channels $\cN,\cM$ on the same input, abbreviate
+$\cJ_{\cN,s}=\cJ_s(\cN\rho,\cN\sigma)$ and
+$D_\cN=D(\cN\rho\|\cN\sigma)$, and likewise for $\cM$.
+Suppose both outputs are faithful and a linear map $Z$ satisfies
+$\cM^*Z=\cN^*$, with adjoints for the Hilbert--Schmidt inner
+product. For $X_s=\cJ_{\cN,s}^{-1}\cN Y$, put
+$\widetilde X_s=ZX_s$ and $R_s=\cM Y-\cJ_{\cM,s}\widetilde X_s$.
+The linear terms coincide. Applying \eqref{eq:square} twice gives
+\begin{equation}\label{eq:complete-square}
+\begin{aligned}
+ D_\cN-D_\cM&=\int_0^\infty
+ \big[\langle\widetilde X_s,\cJ_{\cM,s}\widetilde X_s\rangle
+ -\langle X_s,\cJ_{\cN,s}X_s\rangle\\
+ &\hspace{38pt}-\|\cJ_{\cM,s}^{-1/2}R_s\|_2^2\big]\,d\nu(s).
+\end{aligned}
+\end{equation}
+The metric has the same comparison with both weights evaluated
+at one base state, perturbation $K$ in place of $Y$, and
+$ds/(1+s)$ in place of $d\nu$.
+
+\subsection{The Pauli representation}
+Set $\sigma_0=I_2$, $p_0=1-q$, $p_j=p=q/3$ for $1\le j\le3$
+and $\lambda=p_0-p=t$. The Kraus matrices
+$\sqrt{p_j}\sigma_j$ give
+\begin{equation}\label{eq:qubit-complement}
+\begin{aligned}
+ [\cD_q^c(X)]_{hl}&=\sqrt{p_hp_l}\tr(\sigma_h X\sigma_l),\\
+ (\cD_q^c)^*(Z)&=\sum_{h,l=0}^3\sqrt{p_hp_l}Z_{hl}\sigma_h\sigma_l.
+\end{aligned}
+\end{equation}
+Write $(J_j)_{hl}=-\mathrm i\varepsilon_{jhl}$ for $1\le h,l\le3$,
+$J_j^0=0\oplus J_j$, $e_j=|0\rangle\langle j|$, $N_j=e_j+e_j^\dagger$
+and $D_0=\diag(p_0,p,p,p)$. If
+$2\rho_{RA}=\rho_R\otimes I+\sum_j A_j\otimes\sigma_j$, then
+\begin{equation}\label{eq:qubit-block-action}
+\begin{aligned}
+ 2\cD_q(\rho)&=\rho_R\otimes I+\lambda\sum_j A_j\otimes\sigma_j,\\
+ \cD_q^c(\rho)&=\rho_R\otimes D_0+\sum_j A_j\otimes M_j,\\
+ M_j&=\sqrt{p_0p}\,N_j+pJ_j^0.
+\end{aligned}
+\end{equation}
+Here and below the identity on a common reference is implicit.
+The complement is always taken before tensoring with this identity.

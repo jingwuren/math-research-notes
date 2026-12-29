@@ -1,0 +1,32 @@
+\subsection{The exponential base of the critical deficit}
+\begin{proof}[Proof of Theorem~\ref{thm:critical}]
+Choose $\kappa>0$ small enough that $v=t_c+\kappa/n$ lies in a
+fixed compact subinterval of $(0,1)$ and $I_c(B_v,\rho)\le0$
+for every $n,\rho$. For an interior threshold this follows from
+\eqref{eq:fixed-input}, taking $C\kappa\le1$.
+At $q_c=1/4$ take $\Delta'=3\kappa/(4n)$. The bounded derivative
+of $f$ used in the proof of Corollary~\ref{cor:strict} gives
+$nf(\Delta')\le3M\kappa/4$, so Corollary~\ref{cor:zero} applies.
+Neither argument requires a lower bound on the input entropy.
+
+Now let $R$ purify $\rho$. The global Stinespring output is pure,
+hence $J_s=S(\rho)+I_c(B_s,\rho)$. Using Lemma~\ref{lem:loss}
+with $w=t_c$ and $J_v\le S(\rho)$ gives
+\[
+ -I_c(B_{t_c},\rho)\ge Z_{t_c}^n e^{-Ch_n}S(\rho).
+\]
+For the reverse bound mix $|0^n\rangle$ and $|1^n\rangle$
+with equal probabilities and call the label $X$. The two
+receiver states commute. Their diagonal probability laws are
+products of $((1+t_c)/2,(1-t_c)/2)$ and its reversal.
+Bounding each pointwise minimum by the geometric mean shows
+that the optimum decision error is at most $Z_{t_c}^n/2$.
+Since the input letters are pure, the conditional output
+entropies coincide. With $h$ the binary entropy in nats,
+\begin{align*}
+ F_{t_c}(\rho)&=\chi_E-\chi_B\le H(X|B)\\
+ &\le h(Z_{t_c}^n/2)\le C(1+n)Z_{t_c}^n .
+\end{align*}
+Divide by $S(\rho)=\ln2$. Taking $n$th roots in
+\eqref{eq:deficit-bounds} proves the assertion.
+\end{proof}

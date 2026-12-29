@@ -1,0 +1,69 @@
+\section{Block length at the first zero}\label{sec:threshold}
+Return to the unassisted channel and define
+\[
+ q_c=\inf\{q: Q(\cD_q)=0\},\qquad t_c=1-4q_c/3 .
+\]
+In this section all entropies and coherent informations are in
+nats, including $S$ and $I_c$. We keep $N_t$ and $B_t=N_t^{\otimes n}$
+from Section~\ref{sec:loss}. Output degradation orders this family.
+A positive finite witness persists under a small change of the
+channel. Hence \eqref{eq:lsd} gives $Q(\cD_{q_c})=0$ and
+$0<q_c\le1/4$, using the identity channel and symmetric cloning
+at the two ends.
+
+The numerical location plays no role in the proofs.
+The electronic supplement checks short spin chains, the Gaussian
+discretization and the entropy identity of Section~\ref{subsec:lower-chain}.
+It also gives an exact rational three-use
+quadratic witness at $q=0.22139222157712458061741315580171$.
+It checks the strict inequality in the criterion of Goel
+\cite{Goe26} with a relative margin greater than $3\cdot10^{-32}$.
+The implication for positive capacity uses the transfer to a
+possibly much longer block. The finite test threshold studied by
+Aharodni \cite{Ah26} is a different quantity from $q_c$.
+
+For $\rho$ on $n$ qubits let
+\[
+ F_t(\rho)=-I_c(B_t,\rho),\qquad
+ \eta_n(q_c)=\inf_{S(\rho)>0}\frac{F_{t_c}(\rho)}{S(\rho)} .
+\]
+At an interior threshold, Yan and Gan
+\cite[Thms.~6.3 and 6.4]{YanGan} obtained a logarithmic lower
+bound on $n_+(q_c-\delta)$ for general inputs and a reciprocal
+bound for states diagonal in a stabilizer basis. Their entropy
+estimate gives $\eta_n(q_c)\ge c(1-t_c)^n$ in that case.
+We remove the input restriction and determine the exponential
+base of the deficit at either possible location of the threshold.
+
+\begin{theorem}\label{thm:reciprocal}
+As $\delta\downarrow0$,
+$n_+(q_c-\delta)=\Omega(\delta^{-1})$.
+If $q_c<1/4$, there are $c,C>0$ such that for each state $\rho$
+and $0\le n\epsilon\le c$,
+\begin{equation}\label{eq:fixed-input}
+ I_c(N_{t_c+\epsilon}^{\otimes n},\rho)
+ \le -(1-Cn\epsilon) F_{t_c}(\rho).
+\end{equation}
+\end{theorem}
+
+\begin{theorem}\label{thm:critical}
+There is a constant $C$ such that for every $n\ge1$,
+\begin{equation}\label{eq:deficit-bounds}
+ Z_{t_c}^n e^{-C h_n}\le \eta_n(q_c)\le C(1+n)Z_{t_c}^n.
+\end{equation}
+Consequently
+$\displaystyle\lim_{n\to\infty}\eta_n(q_c)^{1/n}=\sqrt{1-t_c^2}$.
+\end{theorem}
+
+At $q_c=1/4$, Corollary~\ref{cor:zero} already gives a stronger
+length obstruction. For $q_c<1/4$ we use a result about all codes
+at the \emph{fixed} threshold channel. Let $f_d(N)$ be the supremum
+of the entanglement fidelity for transmitting half of a maximally
+entangled state of Schmidt rank $d$ through any number of uses
+of $N$, with arbitrary trace-preserving encoders and decoders.
+Fidelity here is the probability of projection onto the original
+state. Put $\xi(N)=\inf_{d\ge2}[-\ln f_d(N)]/\ln d$.
+By Theorem~\ref{thm:capacity} and output degradation,
+$\Qss(N_{t_c})>0$ at an interior threshold.
+Since $Q(N_{t_c})=0$, \cite[Thm.~2.1]{YanGan} gives
+$\xi(N_{t_c})>0$. We use this input only for the interior case.

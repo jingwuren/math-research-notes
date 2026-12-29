@@ -1,0 +1,248 @@
+\subsection{The response at an interior threshold}
+\label{sec:reciprocal}
+
+Suppose $q_c<1/4$ and put $t=t_c$. Fix an input $\rho$ on
+$n$ qubits and a purification $\psi$ with reference $R$.
+Write $A$ for the joint state of $R$ and the receiver after
+$N_t^{\otimes n}$, and set
+\[
+ \sigma=\tr_R A,\qquad B=I_R\otimes\sigma,\qquad
+ F=F_t(\rho)=S(A)-S(\sigma).
+\]
+We restrict $R$ to the support of its marginal. Complete
+replacement occurs with positive probability, so $A,B>0$.
+Since $Q(N_t)=0$, we have $F\ge0$ at every length.
+
+For a Pauli matrix $P$ acting at site $i$, suppress the identity on
+the reference and set
+\begin{align*}
+ G_i(P)&=D(PAP\Vert A)-D(P\sigma P\Vert\sigma),\\
+ J&=\sum_{i=1}^n\sum_{P\in\{X_i,Y_i,Z_i\}}G_i(P).
+\end{align*}
+Each term is nonnegative by data processing. The response
+estimate of Yan and Gan \cite[Thm.~6.4]{YanGan} applies to
+every input. For $0\le n\delta\le c$ it gives
+\begin{equation}\label{eq:rec-response}
+ \left|I_c(\cD_{q_c-\delta}^{\otimes n},\rho)
+           +F-\frac{\delta J}{3t}\right|\le Cn\delta^2J .
+\end{equation}
+Here $\delta$ is the decrease in the total Pauli error probability.
+The main point is to bound each derivative term by the deficit of
+the same input, uniformly even as $\rho$ approaches a pure state.
+
+\begin{lemma}\label{lem:rec-linear}
+There is a constant $K$ depending only on the threshold channel
+such that, for every $n,\rho,i,P$ as above,
+\[
+                    G_i(P)\le K F .
+\]
+\end{lemma}
+
+We explain the obstruction before proving the lemma.
+Let $\xi=\xi(N_t)>0$ and $s=\xi/(1+\xi)$.
+Since $N_t$ is nonconstant, \cite[Prop.~6.2]{YanGan} gives
+\begin{equation}\label{eq:rec-moment}
+                 \tr A^{1+s}B^{-s}\le1.
+\end{equation}
+Pauli conjugation permutes the probabilities at a single site.
+With $M=(1+3t)/(1-t)$ we therefore have
+\begin{equation}\label{eq:rec-order}
+ M^{-1}A\preceq PAP\preceq MA,\qquad
+ M^{-1}B\preceq PBP\preceq MB .
+\end{equation}
+For abstract joint states and Hermitian receiver unitaries,
+the moment and order bounds alone allow $G_i(P)/F$ to diverge
+\cite[Prop.~6.5]{YanGan}. We use the channel again, on a
+superposition in which two repetition words distinguish the
+original input from its Pauli rotation. Zero capacity also
+constrains this enlarged input.
+
+\begin{proof}[Proof of Lemma~\ref{lem:rec-linear}]
+\emph{Two terms in the derivative.}
+For a joint matrix $X$ write $B_X=I_R\otimes\tr_R X$. On
+Hilbert--Schmidt space let $L_D H=DH$, $R_D H=HD$, and put
+\[
+ \cK_{X,u}=L_X+uR_{B_X},\qquad
+ Z_u=\cK_{A,u}^{-1}A,\qquad u>0 .
+\]
+Use $\|H\|_D^2=\langle H,DH\rangle$ for positive
+superoperators $D$. For a faithful state $X$ put
+$\cC(X)=\tr X(\ln X-\ln B_X)$.
+We use the integral remainder from \cite[eq.~(6.10)]{YanGan},
+\begin{equation}\label{eq:rec-remainder}
+\begin{aligned}
+ &\cC(X)-\cC(A)-\tr (X-A)(\ln A-\ln B)\\
+ &\qquad=\int_0^\infty
+ \|X-\cK_{X,u} Z_u\|_{\cK_{X,u}^{-1}}^2\,\frac{du}{u}.
+\end{aligned}
+\end{equation}
+For $X=PAP$ the left side is $G_i(P)$. The optimizer for
+$PAP$ is $PZ_uP$. Writing $r_P=[P,Z_u]$, we have
+$PZ_uP-Z_u=r_PP=-Pr_P$. Use $-Pr_P$ in
+the $L_{PAP}$ term and $r_PP$ in the $uR_{PBP}$ term. The
+unitaries cancel in the respective norms, giving
+\begin{equation}\label{eq:rec-weights}
+ G_i(P)=\int_0^\infty
+ \big(\|r_P\|_{L_A}^2+\|r_P\|_{uR_B}^2\big)\,\frac{du}{u}.
+\end{equation}
+
+The moment controls the first term. Indeed, in the commutator
+we can replace $Z_u$ by $H_u=Z_u-I/(1+u)$. By
+\eqref{eq:rec-order},
+$\|r_P\|_{L_A}\le(1+\sqrt M)\|H_u\|_{L_A}$.
+Take eigenbases $e_j,f_k$ of $A,B$ with eigenvalues $x_j,y_k$.
+Give the pair $(j,k)$ probability $x_j|\langle e_j,f_k\rangle|^2$
+and write $z=\ln(x_j/y_k)$. In these bases $Z_u$ has entries
+$x_j\langle e_j,f_k\rangle/(x_j+u y_k)$. Thus for
+$g(v)=(1+e^v)^{-1}$,
+\begin{align*}
+ \int_0^\infty\|H_u\|_{L_A}^2\,\frac{du}{u}
+ &=\bE\int_{\bR}|g(v-z)-g(v)|^2\,dv\\
+ &\le\bE\min\{z^2/4,|z|\}.
+\end{align*}
+The translate difference has $L^1$ norm $|z|$ and supremum
+at most $\min\{|z|/4,1\}$. Now $\bE z=-F$ and
+$\bE e^{sz}\le1$ by \eqref{eq:rec-moment}. Since
+$e^{sz}-1-sz\ge c_s\min\{z^2,|z|\}$, we obtain
+\begin{equation}\label{eq:rec-left}
+             \int_0^\infty\|r_P\|_{L_A}^2\,\frac{du}{u}
+                \le C_s F .
+\end{equation}
+Constants with subscript $s$ may also depend on $t$.
+
+\emph{Additional channel uses.}
+Fix the site and denote its three cyclically ordered Pauli
+matrices by $P_1,P_2,P_3$. In the rest of the proof use
+$G_j=G_i(P_j)$, so $j$ indexes directions at this site.
+Let
+\[
+ a=(1+t)/2,\qquad b=(1-t)/2,\qquad
+ \gamma_l=N_t^{\otimes m}(|l^m\rangle\langle l^m|)
+\]
+for $l=0,1$ and an integer $m\ge1$. For $0<h\le1/2$ take the
+purified input on $n+m$ sites
+\[
+  \sqrt{1-h^2}\,\psi\otimes |0^m\rangle
+       +h P_j\psi\otimes |1^m\rangle ,
+\]
+where $P_j$ now acts at the corresponding input site. Its
+reference marginal is unchanged, so the joint output $\Omega_j$
+is faithful. Put $A_0=A\otimes\gamma_0$. The diagonal part in
+the last $m$ qubits is
+\[
+ (1-h^2)A_0+h^2P_j A P_j\otimes\gamma_1 .
+\]
+Each extra channel maps $|0\rangle\langle1|$ to
+$t|0\rangle\langle1|$. The block from $1^m$ to $0^m$ is
+therefore $h\sqrt{1-h^2}\,t^m Y_j$, where
+\[
+ Y_j=N_t\big((N_t^{-1}A)P_j\big)
+\]
+and these two maps act only at the selected site.
+For vectors $x,y$ we have
+$(x+y)(x+y)^\dagger\preceq2(xx^\dagger+yy^\dagger)$.
+Applying the channel and using
+$\gamma_1\preceq(a/b)^m\gamma_0$ gives
+$\Omega_j\preceq4A_0$ whenever $h^2M(a/b)^m\le1$.
+
+Apply \eqref{eq:rec-remainder} at base $A_0$ with $X=\Omega_j$.
+The optimizer there is $Z_u\otimes I$. The two occurrences of
+$\ln\gamma_0$ cancel in the tangent, so the linear term equals
+$-h^2G_j$. Also $\cC(A_0)=-F$ and $\cC(\Omega_j)\le0$ by zero
+capacity at length $n+m$. In the integral we can bound the
+inverse weight below by $\cK_{A_0,u}^{-1}/4$ and keep just the
+block from $1^m$ to $0^m$. This block reduces $\cK_{A_0,u}$
+and its restriction is $a^m L_A+u b^m R_B$. Define
+\begin{align*}
+ D_u&=(a/b)^m L_A+uR_B,\\
+ \cE_u(Y)&=Y(I-Z_u)-uZ_u B_Y .
+\end{align*}
+The small eigenvalue $b^m$ on the right gives the factor
+$(t^2/b)^m$ in
+\begin{equation}\label{eq:rec-extra}
+\begin{aligned}
+ F+h^2G_j&\ge \frac{h^2(1-h^2)}4 (t^2/b)^m\\
+ &\quad{}\times\int_0^\infty
+ \|\cE_u(Y_j)\|_{D_u^{-1}}^2\,\frac{du}{u}.
+\end{aligned}
+\end{equation}
+
+\emph{Inversion of the Pauli directions.}
+For receiver matrices $P,Q$, the identities $B_{PAQ}=PBQ$
+and $A(I-Z_u)=uZ_uB$ give
+\[
+ \cE_u(PAQ)=-PA[Q,Z_u]+u[P,Z_u]BQ .
+\]
+Write $r_j=[P_j,Z_u]$ and $v_j=u r_j B$. For cyclic
+$(j,k,l)$, evaluation on the four Pauli basis matrices gives
+\begin{align*}
+ Y_j&=dP_jA+eAP_j+\mathrm i f(P_kAP_l-P_lAP_k),\\
+ d&=\frac{(1-t)^2}{4t},\qquad
+ e=\frac{(1+t)^2}{4t},\qquad f=\frac{1-t^2}{4t}.
+\end{align*}
+On triples, with the sum of squared norms, this yields
+\begin{align*}
+ (\cE_u(Y_j))_{j=1}^3&=(dI+fT)v+W,\\
+ (Tv)_j&=\mathrm i(v_kP_l-v_lP_k),\\
+ W_j&=-e A r_j-\mathrm i f(P_k A r_l-P_l A r_k).
+\end{align*}
+The error $W$ involves only the weight already controlled
+in \eqref{eq:rec-left}. Indeed, $D_u\succeq L_A$ and
+$P_k A^{-1}P_k\preceq M A^{-1}$ give
+\[
+ \|P_k A r_l\|_{D_u^{-1}}^2\le M\|r_l\|_{L_A}^2 .
+\]
+Thus $\int_0^\infty\|W\|_{D_u^{-1}}^2\,du/u\le C_sF$.
+
+Pauli multiplication gives $T^2=2I-T$. Since $0<d/f<1$,
+\[
+ (dI+fT)^{-1}=\frac{(d-f)I-fT}{(d+f)(d-2f)} .
+\]
+By \eqref{eq:rec-order}, $R_{P_j}D_u R_{P_j}\succeq D_u/M$.
+Taking inverses bounds right multiplication by $P_j$ in the
+$D_u^{-1}$ norm by $\sqrt M$. The inverse on triples is thus
+bounded independently of $m,u,n$ and the input. Consequently
+\begin{align*}
+ &\sum_{j=1}^3\int_0^\infty\|\cE_u(Y_j)\|_{D_u^{-1}}^2\,\frac{du}{u}\\
+ &\qquad\ge c_t\int_0^\infty\|v\|_{D_u^{-1}}^2\,\frac{du}{u}-C_s F .
+\end{align*}
+Testing the inverse quadratic form at $r_j$ gives
+\begin{align*}
+ \|v_j\|_{D_u^{-1}}^2
+ &\ge 2\operatorname{Re}\langle r_j,v_j\rangle-\|r_j\|_{D_u}^2\\
+ &=\|r_j\|_{uR_B}^2-(a/b)^m\|r_j\|_{L_A}^2 .
+\end{align*}
+By \eqref{eq:rec-weights} and \eqref{eq:rec-left}, the integral
+of the last line against $du/u$ is at least $G_j-C_{s,m}F$.
+Set $H=\sum_jG_j$. Summing \eqref{eq:rec-extra} now yields
+\[
+ 3F+h^2 H\ge
+ \frac{h^2(1-h^2)}4(t^2/b)^m(c_t H-C'_{s,m}F).
+\]
+Since $t>1/2$, we have $t^2>b$. First choose $m$ so that
+$(3/16)(t^2/b)^m c_t\ge2$. Then fix $h>0$ with
+$h\le1/2$ and $h^2M(a/b)^m\le1$. Moving $h^2H$ to the
+right yields
+\[
+ H\le\big(3/h^2+(t^2/b)^m C'_{s,m}/4\big)F .
+\]
+All three terms in $H$ are nonnegative and both choices
+depend only on the channel. This proves the lemma.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:reciprocal}}
+
+Lemma~\ref{lem:rec-linear} gives $J\le3KnF$. Substitution into
+\eqref{eq:rec-response} yields, for the fixed input $\rho$,
+\[
+ I_c(\cD_{q_c-\delta}^{\otimes n},\rho)
+ \le [-1+C_1 n\delta+C_2(n\delta)^2]F .
+\]
+With $\epsilon=4\delta/3$ this implies
+\[
+ I_c(N_{t+\epsilon}^{\otimes n},\rho)
+     \le -(1-C'n\epsilon)F_t(\rho)
+\]
+for $n\epsilon$ sufficiently small, uniformly in $\rho$.
+The right side is nonpositive on a smaller fixed interval.
+Hence $n_+(q_c-\delta)=\Omega(\delta^{-1})$.

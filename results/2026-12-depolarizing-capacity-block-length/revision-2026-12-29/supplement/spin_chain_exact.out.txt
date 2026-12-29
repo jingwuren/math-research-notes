@@ -1,0 +1,5 @@
+Environment conjugations: both signs, orders 0 and 1 passed
+Polynomial identities and both transfer images passed
+Chain n=1: split, transpose, Gram checks passed, a_n=14/3, squared mean insertion / a_n=5/14
+Chain n=2: split, transpose, Gram checks passed, a_n=49/12, squared mean insertion / a_n=12/49
+Iyer coefficients [constant, Delta, t-1/2, (t-1/2)^2]: [0, 56/3, 0, -31/6]

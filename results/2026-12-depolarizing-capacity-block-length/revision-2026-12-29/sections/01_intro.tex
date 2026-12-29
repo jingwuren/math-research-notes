@@ -1,0 +1,139 @@
+\section{Introduction and main results}\label{sec:intro}
+At total Pauli error probability $q=1/4$, the receiver of a qubit
+depolarizing channel obtains one of two symmetric clones
+\cite{Wer98}. The environment can simulate the receiver, so quantum
+communication is impossible \cite{DS05,CRS08}. What happens just
+below this boundary? A symmetric side channel makes the capacity
+positive throughout the interval $q<1/4$ \cite{IGAMS26}. The rate
+at which this capacity vanishes also constrains what one can hope
+to detect with finitely many uses of the original channel.
+
+We use the parametrization
+\begin{equation}\label{eq:depol-def}
+\begin{aligned}
+\cD_q(\rho)&=(1-q)\rho+\frac q3\sum_{j=1}^3\sigma_j\rho\sigma_j\\
+&=t\rho+(1-t)I_2/2,\qquad t=1-4q/3,
+\end{aligned}
+\end{equation}
+where the $\sigma_j$ are the Pauli matrices and $0\le q\le3/4$.
+Write
+\[
+ q=1/4-\Delta,\qquad C_*=\frac{3\sqrt6\,\pi^2}{56}.
+\]
+A symmetric side channel sends identical marginals to the receiver
+and environment. Let $Q_d$ be the maximum coherent information
+for one use of the given channel together with one symmetric side
+channel of arm dimension $d$, as defined in Section~\ref{sec:prelim}.
+Smith, Smolin, and Winter \cite{SSW08} showed that the assisted
+capacity $\Qss=\sup_d Q_d$ is an upper bound on the ordinary
+quantum capacity $Q$. Convexity gives $\Qss(\cD_q)\le4\Delta$.
+
+Iyer et al.\ \cite[Thms.~4.9 and 5.17]{IGAMS26} obtained the order $\Delta^{-1/2}$
+of the least dimension for positivity. In particular, their
+Theorem~5.17 gives the necessary dimension bound, since the diamond
+distance to $\cD_{1/4}$ is at most $2\Delta$.
+For $L(\Delta)=\sqrt\Delta\ln(1/\Qss(\cD_q))$,
+Richards-Smith \cite[Thm.~1.2]{RS26} proved
+\[
+ C_*\le\liminf L(\Delta)\le\limsup L(\Delta)
+ \le C_*\sqrt{1.0012323},
+\]
+where the limits are taken at $0^+$ and
+$\pi^2\sqrt{27/1568}=C_*$. The construction there has arm
+dimension $O(\Delta^{-1/2})$. Yan and Gan
+\cite[Thm.~11.1]{YanGan} also obtained the two-sided
+stretched-exponential order at this dimension scale.
+Our spin chain closes the remaining gap between the two constants
+while keeping the dimension order at each fixed exponent accuracy.
+
+\begin{theorem}\label{thm:capacity}
+For the channel in \eqref{eq:depol-def},
+\begin{equation}\label{eq:qubit-asymp}
+ \lim_{\Delta\downarrow0}\sqrt\Delta\,
+ \ln\frac{1}{\Qss(\cD_{1/4-\Delta})}=C_* .
+\end{equation}
+For every $\varepsilon>0$ there are $K_\varepsilon,\Delta_\varepsilon>0$
+such that whenever $0<\Delta\le\Delta_\varepsilon$ and the integer
+$d\ge K_\varepsilon/\sqrt\Delta$,
+\begin{equation}\label{eq:arm-bound}
+ Q_d(\cD_q)\ge \exp\!\left(-\frac{C_*+\varepsilon}{\sqrt\Delta}\right).
+\end{equation}
+\end{theorem}
+
+This is a logarithmic asymptotic. Both the multiplicative prefactor
+and the dependence of the least sufficient dimension on the
+accuracy remain to be determined.
+
+For an unassisted block of $n$ uses, the optimized coherent information
+is bounded by $n\Qss(\cD_q)$. Even an exponentially small positive value
+would certify positive quantum capacity. The distinction between
+smallness and vanishing matters here. Coherent information can be
+superadditive \cite{DSS98,SY08}. Arbitrarily long blocks may be
+necessary \cite{CEMOPS15}. For the depolarizing family, Bhalerao
+et al.\ \cite[Thm.~3]{BLLLMST26} showed that any fixed truncation
+misses part of the positive-capacity region.
+Mergen \cite{Mergen} studied the one-use order and gave explicit
+finite-length neighborhoods of vanishing coherent information.
+Yan and Gan \cite[Thm.~9.1]{YanGan} proved the relative entropy
+order below for $n\le\exp(c/\sqrt\Delta)$ with some $c>0$.
+The exponent in our converse reaches the assisted constant, with a
+factor $\Delta$ in the length bound.
+
+For $B=\cD_q^{\otimes n}$ and $E=(\cD_q^c)^{\otimes n}$ put
+$D_M=D(M\rho\|M\sigma)$ for $M=B,E$. Here $\cD_q^c$ denotes a
+complementary channel.
+
+\begin{theorem}\label{thm:block}
+There exist absolute $b,\Delta_0>0$ such that if $0<\Delta\le\Delta_0$
+and
+\begin{equation}\label{eq:window}
+ 1\le n\le b\Delta\exp(C_*/\sqrt\Delta),
+\end{equation}
+then for all pairs of $n$-qubit input states $\rho,\sigma$,
+\begin{equation}\label{eq:block-domination}
+ D_B\le D_E .
+\end{equation}
+\end{theorem}
+
+\begin{corollary}\label{cor:zero}
+Throughout \eqref{eq:window}, $I_c(B)=I_p(B)=0$.
+In particular the first length $n_+(q)$ with positive coherent
+information, taken to be infinite if none exists, satisfies
+$n_+(q)>b\Delta\exp(C_*/\sqrt\Delta)$.
+\end{corollary}
+
+\begin{corollary}\label{cor:strict}
+After decreasing $b,\Delta_0$ if necessary, for some absolute $C>0$
+and all pairs in Theorem~\ref{thm:block},
+\begin{equation}\label{eq:strict}
+ D_E-D_B\ge (1-t^2)^{n/2} e^{-C\sqrt{n\ln(2n)}} D_B .
+\end{equation}
+\end{corollary}
+
+Inputs in Theorem~\ref{thm:block} may be entangled across all uses.
+Adding an arbitrary common noiseless register would invalidate the
+comparison even at one use. Indeed the assisted formula
+\eqref{eq:qss-mi} would then force $\Qss=0$. This explains why
+replacing the receiver outputs one by one requires control of the
+intermediate registers.
+
+The two converses start with the same operation. We transfer an
+optimal receiver test to the environment while keeping its linear
+term fixed. The residual constrains the test to a narrow range of
+logarithmic spectral ratios. Its Fourier transform must therefore
+extend to high frequencies. A spin chain approaches the extremal
+curvature of this constraint, and filtering realizes the corresponding
+lower bound. For unassisted blocks we average the residual over
+orders of replacement. Smoothing the tests before averaging saves
+one power of $\sqrt{\Delta}$ in the accumulated error.
+The extra assertion \eqref{eq:strict} uses a separate spectral estimate
+for two orthogonal inputs.
+
+Could the obstruction persist if the first zero $q_c$ of the
+unassisted capacity lies strictly below $1/4$? We prove in
+Section~\ref{sec:threshold} that $n_+(q_c-\delta)$ grows at least
+as fast as $1/\delta$ even in this case. The argument tests an
+enlarged input at the threshold itself. Combined with the same
+mutual information loss used for Corollary~\ref{cor:strict}, this
+gives the exact exponential base of the coherent information
+deficit divided by input entropy at $q_c$.

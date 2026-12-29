@@ -1,0 +1,19 @@
+PASS Plancherel mass=2*pi, second/mass=pi^2/4, V9 main term
+PASS Gaussian phase, residue and alias exponent c>2 for 0<alpha<=1/10
+PASS rate prefactor M^-12, exponent 2*kappa*(pi+alpha*pi^2), C*=1.2951157899534
+V9 model (alpha=1/10, kappa=1/4)
+M  I0/M  M^2*I2/I0  M*J
+8 1.4762456267 1.9874164099 0.38962126347
+64 1.5590174168 2.3098913615 0.33066883055
+512 1.5693019596 2.4122901548 0.30702426802
+4096 1.5706080283 2.4479424253 0.29828047663
+limit 1.5707963268 2.4674011003 0.29340390613
+Mesh tests, entrywise affine basis combined in Euclidean norm
+alpha R M nodes max_alias poisson_bound max_tail tail_bound
+1/10 8 4 65 1.0905e-18 0.0010789 5.9785e-8 0.0014327
+1/10 8 42/5 135 1.948e-37 5.5429e-9 1.1098e-12 6.4551e-8
+1/10 8 16 257 2.0205e-68 2.1433e-18 1.0239e-21 2.0425e-15
+1/40 15 4 121 2.425e-23 3.4155e-6 1.1312e-7 0.0039225
+1/40 15 42/5 253 9.5533e-48 1.1525e-14 3.5908e-14 2.0606e-7
+1/40 15 16 481 6.2588e-89 1.4183e-29 1.0243e-21 8.4949e-15
+PASS contour, Poisson summation, truncation, coefficient cost, trace and node count
